@@ -17,6 +17,9 @@ const AUTORIZZA = 'https://accounts.google.com/o/oauth2/v2/auth'
 const TOKEN = 'https://oauth2.googleapis.com/token'
 const REVOCA = 'https://oauth2.googleapis.com/revoke'
 const API = 'https://www.googleapis.com/drive/v3'
+
+/** Valore tra apici nelle query di Drive: si escapano backslash e apici. */
+const perQuery = (s: string) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
 const CARICA = 'https://www.googleapis.com/upload/drive/v3/files'
 const CHIAVI = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
 
@@ -122,7 +125,7 @@ export async function scambiaCodiceDrive(o: {
   }
   if (email !== accountDrive()) throw new ErroreDrive('account')
   // Se nella schermata di Google si toglie la spunta su Drive il permesso manca
-  if (!t.scope?.split(' ').includes(SCOPE_DRIVE)) throw new ErroreDrive('permessi')
+  if (!new Set(t.scope?.split(' ')).has(SCOPE_DRIVE)) throw new ErroreDrive('permessi')
   if (!t.refresh_token) throw new ErroreDrive('token')
   return {
     email,
@@ -193,7 +196,7 @@ export function clientDrive(token: () => Promise<string>) {
 
     /** Sottocartella con quel nome dentro `padre`, creata se manca. */
     async cartella(nome: string, padre: string): Promise<string> {
-      const q = `'${padre.replace(/'/g, "\\'")}' in parents and name = '${nome.replace(/'/g, "\\'")}' and mimeType = '${TIPO_CARTELLA}' and trashed = false`
+      const q = `'${perQuery(padre)}' in parents and name = '${perQuery(nome)}' and mimeType = '${TIPO_CARTELLA}' and trashed = false`
       const elenco = await chiama(
         `${API}/files?${tutti}&includeItemsFromAllDrives=true&corpora=allDrives&pageSize=1&fields=files(id)&q=${encodeURIComponent(q)}`,
       )
