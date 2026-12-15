@@ -9,6 +9,8 @@
  */
 import type { SezioneAlbo } from '@/lib/albo'
 
+import { decodificaEntitaHtml, togliTag } from '../html-testo'
+
 export type AttoWp = {
   sezione: SezioneAlbo
   categoria: string
@@ -29,27 +31,9 @@ export const PAGINE_ALBO: Record<number, SezioneAlbo> = {
 
 const ANNO = /^(?:A\.?\s?A\.?|anno accademico|anno)\s*(\d{4}(?:\s*[/-]\s*\d{2,4})?)$/i
 
-const ENTITA: Record<string, string> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  nbsp: ' ',
-}
-
 /** Come `testo()` dello script Python: <br> → spazio, niente tag, spazi compressi. */
 export function testoDaHtml(html: string): string {
-  const s = html
-    .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (e, c: string) => {
-      if (c[0] === '#')
-        return String.fromCodePoint(
-          c[1] === 'x' || c[1] === 'X' ? parseInt(c.slice(2), 16) : Number(c.slice(1)),
-        )
-      return ENTITA[c.toLowerCase()] ?? e
-    })
+  const s = decodificaEntitaHtml(togliTag(html.replace(/<br\s*\/?>/gi, ' ')))
   return s
     .replace(/\s+/g, ' ')
     .trim()

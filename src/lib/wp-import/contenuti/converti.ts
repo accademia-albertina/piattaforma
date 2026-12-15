@@ -10,6 +10,7 @@ import { SCUOLE } from '@/seed/scuole-wp'
 import type { Avviso } from '@/payload-types'
 import { inFrase } from '@/utilities/maiuscole'
 
+import { togliCommenti } from '../html-testo'
 import { decodifica, type AvvisoRest, type TrasparenzaRest } from './fonti'
 
 /** Cambia quando cambia la conversione: i contenuti non presi in carico si riallineano. */
@@ -52,8 +53,7 @@ const escape = (s: string) =>
 
 /** Pulizia dell'HTML prima della conversione (come scripts/wp/html.ts). */
 export function pulisciHtml(html: string) {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, '')
+  return togliCommenti(html)
     .replace(/https?:\/\/(www\.)?newalbertina\.eu/g, 'https://albertina-academy.it')
     .replace(/<figure[^>]*>[\s\S]*?<\/figure>/g, '')
     .replace(/<img[^>]*>/g, '')
