@@ -1,0 +1,83 @@
+.tabella {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.tabella th,
+.tabella td {
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabella thead th {
+  color: var(--color-text-muted);
+  border-bottom: 2px solid var(--color-heading);
+}
+
+.tabella tbody th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.scuola {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.icona {
+  flex: none;
+  color: var(--color-heading);
+}
+
+.dettaglio {
+  display: block;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+.tabella .num {
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Da telefono ogni voce è una scheda: la tabella resta tale per i lettori di schermo */
+@media (max-width: 47.99rem) {
+  .tabella thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabella tr {
+    display: block;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tabella th,
+  .tabella td {
+    display: block;
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  .tabella td::before {
+    content: attr(data-label) ': ';
+    color: var(--color-text-muted);
+  }
+
+  .tabella .num {
+    text-align: start;
+  }
+}
+
+@media print {
+  .tabella {
+    font-size: 10pt;
+  }
+}

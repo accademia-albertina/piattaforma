@@ -78,8 +78,15 @@ export async function trovaCorsi(filtri: FiltriCorsi, scuole: Scuola[]) {
     pagination: false,
     overrideAccess: false,
     depth: 1,
-    select: { titolo: true, slug: true, livelli: true, crediti: true, docenti: true },
-    populate: { docenti: { nomeCompleto: true, slug: true } },
+    select: {
+      titolo: true,
+      slug: true,
+      livelli: true,
+      crediti: true,
+      docenti: true,
+      scuole: true,
+    },
+    populate: { docenti: { nomeCompleto: true, slug: true }, scuole: { nome: true, slug: true } },
   })
   return res.docs
 }
@@ -140,6 +147,12 @@ export async function corsiDelDocente(id: number) {
 
 export const etichettaLivelli = (livelli: Corso['livelli']) =>
   (livelli ?? []).map((l) => LIVELLO_LABELS[l]).join(' e ')
+
+/** Scuole di un corso già popolate, nell'ordine dell'elenco delle scuole. */
+export const scuoleDi = (corso: Pick<Corso, 'scuole'>, ordine: { id: number }[] = []) =>
+  (corso.scuole ?? [])
+    .filter((s): s is Scuola => typeof s === 'object')
+    .sort((a, b) => ordine.findIndex((o) => o.id === a.id) - ordine.findIndex((o) => o.id === b.id))
 
 export const docentiDi = (corso: Pick<Corso, 'docenti'>) =>
   (corso.docenti ?? []).filter((d): d is Docente => typeof d === 'object')

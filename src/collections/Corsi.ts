@@ -1,5 +1,5 @@
 import { filtroElenco, nascostaA } from '@/access/pannello'
-import type { CollectionConfig } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import {
   LIVELLI,
@@ -12,6 +12,7 @@ import {
   soloDidattica,
 } from '@/access/corsi'
 import { PERIODI_CORSI } from '@/access/iscrizioni'
+import { AMBITI } from '@/lib/offerta-formativa'
 import { rowLabel } from '@/fields/rowLabel'
 import { slugField } from '@/fields/slug'
 import { validaTitolo } from '@/fields/titolo'
@@ -37,6 +38,22 @@ const validaOrario = (value: string | null | undefined) =>
   !value || ORARIO.test(value) || 'Scrivi l’orario come 09:30.'
 
 /**
+ * Con i piani di studio compilati, scuole e livelli del corso li seguono: si filtrano e si
+ * mostrano nelle pagine pubbliche senza doverli tenere allineati a mano.
+ */
+export const scuoleELivelliDaiPiani: CollectionBeforeChangeHook = ({ data }) => {
+  const piani = Array.isArray(data.piani)
+    ? (data.piani as { scuola?: unknown; livello?: unknown }[])
+    : []
+  if (!piani.length) return data
+  const id = (s: unknown) =>
+    s && typeof s === 'object' && 'id' in s ? (s as { id: number }).id : s
+  const scuole = [...new Set(piani.map((p) => id(p.scuola)).filter((s) => s != null))]
+  const livelli = LIVELLI.filter((l) => piani.some((p) => p.livello === l))
+  return { ...data, scuole, ...(livelli.length ? { livelli } : {}) }
+}
+
+/**
  * Un corso = una materia tenuta da un docente (o in co-docenza) in un anno accademico.
  * La stessa materia con docenti diversi è un corso diverso. Ogni anno si crea (o si duplica) il corso:
  * così resta l'archivio dei programmi.
@@ -51,11 +68,14 @@ export const Corsi: CollectionConfig = {
     useAsTitle: 'titolo',
     description:
       'Corsi e programmi per anno accademico. Vicedirezione e admin creano i corsi e assegnano i docenti; il docente aggiorna il programma.',
-    defaultColumns: ['titolo', 'livelli', 'docenti', 'annoAccademico', '_status'],
+    defaultColumns: ['titolo', 'livelli', 'scuole', 'docenti', 'annoAccademico', '_status'],
     group: 'Didattica',
     listSearchableFields: ['titolo', 'settore'],
   },
   defaultSort: 'titolo',
+  hooks: {
+    beforeChange: [scuoleELivelliDaiPiani],
+  },
   versions: { drafts: true, maxPerDoc: 20 },
   access: {
     read: leggiPubblicati,
@@ -74,7 +94,8 @@ export const Corsi: CollectionConfig = {
       access: { update: campoSoloDidattica },
       validate: validaTitolo,
       admin: {
-        description: 'Solo il nome della materia, senza [T] o [B]: il livello si sceglie sotto.',
+        description:
+          'Solo il nome della materia, senza [T] o [B] né la scuola: livello e scuole si scelgono sotto.',
       },
     },
     {
@@ -124,11 +145,127 @@ export const Corsi: CollectionConfig = {
             },
             {
               name: 'scuole',
-              label: 'Piano di studio di riferimento',
+              label: 'Scuole',
               type: 'relationship',
               relationTo: 'scuole',
               hasMany: true,
               access: { update: campoSoloDidattica },
+              admin: {
+                description:
+                  'Se compili i piani di studio qui sotto, scuole e livello si aggiornano da soli.',
+              },
+            },
+            {
+              name: 'piani',
+              label: 'Piani di studio',
+              labels: { singular: 'Piano di studio', plural: 'Piani di studio' },
+              type: 'array',
+              access: { update: campoSoloDidattica },
+              admin: {
+                description:
+                  'In quali piani compare il corso, come nell’offerta formativa della vicedirezione: scuola, anno, ambito, codice e crediti.',
+                initCollapsed: true,
+                ...rowLabel('denominazione', 'Piano di studio'),
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'scuola',
+                      label: 'Scuola',
+                      type: 'relationship',
+                      relationTo: 'scuole',
+                      required: true,
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'livello',
+                      label: 'Livello',
+                      type: 'select',
+                      required: true,
+                      options: LIVELLI.map((value) => ({ value, label: LIVELLO_LABELS[value] })),
+                      admin: { width: '50%' },
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'indirizzo',
+                      label: 'Indirizzo',
+                      type: 'text',
+                      admin: { width: '50%', description: 'Es. Arte pubblica. Vuoto se unico.' },
+                    },
+                    {
+                      name: 'ordinamento',
+                      label: 'Immatricolati dall’A.A.',
+                      type: 'text',
+                      validate: (value: string | null | undefined) =>
+                        !value || isAnnoAccademico(value) || 'Scrivi l’anno come 2021/2022.',
+                      admin: {
+                        width: '50%',
+                        description: 'Solo per un ordinamento precedente ancora attivo.',
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: 'denominazione',
+                  label: 'Denominazione nel piano',
+                  type: 'text',
+                  required: true,
+                  admin: { description: 'Con l’annualità, es. Pittura 2.' },
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'anno',
+                      label: 'Anno di corso',
+                      type: 'select',
+                      required: true,
+                      options: [
+                        { value: '1', label: 'Primo' },
+                        { value: '2', label: 'Secondo' },
+                        { value: '3', label: 'Terzo' },
+                        { value: 'scelta', label: 'A scelta' },
+                      ],
+                      admin: { width: '25%' },
+                    },
+                    {
+                      name: 'ambito',
+                      label: 'Ambito',
+                      type: 'select',
+                      options: AMBITI.map((a) => ({ ...a })),
+                      admin: { width: '25%' },
+                    },
+                    {
+                      name: 'codice',
+                      label: 'Codice',
+                      type: 'text',
+                      admin: { width: '20%', description: 'Es. ABAV05.' },
+                    },
+                    {
+                      name: 'cfa',
+                      label: 'CFA',
+                      type: 'number',
+                      min: 1,
+                      max: 30,
+                      admin: { width: '15%' },
+                    },
+                    {
+                      name: 'ore',
+                      label: 'Ore',
+                      type: 'number',
+                      min: 1,
+                      max: 500,
+                      admin: { width: '15%' },
+                    },
+                  ],
+                },
+              ],
             },
             {
               type: 'row',

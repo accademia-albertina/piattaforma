@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.47.0',
+    data: '2026-12-21',
+    titolo: 'Corsi allineati all’offerta formativa 2026/2027',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina Corsi: nuova colonna Scuola con le icone delle scuole. Nella scheda di ogni corso la tabella “Nei piani di studio” dice in quali scuole e indirizzi si segue, in che anno, con quale ambito e crediti.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pannello → Corsi: nuovo campo “Piani di studio” (scuola, livello, indirizzo, anno, ambito, codice, CFA, ore). Se è compilato, scuole e livello del corso si aggiornano da soli.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Corsi 2026/2027 allineati all’offerta formativa della vicedirezione: titoli ufficiali, livelli, scuole e codici corretti, corsi mancanti creati, corsi non più in offerta in bozza, docenti senza insegnamenti non più “in servizio”.',
+      },
+    ],
+    pr: [108],
+  },
+  {
     versione: '0.46.1',
     data: '2026-12-21',
     titolo: 'Manifesto degli Studi 2026/2027',

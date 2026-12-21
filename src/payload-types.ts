@@ -865,7 +865,7 @@ export interface Pubblicazione {
 export interface Corso {
   id: number;
   /**
-   * Solo il nome della materia, senza [T] o [B]: il livello si sceglie sotto.
+   * Solo il nome della materia, senza [T] o [B] né la scuola: livello e scuole si scelgono sotto.
    */
   titolo: string;
   livelli: ('triennio' | 'biennio')[];
@@ -874,7 +874,40 @@ export interface Corso {
    * Più di un docente solo in caso di co-docenza.
    */
   docenti: (number | Docente)[];
+  /**
+   * Se compili i piani di studio qui sotto, scuole e livello si aggiornano da soli.
+   */
   scuole?: (number | Scuola)[] | null;
+  /**
+   * In quali piani compare il corso, come nell’offerta formativa della vicedirezione: scuola, anno, ambito, codice e crediti.
+   */
+  piani?:
+    | {
+        scuola: number | Scuola;
+        livello: 'triennio' | 'biennio';
+        /**
+         * Es. Arte pubblica. Vuoto se unico.
+         */
+        indirizzo?: string | null;
+        /**
+         * Solo per un ordinamento precedente ancora attivo.
+         */
+        ordinamento?: string | null;
+        /**
+         * Con l’annualità, es. Pittura 2.
+         */
+        denominazione: string;
+        anno: '1' | '2' | '3' | 'scelta';
+        ambito?: ('base' | 'caratterizzante' | 'base-caratterizzante' | 'affine' | 'lingua') | null;
+        /**
+         * Es. ABAV05.
+         */
+        codice?: string | null;
+        cfa?: number | null;
+        ore?: number | null;
+        id?: string | null;
+      }[]
+    | null;
   crediti?: number | null;
   /**
    * Es. ABPR19 o il nome del settore.
@@ -1828,6 +1861,21 @@ export interface CorsiSelect<T extends boolean = true> {
   annoAccademico?: T;
   docenti?: T;
   scuole?: T;
+  piani?:
+    | T
+    | {
+        scuola?: T;
+        livello?: T;
+        indirizzo?: T;
+        ordinamento?: T;
+        denominazione?: T;
+        anno?: T;
+        ambito?: T;
+        codice?: T;
+        cfa?: T;
+        ore?: T;
+        id?: T;
+      };
   crediti?: T;
   settore?: T;
   areaDisciplinare?: T;
