@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.46.1',
+    data: '2026-12-21',
+    titolo: 'Manifesto degli Studi 2026/2027',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Didattica → Manifesto degli studi: c’è il nuovo Manifesto 2026/2027, con tutto il testo nella pagina (diviso per titoli) e il PDF ufficiale da aprire o scaricare.',
+      },
+    ],
+    pr: [107],
+  },
+  {
     versione: '0.46.0',
     data: '2026-11-19',
     titolo: 'Avvisi di ammissione dei coordinatori',
