@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { LIVELLI, LIVELLO_LABELS, annoAccademicoCorrente } from '@/access/corsi'
-import { Breadcrumbs } from '@/components'
+import { Breadcrumbs, ScuoleCorso } from '@/components'
 import { trovaScuole } from '@/lib/avvisi'
 import {
   anniAccademici,
@@ -10,6 +10,7 @@ import {
   etichettaLivelli,
   hrefCorsi,
   parseFiltriCorsi,
+  scuoleDi,
   trovaCorsi,
 } from '@/lib/corsi'
 
@@ -117,6 +118,7 @@ export default async function CorsiPage({ searchParams }: Props) {
           <thead>
             <tr>
               <th scope="col">Corso</th>
+              <th scope="col">Scuola</th>
               <th scope="col">Livello</th>
               <th scope="col">Docente</th>
               <th scope="col" className={styles.num}>
@@ -132,6 +134,9 @@ export default async function CorsiPage({ searchParams }: Props) {
                     {c.titolo}
                   </Link>
                 </th>
+                <td data-label="Scuola">
+                  <ScuoleCorso scuole={scuoleDi(c, scuole)} totale={scuole.length} />
+                </td>
                 <td data-label="Livello">{etichettaLivelli(c.livelli)}</td>
                 <td data-label="Docente">
                   {docentiDi(c).map((d, i) => (

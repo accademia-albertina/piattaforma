@@ -9,6 +9,7 @@ import { maiuscoleLauree, maiuscoleLaureeLexical } from '@/lib/terminologia'
 import type { Navigazione, Pagina } from '@/payload-types'
 
 import { aggiornaManifesto } from './manifesto'
+import { allineaOffertaFormativa } from './offerta-formativa'
 
 type Nodo = {
   type?: string
@@ -461,6 +462,7 @@ export async function correzioniRevisione(payload: Payload) {
     terminologia,
     prenotazioneSegreteria,
     aggiornaManifesto,
+    allineaOffertaFormativa,
   ]) {
     await passo(payload).catch((e) =>
       payload.logger.error(`Revisione (${passo.name}) non riuscita: ${(e as Error).message}`),

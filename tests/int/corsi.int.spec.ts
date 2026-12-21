@@ -117,6 +117,51 @@ describe('Corsi e docenti: permessi', () => {
     expect(dopo.annoAccademico).toBe('2026/2027')
   })
 
+  it('i piani di studio, solo per la vicedirezione, decidono scuole e livelli', async () => {
+    const scuola = await payload.create({
+      collection: 'scuole',
+      data: { nome: 'Scuola dei piani', slug: 'scuola-dei-piani' },
+    })
+    try {
+      const voce = {
+        scuola: scuola.id,
+        livello: 'biennio' as const,
+        denominazione: 'Pittura 1',
+        anno: '1' as const,
+        ambito: 'caratterizzante' as const,
+        codice: 'ABAV05',
+      }
+      const vice = await payload.update({
+        collection: 'corsi',
+        id: corsoBianchi.id,
+        data: { piani: [voce] },
+        user: vicedirezione,
+        overrideAccess: false,
+        depth: 0,
+      })
+      expect(vice.scuole).toEqual([scuola.id])
+      expect(vice.livelli).toEqual(['biennio'])
+
+      const docente = await payload.update({
+        collection: 'corsi',
+        id: corsoRossi.id,
+        data: { piani: [voce] },
+        user: rossi,
+        overrideAccess: false,
+        depth: 0,
+      })
+      expect(docente.piani ?? []).toEqual([])
+      expect(docente.livelli).toEqual(['triennio'])
+    } finally {
+      await payload.update({
+        collection: 'corsi',
+        id: corsoBianchi.id,
+        data: { piani: [], scuole: [] },
+      })
+      await payload.delete({ collection: 'scuole', id: scuola.id })
+    }
+  })
+
   it('docente e segreteria non creano corsi', async () => {
     for (const user of [rossi, segreteria]) {
       expect(

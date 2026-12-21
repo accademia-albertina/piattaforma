@@ -10,7 +10,7 @@ import { annoAccademicoCorrente } from '@/access/corsi'
 import { datiStudente } from '@/access/iscrizioni'
 import { hasRole } from '@/access/roles'
 import { urlAccesso } from '@/auth/google'
-import { Alert, Breadcrumbs, IscrizioneCorso, SchedaAppello, Tag } from '@/components'
+import { Alert, Breadcrumbs, IscrizioneCorso, PianiCorso, SchedaAppello, Tag } from '@/components'
 import { appelliConStato, giornoAppello } from '@/lib/appelli'
 import { dataIscrizioni, iscrizioniDelCorso } from '@/lib/iscrizioni'
 import { payloadClient } from '@/lib/payload'
@@ -44,6 +44,10 @@ export default async function CorsoPage({ params }: Props) {
 
   const docenti = docentiDi(corso)
   const scuole = (corso.scuole ?? []).filter((s): s is Scuola => typeof s === 'object')
+  const piani = (corso.piani ?? []).map((v) => ({
+    ...v,
+    scuola: typeof v.scuola === 'object' ? v.scuola : null,
+  }))
   const orari = orariPerPeriodo(corso.orari)
   const archivio = corso.annoAccademico !== annoAccademicoCorrente()
   const siNo = (v: boolean | null | undefined) => (v ? 'Sì' : 'No')
@@ -148,6 +152,12 @@ export default async function CorsoPage({ params }: Props) {
               <Testo data={corso.bibliografia} className={styles.body} />
             </section>
           ) : null}
+          {piani.length > 0 ? (
+            <section aria-labelledby="piani">
+              <h2 id="piani">Nei piani di studio</h2>
+              <PianiCorso voci={piani} titoloId="piani" titoloCorso={corso.titolo} />
+            </section>
+          ) : null}
           {appelli.length > 0 ? (
             <section aria-labelledby="esami">
               <h2 id="esami">Esami</h2>
@@ -223,9 +233,9 @@ export default async function CorsoPage({ params }: Props) {
                   <dd>{corso.areaDisciplinare}</dd>
                 </div>
               ) : null}
-              {scuole.length > 0 ? (
+              {scuole.length > 0 && !piani.length ? (
                 <div>
-                  <dt>Piano di studio</dt>
+                  <dt>{scuole.length === 1 ? 'Scuola' : 'Scuole'}</dt>
                   <dd>{scuole.map((s) => s.nome).join(', ')}</dd>
                 </div>
               ) : null}
