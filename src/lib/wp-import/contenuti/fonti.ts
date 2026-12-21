@@ -3,6 +3,7 @@
  * sottosezioni dell'Amministrazione trasparente (con i campi ACF, esposti dal 14/11/2026),
  * pagine dell'Albo e pagine istituzionali (HTML già generato da Breakdance).
  */
+import { decodificaEntitaHtml } from '../html-testo'
 import { chiediAWp, SITO_WP } from '../wordpress'
 
 export type Riassunto = { id: number; modificato: string; slug: string }
@@ -134,13 +135,5 @@ export async function paginaCompleta(id: number, o: Opzioni = {}) {
 
 /** Entità HTML più comuni nei titoli restituiti da WordPress. */
 export function decodifica(s: string) {
-  return s
-    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&nbsp;/g, ' ')
-    .trim()
+  return decodificaEntitaHtml(s).trim()
 }
