@@ -3,6 +3,8 @@
  * (/wp-json/wp/v2/media) e riconoscimento dei link a wp-content/uploads nei contenuti.
  */
 
+import { decodificaEntitaHtml, togliTag } from './html-testo'
+
 export const SITO_WP = (process.env.WP_URL || 'https://albertina-academy.it').replace(/\/+$/, '')
 
 /** Chi siamo, per i log del sito WordPress (niente dati personali). */
@@ -79,15 +81,7 @@ export function chiaveWp(urlOPercorso: string): string {
     .toLowerCase()
 }
 
-const testo = (html = '') =>
-  html
-    .replace(/<[^>]*>/g, '')
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8217;/g, '’')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'")
-    .trim()
+const testo = (html = '') => decodificaEntitaHtml(togliTag(html)).trim()
 
 const converti = (r: RigaRest): MediaWp => ({
   id: r.id,

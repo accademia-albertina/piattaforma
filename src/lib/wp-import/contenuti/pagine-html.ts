@@ -9,6 +9,7 @@
  * I documenti PDF incorporati diventano un blocco Documento.
  */
 
+import { togliCommenti, togliTag } from '../html-testo'
 import { conTestiPdf } from './testi-pdf'
 
 /** ID WordPress → percorso nella nuova piattaforma. L'ordine conta: prima i genitori. */
@@ -163,8 +164,8 @@ export function decodificaEntita(s: string) {
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-const senzaTag = (h: string) => decodificaEntita(h.replace(/<[^>]+>/g, ''))
-const vuoto = (h: string) => !h.replace(/<[^>]+>|\s|&nbsp;| /g, '')
+const senzaTag = (h: string) => decodificaEntita(togliTag(h))
+const vuoto = (h: string) => !togliTag(h).replace(/\s|&nbsp;| /g, '')
 
 // Etichette dei box che rimandano alle sottopagine: la piattaforma le mostra già da sola
 const CARD = /^(scopri di più|leggi tutto|visita il sito)$/i
@@ -229,8 +230,7 @@ function riscriviLinkHtml(s: string, m: MappaPercorsi) {
 
 /** HTML di un widget di testo, ripulito da contenitori, stili e classi. */
 function pulisci(s: string, m: MappaPercorsi) {
-  s = (s || '')
-    .replace(/<!--[\s\S]*?-->/g, '')
+  s = togliCommenti(s || '')
     .replace(/\[breakdance_dynamic[^\]]*\]/g, '')
     .replace(/<(div|span|article|section)\b[^>]*>/g, '')
     .replace(/<\/(div|span|article|section)>/g, '')
