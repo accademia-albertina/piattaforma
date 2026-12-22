@@ -1,0 +1,156 @@
+.page {
+  padding-block: var(--space-5) var(--section-pad);
+}
+
+.riservato {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.riservato svg {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--color-heading);
+}
+
+/* Filtri come nell'elenco dei corsi: una riga su desktop, impilati su mobile */
+.filtri {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  align-items: end;
+  margin-block: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+@media (min-width: 48rem) {
+  .filtri {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .campoLargo {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .filtri {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+
+.campo {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.campo label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.conteggio {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.vuoto {
+  max-width: var(--measure);
+}
+
+.tabella {
+  width: 100%;
+  margin-bottom: var(--space-5);
+  border-collapse: collapse;
+}
+
+.tabella th,
+.tabella td {
+  padding: var(--space-3);
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabella thead th {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  border-bottom: 2px solid var(--color-heading);
+}
+
+.tabella tbody th {
+  font-weight: var(--font-weight-regular);
+}
+
+.tabella tbody tr:hover {
+  background: var(--color-surface);
+}
+
+.titolo {
+  font-weight: var(--font-weight-bold);
+}
+
+.relatore {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.anno {
+  white-space: nowrap;
+}
+
+/* Su mobile ogni tesi diventa una scheda: la tabella resta tale per i lettori di schermo */
+@media (max-width: 47.99rem) {
+  .tabella thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabella tr {
+    display: block;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tabella th,
+  .tabella td {
+    display: block;
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  .tabella td::before {
+    content: attr(data-label) ': ';
+    color: var(--color-text-muted);
+  }
+}

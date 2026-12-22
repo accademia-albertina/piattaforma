@@ -339,6 +339,22 @@ export const GUIDE: Guida[] = [
     schermate: [{ id: 'press', didascalia: 'Un nuovo volume del catalogo.' }],
   },
   {
+    id: 'tesi',
+    titolo: 'Archivio tesi',
+    sezione: 'tesi',
+    intro:
+      'Le tesi discusse in Accademia, in /studente/tesi/archivio. Le vede solo chi ha un account sulla piattaforma (studenti, docenti, personale): non sono pubbliche, nemmeno i PDF.',
+    passi: [
+      'Premi “Crea nuovo” e carica il PDF della tesi (massimo 50 MB; se pesa di più, salvalo con una qualità più bassa).',
+      'Scrivi titolo, studente, scuola, livello e anno accademico (es. 2025/2026); relatore, sessione, abstract e parole chiave aiutano a trovarla.',
+      'Premi “Salva”: la tesi compare subito nell’archivio.',
+    ],
+    consigli: [
+      'Togli la spunta “Visibile nell’archivio” per tenerla solo nel pannello (es. in attesa del consenso dello studente).',
+      'Eliminare una tesi spetta solo all’amministratore.',
+    ],
+  },
+  {
     id: 'scuole',
     titolo: 'Scuole',
     sezione: 'scuole',

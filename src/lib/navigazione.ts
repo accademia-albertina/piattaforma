@@ -92,6 +92,7 @@ export const MENU_PRINCIPALE: GruppoMenu[][] = [
         { label: 'Tasse', href: '/studente/tasse' },
         { label: 'Consulta', href: '/studente/consulta' },
         { label: 'Tesi', href: '/studente/tesi' },
+        { label: 'Archivio tesi', href: PERCORSI.archivioTesi },
         { label: 'Borse di studio', href: '/studente/borse-di-studio' },
         { label: 'Segreteria', href: '/studente/segreteria-didattica' },
         { label: 'Stage e tirocinio', href: '/studente/stage-tirocinio' },
