@@ -4,7 +4,7 @@ import config from '@/payload.config'
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { puliziaSportello } from '@/lib/pulizia-sportello'
+import { CANCELLA_PRENOTAZIONI, puliziaSportello } from '@/lib/pulizia-sportello'
 import { aggiornaInformative } from '@/seed/informative'
 import { EMAIL_PRIVACY } from '@/seed/informative/testo'
 
@@ -94,8 +94,11 @@ describe('Conservazione dei dati dello sportello', () => {
     await codice('2027-06-13T10:00:00Z', 'scaduto@example.org')
     await codice('2027-06-15T10:10:00Z', 'valido@example.org')
 
-    const esito = await puliziaSportello(payload, adesso)
-    expect(esito).toEqual({ prenotazioni: 1, codici: 1 })
+    // Spenta finché Fede non conferma il periodo: si tolgono solo i codici scaduti
+    expect(CANCELLA_PRENOTAZIONI).toBe(false)
+    expect(await puliziaSportello(payload, adesso)).toEqual({ prenotazioni: 0, codici: 1 })
+    const esito = await puliziaSportello(payload, adesso, { prenotazioni: true })
+    expect(esito).toEqual({ prenotazioni: 1, codici: 0 })
 
     const restano = await payload.find({
       collection: 'prenotazioni-segreteria',
