@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { notFound, redirect } from 'next/navigation'
 
 import { LIVELLO_LABELS } from '@/access/corsi'
+import { puoConsultareArchivio } from '@/access/tesi'
 import { urlAccesso } from '@/auth/google'
 import { nomeSessione } from '@/collections/Tesi'
 import { Breadcrumbs, Documento, Tag, TestataPagina } from '@/components'
@@ -30,6 +31,8 @@ export default async function TesiPage({ params }: Props) {
   const payload = await payloadClient()
   const { user } = await payload.auth({ headers: await headers() })
   if (!user) redirect(urlAccesso(percorsoTesi(slug)))
+  // Per ora solo i supervisori (src/access/tesi.ts): per gli altri l’archivio non esiste
+  if (!(await puoConsultareArchivio(payload, user))) notFound()
 
   const t = await trovaUnaTesi(payload, user, slug)
   if (!t) notFound()
