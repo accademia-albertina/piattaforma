@@ -37,7 +37,7 @@ export const CHANGELOG: Versione[] = [
           'Note legali riscritte per il sito nuovo (prima c’era il testo di WordPress su ticket e divieto di scraping): chi gestisce il sito, valore legale dei contenuti (fa fede l’Albo), riuso dei dati aperti, codice sorgente libero, link esterni, disponibilità del servizio.',
       },
     ],
-    pr: [],
+    pr: [125],
   },
   {
     versione: '0.54.0',
