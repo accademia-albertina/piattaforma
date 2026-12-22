@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Search } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { Button, Disclosure, DisclosurePanel, Heading } from 'react-aria-components'
 
 import {
@@ -16,6 +16,7 @@ import {
 
 import { MenuLink } from '../MenuLink/MenuLink'
 import { MenuUtente, type UtenteCollegato } from '../MenuUtente/MenuUtente'
+import { RicercaRapida } from '../RicercaRapida/RicercaRapida'
 
 import { useCompatto, useMediaQuery } from './hooks'
 
@@ -30,8 +31,6 @@ export type SiteHeaderProps = {
   /** Utente collegato (storie e test); se assente lo chiede al server. */
   utente?: UtenteCollegato | null
 }
-
-const ICONA = { size: 24, strokeWidth: 1.5, 'aria-hidden': true } as const
 
 export function SiteHeader({
   currentHref,
@@ -168,10 +167,10 @@ export function SiteHeader({
                 classeEtichetta={styles.iconLabel}
                 utente={utente}
               />
-              <Link href="/cerca" className={styles.iconButton} aria-current={current('/cerca')}>
-                <Search {...ICONA} />
-                <span className={styles.iconLabel}>Cerca</span>
-              </Link>
+              <RicercaRapida
+                classePulsante={styles.iconButton}
+                classeEtichetta={styles.iconLabel}
+              />
               <Button slot="trigger" ref={triggerRef} className={styles.menuToggle}>
                 <span className={styles.burger} aria-hidden="true" data-open={open || undefined}>
                   <span />

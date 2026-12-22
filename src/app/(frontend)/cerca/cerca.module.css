@@ -14,6 +14,12 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.aiuto {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 .row {
   display: flex;
   gap: var(--space-2);
@@ -31,22 +37,54 @@
 
 .count {
   color: var(--color-text-muted);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-  gap: var(--gap);
-  margin: 0;
+.risultati {
+  margin-top: var(--space-4);
+  max-width: 56rem;
+}
+
+.risultati > ul {
+  margin-bottom: var(--space-5);
+}
+
+.gruppo {
+  margin-top: var(--space-6);
+  max-width: 56rem;
+}
+
+.titoloGruppo {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.tutti {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.vuoto {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+}
+
+.utili {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.grid > li {
-  display: flex;
-}
-
-.grid > li > * {
-  flex: 1;
+.utili a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
 }
