@@ -45,6 +45,11 @@ export const CHANGELOG: Versione[] = [
         testo:
           'Titoli e sottotitoli delle tesi importate non sono più in maiuscolo, anche quelli brevi; corrette anche le tesi già importate.',
       },
+      {
+        tipo: 'corretto',
+        testo:
+          'Sessione invernale a cavallo dell’anno: una tesi consegnata a febbraio chiude l’anno accademico finito l’autunno prima (es. febbraio 2027 → 2025/2026).',
+      },
     ],
     pr: [130],
   },

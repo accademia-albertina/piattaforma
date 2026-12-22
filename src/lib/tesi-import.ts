@@ -150,9 +150,10 @@ export function livelloDa(valore: string): Livello | null {
 }
 
 /**
- * Anno accademico e sessione dalla data di consegna. Le tesi consegnate in un anno solare
- * chiudono sempre l'anno accademico iniziato l'anno prima: estiva (maggio-agosto),
- * autunnale (settembre-novembre), invernale di marzo (dicembre-aprile).
+ * Anno accademico e sessione dalla data di consegna. L’anno accademico AAAA/AAAA+1 chiude le
+ * tesi con la sessione estiva (maggio-agosto dell’anno dopo), l’autunnale (settembre-novembre)
+ * e l’invernale (da dicembre ad aprile, a cavallo dell’anno solare). Esempi: ottobre 2026 →
+ * 2025/2026 autunnale; dicembre 2026 e febbraio 2027 → 2025/2026 invernale.
  */
 export function annoESessione(data: string): {
   annoAccademico: string
@@ -162,9 +163,12 @@ export function annoESessione(data: string): {
   if (!m) return null
   const anno = Number(m[1])
   const mese = Number(m[2])
+  if (mese < 1 || mese > 12) return null
   const sessione =
     mese >= 5 && mese <= 8 ? 'estiva' : mese >= 9 && mese <= 11 ? 'autunnale' : 'invernale'
-  return { annoAccademico: `${anno - 1}/${anno}`, sessione }
+  // Gennaio-aprile: invernale dell’anno accademico finito l’autunno prima
+  const fine = mese <= 4 ? anno - 1 : anno
+  return { annoAccademico: `${fine - 1}/${fine}`, sessione }
 }
 
 /**
