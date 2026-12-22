@@ -47,7 +47,7 @@ export const CHANGELOG: Versione[] = [
           'Nel pannello il blocco “Sedi” (foto, indirizzo, nota) e i recapiti a fianco del modulo di contatto, modificabili come gli altri blocchi.',
       },
     ],
-    pr: [],
+    pr: [134],
   },
   {
     versione: '0.57.0',
