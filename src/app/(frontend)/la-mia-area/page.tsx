@@ -3,7 +3,7 @@ import { headers } from 'next/headers'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { LIVELLO_LABELS } from '@/access/corsi'
+import { LIVELLO_LABELS, annoAccademicoCorrente } from '@/access/corsi'
 import { datiStudente } from '@/access/iscrizioni'
 import { hasRole } from '@/access/roles'
 import { urlAccesso } from '@/auth/google'
@@ -11,6 +11,9 @@ import {
   Breadcrumbs,
   GuidaStudenti,
   IscrizioneCorso,
+  PercorsoStudente,
+  PianoStudente,
+  ProfiloStudio,
   SchedaAppello,
   TestataPagina,
 } from '@/components'
@@ -19,6 +22,7 @@ import type { Corso } from '@/payload-types'
 import { docentiDi, etichettaLivelli } from '@/lib/corsi'
 import { dataIscrizioni, iscrizioniDelCorso } from '@/lib/iscrizioni'
 import { payloadClient } from '@/lib/payload'
+import { pianoPerLaMiaArea } from '@/lib/piano-studi-server'
 import { etichettaAppuntamento } from '@/lib/sportello-orari'
 
 import styles from './iscrizioni.module.css'
@@ -41,6 +45,8 @@ export default async function LaMiaArea() {
 
   const studente = hasRole(user, 'studente') ? datiStudente(user.email) : null
   const nome = [user.nome, user.cognome].filter(Boolean).join(' ')
+  const annoAccademico = annoAccademicoCorrente()
+  const piano = studente ? await pianoPerLaMiaArea(payload, user, annoAccademico) : null
 
   const { docs } = studente
     ? await payload.find({
@@ -112,6 +118,57 @@ export default async function LaMiaArea() {
             : 'Questa pagina è per gli studenti: si accede con l’account 12345t@ o 12345b@.'
         }
       />
+
+      {studente && piano ? (
+        <section id="piano" aria-labelledby="piano-titolo" className={styles.sezione}>
+          <h2 id="piano-titolo">Il tuo piano di studi</h2>
+          {piano.profilo ? (
+            <>
+              <PercorsoStudente
+                livello={LIVELLO_LABELS[piano.livello]}
+                scuole={piano.opzioniScuole}
+                anni={piano.anni}
+                profilo={{
+                  id: piano.profilo.id,
+                  scuola:
+                    typeof piano.profilo.scuola === 'object'
+                      ? piano.profilo.scuola.id
+                      : piano.profilo.scuola,
+                  indirizzo: piano.profilo.indirizzo,
+                  immatricolazione: piano.profilo.immatricolazione,
+                }}
+                scuolaNome={piano.scuolaNome}
+                annoDiCorso={piano.annoDiCorso}
+                modificabile={piano.modificabile}
+              />
+              <p className={styles.introPiano}>
+                {piano.modo === 'blocco'
+                  ? `Nell’A.A. ${annoAccademico} puoi iscriverti ai corsi del tuo piano, fino al tuo anno di corso, a un esame a scelta e ai corsi che la segreteria ti ha autorizzato.`
+                  : `I corsi del tuo piano nell’A.A. ${annoAccademico}, fino al tuo anno di corso. Un corso fuori piano vale come esame a scelta.`}
+              </p>
+              {piano.gruppi.length ? (
+                <PianoStudente gruppi={piano.gruppi} esameAScelta={piano.esameAScelta} />
+              ) : (
+                <div className={styles.vuoto}>
+                  <p>Per il tuo percorso non risultano ancora corsi in questo anno accademico.</p>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              <p>
+                Indica la tua scuola e l’anno in cui ti sei immatricolato: il sito ti mostra i corsi
+                del tuo piano di studi e quelli a cui puoi iscriverti. Si fa una volta sola.
+              </p>
+              <ProfiloStudio
+                livello={LIVELLO_LABELS[piano.livello]}
+                scuole={piano.opzioniScuole}
+                anni={piano.anni}
+              />
+            </>
+          )}
+        </section>
+      ) : null}
 
       {studente ? (
         <section id="corsi" aria-labelledby="corsi-iscritti" className={styles.sezione}>

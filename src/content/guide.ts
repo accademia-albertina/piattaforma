@@ -240,6 +240,23 @@ export const GUIDE: Guida[] = [
     schermate: [{ id: 'finestre', didascalia: 'Una nuova finestra di iscrizione.' }],
   },
   {
+    id: 'profili-studio',
+    titolo: 'Profili di studio e piano',
+    sezione: 'profili-studio',
+    intro:
+      'Ogni studente indica al primo accesso, da “La mia area”, scuola, indirizzo e anno di immatricolazione. Da qui il sito calcola il suo piano di studi: i corsi del suo anno e di quelli precedenti, un docente per insegnamento, un esame a scelta fuori piano.',
+    passi: [
+      'In “Profili di studio” cerca lo studente per email o matricola.',
+      'Se ha sbagliato scuola, indirizzo o anno dopo essersi già iscritto, correggilo tu: lo studente da solo non può più.',
+      'In “Corsi autorizzati fuori piano” aggiungi i corsi concessi dalla vicedirezione, ad esempio un altro docente per incompatibilità di orario (Manifesto, Art. 20).',
+      '“Esame a scelta” si compila da solo alla prima iscrizione fuori piano e si libera se lo studente la annulla: cambialo solo su richiesta.',
+      'La spunta “Compilato dalla segreteria” impedisce allo studente di cambiare il profilo.',
+    ],
+    consigli: [
+      'L’admin decide in “Regole delle iscrizioni” se il piano dà solo un avviso o blocca le iscrizioni fuori piano.',
+    ],
+  },
+  {
     id: 'appelli',
     titolo: 'Appelli d’esame',
     ruoli: ['admin', 'vicedirezione', 'segreteria'],

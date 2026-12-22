@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.48.0',
+    data: '2026-12-22',
+    titolo: 'Iscrizioni secondo il piano di studi',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'La mia area: al primo accesso lo studente indica scuola, indirizzo e anno di immatricolazione e vede il suo piano di studi, anno per anno, con i corsi a cui iscriversi e il suo esame a scelta.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina del corso: lo studente vede se il corso è nel suo piano o se vale come esame a scelta. Gli insegnamenti senza docente si seguono con lo stesso insegnamento di un’altra scuola, come sul sito attuale.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pannello: “Profili di studio” per la segreteria (correzioni e corsi autorizzati fuori piano) e “Regole delle iscrizioni” per l’admin, con il passaggio da avviso a blocco.',
+      },
+    ],
+    pr: [],
+  },
+  {
     versione: '0.47.0',
     data: '2026-12-21',
     titolo: 'Corsi allineati all’offerta formativa 2026/2027',
