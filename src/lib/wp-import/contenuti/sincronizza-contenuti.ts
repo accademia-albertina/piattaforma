@@ -1076,6 +1076,7 @@ const PAGINE_DA_SEED = new Set([
   'didattica/manifesto-degli-studi',
   'privacy-policy',
   'cookie-policy',
+  'termini-e-condizioni',
 ])
 
 /**

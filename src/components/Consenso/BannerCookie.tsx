@@ -19,6 +19,7 @@ export type BannerCookieProps = {
 /**
  * Banner dei cookie (Garante, linee guida 2021): Accetta e Rifiuta con lo stesso peso, la X
  * vale come rifiuto, link alla Cookie policy e alle scelte per categoria. Non blocca la pagina.
+ * Fondo scuro come il footer (e come il banner del sito WordPress, scelta di Fede 2026-12-22).
  */
 export function BannerCookie({ strumenti, onAccetta, onRifiuta, onPersonalizza }: BannerCookieProps) {
   const elenco = strumenti.length ? ` (${strumenti.join(' e ')})` : ''
@@ -37,10 +38,10 @@ export function BannerCookie({ strumenti, onAccetta, onRifiuta, onPersonalizza }
           </p>
         </div>
         <div className={styles.bannerAzioni}>
-          <Button variant="primary" onPress={onRifiuta}>
+          <Button variant="light" onPress={onRifiuta}>
             Rifiuta
           </Button>
-          <Button variant="primary" onPress={onAccetta}>
+          <Button variant="light" onPress={onAccetta}>
             Accetta
           </Button>
           <Button variant="ghost" onPress={onPersonalizza} className={styles.personalizza}>
