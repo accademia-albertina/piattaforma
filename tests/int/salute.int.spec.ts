@@ -49,3 +49,22 @@ describe('Link alla pagina Stato del sito', () => {
     expect(stato).toHaveLength(1)
   })
 })
+
+describe('Assistenza rimanda alla pagina Stato del sito', () => {
+  it('aggiunge il collegamento una sola volta', async () => {
+    const payload = await getPayload({ config: await config })
+    const { creaPagineNuove } = await import('@/seed/pagine-nuove')
+    const { correzioniRevisione } = await import('@/seed/correzioni-revisione')
+    await creaPagineNuove(payload)
+    await correzioniRevisione(payload)
+    await correzioniRevisione(payload)
+    const { docs } = await payload.find({
+      collection: 'pagine',
+      where: { percorso: { equals: 'assistenza' } },
+      depth: 0,
+      overrideAccess: true,
+    })
+    const blocchi = JSON.stringify(docs[0]?.blocchi ?? [])
+    expect(blocchi.split('"/stato"').length - 1).toBe(1)
+  })
+})

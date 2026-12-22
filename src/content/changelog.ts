@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.51.0',
+    versione: '0.52.0',
     data: '2026-12-22',
     titolo: 'Archivio tesi riservato',
     voci: [
@@ -48,6 +48,47 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [118],
+  },
+  {
+    versione: '0.51.0',
+    data: '2026-12-22',
+    titolo: 'Iscrizioni secondo il piano di studi',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'La mia area: al primo accesso lo studente indica scuola, indirizzo e anno di immatricolazione, rivede il riepilogo e conferma una volta sola (poi corregge solo la segreteria); da lì vede il suo piano di studi, anno per anno, con i corsi a cui iscriversi e il suo esame a scelta.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina del corso: lo studente vede se il corso è nel suo piano o se vale come esame a scelta. Gli insegnamenti senza docente si seguono con lo stesso insegnamento di un’altra scuola, come sul sito attuale.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pannello: “Profili di studio” per la segreteria (correzioni e corsi autorizzati fuori piano) e “Regole delle iscrizioni” per l’admin, con il passaggio da avviso a blocco.',
+      },
+    ],
+    pr: [115],
+  },
+  {
+    versione: '0.50.2',
+    data: '2026-12-22',
+    titolo: 'Assistenza e Stato del sito',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'In fondo alla pagina Assistenza c’è il collegamento allo Stato del sito, per chi trova il sito bloccato o in errore.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Stato del sito: per un servizio appena aggiunto la descrizione letta dagli screen reader dice “oggi” invece di “ultimi 1 giorni”.',
+      },
+    ],
+    pr: [117],
   },
   {
     versione: '0.50.1',

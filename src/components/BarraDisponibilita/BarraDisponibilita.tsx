@@ -41,7 +41,7 @@ export function BarraDisponibilita({ nome, giorni }: Props) {
   const riepilogo =
     conDati.length === 0
       ? `${nome}: nessun dato ancora disponibile`
-      : `${nome}, ultimi ${conDati.length} giorni: ${
+      : `${nome}, ${conDati.length === 1 ? 'oggi' : `ultimi ${conDati.length} giorni`}: ${
           conFermi === 0
             ? 'nessun disservizio'
             : `${conFermi} ${conFermi === 1 ? 'giorno' : 'giorni'} con disservizi`

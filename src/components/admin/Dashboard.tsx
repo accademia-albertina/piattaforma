@@ -59,6 +59,8 @@ const SEZIONI: Sezione[] = [
   { slug: 'iscrizioni-corsi', tipo: 'collezione', serve: 'read' },
   { slug: 'appelli', tipo: 'collezione', serve: 'create', nuovo: 'Nuovo appello' },
   { slug: 'iscrizioni-esami', tipo: 'collezione', serve: 'read' },
+  { slug: 'profili-studio', tipo: 'collezione', serve: 'update' },
+  { slug: 'regole-iscrizioni', tipo: 'globale', serve: 'update' },
   { slug: 'scuole', tipo: 'collezione', serve: 'update' },
   { slug: 'albo', tipo: 'collezione', serve: 'update', nuovo: 'Nuovo atto all’Albo' },
   { slug: 'trasparenza', tipo: 'collezione', serve: 'update' },

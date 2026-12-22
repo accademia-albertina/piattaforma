@@ -11,6 +11,7 @@ import type { Navigazione, Pagina } from '@/payload-types'
 import { aggiornaManifesto } from './manifesto'
 import { allineaOffertaFormativa } from './offerta-formativa'
 import { PERCORSI } from '@/lib/percorsi'
+import { ETICHETTA_STATO } from './pagine-nuove'
 
 type Nodo = {
   type?: string
@@ -457,6 +458,23 @@ async function prenotazioneSegreteria(payload: Payload) {
   )
 }
 
+/** Assistenza: in fondo il collegamento alla pagina Stato del sito (Fede, 2026-12-22). */
+async function assistenzaStatoSito(payload: Payload) {
+  const p = await paginaDa(payload, 'assistenza')
+  if (!p) return
+  if (JSON.stringify(p.blocchi ?? []).includes(`"${PERCORSI.statoSito}"`)) return
+  const link = {
+    blockType: 'link' as const,
+    voci: [{ etichetta: ETICHETTA_STATO, tipo: 'percorso' as const, url: PERCORSI.statoSito }],
+  }
+  await salvaPagina(
+    payload,
+    p,
+    { blocchi: [...(p.blocchi ?? []), link] as Pagina['blocchi'] },
+    'Assistenza, link allo stato del sito',
+  )
+}
+
 export async function correzioniRevisione(payload: Payload) {
   for (const passo of [
     menu,
@@ -468,6 +486,7 @@ export async function correzioniRevisione(payload: Payload) {
     assistenza,
     terminologia,
     prenotazioneSegreteria,
+    assistenzaStatoSito,
     aggiornaManifesto,
     allineaOffertaFormativa,
   ]) {

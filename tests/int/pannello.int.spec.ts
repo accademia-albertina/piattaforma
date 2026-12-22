@@ -65,6 +65,8 @@ describe('Pannello: cosa vede ogni ruolo', () => {
       'iscrizioni-corsi',
       'appelli',
       'iscrizioni-esami',
+      // Profili di studio degli studenti: segreteria e vicedirezione
+      'profili-studio',
       // Sportello: solo la segreteria (e l'admin)
       'prenotazioni-segreteria',
       'sportello-segreteria',
@@ -78,6 +80,9 @@ describe('Pannello: cosa vede ogni ruolo', () => {
     expect(visibili(['vicedirezione'])).not.toContain('navigazione')
     expect(visibili(['vicedirezione'])).not.toContain('pubblicazioni')
     expect(visibili(['redazione'])).not.toContain('scuole')
+    // L'interruttore del controllo sul piano di studi è solo dell'admin
+    expect(visibili(['vicedirezione'])).toContain('profili-studio')
+    expect(visibili(['vicedirezione'])).not.toContain('regole-iscrizioni')
     expect(visibili(['admin'])).toEqual([...SEZIONI_PANNELLO])
     expect(visibili(['studente'])).toEqual([])
   })

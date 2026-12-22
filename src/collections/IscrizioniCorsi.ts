@@ -14,11 +14,15 @@ import {
 } from '@/access/iscrizioni'
 import { LIVELLI, LIVELLO_LABELS } from '@/access/corsi'
 import { iscrizioniDelCorso } from '@/lib/iscrizioni'
+import { controllaPiano, liberaEsameAScelta, registraEsameAScelta } from '@/lib/piano-studi-server'
 import type { Corso, User } from '@/payload-types'
 
-const rifiuta = (messaggio: string, status = 400) => {
+const rifiuta = (messaggio: string, status = 400): never => {
   throw erroreUtente(messaggio, status)
 }
+
+const idDi = (v: unknown) =>
+  (typeof v === 'object' && v ? (v as { id: number }).id : v) as number | undefined
 
 const MESSAGGI_FINESTRA = {
   nessuna: 'Le iscrizioni a questo corso non sono ancora state programmate.',
@@ -89,6 +93,17 @@ export const IscrizioniCorsi: CollectionConfig = {
           }
           const { stato } = await iscrizioniDelCorso(req.payload, corso, req)
           if (stato !== 'aperta') return rifiuta(MESSAGGI_FINESTRA[stato])
+          // Piano di studi: corsi del piano, un esame a scelta, corsi autorizzati
+          await controllaPiano(
+            req,
+            {
+              studente: studenteId,
+              email: studente.email,
+              corso: corso.id,
+              annoAccademico: corso.annoAccademico,
+            },
+            rifiuta,
+          )
         }
 
         const { totalDocs } = await req.payload.count({
@@ -108,12 +123,16 @@ export const IscrizioniCorsi: CollectionConfig = {
     ],
     afterChange: [
       async ({ doc, operation, req }) => {
-        if (operation === 'create') await avvisaCorso(req, doc, 'iscrizione')
+        if (operation === 'create') {
+          await registraEsameAScelta(req)
+          await avvisaCorso(req, doc, 'iscrizione')
+        }
         return doc
       },
     ],
     afterDelete: [
       async ({ doc, req }) => {
+        await liberaEsameAScelta(req, idDi(doc.studente)!, idDi(doc.corso)!)
         await avvisaCorso(req, doc, 'annullamento')
         return doc
       },

@@ -22,6 +22,8 @@ export type IscrizioneCorsoProps = {
   utente: 'anonimo' | 'studente' | 'altro'
   /** Il corso è del livello dello studente (triennio o biennio). */
   livelloAmmesso?: boolean
+  /** Piano di studi dello studente: nota da mostrare e se impedisce l'iscrizione. */
+  piano?: { testo: string; blocca: boolean } | null
   /** Id dell'iscrizione se lo studente è già iscritto. */
   iscrizioneId?: number | null
   /** Dove si accede (con ritorno a questa pagina). */
@@ -69,6 +71,7 @@ export function IscrizioneCorso({
   chiusura,
   utente,
   livelloAmmesso = true,
+  piano = null,
   iscrizioneId: iniziale = null,
   accessoHref = '/admin/login',
   livelloTitolo = 2,
@@ -157,6 +160,9 @@ export function IscrizioneCorso({
         </Titolo>
       )}
       <p className={styles.testo}>{testo}</p>
+      {piano && aperta && !iscrizioneId && utente === 'studente' && livelloAmmesso ? (
+        <p className={piano.blocca ? styles.pianoBlocca : styles.piano}>{piano.testo}</p>
+      ) : null}
 
       {aperta && !iscrizioneId && utente === 'anonimo' ? (
         <a href={accessoHref} className={classiPulsante.primary}>
@@ -164,7 +170,7 @@ export function IscrizioneCorso({
         </a>
       ) : null}
 
-      {aperta && !iscrizioneId && utente === 'studente' && livelloAmmesso ? (
+      {aperta && !iscrizioneId && utente === 'studente' && livelloAmmesso && !piano?.blocca ? (
         <Button onPress={iscriviti} isPending={inCorso}>
           {inCorso ? 'Iscrizione in corso…' : t.iscriviti}
         </Button>
