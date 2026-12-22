@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.50.2',
+    data: '2026-12-22',
+    titolo: 'Assistenza e Stato del sito',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'In fondo alla pagina Assistenza c’è il collegamento allo Stato del sito, per chi trova il sito bloccato o in errore.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Stato del sito: per un servizio appena aggiunto la descrizione letta dagli screen reader dice “oggi” invece di “ultimi 1 giorni”.',
+      },
+    ],
+    pr: [117],
+  },
+  {
     versione: '0.50.1',
     data: '2026-12-22',
     titolo: 'Link ai PDF del vecchio sito, ultime pagine',

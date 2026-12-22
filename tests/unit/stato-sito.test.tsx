@@ -116,6 +116,13 @@ describe('BarraDisponibilita', () => {
     expect(container.querySelector('[title*="fermo per 30 minuti"]')).toBeTruthy()
     expect(await axeViolations(container)).toEqual([])
   })
+
+  it('con un solo giorno di dati dice “oggi”', () => {
+    const nuovo = { ...sito, creatoIl: '2026-12-22T13:40:00+01:00' }
+    const [s] = calcolaStatoSito([nuovo], [], ADESSO).servizi
+    render(<BarraDisponibilita nome="Nuovo" giorni={s.giorni} />)
+    expect(screen.getByRole('img', { name: 'Nuovo, oggi: nessun disservizio' })).toBeTruthy()
+  })
 })
 
 describe('lettura da UptimeRobot', () => {
