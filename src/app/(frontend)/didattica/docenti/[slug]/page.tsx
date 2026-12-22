@@ -14,6 +14,7 @@ import { NUOVA_SCHEDA, apreNuovaScheda, attributiFile } from '@/utilities/pdf'
 
 import styles from './docente.module.css'
 import { srcImmagine } from '@/utilities/srcImmagine'
+import { PERCORSI, percorsoCorso, percorsoDocente } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description:
       lexicalToText(docente.biografia, 200) ||
       `${docente.nomeCompleto}, docente dell’Accademia Albertina: corsi, ricevimento e contatti.`,
-    alternates: { canonical: `/docenti/${docente.slug}` },
+    alternates: { canonical: percorsoDocente(docente.slug) },
   }
 }
 
@@ -60,7 +61,7 @@ export default async function DocentePage({ params }: Props) {
           // Tutta la riga è cliccabile: il link si allarga sulla riga (vedi .corsi a::after)
           <tr key={c.id}>
             <td>
-              <Link href={`/corsi/${c.slug}`}>{c.titolo}</Link>
+              <Link href={percorsoCorso(c.slug)}>{c.titolo}</Link>
             </td>
             <td className={styles.livello}>{etichettaLivelli(c.livelli)}</td>
           </tr>
@@ -86,7 +87,8 @@ export default async function DocentePage({ params }: Props) {
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Docenti', href: '/docenti' },
+          { label: 'Didattica', href: '/didattica' },
+          { label: 'Docenti', href: PERCORSI.docenti },
           { label: docente.nomeCompleto ?? '' },
         ]}
       />

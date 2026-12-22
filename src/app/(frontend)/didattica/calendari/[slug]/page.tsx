@@ -19,6 +19,7 @@ import type { Media } from '@/payload-types'
 import { NUOVA_SCHEDA, apreNuovaScheda, attributiFile } from '@/utilities/pdf'
 
 import styles from './calendario.module.css'
+import { PERCORSI, percorsoCalendario } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: titolo,
     description: `${TIPO_LABELS[c.tipo]} dell’Accademia Albertina, A.A. ${c.annoAccademico}: consultabile e stampabile.`,
-    alternates: { canonical: `/calendari/${c.slug}` },
+    alternates: { canonical: percorsoCalendario(c.slug) },
     robots: bozza ? { index: false } : undefined,
   }
 }
@@ -116,7 +117,8 @@ export default async function CalendarioPage({ params, searchParams }: Props) {
         <Breadcrumbs
           items={[
             { label: 'Home', href: '/' },
-            { label: 'Orari e calendari', href: '/calendari' },
+            { label: 'Didattica', href: '/didattica' },
+            { label: 'Orari e calendari', href: PERCORSI.calendari },
             { label: c.titolo },
           ]}
         />
@@ -220,7 +222,7 @@ export default async function CalendarioPage({ params, searchParams }: Props) {
         {filtrato ? (
           <>
             {' · '}
-            <Link href={`/calendari/${c.slug}`}>Togli i filtri</Link>
+            <Link href={percorsoCalendario(c.slug)}>Togli i filtri</Link>
           </>
         ) : null}
       </p>

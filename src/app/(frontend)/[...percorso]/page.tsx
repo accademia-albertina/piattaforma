@@ -1,11 +1,13 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 import { Alert, Blocchi, Breadcrumbs, TestataPagina } from '@/components'
 import { aTuttaLarghezza } from '@/components/Blocchi/Blocchi'
 import { antenati, sottopagine, trovaPagina } from '@/lib/pagine'
+import { indirizzoDaWp } from '@/lib/redirect-wp'
+import { cercaSlug } from '@/lib/redirect-wp/cerca'
 import { type VoceSezione, vociSezione } from '@/lib/sezioni'
 
 import styles from './pagina.module.css'
@@ -28,8 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PaginaIstituzionale({ params }: Props) {
-  const trovata = await trovaPagina((await params).percorso)
-  if (!trovata) notFound()
+  const { percorso } = await params
+  const trovata = await trovaPagina(percorso)
+  if (!trovata) {
+    // Indirizzo del sito WordPress attuale (es. /avviso/…, /corso/…): redirect permanente
+    const nuovo = await indirizzoDaWp(percorso, cercaSlug)
+    if (nuovo) permanentRedirect(nuovo)
+    notFound()
+  }
   const { pagina, bozza } = trovata
   const genitore = typeof pagina.genitore === 'object' ? pagina.genitore : null
   // Indice (pagine genitore) e menu laterale (sottopagine) seguono il menu principale

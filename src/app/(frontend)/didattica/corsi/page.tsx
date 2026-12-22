@@ -15,6 +15,7 @@ import {
 } from '@/lib/corsi'
 
 import styles from './corsi.module.css'
+import { PERCORSI, percorsoCorso, percorsoDocente } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,7 +41,13 @@ export default async function CorsiPage({ searchParams }: Props) {
 
   return (
     <div className={`container ${styles.page}`}>
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Corsi' }]} />
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Didattica', href: '/didattica' },
+          { label: 'Corsi' },
+        ]}
+      />
       <header className={styles.header}>
         <h1>Corsi</h1>
         <p className={styles.intro}>
@@ -50,7 +57,7 @@ export default async function CorsiPage({ searchParams }: Props) {
         </p>
       </header>
 
-      <form method="get" action="/corsi" className={styles.filters} role="search">
+      <form method="get" action={PERCORSI.corsi} className={styles.filters} role="search">
         <div className={`${styles.field} ${styles.fieldWide}`}>
           <label htmlFor="corsi-q">Corso o docente</label>
           <input
@@ -130,7 +137,7 @@ export default async function CorsiPage({ searchParams }: Props) {
             {corsi.map((c) => (
               <tr key={c.id}>
                 <th scope="row">
-                  <Link href={`/corsi/${c.slug}`} className={styles.corso}>
+                  <Link href={percorsoCorso(c.slug)} className={styles.corso}>
                     {c.titolo}
                   </Link>
                 </th>
@@ -142,7 +149,7 @@ export default async function CorsiPage({ searchParams }: Props) {
                   {docentiDi(c).map((d, i) => (
                     <span key={d.id}>
                       {i > 0 ? ', ' : ''}
-                      <Link href={`/docenti/${d.slug}`}>{d.nomeCompleto}</Link>
+                      <Link href={percorsoDocente(d.slug)}>{d.nomeCompleto}</Link>
                     </span>
                   ))}
                 </td>

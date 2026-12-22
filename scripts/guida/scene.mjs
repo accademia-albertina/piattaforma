@@ -442,9 +442,9 @@ SCENE.push(
     id: 'studenti-iscriversi',
     sito: true,
     ruolo: 'studente',
-    url: conDati('/corsi/anatomia-artistica-2-pittura-triennio-2026-2027'),
+    url: conDati('/didattica/corsi/anatomia-artistica-2-pittura-triennio-2026-2027'),
     segni: [
-      { n: 1, sel: 'nav[aria-label="Percorso"] a[href="/corsi"]' },
+      { n: 1, sel: 'nav[aria-label="Percorso"] a[href="/didattica/corsi"]' },
       { n: 2, sel: 'section[aria-labelledby^="iscrizione-corso"]' },
       { n: 3, sel: (page) => page.getByRole('button', { name: /^La mia area/ }) },
     ],
@@ -460,7 +460,7 @@ SCENE.push(
     id: 'studenti-esami',
     sito: true,
     ruolo: 'studente',
-    url: conDati('/esami'),
+    url: conDati('/didattica/esami'),
     // Alta abbastanza da mostrare il primo appello senza scorrere sotto l'intestazione
     altezza: 980,
     segni: [

@@ -55,6 +55,7 @@ import { aggiornaPagineWp } from './lib/wp-import/contenuti/sincronizza-contenut
 import { creaPagineNuove } from './seed/pagine-nuove'
 import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
 import { correzioniRevisione } from './seed/correzioni-revisione'
+import { aggiornaPermalink } from './seed/permalink'
 import { importaAlbertinaPress } from './seed/albertina-press'
 import { completaDipartimentiScuole } from './seed/dipartimenti-scuole'
 import { importaContenutiScuole } from './seed/scuole-contenuti'
@@ -212,6 +213,8 @@ export default buildConfig({
       .then(() => convertiAvvisiAmmissioni(payload))
       // Dopo tutto il resto: le correzioni della revisione di Fede (2026-11-18)
       .then(() => correzioniRevisione(payload))
+      // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
+      .then(() => aggiornaPermalink(payload))
       .catch((e) =>
         payload.logger.error(`Importazione pagine non riuscita: ${(e as Error).message}`),
       )

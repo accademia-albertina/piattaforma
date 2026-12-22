@@ -7,6 +7,7 @@ import { immagineScuola } from '@/lib/immagineScuola'
 import { LIVELLI, perDipartimento } from '@/lib/scuole'
 
 import styles from './scuole.module.css'
+import { PERCORSI, percorsoScuola } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: 'Scuole',
   description:
     'Le scuole dell’Accademia Albertina: Lauree e Lauree Magistrali con lo stesso valore di quelle universitarie.',
-  alternates: { canonical: '/scuole' },
+  alternates: { canonical: PERCORSI.scuole },
 }
 
 /** Come si arriva alla Laurea: dal dipartimento ai corsi del piano di studi. */
@@ -61,7 +62,7 @@ export default async function ScuolePage() {
           <Link href="/didattica/ammissioni" className="btn btn-primario">
             Ammissioni
           </Link>
-          <Link href="/corsi" className="btn btn-secondario">
+          <Link href={PERCORSI.corsi} className="btn btn-secondario">
             Tutti i corsi
           </Link>
         </div>
@@ -92,7 +93,7 @@ export default async function ScuolePage() {
                 <SchedaScuola
                   nome={s.nome}
                   slug={s.slug ?? ''}
-                  href={`/scuole/${s.slug}`}
+                  href={percorsoScuola(s.slug)}
                   immagine={immagineScuola(s)}
                   invito={s.biennio?.attivo === false ? 'Laurea' : 'Laurea e Laurea Magistrale'}
                 />

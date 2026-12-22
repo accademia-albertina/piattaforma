@@ -7,6 +7,7 @@ import { TIPI_CALENDARIO, TIPO_LABELS } from '@/lib/calendari'
 import { elencoCalendari } from '@/lib/calendari-dati'
 
 import styles from './calendari.module.css'
+import { PERCORSI, percorsoCalendario } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: 'Orari e calendari',
   description:
     'Orario delle lezioni, calendari degli esami e delle presentazioni dell’Accademia Albertina: consultabili e stampabili.',
-  alternates: { canonical: '/calendari' },
+  alternates: { canonical: PERCORSI.calendari },
 }
 
 const dataIt = (iso: string) =>
@@ -33,7 +34,13 @@ export default async function CalendariPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Orari e calendari' }]} />
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Didattica', href: '/didattica' },
+          { label: 'Orari e calendari' },
+        ]}
+      />
       <TestataPagina
         occhiello="Didattica"
         titolo="Orari e calendari"
@@ -44,7 +51,7 @@ export default async function CalendariPage() {
         <h2 id="esami-iscrizioni">Esami e iscrizioni</h2>
         <ul>
           <li>
-            <Link href="/esami">
+            <Link href={PERCORSI.esami}>
               <span className={styles.anno}>Sessione in corso</span>
               <span className={styles.titolo}>Appelli d’esame</span>
               <span className={styles.sottotitolo}>
@@ -70,7 +77,7 @@ export default async function CalendariPage() {
             <ul>
               {g.voci.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/calendari/${c.slug}`}>
+                  <Link href={percorsoCalendario(c.slug)}>
                     <span className={styles.anno}>A.A. {c.annoAccademico}</span>
                     <span className={styles.titolo}>{c.titolo}</span>
                     {c.sottotitolo ? (

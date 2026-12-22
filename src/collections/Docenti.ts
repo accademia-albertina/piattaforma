@@ -11,6 +11,7 @@ import {
 import { canAccessBackend } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { linkSulSito } from '@/fields/linkSulSito'
+import { PERCORSI } from '@/lib/percorsi'
 
 /**
  * Profilo pubblico del docente. È separato dall'account (Utenti): il profilo esiste anche
@@ -47,7 +48,7 @@ export const Docenti: CollectionConfig = {
     ],
   },
   fields: [
-    linkSulSito('/docenti/'),
+    linkSulSito(`${PERCORSI.docenti}/`),
     {
       type: 'row',
       fields: [
