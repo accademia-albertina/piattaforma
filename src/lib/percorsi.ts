@@ -15,6 +15,8 @@ export const PERCORSI = {
   esami: '/didattica/esami',
   prenotaSegreteria: '/studente/segreteria-didattica/prenota',
   disdiciSegreteria: '/studente/segreteria-didattica/prenota/disdici',
+  /** Riservato a chi ha un account: niente motori di ricerca né ricerca interna. */
+  archivioTesi: '/studente/tesi/archivio',
   avvisi: '/avvisi',
   albo: '/albo',
   trasparenza: '/amministrazione-trasparente',
@@ -31,6 +33,8 @@ export const percorsoDocente = (slug: string | null | undefined) =>
   `${PERCORSI.docenti}/${slug ?? ''}`
 export const percorsoCalendario = (slug: string | null | undefined) =>
   `${PERCORSI.calendari}/${slug ?? ''}`
+export const percorsoTesi = (slug: string | null | undefined) =>
+  `${PERCORSI.archivioTesi}/${slug ?? ''}`
 export const percorsoAvviso = (slug: string | null | undefined) =>
   `${PERCORSI.avvisi}/${slug ?? ''}`
 
