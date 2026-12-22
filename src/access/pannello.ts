@@ -38,6 +38,8 @@ export const SEZIONI_PANNELLO = [
   'navigazione',
   'home',
   'email-inviate',
+  'segnalazioni',
+  'moduli-contatto',
   'changelog',
 ] as const
 export type SezionePannello = (typeof SEZIONI_PANNELLO)[number]
@@ -73,6 +75,8 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
   navigazione: [],
   home: [],
   'email-inviate': [],
+  segnalazioni: [],
+  'moduli-contatto': [],
   changelog: ['vicedirezione', 'redazione', ...UFFICI, 'docente'],
 }
 

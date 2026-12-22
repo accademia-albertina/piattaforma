@@ -28,12 +28,15 @@ import { Dottorandi } from './collections/Dottorandi'
 import { Tesi } from './collections/Tesi'
 import { Pubblicazioni } from './collections/Pubblicazioni'
 import { RegistroAttivita } from './collections/RegistroAttivita'
+import { puliziaSegnalazioni, Segnalazioni } from './collections/Segnalazioni'
+import { AllegatiSegnalazioni } from './collections/AllegatiSegnalazioni'
 import { Home } from './globals/Home'
 import { SportelloSegreteria } from './globals/SportelloSegreteria'
 import { RegoleIscrizioni } from './globals/RegoleIscrizioni'
 import { Navigazione } from './globals/Navigazione'
 import { DriveConnessione } from './globals/DriveConnessione'
 import { EsitiImportazione } from './globals/EsitiImportazione'
+import { ModuliContatto } from './globals/ModuliContatto'
 import { adattatoreDrive } from './lib/drive/adattatore'
 import { driveConfigurato } from './lib/drive/api'
 import { endpointsDrive } from './lib/drive/endpoints'
@@ -169,12 +172,15 @@ export default buildConfig({
     EmailInviate,
     RegistroAttivita,
     CodiciEmail,
+    Segnalazioni,
+    AllegatiSegnalazioni,
   ],
   globals: [
     Navigazione,
     Home,
     SportelloSegreteria,
     RegoleIscrizioni,
+    ModuliContatto,
     DriveConnessione,
     EsitiImportazione,
   ],
@@ -208,6 +214,10 @@ export default buildConfig({
     // Registro email: a ogni avvio via le voci più vecchie di 30 giorni
     void puliziaRegistroEmail(payload).catch((e) =>
       payload.logger.error(`Pulizia registro email non riuscita: ${(e as Error).message}`),
+    )
+    // Segnalazioni chiuse da più di 12 mesi: via, con gli screenshot
+    void puliziaSegnalazioni(payload).catch((e) =>
+      payload.logger.error(`Pulizia segnalazioni non riuscita: ${(e as Error).message}`),
     )
     if (process.env.SEED_DEMO !== 'true') return
     await seedDemo(payload)

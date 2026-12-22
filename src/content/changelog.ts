@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.53.0',
+    data: '2026-12-22',
+    titolo: 'Contatti e segnalazioni',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nella pagina Contatti c’è il modulo “Richiedi informazioni”, come sul sito attuale: si sceglie l’ufficio e il messaggio arriva alla sua email; rispondendo, la risposta va direttamente a chi ha scritto. Sul sito non si salva nulla.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'In fondo a ogni pagina c’è “Segnala un problema”: chi visita il sito segnala un testo sbagliato, un link che non si apre o un problema di accessibilità, anche con uno screenshot. Le segnalazioni arrivano via email e restano nel pannello, in Segnalazioni (solo amministratori); chiuse da più di 12 mesi si cancellano da sole.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'In Impostazioni → Moduli di contatto l’amministratore cambia gli uffici del modulo e chi riceve le segnalazioni. Quelle di accessibilità vanno anche al Responsabile per la Transizione Digitale, come chiedono le linee guida AgID.',
+      },
+    ],
+    pr: [122],
+  },
+  {
     versione: '0.52.2',
     data: '2026-12-22',
     titolo: 'Ammissioni e Tasse: documenti in vigore',
