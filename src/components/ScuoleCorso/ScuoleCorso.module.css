@@ -1,8 +1,9 @@
+/* Una scuola per riga, sempre icona + nome: stessa lettura con una o con più scuole */
 .elenco {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-start;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -12,6 +13,7 @@
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
+  line-height: var(--line-height-snug);
 }
 
 .icona {
@@ -19,30 +21,13 @@
   color: var(--color-heading);
 }
 
-.piu {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-muted);
-}
-
 .vuoto {
   color: var(--color-text-muted);
 }
 
-/* Da computer: nome corto con poche scuole, altrimenti solo icone (il nome resta per i lettori di
-   schermo); le prime `max` */
+/* Da computer: nome corto (PAI, NTA…); quello intero resta per i lettori di schermo */
 @media (min-width: 48rem) {
-  .elenco.conNome {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-  }
-
   .intero {
-    display: none;
-  }
-
-  .elenco:not(.conNome) .nome {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -50,26 +35,12 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-
-  .elenco li.oltre {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
 
-/* Da telefono: una scuola per riga con il nome, niente “+N” */
+/* Da telefono: nome intero */
 @media (max-width: 47.99rem) {
   .elenco {
-    flex-direction: column;
-    align-items: flex-start;
     margin-top: var(--space-1);
-  }
-
-  .piu {
-    display: none !important;
   }
 
   .breve {

@@ -162,6 +162,30 @@ describe('Offerta formativa: componenti', () => {
       'Scultura',
     ])
     expect(await axeViolations(container)).toEqual([])
+    // Ogni icona ha il suo nome; PAI e NTA come sigle, nome intero per i lettori di schermo
+    rerender(
+      <ScuoleCorso
+        scuole={[
+          {
+            id: 1,
+            nome: 'Progettazione Artistica per l’Impresa',
+            slug: 'progettazione-artistica-per-limpresa',
+          },
+          { id: 2, nome: 'Nuove Tecnologie dell’Arte', slug: 'nuove-tecnologie-dellarte' },
+          { id: 3, nome: 'Pittura', slug: 'pittura' },
+          { id: 4, nome: 'Scultura', slug: 'scultura' },
+        ]}
+        totale={10}
+      />,
+    )
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent?.trim())).toEqual([
+      'PAIProgettazione Artistica per l’Impresa',
+      'NTANuove Tecnologie dell’Arte',
+      'Pittura',
+      'Scultura',
+    ])
+    expect(screen.getByText('PAI').getAttribute('aria-hidden')).toBe('true')
+    expect(await axeViolations(container)).toEqual([])
     rerender(<ScuoleCorso scuole={[{ id: 1, nome: 'Pittura', slug: 'pittura' }]} totale={1} />)
     expect(container.textContent).toBe('Tutte le scuole')
   })
