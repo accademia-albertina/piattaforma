@@ -1,6 +1,6 @@
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { type JSXConvertersFunction, RichText } from '@payloadcms/richtext-lexical/react'
-import { Fragment } from 'react'
+import { Fragment, type ReactNode, cloneElement, isValidElement } from 'react'
 
 import { IconaScuola } from '@/components/IconaScuola/IconaScuola'
 import { dividiLink } from '@/utilities/autolink'
@@ -29,8 +29,10 @@ function linkAnteprima(href: string | undefined, children: React.ReactNode) {
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
   // Titoli di sezione con un'ancora dal testo, per i link diretti (es. /privacy-policy#moduli-di-contatto)
+  // Un titolo 1 nel testo (pagine importate da WordPress) diventa titolo 2: il titolo 1 della
+  // pagina è già nella testata e deve essercene uno solo (WCAG 1.3.1, 2.4.6).
   heading: ({ node, nodesToJSX }) => {
-    const Tag = node.tag
+    const Tag = node.tag === 'h1' ? 'h2' : node.tag
     const id =
       Tag === 'h2' || Tag === 'h3'
         ? slugify(lexicalToText({ root: { children: [node] } }, 200)) || undefined
@@ -78,7 +80,19 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       args.node.fields?.linkType !== 'internal' &&
       linkAnteprima(args.node.fields?.url, args.nodesToJSX({ nodes: args.node.children }))
     if (anteprima) return anteprima
-    return base(args)
+    const link = base(args)
+    // “Nuova scheda” spuntata nell'editor: chi usa un lettore di schermo deve saperlo (G201)
+    if (args.node.fields?.newTab && isValidElement<{ children?: ReactNode }>(link)) {
+      return cloneElement(
+        link,
+        undefined,
+        link.props.children,
+        <span key="nuova-scheda" className="visually-hidden">
+          {' (si apre in una nuova scheda)'}
+        </span>,
+      )
+    }
+    return link
   },
   autolink: (args) => {
     const base = defaultConverters.autolink

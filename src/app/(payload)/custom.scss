@@ -189,8 +189,29 @@ body:has(.prima-del-login--solo-google) form.login__form {
 
 // Testi d'aiuto e pulsanti “Aggiungi”: il grigio di Payload (#9a9a9a, 2,8:1) non è leggibile.
 .field-description,
-.btn--icon-style-with-border .btn__label {
+.btn--icon-style-with-border .btn__label,
+.sort-column__label .field-label,
+.upload__dropzoneContent__orText,
+.upload__dragAndDropText,
+.LexicalEditorTheme__placeholder {
   color: var(--theme-elevation-650);
+}
+
+// Area di clic minima 24×24 px (WCAG 2.2, criterio 2.5.8): frecce d'ordinamento delle
+// colonne, “×” delle voci scelte nei menu a tendina, pulsante che cancella una data.
+.sort-column__button {
+  min-width: 24px;
+}
+
+// Payload schiarisce al 30% la freccia non attiva: quasi invisibile (< 3:1, criterio 1.4.11)
+.sort-column__button:not(.sort-column--active) {
+  opacity: 0.65;
+}
+
+.multi-value-remove,
+.date-time-picker__clear-button {
+  min-width: 24px;
+  min-height: 24px;
 }
 
 // ——— Menu laterale con icone ———

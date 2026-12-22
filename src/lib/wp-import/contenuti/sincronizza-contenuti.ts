@@ -1070,13 +1070,14 @@ async function sincronizza(
 
 /**
  * Pagine il cui testo non viene da WordPress ma da un seed (src/seed/manifesto,
- * src/seed/informative): la sincronizzazione non le riconverte.
+ * src/seed/informative, src/seed/accessibilita): la sincronizzazione non le riconverte.
  */
 const PAGINE_DA_SEED = new Set([
   'didattica/manifesto-degli-studi',
   'privacy-policy',
   'cookie-policy',
   'termini-e-condizioni',
+  'segnalazioni-di-accessibilita',
 ])
 
 /**

@@ -92,13 +92,13 @@ export function MenuUtente({ classePulsante, classeEtichetta, utente: noto }: Me
 
   return (
     <MenuTrigger>
-      <Button className={classePulsante} aria-label={`La mia area, ${nome}`}>
+      {/* Nome accessibile = testo visibile + nome della persona (WCAG 2.5.3, “Label in name”) */}
+      <Button className={classePulsante}>
         <span className={styles.iniziali} aria-hidden>
           {iniziali(utente)}
         </span>
-        <span className={classeEtichetta} aria-hidden>
-          La mia area
-        </span>
+        <span className={classeEtichetta}>La mia area</span>
+        <span className="visually-hidden">, {nome}</span>
       </Button>
       <Popover placement="bottom end" offset={4} className={styles.popover}>
         <div className={styles.chi}>
