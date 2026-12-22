@@ -62,6 +62,15 @@ function visita(v: unknown, mappa: MappaFile, esito: Esito, chiave?: string): un
         return { ...link, children: [{ ...t, text: file.nome }] }
       }
     }
+    // Voce di un blocco Link verso un sito esterno: il file importato è un indirizzo del sito
+    // (relativo), quindi la voce diventa "Indirizzo del sito" (un esterno vuole https://)
+    if (o.tipo === 'esterno' && typeof o.url === 'string' && RE_SOLO_LINK.test(o.url)) {
+      const file = mappa.get(chiaveWp(o.url.trim()))
+      if (file) {
+        esito.cambiati++
+        return { ...o, tipo: 'percorso', url: file.url }
+      }
+    }
     // Riga documento: link a un file importato → file caricato
     if ('file' in o && !o.file && typeof o.url === 'string' && RE_SOLO_LINK.test(o.url)) {
       const file = mappa.get(chiaveWp(o.url.trim()))
