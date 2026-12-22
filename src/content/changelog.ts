@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.49.1',
+    data: '2026-12-22',
+    titolo: 'Link ai PDF del vecchio sito, ultime pagine',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Pagine come Tesi, Modulistica, Dottorati e Biblioteca avevano ancora link ai PDF del vecchio sito negli elenchi di link: ora aprono i file della piattaforma.',
+      },
+    ],
+    pr: [0],
+  },
+  {
     versione: '0.49.0',
     data: '2026-12-22',
     titolo: 'Indirizzi ordinati per sezione',
