@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.56.2',
+    data: '2026-12-22',
+    titolo: 'Icona dell’archivio tesi nel pannello',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'La voce “Archivio tesi” del menu laterale del pannello ha la sua icona, come le altre sezioni.',
+      },
+    ],
+    pr: [126],
+  },
+  {
     versione: '0.56.1',
     data: '2026-12-22',
     titolo: 'Note legali e banner dei cookie',
