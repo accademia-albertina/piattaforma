@@ -46,7 +46,7 @@ export const CHANGELOG: Versione[] = [
           'Titoli e sottotitoli delle tesi importate non sono più in maiuscolo, anche quelli brevi; corrette anche le tesi già importate.',
       },
     ],
-    pr: [128],
+    pr: [130],
   },
   {
     versione: '0.57.0',
