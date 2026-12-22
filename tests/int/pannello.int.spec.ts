@@ -58,6 +58,8 @@ describe('Pannello: cosa vede ogni ruolo', () => {
       'pagine',
       'avvisi',
       'media',
+      // Archivio tesi riservato: lo curano segreteria e biblioteca (2026-12-22)
+      'tesi',
       'calendari',
       'finestre-iscrizione',
       'iscrizioni-corsi',
@@ -72,6 +74,8 @@ describe('Pannello: cosa vede ogni ruolo', () => {
     ])
     expect(visibili(['vicedirezione'])).not.toContain('prenotazioni-segreteria')
     expect(visibili(['docente'])).not.toContain('sportello-segreteria')
+    expect(visibili(['docente'])).not.toContain('tesi')
+    expect(visibili(['biblioteca'])).toContain('tesi')
     expect(visibili(['vicedirezione'])).not.toContain('users')
     expect(visibili(['vicedirezione'])).not.toContain('navigazione')
     expect(visibili(['vicedirezione'])).not.toContain('pubblicazioni')

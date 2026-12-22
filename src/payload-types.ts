@@ -73,6 +73,7 @@ export interface Config {
     corsi: Corso;
     docenti: Docente;
     dottorandi: Dottorando;
+    tesi: Tesi;
     calendari: Calendario;
     scuole: Scuola;
     'finestre-iscrizione': FinestraIscrizione;
@@ -108,6 +109,7 @@ export interface Config {
     corsi: CorsiSelect<false> | CorsiSelect<true>;
     docenti: DocentiSelect<false> | DocentiSelect<true>;
     dottorandi: DottorandiSelect<false> | DottorandiSelect<true>;
+    tesi: TesiSelect<false> | TesiSelect<true>;
     calendari: CalendariSelect<false> | CalendariSelect<true>;
     scuole: ScuoleSelect<false> | ScuoleSelect<true>;
     'finestre-iscrizione': FinestreIscrizioneSelect<false> | FinestreIscrizioneSelect<true>;
@@ -1092,6 +1094,59 @@ export interface Dottorando {
   createdAt: string;
 }
 /**
+ * Tesi discusse in Accademia, con il PDF. Le vede solo chi ha un account sulla piattaforma (studenti, docenti, personale), in /studente/tesi/archivio: non sono pubbliche.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tesi".
+ */
+export interface Tesi {
+  id: number;
+  titolo: string;
+  /**
+   * Nome e cognome di chi ha discusso la tesi.
+   */
+  autore: string;
+  scuola: number | Scuola;
+  livello: 'triennio' | 'biennio';
+  annoAccademico: string;
+  sessione?: ('estiva' | 'autunnale' | 'invernale' | 'straordinaria') | null;
+  relatore?: string | null;
+  /**
+   * Se più di uno, separali con una virgola.
+   */
+  correlatore?: string | null;
+  /**
+   * Breve presentazione della tesi. Una riga vuota separa i paragrafi.
+   */
+  abstract?: string | null;
+  /**
+   * Separate da una virgola: aiutano a trovare la tesi nell’archivio.
+   */
+  paroleChiave?: string | null;
+  /**
+   * Togli la spunta per nasconderla (es. in attesa del consenso): resta solo nel pannello.
+   */
+  visibile?: boolean | null;
+  /**
+   * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
+   */
+  slug?: string | null;
+  driveFileId?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * Orario delle lezioni, esami e presentazioni: si compilano a tabella, il sito li mostra con filtri e li fa stampare.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1544,6 +1599,10 @@ export interface PayloadLockedDocument {
         value: number | Dottorando;
       } | null)
     | ({
+        relationTo: 'tesi';
+        value: number | Tesi;
+      } | null)
+    | ({
         relationTo: 'calendari';
         value: number | Calendario;
       } | null)
@@ -1990,6 +2049,38 @@ export interface DottorandiSelect<T extends boolean = true> {
   slug?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tesi_select".
+ */
+export interface TesiSelect<T extends boolean = true> {
+  titolo?: T;
+  autore?: T;
+  scuola?: T;
+  livello?: T;
+  annoAccademico?: T;
+  sessione?: T;
+  relatore?: T;
+  correlatore?: T;
+  abstract?: T;
+  paroleChiave?: T;
+  visibile?: T;
+  slug?: T;
+  driveFileId?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
