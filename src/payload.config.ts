@@ -45,6 +45,7 @@ import { migrations } from './migrations'
 import { adattatoreEmail } from './lib/email'
 import { LIMITE_ASSOLUTO_BYTE } from './lib/limiti-upload'
 import { puliziaRegistroEmail } from './lib/registro-email'
+import { puliziaSportello } from './lib/pulizia-sportello'
 import { registroAttivita } from './lib/registro'
 import { seedCorsi } from './seed/corsi'
 import { importaAvvisiWp } from './seed/avvisi-wp'
@@ -66,6 +67,7 @@ import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
 import { aggiornaBandoDottorati } from './seed/dottorati-bando'
 import { correggiLinkMortiWp } from './seed/link-morti-wp'
 import { correzioniRevisione } from './seed/correzioni-revisione'
+import { aggiornaInformative } from './seed/informative'
 import { aggiornaPermalink } from './seed/permalink'
 import { aggiungiArchivioTesiAlMenu } from './seed/archivio-tesi'
 import { importaAlbertinaPress } from './seed/albertina-press'
@@ -215,6 +217,10 @@ export default buildConfig({
     void puliziaRegistroEmail(payload).catch((e) =>
       payload.logger.error(`Pulizia registro email non riuscita: ${(e as Error).message}`),
     )
+    // Sportello: prenotazioni di oltre 12 mesi fa e codici scaduti (informativa privacy)
+    void puliziaSportello(payload).catch((e) =>
+      payload.logger.error(`Pulizia sportello non riuscita: ${(e as Error).message}`),
+    )
     // Segnalazioni chiuse da più di 12 mesi: via, con gli screenshot
     void puliziaSegnalazioni(payload).catch((e) =>
       payload.logger.error(`Pulizia segnalazioni non riuscita: ${(e as Error).message}`),
@@ -247,6 +253,8 @@ export default buildConfig({
       .then(() => aggiornaBandoDottorati(payload))
       // PDF non più esistenti nemmeno su WordPress: documento in vigore (2026-12-22)
       .then(() => correggiLinkMortiWp(payload))
+      // Informativa privacy e Cookie policy della nuova piattaforma (2026-12-22)
+      .then(() => aggiornaInformative(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
       // Voce Archivio tesi sotto Studente (solo se manca)

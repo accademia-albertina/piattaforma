@@ -212,6 +212,7 @@ export interface Pagina {
         | BloccoMappa
         | BloccoAvvisiAmmissioni
         | BloccoModuloContatti
+        | BloccoTabellaCookie
       )[]
     | null;
   /**
@@ -570,6 +571,19 @@ export interface BloccoModuloContatti {
   id?: string | null;
   blockName?: string | null;
   blockType: 'moduloContatti';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloccoTabellaCookie".
+ */
+export interface BloccoTabellaCookie {
+  /**
+   * Facoltativo. Cookie e servizi elencati vengono dal codice del sito (sono sempre quelli usati davvero), con il pulsante per cambiare le preferenze: per cambiarli chiedi a Fede.
+   */
+  titolo?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tabellaCookie';
 }
 /**
  * Comunicazioni per studenti e docenti, in /avvisi e in homepage. Gli avvisi di Ammissioni vanno nella pagina Ammissioni e in /avvisi, non in homepage.
@@ -1802,6 +1816,7 @@ export interface PagineSelect<T extends boolean = true> {
         mappa?: T | BloccoMappaSelect<T>;
         avvisiAmmissioni?: T | BloccoAvvisiAmmissioniSelect<T>;
         moduloContatti?: T | BloccoModuloContattiSelect<T>;
+        tabellaCookie?: T | BloccoTabellaCookieSelect<T>;
       };
   slug?: T;
   genitore?: T;
@@ -1976,6 +1991,15 @@ export interface BloccoAvvisiAmmissioniSelect<T extends boolean = true> {
  * via the `definition` "BloccoModuloContatti_select".
  */
 export interface BloccoModuloContattiSelect<T extends boolean = true> {
+  titolo?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloccoTabellaCookie_select".
+ */
+export interface BloccoTabellaCookieSelect<T extends boolean = true> {
   titolo?: T;
   id?: T;
   blockName?: T;

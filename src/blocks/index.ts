@@ -342,6 +342,25 @@ export const BloccoModuloContatti: Block = {
   ],
 }
 
+export const BloccoTabellaCookie: Block = {
+  slug: 'tabellaCookie',
+  labels: { singular: 'Tabella dei cookie', plural: 'Tabelle dei cookie' },
+  admin: etichettaBlocco('Tabella dei cookie'),
+  interfaceName: 'BloccoTabellaCookie',
+  fields: [
+    {
+      name: 'titolo',
+      label: 'Titolo',
+      type: 'text',
+      maxLength: 120,
+      admin: {
+        description:
+          'Facoltativo. Cookie e servizi elencati vengono dal codice del sito (sono sempre quelli usati davvero), con il pulsante per cambiare le preferenze: per cambiarli chiedi a Fede.',
+      },
+    },
+  ],
+}
+
 export const BLOCCHI: Block[] = [
   BloccoTesto,
   BloccoImmagine,
@@ -356,4 +375,5 @@ export const BLOCCHI: Block[] = [
   BloccoMappa,
   BloccoAvvisiAmmissioni,
   BloccoModuloContatti,
+  BloccoTabellaCookie,
 ]

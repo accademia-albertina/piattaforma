@@ -27,6 +27,34 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.54.0',
+    data: '2026-12-22',
+    titolo: 'Privacy e cookie',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Informativa privacy e Cookie policy riscritte per il sito nuovo: dicono quali dati tratta davvero (accesso, iscrizioni, archivio tesi, sportello, moduli, email), chi li vede, per quanto tempo e come esercitare i diritti. La tabella dei cookie si aggiorna da sola con quelli usati dal sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Gestione del consenso fatta in casa, senza fornitori: “Preferenze cookie” in fondo a ogni pagina; il banner con Accetta e Rifiuta compare solo quando si attivano Google Analytics o Microsoft Clarity, che partono solo dopo il sì.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le mappe di Google si caricano solo premendo “Mostra la mappa” (o scegliendo di mostrarle sempre): prima il browser non contatta Google.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'I codici di verifica dello sportello si cancellano il giorno dopo la scadenza. Pronta (ma spenta, in attesa di conferma) la cancellazione delle prenotazioni 12 mesi dopo l’appuntamento.',
+      },
+    ],
+    pr: [120],
+  },
+  {
     versione: '0.53.0',
     data: '2026-12-22',
     titolo: 'Contatti e segnalazioni',

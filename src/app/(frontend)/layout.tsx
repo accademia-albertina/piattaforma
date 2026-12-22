@@ -9,7 +9,9 @@ import {
   SkipLink,
   TornaSu,
 } from '@/components'
+import { GestoreConsenso } from '@/components/Consenso/GestoreConsenso'
 import { Visualizzatore } from '@/components/Visualizzatore/Visualizzatore'
+import { serviziStatistica } from '@/lib/consenso/regole'
 import { menuSito } from '@/lib/menu'
 import '@/styles/global.css'
 
@@ -41,6 +43,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <SkipLink />
+        {/* Banner dei cookie subito dopo il salto al contenuto: con la tastiera si trova presto */}
+        <GestoreConsenso servizi={serviziStatistica()} />
         <SiteHeader servizi={menu.servizi} inEvidenza={menu.inEvidenza} colonne={menu.colonne} />
         <main id="contenuto" tabIndex={-1}>
           <IntestazioneStampa />
