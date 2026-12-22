@@ -12,8 +12,11 @@ import { aggiornaTerminologiaLexical } from '@/lib/terminologia'
 import { htmlInLexical, pulisciHtml } from './converti'
 import type { BloccoGrezzo } from './pagine-html'
 
-/** Cambia quando cambia la conversione delle pagine: quelle non toccate si riallineano. */
-export const VERSIONE_PAGINE = 'p5'
+/**
+ * Cambia quando Fede chiede di riallineare le pagine a WordPress (o cambia la conversione): si
+ * riconvertono le pagine non toccate nel pannello e cambiate su WordPress. p6: 2026-12-22.
+ */
+export const VERSIONE_PAGINE = 'p6'
 
 // I link alle pagine del sito restano relativi: la correzione dei link li renderebbe assoluti.
 // Il prefisso finisce con "/": nessun altro host può corrispondere.
