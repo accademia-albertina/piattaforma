@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.52.2',
+    data: '2026-12-22',
+    titolo: 'Ammissioni e Tasse: documenti in vigore',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Ammissioni: il link alle istruzioni per la domanda porta a quelle 2026/2027 (prima a quelle 2021/22, non più disponibili). Tasse: il link al regolamento porta al Regolamento per l’identità alias.',
+      },
+    ],
+    pr: [121],
+  },
+  {
     versione: '0.52.1',
     data: '2026-12-22',
     titolo: 'Redirect dell’Albo dal sito attuale',
