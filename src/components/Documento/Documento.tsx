@@ -1,7 +1,7 @@
-import { Download, ExternalLink, Maximize2 } from 'lucide-react'
+import { Download, Maximize2 } from 'lucide-react'
 
 import { formatDimensione, formatTipoFile } from '@/utilities/format'
-import { NUOVA_SCHEDA, attributiFile, isPdf, tipoAnteprima } from '@/utilities/pdf'
+import { attributiFile, indirizzoLettura, tipoAnteprima } from '@/utilities/pdf'
 
 import { AnteprimaPdf } from '../Visualizzatore/AnteprimaPdf'
 
@@ -26,7 +26,7 @@ export type DocumentoProps = {
  * Documento in evidenza nella pagina (es. il regolamento delle tasse): titolo, formato e peso,
  * pulsanti per aprirlo e scaricarlo e l'anteprima del PDF incorporata (visualizzatore del
  * sito, PDF.js nel browser: funziona anche sul telefono). «Apri» porta il PDF a schermo intero;
- * i PDF di altri siti si aprono in una nuova scheda e non hanno anteprima.
+ * anche i PDF di altri siti (letti dalla rotta /anteprima-esterna).
  */
 export function Documento({
   nome,
@@ -38,8 +38,7 @@ export function Documento({
   anteprima = true,
   id,
 }: DocumentoProps) {
-  const pdf = isPdf(url, mimeType)
-  const nelSito = tipoAnteprima(url, mimeType) === 'pdf'
+  const pdf = tipoAnteprima(url, mimeType) === 'pdf'
   const info = [formatTipoFile(mimeType, filename), formatDimensione(filesize)].filter(Boolean)
   return (
     <section className={styles.documento} aria-labelledby={id}>
@@ -52,7 +51,7 @@ export function Documento({
           {info.length ? <p className={styles.info}>{info.join(' · ')}</p> : null}
         </div>
         <div className={styles.azioni}>
-          {nelSito ? (
+          {pdf ? (
             <a
               className={styles.azione}
               href={url}
@@ -66,23 +65,18 @@ export function Documento({
               <Maximize2 size={18} strokeWidth={1.75} aria-hidden />
               Apri <span className="visually-hidden">{nome}</span>
             </a>
-          ) : pdf ? (
-            <a className={styles.azione} href={url} target="_blank" rel="noopener">
-              <ExternalLink size={18} strokeWidth={1.75} aria-hidden />
-              Apri{' '}
-              <span className="visually-hidden">
-                {nome}
-                {NUOVA_SCHEDA}
-              </span>
-            </a>
           ) : null}
-          <a className={styles.azione} href={url} download={filename || true}>
+          <a
+            className={styles.azione}
+            href={indirizzoLettura(url, { scarica: true })}
+            download={filename || true}
+          >
             <Download size={18} strokeWidth={1.75} aria-hidden />
             Scarica <span className="visually-hidden">{nome}</span>
           </a>
         </div>
       </div>
-      {nelSito && anteprima !== false ? <AnteprimaPdf url={url} nome={nome} /> : null}
+      {pdf && anteprima !== false ? <AnteprimaPdf url={url} nome={nome} /> : null}
     </section>
   )
 }

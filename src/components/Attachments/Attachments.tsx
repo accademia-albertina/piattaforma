@@ -1,7 +1,7 @@
 import { Download, File, FileText, Image as IconaImmagine } from 'lucide-react'
 
 import { formatDimensione, formatTipoFile } from '@/utilities/format'
-import { NUOVA_SCHEDA, apreNuovaScheda, attributiFile, tipoAnteprima } from '@/utilities/pdf'
+import { attributiFile, indirizzoLettura, tipoAnteprima } from '@/utilities/pdf'
 
 import styles from './Attachments.module.css'
 
@@ -61,14 +61,11 @@ export function Attachments({
               >
                 <Icona size={20} strokeWidth={1.5} aria-hidden className={styles.icona} />
                 <span className={styles.name}>{a.nome}</span>
-                {apreNuovaScheda(a.url, a.mimeType) ? (
-                  <span className="visually-hidden">{NUOVA_SCHEDA}</span>
-                ) : null}
                 {info.length > 0 ? <span className={styles.info}>{info.join(' · ')}</span> : null}
               </a>
               {tipo ? (
                 <a
-                  href={a.url}
+                  href={indirizzoLettura(a.url, { scarica: true })}
                   className={styles.scarica}
                   download={a.filename || true}
                   title="Scarica"
