@@ -1979,115 +1979,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.pagine_blocks_tabella_cookie": {
-      "name": "pagine_blocks_tabella_cookie",
-      "schema": "",
-      "columns": {
-        "_order": {
-          "name": "_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_parent_id": {
-          "name": "_parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_path": {
-          "name": "_path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "id": {
-          "name": "id",
-          "type": "varchar",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "titolo": {
-          "name": "titolo",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "pagine_blocks_tabella_cookie_order_idx": {
-          "name": "pagine_blocks_tabella_cookie_order_idx",
-          "columns": [
-            {
-              "expression": "_order",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "pagine_blocks_tabella_cookie_parent_id_idx": {
-          "name": "pagine_blocks_tabella_cookie_parent_id_idx",
-          "columns": [
-            {
-              "expression": "_parent_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "pagine_blocks_tabella_cookie_path_idx": {
-          "name": "pagine_blocks_tabella_cookie_path_idx",
-          "columns": [
-            {
-              "expression": "_path",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "pagine_blocks_tabella_cookie_parent_id_fk": {
-          "name": "pagine_blocks_tabella_cookie_parent_id_fk",
-          "tableFrom": "pagine_blocks_tabella_cookie",
-          "tableTo": "pagine",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.pagine_uffici_editori": {
       "name": "pagine_uffici_editori",
       "schema": "",
@@ -4449,121 +4340,6 @@
         "_pagine_v_blocks_avvisi_ammissioni_parent_id_fk": {
           "name": "_pagine_v_blocks_avvisi_ammissioni_parent_id_fk",
           "tableFrom": "_pagine_v_blocks_avvisi_ammissioni",
-          "tableTo": "_pagine_v",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public._pagine_v_blocks_tabella_cookie": {
-      "name": "_pagine_v_blocks_tabella_cookie",
-      "schema": "",
-      "columns": {
-        "_order": {
-          "name": "_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_parent_id": {
-          "name": "_parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_path": {
-          "name": "_path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "titolo": {
-          "name": "titolo",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "_uuid": {
-          "name": "_uuid",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "_pagine_v_blocks_tabella_cookie_order_idx": {
-          "name": "_pagine_v_blocks_tabella_cookie_order_idx",
-          "columns": [
-            {
-              "expression": "_order",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_pagine_v_blocks_tabella_cookie_parent_id_idx": {
-          "name": "_pagine_v_blocks_tabella_cookie_parent_id_idx",
-          "columns": [
-            {
-              "expression": "_parent_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_pagine_v_blocks_tabella_cookie_path_idx": {
-          "name": "_pagine_v_blocks_tabella_cookie_path_idx",
-          "columns": [
-            {
-              "expression": "_path",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "_pagine_v_blocks_tabella_cookie_parent_id_fk": {
-          "name": "_pagine_v_blocks_tabella_cookie_parent_id_fk",
-          "tableFrom": "_pagine_v_blocks_tabella_cookie",
           "tableTo": "_pagine_v",
           "columnsFrom": [
             "_parent_id"
@@ -8864,6 +8640,307 @@
           "tableTo": "users",
           "columnsFrom": [
             "account_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tesi": {
+      "name": "tesi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "titolo": {
+          "name": "titolo",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "autore": {
+          "name": "autore",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scuola_id": {
+          "name": "scuola_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "livello": {
+          "name": "livello",
+          "type": "enum_tesi_livello",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "anno_accademico": {
+          "name": "anno_accademico",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sessione": {
+          "name": "sessione",
+          "type": "enum_tesi_sessione",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "relatore": {
+          "name": "relatore",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "correlatore": {
+          "name": "correlatore",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "abstract": {
+          "name": "abstract",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parole_chiave": {
+          "name": "parole_chiave",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "visibile": {
+          "name": "visibile",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "drive_file_id": {
+          "name": "drive_file_id",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prefix": {
+          "name": "prefix",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "_objectkey": {
+          "name": "_objectkey",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "url": {
+          "name": "url",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "thumbnail_u_r_l": {
+          "name": "thumbnail_u_r_l",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "filename": {
+          "name": "filename",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mime_type": {
+          "name": "mime_type",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "filesize": {
+          "name": "filesize",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "width": {
+          "name": "width",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "height": {
+          "name": "height",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "focal_x": {
+          "name": "focal_x",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "focal_y": {
+          "name": "focal_y",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tesi_scuola_idx": {
+          "name": "tesi_scuola_idx",
+          "columns": [
+            {
+              "expression": "scuola_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tesi_anno_accademico_idx": {
+          "name": "tesi_anno_accademico_idx",
+          "columns": [
+            {
+              "expression": "anno_accademico",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tesi_visibile_idx": {
+          "name": "tesi_visibile_idx",
+          "columns": [
+            {
+              "expression": "visibile",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tesi_slug_idx": {
+          "name": "tesi_slug_idx",
+          "columns": [
+            {
+              "expression": "slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tesi_updated_at_idx": {
+          "name": "tesi_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tesi_created_at_idx": {
+          "name": "tesi_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tesi_filename_idx": {
+          "name": "tesi_filename_idx",
+          "columns": [
+            {
+              "expression": "filename",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tesi_scuola_id_scuole_id_fk": {
+          "name": "tesi_scuola_id_scuole_id_fk",
+          "tableFrom": "tesi",
+          "tableTo": "scuole",
+          "columnsFrom": [
+            "scuola_id"
           ],
           "columnsTo": [
             "id"
@@ -14193,6 +14270,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "tesi_id": {
+          "name": "tesi_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "calendari_id": {
           "name": "calendari_id",
           "type": "integer",
@@ -14410,6 +14493,21 @@
           "columns": [
             {
               "expression": "dottorandi_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "payload_locked_documents_rels_tesi_id_idx": {
+          "name": "payload_locked_documents_rels_tesi_id_idx",
+          "columns": [
+            {
+              "expression": "tesi_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -14731,6 +14829,19 @@
           "tableTo": "dottorandi",
           "columnsFrom": [
             "dottorandi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "payload_locked_documents_rels_tesi_fk": {
+          "name": "payload_locked_documents_rels_tesi_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "tesi",
+          "columnsFrom": [
+            "tesi_id"
           ],
           "columnsTo": [
             "id"
@@ -17812,6 +17923,24 @@
         "processi-espositivi"
       ]
     },
+    "public.enum_tesi_livello": {
+      "name": "enum_tesi_livello",
+      "schema": "public",
+      "values": [
+        "triennio",
+        "biennio"
+      ]
+    },
+    "public.enum_tesi_sessione": {
+      "name": "enum_tesi_sessione",
+      "schema": "public",
+      "values": [
+        "estiva",
+        "autunnale",
+        "invernale",
+        "straordinaria"
+      ]
+    },
     "public.enum_calendari_tipo": {
       "name": "enum_calendari_tipo",
       "schema": "public",
@@ -18218,6 +18347,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "70dfeafc-094d-4691-b1bc-063d339e46b7",
+  "id": "c0949c67-d7fe-4c7f-ae92-33abf8c441c7",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -73,6 +73,7 @@ export interface Config {
     corsi: Corso;
     docenti: Docente;
     dottorandi: Dottorando;
+    tesi: Tesi;
     calendari: Calendario;
     scuole: Scuola;
     'finestre-iscrizione': FinestraIscrizione;
@@ -88,6 +89,8 @@ export interface Config {
     'email-inviate': EmailInviate;
     'registro-attivita': VoceRegistro;
     'codici-email': CodiciEmail;
+    segnalazioni: Segnalazione;
+    'allegati-segnalazioni': AllegatiSegnalazioni;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -108,6 +111,7 @@ export interface Config {
     corsi: CorsiSelect<false> | CorsiSelect<true>;
     docenti: DocentiSelect<false> | DocentiSelect<true>;
     dottorandi: DottorandiSelect<false> | DottorandiSelect<true>;
+    tesi: TesiSelect<false> | TesiSelect<true>;
     calendari: CalendariSelect<false> | CalendariSelect<true>;
     scuole: ScuoleSelect<false> | ScuoleSelect<true>;
     'finestre-iscrizione': FinestreIscrizioneSelect<false> | FinestreIscrizioneSelect<true>;
@@ -123,6 +127,8 @@ export interface Config {
     'email-inviate': EmailInviateSelect<false> | EmailInviateSelect<true>;
     'registro-attivita': RegistroAttivitaSelect<false> | RegistroAttivitaSelect<true>;
     'codici-email': CodiciEmailSelect<false> | CodiciEmailSelect<true>;
+    segnalazioni: SegnalazioniSelect<false> | SegnalazioniSelect<true>;
+    'allegati-segnalazioni': AllegatiSegnalazioniSelect<false> | AllegatiSegnalazioniSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -137,6 +143,7 @@ export interface Config {
     home: Home;
     'sportello-segreteria': SportelloSegreteria;
     'regole-iscrizioni': RegoleIscrizioni;
+    'moduli-contatto': ModuliContatto;
     'drive-connessione': DriveConnessione;
     'esiti-importazione': EsitiImportazione;
   };
@@ -145,6 +152,7 @@ export interface Config {
     home: HomeSelect<false> | HomeSelect<true>;
     'sportello-segreteria': SportelloSegreteriaSelect<false> | SportelloSegreteriaSelect<true>;
     'regole-iscrizioni': RegoleIscrizioniSelect<false> | RegoleIscrizioniSelect<true>;
+    'moduli-contatto': ModuliContattoSelect<false> | ModuliContattoSelect<true>;
     'drive-connessione': DriveConnessioneSelect<false> | DriveConnessioneSelect<true>;
     'esiti-importazione': EsitiImportazioneSelect<false> | EsitiImportazioneSelect<true>;
   };
@@ -203,6 +211,7 @@ export interface Pagina {
         | BloccoGuidaStudenti
         | BloccoMappa
         | BloccoAvvisiAmmissioni
+        | BloccoModuloContatti
         | BloccoTabellaCookie
       )[]
     | null;
@@ -549,6 +558,19 @@ export interface BloccoAvvisiAmmissioni {
   id?: string | null;
   blockName?: string | null;
   blockType: 'avvisiAmmissioni';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloccoModuloContatti".
+ */
+export interface BloccoModuloContatti {
+  /**
+   * Il modulo “Richiedi informazioni”: chi scrive sceglie l’ufficio e il messaggio arriva alla sua email. Gli uffici si cambiano in Impostazioni → Moduli di contatto.
+   */
+  titolo?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'moduloContatti';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1106,6 +1128,59 @@ export interface Dottorando {
   createdAt: string;
 }
 /**
+ * Tesi discusse in Accademia, con il PDF. Le vede solo chi ha un account sulla piattaforma (studenti, docenti, personale), in /studente/tesi/archivio: non sono pubbliche.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tesi".
+ */
+export interface Tesi {
+  id: number;
+  titolo: string;
+  /**
+   * Nome e cognome di chi ha discusso la tesi.
+   */
+  autore: string;
+  scuola: number | Scuola;
+  livello: 'triennio' | 'biennio';
+  annoAccademico: string;
+  sessione?: ('estiva' | 'autunnale' | 'invernale' | 'straordinaria') | null;
+  relatore?: string | null;
+  /**
+   * Se più di uno, separali con una virgola.
+   */
+  correlatore?: string | null;
+  /**
+   * Breve presentazione della tesi. Una riga vuota separa i paragrafi.
+   */
+  abstract?: string | null;
+  /**
+   * Separate da una virgola: aiutano a trovare la tesi nell’archivio.
+   */
+  paroleChiave?: string | null;
+  /**
+   * Togli la spunta per nasconderla (es. in attesa del consenso): resta solo nel pannello.
+   */
+  visibile?: boolean | null;
+  /**
+   * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
+   */
+  slug?: string | null;
+  driveFileId?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * Orario delle lezioni, esami e presentazioni: si compilano a tabella, il sito li mostra con filtri e li fa stampare.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1510,6 +1585,53 @@ export interface CodiciEmail {
   createdAt: string;
 }
 /**
+ * I problemi del sito segnalati dai visitatori con “Segnala un problema”. Le segnalazioni chiuse si cancellano da sole dopo 12 mesi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "segnalazioni".
+ */
+export interface Segnalazione {
+  id: number;
+  riassunto?: string | null;
+  stato: 'nuova' | 'in-lavorazione' | 'risolta' | 'scartata';
+  tipo: 'contenuto' | 'link' | 'accessibilita' | 'tecnico' | 'altro';
+  descrizione: string;
+  /**
+   * Dove si trovava chi ha segnalato.
+   */
+  pagina?: string | null;
+  schermata?: (number | null) | AllegatiSegnalazioni;
+  /**
+   * Cosa si è fatto. Le vede solo chi gestisce il sito.
+   */
+  note?: string | null;
+  nome?: string | null;
+  email?: string | null;
+  utente?: (number | null) | User;
+  browser?: string | null;
+  chiusaIl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "allegati-segnalazioni".
+ */
+export interface AllegatiSegnalazioni {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1556,6 +1678,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'dottorandi';
         value: number | Dottorando;
+      } | null)
+    | ({
+        relationTo: 'tesi';
+        value: number | Tesi;
       } | null)
     | ({
         relationTo: 'calendari';
@@ -1616,6 +1742,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'codici-email';
         value: number | CodiciEmail;
+      } | null)
+    | ({
+        relationTo: 'segnalazioni';
+        value: number | Segnalazione;
+      } | null)
+    | ({
+        relationTo: 'allegati-segnalazioni';
+        value: number | AllegatiSegnalazioni;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1681,6 +1815,7 @@ export interface PagineSelect<T extends boolean = true> {
         guidaStudenti?: T | BloccoGuidaStudentiSelect<T>;
         mappa?: T | BloccoMappaSelect<T>;
         avvisiAmmissioni?: T | BloccoAvvisiAmmissioniSelect<T>;
+        moduloContatti?: T | BloccoModuloContattiSelect<T>;
         tabellaCookie?: T | BloccoTabellaCookieSelect<T>;
       };
   slug?: T;
@@ -1853,6 +1988,15 @@ export interface BloccoAvvisiAmmissioniSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloccoModuloContatti_select".
+ */
+export interface BloccoModuloContattiSelect<T extends boolean = true> {
+  titolo?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "BloccoTabellaCookie_select".
  */
 export interface BloccoTabellaCookieSelect<T extends boolean = true> {
@@ -2014,6 +2158,38 @@ export interface DottorandiSelect<T extends boolean = true> {
   slug?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tesi_select".
+ */
+export interface TesiSelect<T extends boolean = true> {
+  titolo?: T;
+  autore?: T;
+  scuola?: T;
+  livello?: T;
+  annoAccademico?: T;
+  sessione?: T;
+  relatore?: T;
+  correlatore?: T;
+  abstract?: T;
+  paroleChiave?: T;
+  visibile?: T;
+  slug?: T;
+  driveFileId?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2360,6 +2536,43 @@ export interface CodiciEmailSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "segnalazioni_select".
+ */
+export interface SegnalazioniSelect<T extends boolean = true> {
+  riassunto?: T;
+  stato?: T;
+  tipo?: T;
+  descrizione?: T;
+  pagina?: T;
+  schermata?: T;
+  note?: T;
+  nome?: T;
+  email?: T;
+  utente?: T;
+  browser?: T;
+  chiusaIl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "allegati-segnalazioni_select".
+ */
+export interface AllegatiSegnalazioniSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -2682,6 +2895,35 @@ export interface RegoleIscrizioni {
   createdAt?: string | null;
 }
 /**
+ * Gli uffici del modulo “Richiedi informazioni” della pagina Contatti e chi riceve le segnalazioni dei problemi del sito.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "moduli-contatto".
+ */
+export interface ModuliContatto {
+  id: number;
+  /**
+   * Chi scrive dalla pagina Contatti sceglie uno di questi uffici: il messaggio arriva alla sua email, e rispondendo si risponde a chi ha scritto. Vuoto = elenco predefinito.
+   */
+  uffici?:
+    | {
+        nome: string;
+        email: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Uno o più indirizzi separati da virgola. Ricevono un’email a ogni segnalazione; l’elenco completo è in Segnalazioni.
+   */
+  emailSegnalazioni?: string | null;
+  /**
+   * Per le linee guida AgID le segnalazioni di accessibilità arrivano al Responsabile per la Transizione Digitale.
+   */
+  emailAccessibilita?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "drive-connessione".
  */
@@ -2895,6 +3137,24 @@ export interface SportelloSegreteriaSelect<T extends boolean = true> {
  */
 export interface RegoleIscrizioniSelect<T extends boolean = true> {
   controlloPiano?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "moduli-contatto_select".
+ */
+export interface ModuliContattoSelect<T extends boolean = true> {
+  uffici?:
+    | T
+    | {
+        nome?: T;
+        email?: T;
+        id?: T;
+      };
+  emailSegnalazioni?: T;
+  emailAccessibilita?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,0 +1,9 @@
+.pagina {
+  padding-block: var(--space-5) var(--section-pad);
+}
+
+.piede {
+  max-width: 48rem;
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+}

@@ -47,7 +47,7 @@ export const PRIVACY = {
 
 <h3>Moduli di contatto</h3>
 <p><strong>Richiedi informazioni</strong> (pagina Contatti): nome, email, ufficio, oggetto e messaggio diventano un’email all’ufficio che scegli, che ti risponde. Il sito non conserva il messaggio, salvo la riga nel registro delle email inviate (vedi sotto).</p>
-<p><strong>Segnala un problema</strong>: tipo di problema, descrizione, pagina, email (facoltativa) e immagine dello schermo (facoltativa). Le segnalazioni le vedono solo gli amministratori del sito e si cancellano 12 mesi dopo la chiusura.</p>
+<p><strong>Segnala un problema</strong>: tipo di problema, descrizione, pagina, email (facoltativa) e immagine dello schermo (facoltativa). Le segnalazioni arrivano via email agli amministratori del sito (quelle di accessibilità anche al Responsabile per la transizione digitale), restano nel pannello visibili solo a loro e si cancellano 12 mesi dopo la chiusura.</p>
 <p>Per bloccare lo spam non usiamo servizi esterni né captcha: il limite di invii si calcola sull’indirizzo IP, che non viene salvato.</p>
 
 <h3>Email di servizio</h3>

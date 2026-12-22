@@ -41,6 +41,7 @@ next-env.d.ts
 .env
 
 /media
+/tesi
 
 # Playwright
 node_modules/
@@ -55,3 +56,4 @@ AGENTS.md
 
 # PDF.js: copiato da node_modules (scripts/pdfjs-risorse.mjs)
 /public/pdfjs/
+/allegati-segnalazioni

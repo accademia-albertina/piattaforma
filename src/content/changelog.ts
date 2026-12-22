@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.52.0',
+    versione: '0.54.0',
     data: '2026-12-22',
     titolo: 'Privacy e cookie',
     voci: [
@@ -53,6 +53,78 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [120],
+  },
+  {
+    versione: '0.53.0',
+    data: '2026-12-22',
+    titolo: 'Contatti e segnalazioni',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nella pagina Contatti c’è il modulo “Richiedi informazioni”, come sul sito attuale: si sceglie l’ufficio e il messaggio arriva alla sua email; rispondendo, la risposta va direttamente a chi ha scritto. Sul sito non si salva nulla.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'In fondo a ogni pagina c’è “Segnala un problema”: chi visita il sito segnala un testo sbagliato, un link che non si apre o un problema di accessibilità, anche con uno screenshot. Le segnalazioni arrivano via email e restano nel pannello, in Segnalazioni (solo amministratori); chiuse da più di 12 mesi si cancellano da sole.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'In Impostazioni → Moduli di contatto l’amministratore cambia gli uffici del modulo e chi riceve le segnalazioni. Quelle di accessibilità vanno anche al Responsabile per la Transizione Digitale, come chiedono le linee guida AgID.',
+      },
+    ],
+    pr: [122],
+  },
+  {
+    versione: '0.52.2',
+    data: '2026-12-22',
+    titolo: 'Ammissioni e Tasse: documenti in vigore',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Ammissioni: il link alle istruzioni per la domanda porta a quelle 2026/2027 (prima a quelle 2021/22, non più disponibili). Tasse: il link al regolamento porta al Regolamento per l’identità alias.',
+      },
+    ],
+    pr: [121],
+  },
+  {
+    versione: '0.52.1',
+    data: '2026-12-22',
+    titolo: 'Redirect dell’Albo dal sito attuale',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Il vecchio indirizzo dell’Albo “Bandi di gara e avvisi” porta alla sezione Bandi di gara. Controllati tutti i 1.730 indirizzi del sito attuale: arrivano tutti a una pagina della piattaforma, tranne Crediti (pagina in arrivo).',
+      },
+    ],
+    pr: [119],
+  },
+  {
+    versione: '0.52.0',
+    data: '2026-12-22',
+    titolo: 'Archivio tesi riservato',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Archivio tesi in /studente/tesi/archivio: tesi con PDF, abstract e parole chiave, da cercare per titolo, studente o relatore e da filtrare per scuola, livello e anno. Lo vede solo chi ha un account sulla piattaforma (studenti, docenti, personale): senza accesso si va alla pagina di login.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel pannello la sezione “Archivio tesi” per segreteria, biblioteca e vicedirezione, con la guida. “Visibile nell’archivio” permette di tenere una tesi solo nel pannello.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'I PDF delle tesi non si aprono con un link diretto senza accesso, non finiscono nella ricerca del sito né nei motori di ricerca. Voce “Archivio tesi” nel menu Studente e nel menu del proprio account.',
+      },
+    ],
+    pr: [118],
   },
   {
     versione: '0.51.0',

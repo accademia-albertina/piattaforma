@@ -16,6 +16,7 @@ import { Documento } from '../Documento/Documento'
 import { Fisarmonica } from '../Fisarmonica/Fisarmonica'
 import { GuidaStudenti } from '../GuidaStudenti/GuidaStudenti'
 import { IconaScuola } from '../IconaScuola/IconaScuola'
+import { ModuloContatti } from '../Moduli/ModuloContatti'
 import { Planimetria } from '../Planimetria/Planimetria'
 
 import styles from './Blocchi.module.css'
@@ -86,6 +87,31 @@ function Sezione({
 async function AvvisiAmmissioniDalDatabase({ livello }: { livello: 2 | 3 }) {
   const { avvisiAmmissioni } = await import('@/lib/avvisi-ammissioni')
   return <AvvisiAmmissioni gruppi={await avvisiAmmissioni()} livello={livello} />
+}
+
+/**
+ * Modulo “Richiedi informazioni” con gli uffici del pannello; nome ed email già compilati per
+ * chi ha fatto l'accesso. Import dinamici per lo stesso motivo del blocco sopra.
+ */
+async function ModuloContattiDalDatabase({ titolo }: { titolo?: string | null }) {
+  const [{ payloadClient }, { leggiModuli }, { headers }] = await Promise.all([
+    import('@/lib/payload'),
+    import('@/globals/ModuliContatto'),
+    import('next/headers'),
+  ])
+  const payload = await payloadClient()
+  const [{ uffici }, { user }] = await Promise.all([
+    leggiModuli(payload),
+    payload.auth({ headers: await headers() }),
+  ])
+  const nome = user ? [user.nome, user.cognome].filter(Boolean).join(' ') : ''
+  return (
+    <ModuloContatti
+      titolo={titolo || undefined}
+      uffici={uffici.map(({ id, nome }) => ({ id, nome }))}
+      utente={user ? { nome, email: user.email } : undefined}
+    />
+  )
 }
 
 function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
@@ -306,6 +332,13 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
         <Sezione id={id} titolo={b.titolo}>
           <AvvisiAmmissioniDalDatabase livello={b.titolo ? 3 : 2} />
         </Sezione>
+      )
+
+    case 'moduloContatti':
+      return (
+        <div className={styles.blocco}>
+          <ModuloContattiDalDatabase titolo={b.titolo} />
+        </div>
       )
 
     case 'tabellaCookie':

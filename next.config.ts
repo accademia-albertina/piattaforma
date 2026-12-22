@@ -121,6 +121,8 @@ const nextConfig: NextConfig = {
         '/privacy': '/privacy-policy',
         '/cookie': '/cookie-policy',
         '/note-legali': '/termini-e-condizioni',
+        // Sezione dell’Albo con un nome diverso su WordPress
+        '/albo/bandi-di-gara-e-avvisi': '/albo/bandi-di-gara',
       }),
       // Il registro delle versioni ora sta nel pannello (solo con accesso)
       { source: '/novita', destination: '/admin/changelog', permanent: false },

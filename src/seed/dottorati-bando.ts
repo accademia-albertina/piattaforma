@@ -95,7 +95,7 @@ const testoDi = (n: Nodo): string =>
   n.type === 'text' ? (n.text ?? '') : (n.children ?? []).map(testoDi).join('')
 
 /** Indirizzo del file nella piattaforma, importandolo da WordPress se manca. */
-async function urlAllegato(payload: Payload, wpId: number, f: typeof fetch) {
+export async function urlAllegato(payload: Payload, wpId: number, f: typeof fetch) {
   const trova = async () =>
     (
       await payload.find({

@@ -179,13 +179,15 @@ describe('Visualizzatore', () => {
     })
     await screen.findByRole('dialog')
     expect(screen.getByRole('heading', { name: 'Bando esterno' })).toBeTruthy()
-    // «Apri in una nuova scheda» porta all'originale e non riapre il visualizzatore
-    const nuova = screen.getByRole('link', { name: /nuova scheda/ })
+    // «Apri in una nuova scheda» porta all'originale e non riapre il visualizzatore.
+    // Nomi completi dei comandi della barra: se il PDF non si carica (in CI il fetch fallisce
+    // subito) compaiono anche «Scarica il file» e «Apri in una nuova scheda» dell'errore.
+    const nuova = screen.getByRole('link', { name: 'Apri Bando esterno in una nuova scheda' })
     expect(nuova.getAttribute('href')).toBe('https://example.org/bando.pdf')
     expect(nuova.hasAttribute('data-no-anteprima')).toBe(true)
-    expect(screen.getByRole('link', { name: /^Scarica/ }).getAttribute('href')).toBe(
-      '/anteprima-esterna?url=https%3A%2F%2Fexample.org%2Fbando.pdf&scarica=1',
-    )
+    expect(
+      screen.getByRole('link', { name: /^Scarica ?Bando esterno$/ }).getAttribute('href'),
+    ).toBe('/anteprima-esterna?url=https%3A%2F%2Fexample.org%2Fbando.pdf&scarica=1')
   })
 
   it('Ctrl+clic lascia al browser il link (nuova scheda)', () => {

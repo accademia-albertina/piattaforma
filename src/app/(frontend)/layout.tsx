@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from 'next'
 import React from 'react'
 
-import { IntestazioneStampa, SiteFooter, SiteHeader, SkipLink, TornaSu } from '@/components'
+import {
+  IntestazioneStampa,
+  SegnalaPagina,
+  SiteFooter,
+  SiteHeader,
+  SkipLink,
+  TornaSu,
+} from '@/components'
 import { GestoreConsenso } from '@/components/Consenso/GestoreConsenso'
 import { Visualizzatore } from '@/components/Visualizzatore/Visualizzatore'
 import { serviziStatistica } from '@/lib/consenso/regole'
@@ -43,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <IntestazioneStampa />
           {children}
         </main>
+        <SegnalaPagina />
         <SiteFooter {...menu.footer} />
         <TornaSu />
         <Visualizzatore />

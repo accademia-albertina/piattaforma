@@ -33,7 +33,9 @@ import * as migration_20261119_072115_sportello_preavviso from './20261119_07211
 import * as migration_20261119_105554_avvisi_ammissioni from './20261119_105554_avvisi_ammissioni';
 import * as migration_20261221_202255_offerta_formativa from './20261221_202255_offerta_formativa';
 import * as migration_20261222_143930_piano_studi from './20261222_143930_piano_studi';
-import * as migration_20261222_151134_informative_cookie from './20261222_151134_informative_cookie';
+import * as migration_20261222_150437_archivio_tesi from './20261222_150437_archivio_tesi';
+import * as migration_20261222_152319_contatti_segnalazioni from './20261222_152319_contatti_segnalazioni';
+import * as migration_20261222_155239_informative_cookie from './20261222_155239_informative_cookie';
 
 export const migrations = [
   {
@@ -212,8 +214,18 @@ export const migrations = [
     name: '20261222_143930_piano_studi',
   },
   {
-    up: migration_20261222_151134_informative_cookie.up,
-    down: migration_20261222_151134_informative_cookie.down,
-    name: '20261222_151134_informative_cookie'
+    up: migration_20261222_150437_archivio_tesi.up,
+    down: migration_20261222_150437_archivio_tesi.down,
+    name: '20261222_150437_archivio_tesi',
+  },
+  {
+    up: migration_20261222_152319_contatti_segnalazioni.up,
+    down: migration_20261222_152319_contatti_segnalazioni.down,
+    name: '20261222_152319_contatti_segnalazioni',
+  },
+  {
+    up: migration_20261222_155239_informative_cookie.up,
+    down: migration_20261222_155239_informative_cookie.down,
+    name: '20261222_155239_informative_cookie'
   },
 ];

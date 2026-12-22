@@ -1,0 +1,34 @@
+/* Fascia sottile sopra il footer: testo scuro su azzurro-50 (12,6:1). */
+.fascia {
+  background: var(--color-azzurro-50);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-heading);
+}
+
+.dentro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-3);
+}
+
+.dentro p {
+  margin: 0;
+}
+
+.link {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--color-ink-hover);
+  text-decoration-thickness: 2px;
+}

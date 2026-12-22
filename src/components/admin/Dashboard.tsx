@@ -48,6 +48,7 @@ const SEZIONI: Sezione[] = [
   { slug: 'docenti', tipo: 'collezione', serve: 'update' },
   { slug: 'media', tipo: 'collezione', serve: 'read', nuovo: 'Carica un file' },
   { slug: 'dottorandi', tipo: 'collezione', serve: 'update' },
+  { slug: 'tesi', tipo: 'collezione', serve: 'update', nuovo: 'Nuova tesi' },
   { slug: 'calendari', tipo: 'collezione', serve: 'update' },
   {
     slug: 'finestre-iscrizione',
@@ -67,7 +68,9 @@ const SEZIONI: Sezione[] = [
   { slug: 'users', tipo: 'collezione', serve: 'create' },
   // Strumenti degli admin: qui e non tra i link in alto, così su telefono restano ordinati
   { slug: 'registro-attivita', tipo: 'collezione', serve: 'read' },
+  { slug: 'segnalazioni', tipo: 'collezione', serve: 'update' },
   { slug: 'email-inviate', tipo: 'collezione', serve: 'read' },
+  { slug: 'moduli-contatto', tipo: 'globale', serve: 'update' },
   {
     slug: 'integrazioni',
     tipo: 'vista',

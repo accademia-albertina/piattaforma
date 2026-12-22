@@ -1,0 +1,271 @@
+/*
+ * Moduli pubblici (Richiedi informazioni, Segnala un problema). Box squadrati, pulsante scuro,
+ * etichette sempre visibili. Sul fondo azzurro-50 il grigio --color-text-muted non arriva a 4,5:1:
+ * le note usano --color-ardesia-dark (6,8).
+ */
+
+.modulo {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 48rem;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-azzurro-50);
+  color: var(--color-text);
+  /* Sotto l'intestazione fissa quando ci si arriva da un link (#richiedi-informazioni) */
+  scroll-margin-top: calc(var(--sticky-top, 0px) + var(--space-4));
+}
+
+@media (min-width: 48rem) {
+  .modulo {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+.testa {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.titolo {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  color: var(--color-heading);
+}
+
+.intro {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--color-ardesia-dark);
+}
+
+.intro a {
+  color: inherit;
+}
+
+.campi {
+  display: grid;
+  gap: var(--space-4) var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+.largo {
+  grid-column: 1 / -1;
+}
+
+.campo {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.etichetta {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+}
+
+.facoltativo {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-ardesia-dark);
+}
+
+.controllo {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-control);
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+textarea.controllo {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: var(--line-height-body);
+}
+
+.controllo:focus-visible,
+.controllo[data-focus-visible] {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.controllo[data-invalid],
+.controllo[aria-invalid='true'] {
+  border-color: var(--color-error-text);
+}
+
+.descrizione {
+  color: var(--color-ardesia-dark);
+  font-size: var(--font-size-xs);
+}
+
+.errore {
+  color: var(--color-error-text);
+  font-size: var(--font-size-xs);
+}
+
+/* Menu a tendina degli uffici (React Aria Select) */
+.tendina {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  text-align: start;
+  cursor: pointer;
+}
+
+.valore[data-placeholder] {
+  color: var(--color-ardesia-dark);
+}
+
+.tendina[data-pressed] {
+  background: var(--color-azzurro-50);
+}
+
+.campo[data-invalid] .tendina {
+  border-color: var(--color-error-text);
+}
+
+.popover {
+  width: var(--trigger-width);
+  max-height: 20rem;
+  overflow: auto;
+  border: 1px solid var(--color-border-control);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.lista {
+  outline: none;
+  padding-block: var(--space-1);
+}
+
+.voce {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  cursor: pointer;
+  outline: none;
+}
+
+.voce[data-focused],
+.voce[data-hovered] {
+  background: var(--color-azzurro-100);
+}
+
+.voce[data-selected] {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+}
+
+.voce[data-focus-visible] {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+
+/* Tipo di problema: righe selezionabili, come nella prenotazione dello sportello */
+.scelte {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+.scelta {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-control);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  cursor: pointer;
+  transition: background var(--duration-fast);
+}
+
+.scelta[data-hovered] {
+  background: var(--color-azzurro-100);
+}
+
+.scelta[data-selected] {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+.scelta[data-focus-visible] {
+  box-shadow: var(--focus-ring);
+}
+
+.pallino {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--color-border-control);
+  border-radius: 50%;
+}
+
+.scelta[data-selected] .pallino {
+  border: 0.35rem solid var(--color-ink);
+}
+
+/* Screenshot */
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
+.nomeFile {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-heading);
+}
+
+/* Campo trappola per i programmi di spam: fuori dallo schermo, non solo nascosto */
+.trappola {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.piede {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.informativa {
+  margin: 0;
+  color: var(--color-ardesia-dark);
+  font-size: var(--font-size-xs);
+}
+
+.informativa a {
+  color: inherit;
+}
+
+.fatto {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.fatto:focus {
+  outline: none;
+}
+
+.fatto p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scelta {
+    transition: none;
+  }
+}
