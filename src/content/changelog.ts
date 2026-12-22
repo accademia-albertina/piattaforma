@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.58.0',
+    data: '2026-12-22',
+    titolo: 'Pagina Contatti rinnovata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'La pagina Contatti si apre con le due sedi, con foto, indirizzo e link a Google Maps. Telefono, PEO, PEC ed elenco docenti stanno accanto al modulo “Richiedi informazioni”; sotto, gli uffici e la mappa.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          '“Apri in Google Maps” è un pulsante sopra la mappa: non resta più la fascia bianca prima di “Segnala un problema”.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel pannello il blocco “Sedi” (foto, indirizzo, nota) e i recapiti a fianco del modulo di contatto, modificabili come gli altri blocchi.',
+      },
+    ],
+    pr: [],
+  },
+  {
     versione: '0.57.0',
     data: '2026-12-22',
     titolo: 'Accessibilità: verifica del sito e dichiarazione',

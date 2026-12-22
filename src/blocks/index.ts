@@ -339,6 +339,93 @@ export const BloccoModuloContatti: Block = {
           'Il modulo “Richiedi informazioni”: chi scrive sceglie l’ufficio e il messaggio arriva alla sua email. Gli uffici si cambiano in Impostazioni → Moduli di contatto.',
       },
     },
+    {
+      name: 'recapiti',
+      label: 'Recapiti accanto al modulo',
+      labels: { singular: 'Recapito', plural: 'Recapiti' },
+      type: 'array',
+      maxRows: 8,
+      admin: {
+        description:
+          'Telefono, PEO, PEC e simili, in colonna a fianco del modulo. Se non ce ne sono, il modulo occupa da solo la riga.',
+        initCollapsed: true,
+        ...rowLabel('etichetta', 'Recapito'),
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'etichetta',
+              label: 'Etichetta',
+              type: 'text',
+              required: true,
+              maxLength: 40,
+              admin: { description: 'Es. Telefono, PEC.' },
+            },
+            { name: 'testo', label: 'Testo', type: 'text', required: true, maxLength: 120 },
+          ],
+        },
+        {
+          name: 'link',
+          label: 'Link (facoltativo)',
+          type: 'text',
+          maxLength: 300,
+          admin: {
+            description:
+              'tel:+39011…, mailto:indirizzo, una pagina del sito (/didattica/docenti) o un sito esterno (https://…).',
+          },
+        },
+      ],
+    },
+  ],
+}
+
+export const BloccoSedi: Block = {
+  slug: 'sedi',
+  labels: { singular: 'Sedi', plural: 'Sedi' },
+  admin: etichettaBlocco('Sedi'),
+  interfaceName: 'BloccoSedi',
+  fields: [
+    { name: 'titolo', label: 'Titolo', type: 'text', maxLength: 120, defaultValue: 'Le sedi' },
+    {
+      name: 'testo',
+      label: 'Testo accanto al titolo',
+      type: 'richText',
+      admin: { description: 'Come arrivare, mezzi pubblici e simili.' },
+    },
+    {
+      name: 'voci',
+      label: 'Sedi',
+      labels: { singular: 'Sede', plural: 'Sedi' },
+      type: 'array',
+      minRows: 1,
+      maxRows: 4,
+      required: true,
+      admin: rowLabel('nome', 'Sede'),
+      fields: [
+        { name: 'nome', label: 'Nome', type: 'text', required: true, maxLength: 80 },
+        {
+          name: 'indirizzo',
+          label: 'Indirizzo',
+          type: 'textarea',
+          required: true,
+          maxLength: 200,
+          admin: {
+            description:
+              'Una riga per a capo. Il link “Apri in Google Maps” cerca questo indirizzo.',
+          },
+        },
+        {
+          name: 'foto',
+          label: 'Foto',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: { mimeType: { contains: 'image' } },
+        },
+        { name: 'nota', label: 'Nota (facoltativa)', type: 'text', maxLength: 160 },
+      ],
+    },
   ],
 }
 
@@ -375,5 +462,6 @@ export const BLOCCHI: Block[] = [
   BloccoMappa,
   BloccoAvvisiAmmissioni,
   BloccoModuloContatti,
+  BloccoSedi,
   BloccoTabellaCookie,
 ]

@@ -18,6 +18,8 @@ import { GuidaStudenti } from '../GuidaStudenti/GuidaStudenti'
 import { IconaScuola } from '../IconaScuola/IconaScuola'
 import { ModuloContatti } from '../Moduli/ModuloContatti'
 import { Planimetria } from '../Planimetria/Planimetria'
+import { Recapiti } from '../Recapiti/Recapiti'
+import { Sedi } from '../Sedi/Sedi'
 
 import styles from './Blocchi.module.css'
 
@@ -334,10 +336,46 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
         </Sezione>
       )
 
-    case 'moduloContatti':
+    case 'moduloContatti': {
+      const recapiti = (b.recapiti ?? []).map(({ etichetta, testo, link }) => ({
+        etichetta,
+        testo,
+        link,
+      }))
+      return (
+        <div
+          className={`${styles.blocco} ${styles.moduloRecapiti}`}
+          data-con-recapiti={recapiti.length ? true : undefined}
+        >
+          {recapiti.length ? <Recapiti voci={recapiti} /> : null}
+          <ModuloContattiDalDatabase titolo={b.titolo} />
+        </div>
+      )
+    }
+
+    case 'sedi':
       return (
         <div className={styles.blocco}>
-          <ModuloContattiDalDatabase titolo={b.titolo} />
+          <Sedi
+            titolo={b.titolo || undefined}
+            intro={b.testo ? <Testo data={b.testo} /> : undefined}
+            sedi={b.voci.map((v) => {
+              const m = media(v.foto)
+              return {
+                nome: v.nome,
+                indirizzo: v.indirizzo,
+                nota: v.nota,
+                foto: m
+                  ? {
+                      src: m.url!,
+                      alt: m.alt ?? '',
+                      width: m.width ?? undefined,
+                      height: m.height ?? undefined,
+                    }
+                  : null,
+              }
+            })}
+          />
         </div>
       )
 
@@ -361,7 +399,12 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
       return (
         <section className={styles.mappa} aria-label={`Mappa: ${nome}`}>
           {/* Niente richieste a Google finché la persona non apre la mappa (consenso) */}
-          <ContenutoEsterno servizio="Google Maps" cosa="la mappa" azione="Mostra la mappa">
+          <ContenutoEsterno
+            servizio="Google Maps"
+            cosa="la mappa"
+            azione="Mostra la mappa"
+            className={styles.mappaSegnaposto}
+          >
             <iframe
               title={`Mappa di Google: ${nome}, ${b.indirizzo}`}
               src={`https://maps.google.com/maps?q=${q}&t=m&z=16&output=embed&iwloc=near`}
@@ -369,19 +412,17 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </ContenutoEsterno>
-          <div className="container">
-            <p>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${q}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Apri in Google Maps
-                <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden className={styles.esterno} />
-                <span className="visually-hidden"> (si apre in una nuova scheda)</span>
-              </a>
-            </p>
-          </div>
+          {/* Pulsante sopra la mappa, in alto a destra: lì Google non mette controlli */}
+          <a
+            className={styles.apriMappa}
+            href={`https://www.google.com/maps/search/?api=1&query=${q}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apri in Google Maps
+            <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
+            <span className="visually-hidden"> (si apre in una nuova scheda)</span>
+          </a>
         </section>
       )
     }

@@ -325,14 +325,53 @@
   border: 0;
 }
 
-.mappa p {
-  margin-block: var(--space-3) 0;
-  max-width: none;
-  font-size: var(--font-size-sm);
+.mappa {
+  position: relative;
 }
 
-.mappa a {
+/* “Apri in Google Maps” sopra la mappa, in alto a destra (lì l'incorporamento non ha controlli):
+   niente fascia bianca tra mappa e “Segnala un problema”. Bianco con testo scuro: 13,79. */
+.apriMappa {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--container-pad);
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+  color: var(--color-heading);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.apriMappa:hover {
+  background: var(--color-ink);
+  color: var(--color-on-brand);
+}
+
+/* Da telefono il riquadro del consenso è largo quanto lo schermo: sta sotto il pulsante */
+@media (max-width: 47.99rem) {
+  .mappa .mappaSegnaposto {
+    padding-top: calc(44px + var(--space-3) * 2);
+  }
+}
+
+/* Modulo di contatto con i recapiti a fianco (pagina Contatti) */
+.moduloRecapiti[data-con-recapiti] {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  .moduloRecapiti[data-con-recapiti] {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
 }

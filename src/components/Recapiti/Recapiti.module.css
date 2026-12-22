@@ -1,0 +1,49 @@
+/* Recapiti principali della pagina Contatti, a fianco del modulo. */
+.recapiti {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.titolo {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.elenco {
+  display: grid;
+  margin: 0;
+}
+
+.voce {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.voce:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.voce dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.voce dd {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.voce dd a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

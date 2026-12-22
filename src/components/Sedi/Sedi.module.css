@@ -1,0 +1,107 @@
+/* Sedi dell'Accademia nella pagina Contatti: titolo con testo accanto, poi le schede con foto. */
+.sedi {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.testa {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.titolo {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.intro {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+.intro :where(p) {
+  margin: 0 0 var(--space-2);
+}
+
+.intro :where(p:last-child) {
+  margin-bottom: 0;
+}
+
+.elenco {
+  display: grid;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sede {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--color-azzurro-50);
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 75%;
+}
+
+.dati {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.nome {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.indirizzo {
+  display: grid;
+  font-style: normal;
+  font-size: var(--font-size-md);
+}
+
+.nota {
+  margin: 0;
+  max-width: none;
+  /* Grigio scuro: #5f747f su azzurro-50 farebbe 4,46 */
+  color: var(--color-ardesia-dark);
+  font-size: var(--font-size-xs);
+}
+
+.indicazioni {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-self: start;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (min-width: 48rem) {
+  .elenco[data-numero='2'],
+  .elenco[data-numero='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .elenco[data-numero='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .testa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-7);
+    align-items: baseline;
+  }
+}
