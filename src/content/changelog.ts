@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.48.0',
+    data: '2026-12-22',
+    titolo: 'Ricerca in tutto il sito',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il pulsante Cerca dell’header apre un campo di ricerca con i suggerimenti mentre si scrive: pagine, corsi, docenti, scuole, avvisi e altro. Frecce per scegliere, Invio per aprire; Invio senza scegliere mostra tutti i risultati.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina Cerca: cerca in pagine, corsi dell’anno in corso, docenti, scuole, avvisi, Albertina Press, dottorandi, orari e calendari, Albo online e Amministrazione trasparente, con le schede per tipo e il numero di risultati. Prima cercava solo negli avvisi.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Si trovano anche parole in campi diversi (“pittura barzagli” trova il corso di Pittura del prof. Barzagli), con apostrofi dritti o tipografici e al singolare o al plurale (“calendario” trova “Orari e calendari”).',
+      },
+    ],
+    pr: [109],
+  },
+  {
     versione: '0.47.1',
     data: '2026-12-22',
     titolo: 'Tutti i PDF nel visualizzatore',
