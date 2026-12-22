@@ -35,3 +35,17 @@ describe('Controllo di salute per il monitoraggio esterno', () => {
     expect(regola.test('/')).toBe(true)
   })
 })
+
+describe('Link alla pagina Stato del sito', () => {
+  it('compare in fondo al footer, una sola volta anche se l’avvio si ripete', async () => {
+    const payload = await getPayload({ config: await config })
+    const { aggiornaLinkPagine } = await import('@/seed/link-pagine')
+    await aggiornaLinkPagine(payload)
+    await aggiornaLinkPagine(payload)
+    const nav = (await payload.findGlobal({ slug: 'navigazione', overrideAccess: true })) as {
+      footerLegale?: { url?: string | null }[] | null
+    }
+    const stato = (nav.footerLegale ?? []).filter((v) => v.url === '/stato')
+    expect(stato).toHaveLength(1)
+  })
+})
