@@ -47,7 +47,7 @@ export const CHANGELOG: Versione[] = [
           'In Impostazioni → Moduli di contatto l’amministratore cambia gli uffici del modulo e chi riceve le segnalazioni. Quelle di accessibilità vanno anche al Responsabile per la Transizione Digitale, come chiedono le linee guida AgID.',
       },
     ],
-    pr: [],
+    pr: [122],
   },
   {
     versione: '0.51.0',
