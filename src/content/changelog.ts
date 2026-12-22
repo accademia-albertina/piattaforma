@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.50.0',
+    versione: '0.51.0',
     data: '2026-12-22',
     titolo: 'Archivio tesi riservato',
     voci: [
@@ -48,6 +48,36 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [118],
+  },
+  {
+    versione: '0.50.1',
+    data: '2026-12-22',
+    titolo: 'Link ai PDF del vecchio sito, ultime pagine',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Pagine come Tesi, Modulistica, Dottorati e Biblioteca avevano ancora link ai PDF del vecchio sito negli elenchi di link: ora aprono i file della piattaforma.',
+      },
+    ],
+    pr: [116],
+  },
+  {
+    versione: '0.50.0',
+    data: '2026-12-22',
+    titolo: 'Pagina Stato del sito',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nuova pagina pubblica Stato del sito (/stato), con la grafica del sito: dice se il sito e la piattaforma funzionano, mostra la disponibilità delle ultime 24 ore, 30 e 90 giorni, una tacca per ogni giorno e l’elenco dei disservizi. I dati arrivano dal monitoraggio esterno, che controlla ogni 5 minuti.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Il link Stato del sito è in fondo a ogni pagina, accanto al Design System.',
+      },
+    ],
+    pr: [114],
   },
   {
     versione: '0.49.0',

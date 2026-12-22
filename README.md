@@ -76,6 +76,8 @@ Configurazione su [UptimeRobot](https://uptimerobot.com) (piano Free, ammesso an
 2. **New monitor → Keyword**: URL `https://albertina-anteprima.onrender.com/salute/completa` (in produzione il dominio definitivo), parola chiave `"ok":true`, avviso se la parola **non** c’è, intervallo 5 minuti.
 3. In *Alert contacts* aggiungi le email di chi deve intervenire.
 
+**Pagina pubblica `/stato`** (con la grafica del sito, senza marchio UptimeRobot): mostra stato attuale, disponibilità a 24 ore, 30 e 90 giorni e i disservizi. Legge i dati dall’API v3 con una chiave **di sola lettura** (*Integrations & API → API → Read-only API key*) nella variabile `UPTIMEROBOT_API_KEY` su Render; senza chiave la pagina dice che il monitoraggio non è collegato. I nomi dei servizi sono quelli dati ai monitor su UptimeRobot. Dati in cache 5 minuti (2 richieste ogni aggiornamento, il piano Free ne consente 10 al minuto). Per provarla in locale con dati finti: `UPTIMEROBOT_API_URL` punta a un server che imita l’API.
+
 Durante un aggiornamento da `main` il sito resta offline qualche secondo: un singolo avviso subito rientrato non richiede interventi.
 
 ## Accesso con Google

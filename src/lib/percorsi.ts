@@ -22,6 +22,8 @@ export const PERCORSI = {
   trasparenza: '/amministrazione-trasparente',
   dottorandi: '/dottorati/albertina/dottorandi',
   albertinaPress: '/accademia/albertina-press',
+  /** Fuori dal menu: link in fondo al footer, come il Design System. */
+  statoSito: '/stato',
 } as const
 
 export const percorsoScuola = (slug: string | null | undefined) =>

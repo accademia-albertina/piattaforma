@@ -1080,7 +1080,7 @@ const PAGINE_DA_SEED = new Set(['didattica/manifesto-degli-studi'])
  * Stesse regole del pulsante: niente sovrascritture di ciò che è modificato nel pannello, niente
  * cancellazioni.
  */
-export const RICHIESTA_CONTENUTI = '2026-12-22'
+export const RICHIESTA_CONTENUTI = '2026-12-22b'
 
 export async function sincronizzaContenutiSuRichiesta(
   payload: Payload,

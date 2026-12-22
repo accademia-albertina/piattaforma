@@ -168,4 +168,5 @@ export const MENU_LEGALE: VoceMenu[] = [
   { label: 'Dichiarazione di accessibilità', href: '/dichiarazione-accessibilita' },
   { label: 'Segnalazioni di accessibilità', href: '/segnalazioni-di-accessibilita' },
   { label: 'Design System', href: '/design-system' },
+  { label: 'Stato del sito', href: PERCORSI.statoSito },
 ]
