@@ -97,6 +97,30 @@
   min-height: 2rem;
 }
 
+.pulsanteLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+.pulsanteLink[data-hovered] {
+  text-decoration-thickness: 2px;
+}
+
+.pulsanteLink[data-focus-visible] {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
 .bottom {
   background: var(--color-footer-dark);
   font-size: var(--font-size-xs);

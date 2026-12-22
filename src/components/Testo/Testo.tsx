@@ -4,6 +4,8 @@ import { Fragment } from 'react'
 
 import { IconaScuola } from '@/components/IconaScuola/IconaScuola'
 import { dividiLink } from '@/utilities/autolink'
+import { lexicalToText } from '@/utilities/lexicalText'
+import { slugify } from '@/utilities/slugify'
 import { slugScuolaDaLink } from '@/utilities/linkScuola'
 import { attributiFile, tipoAnteprima } from '@/utilities/pdf'
 
@@ -26,6 +28,15 @@ function linkAnteprima(href: string | undefined, children: React.ReactNode) {
 }
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
+  // Titoli di sezione con un'ancora dal testo, per i link diretti (es. /privacy-policy#moduli-di-contatto)
+  heading: ({ node, nodesToJSX }) => {
+    const Tag = node.tag
+    const id =
+      Tag === 'h2' || Tag === 'h3'
+        ? slugify(lexicalToText({ root: { children: [node] } }, 200)) || undefined
+        : undefined
+    return <Tag id={id}>{nodesToJSX({ nodes: node.children })}</Tag>
+  },
   // Tabelle con i nostri stili (non quelli in linea di Payload) e intestazioni con scope:
   // la prima riga di intestazione vale per le colonne, la prima colonna per le righe.
   table: ({ node, nodesToJSX }) => (
