@@ -47,7 +47,7 @@ export const CHANGELOG: Versione[] = [
           'Pannello: “Profili di studio” per la segreteria (correzioni e corsi autorizzati fuori piano) e “Regole delle iscrizioni” per l’admin, con il passaggio da avviso a blocco.',
       },
     ],
-    pr: [],
+    pr: [115],
   },
   {
     versione: '0.47.0',
