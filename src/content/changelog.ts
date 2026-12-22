@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.55.0',
+    data: '2026-12-22',
+    titolo: 'Crediti e presentazione del progetto',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina Crediti (link in fondo al footer, stesso indirizzo del sito attuale): la piattaforma con i numeri sempre aggiornati, la storia dal 2019 a oggi, chi l’ha realizzata e l’archivio del Workshop | Tirocinio con i due report.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Presentazione del progetto da sfogliare nel sito (100 slide, anche a schermo intero e con il testo di ogni slide) e da scaricare in PDF.',
+      },
+    ],
+    pr: [124],
+  },
+  {
     versione: '0.54.0',
     data: '2026-12-22',
     titolo: 'Privacy e cookie',

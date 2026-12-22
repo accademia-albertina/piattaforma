@@ -34,6 +34,8 @@ export const SLUG_RISERVATI = [
   'brand',
   'media',
   'design-system',
+  'stato',
+  'crediti',
 ]
 
 const idDi = (v: unknown) =>

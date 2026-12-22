@@ -1,0 +1,8 @@
+.pagina {
+  padding-block: var(--space-5) var(--section-pad);
+}
+
+.peso {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
