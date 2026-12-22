@@ -80,6 +80,15 @@ export async function aggiornaLinkPagine(payload: Payload) {
     ]
     cambiato = true
   }
+  // Lo Stato del sito (monitoraggio) sta in fondo al footer, dopo il Design System
+  const inFondo = data.footerLegale as Voce[]
+  if (!inFondo.some((v) => v.url === '/stato')) {
+    data.footerLegale = [
+      ...inFondo,
+      { etichetta: 'Stato del sito', tipo: 'percorso', url: '/stato' },
+    ]
+    cambiato = true
+  }
   if (!cambiato) return
   await payload.updateGlobal({ slug: 'navigazione', data, overrideAccess: true })
   payload.logger.info('Menu: link alle pagine istituzionali aggiornati.')
