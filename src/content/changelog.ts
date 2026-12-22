@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.52.1',
+    data: '2026-12-22',
+    titolo: 'Redirect dell’Albo dal sito attuale',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Il vecchio indirizzo dell’Albo “Bandi di gara e avvisi” porta alla sezione Bandi di gara. Controllati tutti i 1.730 indirizzi del sito attuale: arrivano tutti a una pagina della piattaforma, tranne Crediti (pagina in arrivo).',
+      },
+    ],
+    pr: [119],
+  },
+  {
     versione: '0.52.0',
     data: '2026-12-22',
     titolo: 'Archivio tesi riservato',
