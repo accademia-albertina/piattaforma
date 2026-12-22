@@ -175,16 +175,16 @@ export function RicercaRapida({
                             id={`${s.tipo}-${s.href}`}
                             href={s.href}
                             textValue={s.titolo}
-                            // Il nome letto contiene tutto il testo visibile, nello stesso ordine
-                            aria-label={[s.etichettaTipo, s.titolo, s.dettaglio]
-                              .filter(Boolean)
-                              .join(' ')}
                             className={styles.voce}
                           >
-                            <span className={styles.tipo}>{s.etichettaTipo}</span>
+                            {/* Spazi veri tra le parti: il nome letto è il testo visibile, nello stesso ordine */}
+                            <span className={styles.tipo}>{s.etichettaTipo}</span>{' '}
                             <span className={styles.titolo}>{s.titolo}</span>
                             {s.dettaglio ? (
-                              <span className={styles.dettaglio}>{s.dettaglio}</span>
+                              <>
+                                {' '}
+                                <span className={styles.dettaglio}>{s.dettaglio}</span>
+                              </>
                             ) : null}
                           </MenuItem>
                         )}
