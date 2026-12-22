@@ -102,10 +102,13 @@ describe('Conservazione dei dati dello sportello', () => {
     await codice('2027-06-13T10:00:00Z', 'scaduto@example.org')
     await codice('2027-06-15T10:10:00Z', 'valido@example.org')
 
-    // Spenta finché Fede non conferma il periodo: si tolgono solo i codici scaduti
-    expect(CANCELLA_PRENOTAZIONI).toBe(false)
-    expect(await puliziaSportello(payload, adesso)).toEqual({ prenotazioni: 0, codici: 1 })
-    const esito = await puliziaSportello(payload, adesso, { prenotazioni: true })
+    // Accesa (Fede 2026-12-22): senza prenotazioni si tolgono solo i codici scaduti
+    expect(CANCELLA_PRENOTAZIONI).toBe(true)
+    expect(await puliziaSportello(payload, adesso, { prenotazioni: false })).toEqual({
+      prenotazioni: 0,
+      codici: 1,
+    })
+    const esito = await puliziaSportello(payload, adesso)
     expect(esito).toEqual({ prenotazioni: 1, codici: 0 })
 
     const restano = await payload.find({
