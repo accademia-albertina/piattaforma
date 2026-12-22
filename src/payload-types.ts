@@ -79,6 +79,7 @@ export interface Config {
     'iscrizioni-corsi': IscrizioneCorso;
     appelli: Appello;
     'iscrizioni-esami': IscrizioneEsame;
+    'profili-studio': ProfiloStudio;
     'prenotazioni-segreteria': PrenotazioneSegreteria;
     albo: AttoAlbo;
     trasparenza: Trasparenza;
@@ -113,6 +114,7 @@ export interface Config {
     'iscrizioni-corsi': IscrizioniCorsiSelect<false> | IscrizioniCorsiSelect<true>;
     appelli: AppelliSelect<false> | AppelliSelect<true>;
     'iscrizioni-esami': IscrizioniEsamiSelect<false> | IscrizioniEsamiSelect<true>;
+    'profili-studio': ProfiliStudioSelect<false> | ProfiliStudioSelect<true>;
     'prenotazioni-segreteria': PrenotazioniSegreteriaSelect<false> | PrenotazioniSegreteriaSelect<true>;
     albo: AlboSelect<false> | AlboSelect<true>;
     trasparenza: TrasparenzaSelect<false> | TrasparenzaSelect<true>;
@@ -134,6 +136,7 @@ export interface Config {
     navigazione: Navigazione;
     home: Home;
     'sportello-segreteria': SportelloSegreteria;
+    'regole-iscrizioni': RegoleIscrizioni;
     'drive-connessione': DriveConnessione;
     'esiti-importazione': EsitiImportazione;
   };
@@ -141,6 +144,7 @@ export interface Config {
     navigazione: NavigazioneSelect<false> | NavigazioneSelect<true>;
     home: HomeSelect<false> | HomeSelect<true>;
     'sportello-segreteria': SportelloSegreteriaSelect<false> | SportelloSegreteriaSelect<true>;
+    'regole-iscrizioni': RegoleIscrizioniSelect<false> | RegoleIscrizioniSelect<true>;
     'drive-connessione': DriveConnessioneSelect<false> | DriveConnessioneSelect<true>;
     'esiti-importazione': EsitiImportazioneSelect<false> | EsitiImportazioneSelect<true>;
   };
@@ -1222,6 +1226,43 @@ export interface IscrizioneEsame {
   createdAt: string;
 }
 /**
+ * Scuola, indirizzo e anno di immatricolazione di ogni studente: decidono a quali corsi può iscriversi. Lo studente lo compila da “La mia area”.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profili-studio".
+ */
+export interface ProfiloStudio {
+  id: number;
+  studente: number | User;
+  email?: string | null;
+  matricola?: string | null;
+  /**
+   * Dall’email: t triennio, b biennio.
+   */
+  livello?: ('triennio' | 'biennio') | null;
+  scuola: number | Scuola;
+  /**
+   * Solo se la scuola ha indirizzi, come nell’offerta formativa.
+   */
+  indirizzo?: string | null;
+  immatricolazione: string;
+  /**
+   * Il corso fuori piano scelto dallo studente (uno per livello). Si compila da solo alla prima iscrizione fuori piano e si libera se lo studente la annulla.
+   */
+  esameAScelta?: (number | null) | Corso;
+  /**
+   * Corsi che lo studente può seguire anche se non sono nel suo piano, ad esempio un altro docente autorizzato dalla vicedirezione (Manifesto, Art. 20).
+   */
+  deroghe?: (number | Corso)[] | null;
+  /**
+   * Con la spunta lo studente non può più cambiare il profilo da solo.
+   */
+  compilatoDallaSegreteria?: boolean | null;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Chi viene allo sportello e quando. Si prenota dal sito.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1525,6 +1566,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'iscrizioni-esami';
         value: number | IscrizioneEsame;
+      } | null)
+    | ({
+        relationTo: 'profili-studio';
+        value: number | ProfiloStudio;
       } | null)
     | ({
         relationTo: 'prenotazioni-segreteria';
@@ -2090,6 +2135,25 @@ export interface IscrizioniEsamiSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profili-studio_select".
+ */
+export interface ProfiliStudioSelect<T extends boolean = true> {
+  studente?: T;
+  email?: T;
+  matricola?: T;
+  livello?: T;
+  scuola?: T;
+  indirizzo?: T;
+  immatricolazione?: T;
+  esameAScelta?: T;
+  deroghe?: T;
+  compilatoDallaSegreteria?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "prenotazioni-segreteria_select".
  */
 export interface PrenotazioniSegreteriaSelect<T extends boolean = true> {
@@ -2582,6 +2646,18 @@ export interface SportelloSegreteria {
   createdAt?: string | null;
 }
 /**
+ * Come si applica il piano di studi alle iscrizioni a corsi ed esami.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regole-iscrizioni".
+ */
+export interface RegoleIscrizioni {
+  id: number;
+  controlloPiano: 'avviso' | 'blocco' | 'spento';
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "drive-connessione".
  */
@@ -2785,6 +2861,16 @@ export interface SportelloSegreteriaSelect<T extends boolean = true> {
         descrizione?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regole-iscrizioni_select".
+ */
+export interface RegoleIscrizioniSelect<T extends boolean = true> {
+  controlloPiano?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

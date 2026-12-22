@@ -14,6 +14,7 @@ import { Alert, Breadcrumbs, IscrizioneCorso, PianiCorso, SchedaAppello, Tag } f
 import { appelliConStato, giornoAppello } from '@/lib/appelli'
 import { dataIscrizioni, iscrizioniDelCorso } from '@/lib/iscrizioni'
 import { payloadClient } from '@/lib/payload'
+import { notaPianoCorso } from '@/lib/piano-studi-server'
 import { docentiDi, etichettaLivelli, orariPerPeriodo, trovaCorso } from '@/lib/corsi'
 import type { Scuola } from '@/payload-types'
 import { lexicalToText } from '@/utilities/lexicalText'
@@ -72,6 +73,11 @@ export default async function CorsoPage({ params }: Props) {
     ? []
     : await appelliConStato(payload, { corso: { equals: corso.id } }, user)
   const chiGuarda = !user ? 'anonimo' : studente ? 'studente' : 'altro'
+  // Piano di studi: nel piano, esame a scelta o (con il blocco) non ammesso
+  const notaPiano =
+    studente && user && iscrizioni?.stato === 'aperta' && !iscrizione
+      ? await notaPianoCorso(payload, user, corso)
+      : null
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -208,6 +214,7 @@ export default async function CorsoPage({ params }: Props) {
               chiusura={iscrizioni.chiusura ? dataIscrizioni(iscrizioni.chiusura) : undefined}
               utente={chiGuarda}
               livelloAmmesso={!studente || (corso.livelli ?? []).includes(studente.livello)}
+              piano={notaPiano}
               iscrizioneId={iscrizione?.id ?? null}
               accessoHref={urlAccesso(percorsoCorso(corso.slug))}
             />

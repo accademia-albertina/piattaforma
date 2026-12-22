@@ -14,6 +14,7 @@ import {
   soloGestioneIscrizioni,
 } from '@/access/iscrizioni'
 import { iscrizioniDellAppello } from '@/lib/iscrizioni'
+import { controllaPiano, liberaEsameAScelta, registraEsameAScelta } from '@/lib/piano-studi-server'
 import type { Appello, User } from '@/payload-types'
 
 const rifiuta = (messaggio: string, status = 400): never => {
@@ -99,6 +100,18 @@ export const IscrizioniEsami: CollectionConfig = {
             if (!totalDocs)
               return rifiuta('Per iscriverti all’esame devi essere iscritto al corso.')
           }
+          // Piano di studi: esami dei corsi del piano, dell'esame a scelta e dei corsi autorizzati
+          await controllaPiano(
+            req,
+            {
+              studente: studenteId,
+              email: studente.email,
+              corso: corsoId,
+              annoAccademico: appello.annoAccademico,
+              tipo: 'esame',
+            },
+            rifiuta,
+          )
         }
 
         // Un solo appello dello stesso corso nella stessa sessione
@@ -132,12 +145,16 @@ export const IscrizioniEsami: CollectionConfig = {
     ],
     afterChange: [
       async ({ doc, operation, req }) => {
-        if (operation === 'create') await avvisaEsame(req, doc, 'iscrizione')
+        if (operation === 'create') {
+          await registraEsameAScelta(req)
+          await avvisaEsame(req, doc, 'iscrizione')
+        }
         return doc
       },
     ],
     afterDelete: [
       async ({ doc, req }) => {
+        await liberaEsameAScelta(req, idDi(doc.studente)!, idDi(doc.corso)!)
         await avvisaEsame(req, doc, 'annullamento')
         return doc
       },
