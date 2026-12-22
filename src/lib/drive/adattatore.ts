@@ -131,8 +131,9 @@ export const adattatoreDrive: Adapter = ({ collection }) => ({
   },
 
   async handleDelete({ doc, filename, req }) {
-    const id = (doc as { [CAMPO_DRIVE]?: string | null })[CAMPO_DRIVE]
-    if (id) await cestina(req.payload, id)
+    const d = doc as { [CAMPO_DRIVE]?: string | null; driveOriginale?: boolean | null }
+    // Tesi importate: il PDF è nella cartella Drive delle tesi, non è nostro da cestinare
+    if (d[CAMPO_DRIVE] && !d.driveOriginale) await cestina(req.payload, d[CAMPO_DRIVE])
     await fs.rm(percorsoLocale(collection, filename), { force: true }).catch(() => undefined)
   },
 

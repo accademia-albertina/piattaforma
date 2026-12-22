@@ -367,8 +367,9 @@ export const GUIDE: Guida[] = [
       'Premi “Salva”: la tesi compare subito nell’archivio.',
     ],
     consigli: [
-      'Togli la spunta “Visibile nell’archivio” per tenerla solo nel pannello (es. in attesa del consenso dello studente).',
-      'Eliminare una tesi spetta solo all’amministratore.',
+      'Togli la spunta “Visibile nell’archivio” per tenerla solo nel pannello.',
+      'Le tesi consegnate col modulo del sito attuale si importano tutte insieme da Integrazioni (amministratore): il PDF resta nella cartella Tesi su Drive.',
+      'Eliminare una tesi spetta solo all’amministratore. Per una tesi importata, il PDF resta comunque nella cartella Tesi su Drive.',
     ],
   },
   {

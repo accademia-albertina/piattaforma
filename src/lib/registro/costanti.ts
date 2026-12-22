@@ -45,6 +45,7 @@ export const OPERAZIONI = {
   fileWp: { slug: 'sincronizzazione-file-wp', sezione: 'File da WordPress' },
   contenutiWp: { slug: 'sincronizzazione-contenuti-wp', sezione: 'Contenuti da WordPress' },
   drive: { slug: 'google-drive', sezione: 'Google Drive' },
+  tesiWp: { slug: 'importazione-tesi-wp', sezione: 'Archivio tesi' },
 } as const
 
 /** Nome mostrato quando l'operazione la fa il server da solo (avvio, attività pianificate). */

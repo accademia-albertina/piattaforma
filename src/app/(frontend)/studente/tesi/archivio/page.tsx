@@ -58,8 +58,8 @@ export default async function ArchivioTesiPage({ searchParams }: Props) {
       >
         <p className={styles.riservato}>
           <LockKeyhole size={18} strokeWidth={1.75} aria-hidden />
-          Riservato a studenti, docenti e personale dell’Accademia: non è visibile dall’esterno.
-          Le tesi restano dei loro autori: citale sempre e non diffonderle fuori dall’Accademia.
+          Riservato a studenti, docenti e personale dell’Accademia: non è visibile dall’esterno. Le
+          tesi restano dei loro autori: citale sempre e non diffonderle fuori dall’Accademia.
         </p>
       </TestataPagina>
 
@@ -148,6 +148,9 @@ export default async function ArchivioTesiPage({ searchParams }: Props) {
                     <Link href={percorsoTesi(t.slug)} className={styles.titolo}>
                       {t.titolo}
                     </Link>
+                    {t.sottotitolo ? (
+                      <span className={styles.sottotitolo}>{t.sottotitolo}</span>
+                    ) : null}
                     {t.relatore ? (
                       <span className={styles.relatore}>Relatore: {t.relatore}</span>
                     ) : null}

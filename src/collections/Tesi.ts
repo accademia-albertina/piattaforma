@@ -92,6 +92,12 @@ export const Tesi: CollectionConfig = {
       validate: validaTitolo,
     },
     {
+      name: 'sottotitolo',
+      label: 'Sottotitolo',
+      type: 'text',
+      maxLength: 300,
+    },
+    {
       name: 'autore',
       label: 'Studente',
       type: 'text',
@@ -193,5 +199,39 @@ export const Tesi: CollectionConfig = {
       },
     },
     slugField('titolo'),
+    {
+      // Tesi importate dal form del sito WordPress (src/lib/tesi-import.ts): l'invio d'origine
+      // e il PDF lasciato nella cartella Drive delle tesi, dove l'ha messo il form.
+      type: 'collapsible',
+      label: 'Importata dal sito attuale',
+      admin: {
+        position: 'sidebar',
+        initCollapsed: true,
+        condition: (data) => Boolean(data?.wpId),
+      },
+      fields: [
+        {
+          name: 'wpId',
+          label: 'ID dell’invio su WordPress',
+          type: 'number',
+          unique: true,
+          index: true,
+          access: { update: () => false },
+          admin: { readOnly: true, disableBulkEdit: true },
+        },
+        {
+          name: 'driveOriginale',
+          label: 'PDF nella cartella Drive delle tesi',
+          type: 'checkbox',
+          access: { update: () => false },
+          admin: {
+            readOnly: true,
+            disableBulkEdit: true,
+            description:
+              'Il PDF resta dov’era: eliminando la tesi dal pannello il file su Drive non si tocca.',
+          },
+        },
+      ],
+    },
   ],
 }

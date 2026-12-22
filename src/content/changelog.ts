@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.56.0',
+    data: '2026-12-22',
+    titolo: 'Tesi del sito attuale nell’archivio',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'In Integrazioni la sezione “Tesi dal sito WordPress”: con il CSV degli invii del modulo Tesi crea nell’archivio una scheda per ogni tesi consegnata, con titolo, sottotitolo, studente, scuola, livello, anno, sessione e relatori. I PDF non si copiano: restano nella cartella Tesi su Drive e il sito li mostra solo a chi ha un account.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il resoconto dice quante tesi sono entrate, quali non hanno il PDF nella cartella e quali PDF della cartella non hanno una tesi corrispondente. Si può rilanciare: le tesi già importate si saltano.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le tesi hanno il sottotitolo, mostrato nell’elenco e nella scheda e incluso nella ricerca dell’archivio.',
+      },
+    ],
+    pr: [123],
+  },
+  {
     versione: '0.55.0',
     data: '2026-12-22',
     titolo: 'Crediti e presentazione del progetto',

@@ -7,6 +7,7 @@ import type { StatoSincronizzazione } from '@/lib/wp-import/sincronizza'
 
 import ContenutiWordPress, { type PropsContenutiWordPress } from './ContenutiWordPress'
 import styles from './Drive.module.css'
+import TesiWordPress, { type PropsTesiWordPress } from './TesiWordPress'
 
 export type PropsPannelloDrive = {
   account: string
@@ -36,6 +37,8 @@ export type PropsPannelloDrive = {
   }
   /** Contenuti dal sito WordPress (Albo, Trasparenza, avvisi). */
   contenutiWp?: Omit<PropsContenutiWordPress, 'attivo'>
+  /** Tesi consegnate col modulo del sito WordPress. */
+  tesiWp?: Omit<PropsTesiWordPress, 'attivo'>
   esito?: string
   errore?: string
 }
@@ -51,6 +54,9 @@ const ESITI: Record<string, string> = {
     'Sincronizzazione dei contenuti avviata: ricarica la pagina per vedere a che punto è.',
   'wpc-gia-in-corso': 'C’è già una sincronizzazione dei contenuti in corso.',
   'wpc-fermata': 'La sincronizzazione si ferma dopo il contenuto in corso. Rilanciala quando vuoi.',
+  'tesi-importate': 'Importazione delle tesi conclusa: trovi il risultato qui sotto.',
+  'tesi-gia-in-corso': 'C’è già un’importazione delle tesi in corso.',
+  'tesi-senza-file': 'Scegli il file CSV degli invii prima di importare.',
   'wp-fermata':
     'L’importazione si ferma dopo il file in corso. Rilanciala quando vuoi: riparte da lì.',
 }
@@ -382,6 +388,7 @@ export default function PannelloDrive(p: PropsPannelloDrive) {
 
       {p.wordpress && <SezioneWordPress wp={p.wordpress} attivo={funziona || !configurato} />}
       {p.contenutiWp && <ContenutiWordPress {...p.contenutiWp} attivo={funziona || !configurato} />}
+      {p.tesiWp && <TesiWordPress {...p.tesiWp} attivo={funziona} />}
     </div>
   )
 }
