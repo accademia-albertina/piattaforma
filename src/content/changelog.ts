@@ -34,7 +34,7 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'migliorato',
         testo:
-          'Presentazione e PDF in Crediti: foto della sede al posto di quelle delle scuole sulle slide generiche, e Contatti e indirizzi per sezione segnati come attivi.',
+          'Presentazione e PDF in Crediti rifiniti: immagini allineate e a tutta altezza, schermate da telefono più pulite, pagine dei colori e della tipografia più incisive, foto della sede sulle slide generiche, Contatti e indirizzi per sezione segnati come attivi.',
       },
     ],
     pr: [0],
