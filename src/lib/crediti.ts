@@ -5,9 +5,8 @@ import { payloadClient } from './payload'
 
 export type NumeroPiattaforma = { valore: number; etichetta: string }
 
-// 'always': anche 1.064 col punto (in italiano Intl non separa i numeri di quattro cifre)
-const formatoNumero = new Intl.NumberFormat('it-IT', { useGrouping: 'always' })
-export const numeroIt = (n: number) => formatoNumero.format(n)
+// Punto delle migliaia anche a quattro cifre (1.064): Intl in italiano lo omette sotto 10.000
+export const numeroIt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
 /**
  * I numeri della pagina crediti, letti dal database a ogni richiesta (restano giusti da soli).
