@@ -12,6 +12,7 @@ import {
   isAdmin,
   puoUsareLaPassword,
 } from '@/access/roles'
+import { archivioTesiAperto } from '@/access/tesi'
 import { assicuraProfiloDocente } from '@/lib/profilo-docente'
 import type { User } from '@/payload-types'
 
@@ -135,6 +136,37 @@ export const Users: CollectionConfig = {
       },
       admin: {
         description: 'Solo un amministratore può assegnare o togliere ruoli.',
+      },
+    },
+    {
+      name: 'supervisoreTesi',
+      label: 'Supervisore dell’archivio tesi',
+      type: 'checkbox',
+      defaultValue: false,
+      access: {
+        create: adminOnlyField,
+        update: adminOnlyField,
+      },
+      admin: {
+        position: 'sidebar',
+        description:
+          'Vede e cura l’archivio tesi. Per ora l’archivio è riservato ai supervisori (Fede, 2026-12-22).',
+      },
+    },
+    {
+      // Non salvato: dice al menu del sito se mostrare «Archivio tesi» a questo utente
+      // (supervisore, oppure archivio aperto a tutti gli account)
+      name: 'vedeArchivioTesi',
+      type: 'checkbox',
+      virtual: true,
+      admin: { hidden: true },
+      access: { create: () => false, update: () => false },
+      hooks: {
+        afterRead: [
+          async ({ data, req }) =>
+            Boolean(data?.supervisoreTesi) ||
+            (Boolean(data?.id) && (await archivioTesiAperto(req.payload))),
+        ],
       },
     },
     {
