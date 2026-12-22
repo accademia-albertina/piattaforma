@@ -20,6 +20,8 @@ import {
   type LucideIcon,
   Mail,
   Megaphone,
+  MessageSquareWarning,
+  Inbox,
   Microscope,
   PanelsTopLeft,
   Scale,
@@ -55,4 +57,6 @@ export const ICONE_SEZIONI: Record<string, LucideIcon> = {
   integrazioni: Plug,
   navigazione: PanelsTopLeft,
   'email-inviate': Mail,
+  segnalazioni: MessageSquareWarning,
+  'moduli-contatto': Inbox,
 }

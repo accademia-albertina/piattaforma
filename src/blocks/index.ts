@@ -322,6 +322,45 @@ export const BloccoAvvisiAmmissioni: Block = {
   ],
 }
 
+export const BloccoModuloContatti: Block = {
+  slug: 'moduloContatti',
+  labels: { singular: 'Modulo di contatto', plural: 'Moduli di contatto' },
+  admin: etichettaBlocco('Modulo di contatto'),
+  interfaceName: 'BloccoModuloContatti',
+  fields: [
+    {
+      name: 'titolo',
+      label: 'Titolo',
+      type: 'text',
+      maxLength: 120,
+      defaultValue: 'Richiedi informazioni',
+      admin: {
+        description:
+          'Il modulo “Richiedi informazioni”: chi scrive sceglie l’ufficio e il messaggio arriva alla sua email. Gli uffici si cambiano in Impostazioni → Moduli di contatto.',
+      },
+    },
+  ],
+}
+
+export const BloccoTabellaCookie: Block = {
+  slug: 'tabellaCookie',
+  labels: { singular: 'Tabella dei cookie', plural: 'Tabelle dei cookie' },
+  admin: etichettaBlocco('Tabella dei cookie'),
+  interfaceName: 'BloccoTabellaCookie',
+  fields: [
+    {
+      name: 'titolo',
+      label: 'Titolo',
+      type: 'text',
+      maxLength: 120,
+      admin: {
+        description:
+          'Facoltativo. Cookie e servizi elencati vengono dal codice del sito (sono sempre quelli usati davvero), con il pulsante per cambiare le preferenze: per cambiarli chiedi a Fede.',
+      },
+    },
+  ],
+}
+
 export const BLOCCHI: Block[] = [
   BloccoTesto,
   BloccoImmagine,
@@ -335,4 +374,6 @@ export const BLOCCHI: Block[] = [
   BloccoGuidaStudenti,
   BloccoMappa,
   BloccoAvvisiAmmissioni,
+  BloccoModuloContatti,
+  BloccoTabellaCookie,
 ]
