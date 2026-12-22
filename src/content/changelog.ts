@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.48.1',
+    data: '2026-12-22',
+    titolo: 'Contenuti allineati al sito WordPress attuale',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Avvisi, Albo e Amministrazione trasparente aggiornati con le novità del sito attuale (69 avvisi nuovi, Bilancio 2027 e altre voci). I contenuti modificati nel pannello restano come sono.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Pagine istituzionali: si aggiornano solo quelle cambiate sul sito attuale e non toccate nel pannello (oggi l’Organigramma). Dottorati: aggiunto il bando del XLII ciclo con i suoi allegati.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'I link ai PDF rimasti sul vecchio sito (pagine, Albo) portano ai file della piattaforma, compresi alcuni link già sbagliati su WordPress.',
+      },
+    ],
+    pr: [111],
+  },
+  {
     versione: '0.48.0',
     data: '2026-12-22',
     titolo: 'Ricerca in tutto il sito',

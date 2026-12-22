@@ -51,9 +51,13 @@ import { aggiornaLinkPagine } from './seed/link-pagine'
 import { importaPagineWp } from './seed/pagine-wp'
 import { editor } from './fields/editor'
 import { correggiLinkWpPagine } from './seed/link-wp-pagine'
-import { aggiornaPagineWp } from './lib/wp-import/contenuti/sincronizza-contenuti'
+import {
+  aggiornaPagineWp,
+  sincronizzaContenutiSuRichiesta,
+} from './lib/wp-import/contenuti/sincronizza-contenuti'
 import { creaPagineNuove } from './seed/pagine-nuove'
 import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
+import { aggiornaBandoDottorati } from './seed/dottorati-bando'
 import { correzioniRevisione } from './seed/correzioni-revisione'
 import { importaAlbertinaPress } from './seed/albertina-press'
 import { completaDipartimentiScuole } from './seed/dipartimenti-scuole'
@@ -212,6 +216,10 @@ export default buildConfig({
       .then(() => convertiAvvisiAmmissioni(payload))
       // Dopo tutto il resto: le correzioni della revisione di Fede (2026-11-18)
       .then(() => correzioniRevisione(payload))
+      // Albo, Trasparenza e avvisi, se Fede ha chiesto una sincronizzazione (RICHIESTA_CONTENUTI)
+      .then(() => sincronizzaContenutiSuRichiesta(payload))
+      // Bando del XLII ciclo nella pagina Dottorati (modificata nel pannello, 2026-12-22)
+      .then(() => aggiornaBandoDottorati(payload))
       .catch((e) =>
         payload.logger.error(`Importazione pagine non riuscita: ${(e as Error).message}`),
       )

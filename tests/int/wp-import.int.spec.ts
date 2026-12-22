@@ -11,6 +11,7 @@ import { cartellaLocale } from '@/lib/drive/adattatore'
 import {
   attendiSincronizzazione,
   avviaSincronizzazione,
+  completaFileCollegati,
   statoSincronizzazione,
 } from '@/lib/wp-import/sincronizza'
 
@@ -175,5 +176,42 @@ describe('Importazione dei file da WordPress', () => {
       where: { wpId: { exists: true } },
     })
     expect(totalDocs).toBe(2)
+  })
+
+  it('importa i file collegati dopo l’importazione e riscrive anche i link sbagliati', async () => {
+    media.push({
+      id: 103,
+      modified_gmt: '2026-12-18T10:00:00',
+      source_url: `${WP}/2026/12/nuovo-prova-wp.pdf`,
+      mime_type: 'application/pdf',
+      alt_text: '',
+      title: { rendered: 'Nuovo bando' },
+    })
+    const atto = await payload.create({
+      collection: 'albo',
+      data: {
+        titolo: 'Prova import WP collegati',
+        sezione: 'bandi-generici',
+        categoria: 'Bandi per studenti',
+        pubblicatoIl: new Date().toISOString(),
+        documenti: [
+          { nome: 'Nuovo', url: `${WP}/2026/12/nuovo-prova-wp.pdf` },
+          { nome: 'Doppia estensione', url: `${WP}/2026/07/bando-prova-wp.pdfdf` },
+        ],
+        _status: 'published',
+      },
+      overrideAccess: true,
+    })
+    const esito = await completaFileCollegati(payload, { fetch: fintoWp as typeof fetch })
+    expect(esito.importati).toBe(1)
+    const dopo = await payload.findByID({ collection: 'albo', id: atto.id, depth: 1 })
+    const nomi = (dopo.documenti ?? []).map((d) =>
+      typeof d.file === 'object' ? d.file?.filename : null,
+    )
+    expect(nomi).toEqual(['nuovo-prova-wp.pdf', 'bando-prova-wp.pdf'])
+    // Rilanciata non importa niente di nuovo
+    expect(
+      (await completaFileCollegati(payload, { fetch: fintoWp as typeof fetch })).importati,
+    ).toBe(0)
   })
 })
