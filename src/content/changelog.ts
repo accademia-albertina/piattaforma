@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.47.1',
+    data: '2026-12-22',
+    titolo: 'Tutti i PDF nel visualizzatore',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Ogni link a un PDF si apre nel visualizzatore del sito, anche i PDF di altri siti (es. il vecchio sito WordPress) e i link inseriti nei testi con “nuova scheda”. Il pulsante Scarica resta un download.',
+      },
+    ],
+    pr: [112],
+  },
+  {
     versione: '0.47.0',
     data: '2026-12-21',
     titolo: 'Corsi allineati all’offerta formativa 2026/2027',
