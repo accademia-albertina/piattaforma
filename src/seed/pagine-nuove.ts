@@ -10,6 +10,9 @@ import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 import type { BloccoGrezzo } from '@/lib/wp-import/contenuti/pagine-html'
 import { PERCORSI, percorsoScuola } from '@/lib/percorsi'
 
+/** Collegamento alla pagina Stato del sito in fondo ad Assistenza (Fede, 2026-12-22). */
+export const ETICHETTA_STATO = 'Il sito non si apre o dà errore? Controlla lo stato del sito'
+
 type PaginaNuova = { titolo: string; slug: string; sommario: string; blocchi: BloccoGrezzo[] }
 
 const ASSISTENZA: PaginaNuova = {
@@ -88,6 +91,10 @@ const ASSISTENZA: PaginaNuova = {
 <p>Carriera, tasse, piano di studi e verbali restano su <a href="${LINK_ISIDATA}">Isidata</a>, che ha un accesso separato con le credenziali ricevute all’immatricolazione. Come si usa è spiegato nella pagina <a href="/studente/matricole">Matricole</a>.</p>
 <h2>Non hai trovato la risposta?</h2>
 <p>Per iscrizioni, carriera e certificati scrivi alla Segreteria Didattica: <a href="mailto:didattica@albertina.academy">didattica@albertina.academy</a>. Gli altri uffici sono nella pagina <a href="/contatti">Contatti</a>.</p>`,
+    },
+    {
+      tipo: 'link',
+      voci: [{ etichetta: ETICHETTA_STATO, url: PERCORSI.statoSito }],
     },
   ],
 }

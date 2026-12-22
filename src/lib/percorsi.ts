@@ -22,6 +22,8 @@ export const PERCORSI = {
   albertinaPress: '/accademia/albertina-press',
   contatti: '/contatti',
   segnalaProblema: '/contatti/segnala-un-problema',
+  /** Fuori dal menu: link in fondo al footer, come il Design System. */
+  statoSito: '/stato',
 } as const
 
 export const percorsoScuola = (slug: string | null | undefined) =>

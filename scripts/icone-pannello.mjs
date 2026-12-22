@@ -19,6 +19,8 @@ const ICONE = {
   'nav-iscrizioni-corsi': 'ClipboardCheck',
   'nav-appelli': 'NotebookPen',
   'nav-iscrizioni-esami': 'ClipboardPen',
+  'nav-profili-studio': 'Route',
+  'nav-global-regole-iscrizioni': 'SlidersHorizontal',
   'nav-prenotazioni-segreteria': 'CalendarCheck',
   'nav-global-sportello-segreteria': 'Clock',
   'nav-albo': 'ClipboardList',

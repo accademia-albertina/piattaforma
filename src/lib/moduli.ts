@@ -66,7 +66,7 @@ export const SCREENSHOT = {
 } as const
 
 /** Link all'informativa sui moduli (sezione comune nella privacy policy). */
-export const INFORMATIVA_MODULI = '/privacy-policy#moduli'
+export const INFORMATIVA_MODULI = '/privacy-policy#moduli-di-contatto'
 
 /** Testo pulito: senza spazi ai lati, senza caratteri di controllo, entro la lunghezza massima. */
 export function pulisci(v: unknown, max: number): string {

@@ -75,7 +75,7 @@ describe('Modulo Richiedi informazioni', () => {
     expect(screen.getByRole('heading', { name: 'Richiedi informazioni' })).toBeTruthy()
     expect(screen.getAllByText('Ufficio').length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: 'Informativa privacy' }).getAttribute('href')).toBe(
-      '/privacy-policy#moduli',
+      '/privacy-policy#moduli-di-contatto',
     )
   })
 

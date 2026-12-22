@@ -97,6 +97,25 @@ describe('Riscrittura dei link', () => {
     expect(s).toContain('"text":"Bando 2026"')
   })
 
+  it('una voce "Sito esterno" verso un file importato diventa un indirizzo del sito', () => {
+    const blocco = {
+      blockType: 'link',
+      voci: [
+        { etichetta: 'Regolamento', tipo: 'esterno', url: `${WP}/2026/07/bando.pdf` },
+        { etichetta: 'Altro sito', tipo: 'esterno', url: 'https://example.org/x.pdf' },
+      ],
+    }
+    const e = riscriviLink(blocco, mappa)
+    expect(e.cambiati).toBe(1)
+    const v = e.valore as typeof blocco
+    expect(v.voci[0]).toEqual({
+      etichetta: 'Regolamento',
+      tipo: 'percorso',
+      url: '/api/media/file/bando.pdf',
+    })
+    expect(v.voci[1]).toEqual(blocco.voci[1])
+  })
+
   it('non cambia nulla se non ci sono link a WordPress', () => {
     const doc = { a: 'testo', b: [{ url: 'https://example.org' }], n: 3 }
     const e = riscriviLink(doc, mappa)

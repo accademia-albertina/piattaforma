@@ -82,6 +82,17 @@ export const Users: CollectionConfig = {
         return data
       },
     ],
+    // Account cancellato (es. studente dopo la tesi): via anche il suo profilo di studio
+    beforeDelete: [
+      async ({ id, req }) => {
+        await req.payload.delete({
+          collection: 'profili-studio',
+          where: { studente: { equals: id } },
+          req,
+          overrideAccess: true,
+        })
+      },
+    ],
     // Ruolo Docente assegnato (o account creato già docente): profilo pubblico garantito
     afterChange: [
       async ({ doc, previousDoc, req }) => {

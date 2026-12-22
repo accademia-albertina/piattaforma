@@ -18,6 +18,7 @@ import { FinestreIscrizione } from './collections/FinestreIscrizione'
 import { IscrizioniCorsi } from './collections/IscrizioniCorsi'
 import { Appelli } from './collections/Appelli'
 import { IscrizioniEsami } from './collections/IscrizioniEsami'
+import { ProfiliStudio } from './collections/ProfiliStudio'
 import { PrenotazioniSegreteria } from './collections/PrenotazioniSegreteria'
 import { CodiciEmail } from './collections/CodiciEmail'
 import { Calendari } from './collections/Calendari'
@@ -30,6 +31,7 @@ import { puliziaSegnalazioni, Segnalazioni } from './collections/Segnalazioni'
 import { AllegatiSegnalazioni } from './collections/AllegatiSegnalazioni'
 import { Home } from './globals/Home'
 import { SportelloSegreteria } from './globals/SportelloSegreteria'
+import { RegoleIscrizioni } from './globals/RegoleIscrizioni'
 import { Navigazione } from './globals/Navigazione'
 import { DriveConnessione } from './globals/DriveConnessione'
 import { EsitiImportazione } from './globals/EsitiImportazione'
@@ -157,6 +159,7 @@ export default buildConfig({
     IscrizioniCorsi,
     Appelli,
     IscrizioniEsami,
+    ProfiliStudio,
     PrenotazioniSegreteria,
     Albo,
     Trasparenza,
@@ -172,6 +175,7 @@ export default buildConfig({
     Navigazione,
     Home,
     SportelloSegreteria,
+    RegoleIscrizioni,
     ModuliContatto,
     DriveConnessione,
     EsitiImportazione,

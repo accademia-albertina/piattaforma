@@ -27,6 +27,100 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.52.0',
+    data: '2026-12-22',
+    titolo: 'Contatti e segnalazioni',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nella pagina Contatti c’è il modulo “Richiedi informazioni”, come sul sito attuale: si sceglie l’ufficio e il messaggio arriva alla sua email; rispondendo, la risposta va direttamente a chi ha scritto. Sul sito non si salva nulla.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'In fondo a ogni pagina c’è “Segnala un problema”: chi visita il sito segnala un testo sbagliato, un link che non si apre o un problema di accessibilità, anche con uno screenshot. Le segnalazioni arrivano via email e restano nel pannello, in Segnalazioni (solo amministratori); chiuse da più di 12 mesi si cancellano da sole.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'In Impostazioni → Moduli di contatto l’amministratore cambia gli uffici del modulo e chi riceve le segnalazioni. Quelle di accessibilità vanno anche al Responsabile per la Transizione Digitale, come chiedono le linee guida AgID.',
+      },
+    ],
+    pr: [],
+  },
+  {
+    versione: '0.51.0',
+    data: '2026-12-22',
+    titolo: 'Iscrizioni secondo il piano di studi',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'La mia area: al primo accesso lo studente indica scuola, indirizzo e anno di immatricolazione, rivede il riepilogo e conferma una volta sola (poi corregge solo la segreteria); da lì vede il suo piano di studi, anno per anno, con i corsi a cui iscriversi e il suo esame a scelta.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina del corso: lo studente vede se il corso è nel suo piano o se vale come esame a scelta. Gli insegnamenti senza docente si seguono con lo stesso insegnamento di un’altra scuola, come sul sito attuale.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pannello: “Profili di studio” per la segreteria (correzioni e corsi autorizzati fuori piano) e “Regole delle iscrizioni” per l’admin, con il passaggio da avviso a blocco.',
+      },
+    ],
+    pr: [115],
+  },
+  {
+    versione: '0.50.2',
+    data: '2026-12-22',
+    titolo: 'Assistenza e Stato del sito',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'In fondo alla pagina Assistenza c’è il collegamento allo Stato del sito, per chi trova il sito bloccato o in errore.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Stato del sito: per un servizio appena aggiunto la descrizione letta dagli screen reader dice “oggi” invece di “ultimi 1 giorni”.',
+      },
+    ],
+    pr: [117],
+  },
+  {
+    versione: '0.50.1',
+    data: '2026-12-22',
+    titolo: 'Link ai PDF del vecchio sito, ultime pagine',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Pagine come Tesi, Modulistica, Dottorati e Biblioteca avevano ancora link ai PDF del vecchio sito negli elenchi di link: ora aprono i file della piattaforma.',
+      },
+    ],
+    pr: [116],
+  },
+  {
+    versione: '0.50.0',
+    data: '2026-12-22',
+    titolo: 'Pagina Stato del sito',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nuova pagina pubblica Stato del sito (/stato), con la grafica del sito: dice se il sito e la piattaforma funzionano, mostra la disponibilità delle ultime 24 ore, 30 e 90 giorni, una tacca per ogni giorno e l’elenco dei disservizi. I dati arrivano dal monitoraggio esterno, che controlla ogni 5 minuti.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Il link Stato del sito è in fondo a ogni pagina, accanto al Design System.',
+      },
+    ],
+    pr: [114],
+  },
+  {
     versione: '0.49.0',
     data: '2026-12-22',
     titolo: 'Indirizzi ordinati per sezione',

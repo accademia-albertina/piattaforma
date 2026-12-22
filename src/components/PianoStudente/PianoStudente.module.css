@@ -1,0 +1,69 @@
+/* Piano di studi dello studente: elenco per anno, box pieni senza bordi arrotondati. */
+
+.piano {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.gruppo {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.titoloGruppo {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.voci {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voce {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+}
+
+.insegnamento {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.cfa,
+.docenti {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.nota {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.corsi {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iscritto {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  background: var(--color-azzurro-100);
+  color: var(--color-heading);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}

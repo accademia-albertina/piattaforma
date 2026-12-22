@@ -1979,116 +1979,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.pagine_blocks_modulo_contatti": {
-      "name": "pagine_blocks_modulo_contatti",
-      "schema": "",
-      "columns": {
-        "_order": {
-          "name": "_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_parent_id": {
-          "name": "_parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_path": {
-          "name": "_path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "id": {
-          "name": "id",
-          "type": "varchar",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "titolo": {
-          "name": "titolo",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'Richiedi informazioni'"
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "pagine_blocks_modulo_contatti_order_idx": {
-          "name": "pagine_blocks_modulo_contatti_order_idx",
-          "columns": [
-            {
-              "expression": "_order",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "pagine_blocks_modulo_contatti_parent_id_idx": {
-          "name": "pagine_blocks_modulo_contatti_parent_id_idx",
-          "columns": [
-            {
-              "expression": "_parent_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "pagine_blocks_modulo_contatti_path_idx": {
-          "name": "pagine_blocks_modulo_contatti_path_idx",
-          "columns": [
-            {
-              "expression": "_path",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "pagine_blocks_modulo_contatti_parent_id_fk": {
-          "name": "pagine_blocks_modulo_contatti_parent_id_fk",
-          "tableFrom": "pagine_blocks_modulo_contatti",
-          "tableTo": "pagine",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.pagine_uffici_editori": {
       "name": "pagine_uffici_editori",
       "schema": "",
@@ -4450,122 +4340,6 @@
         "_pagine_v_blocks_avvisi_ammissioni_parent_id_fk": {
           "name": "_pagine_v_blocks_avvisi_ammissioni_parent_id_fk",
           "tableFrom": "_pagine_v_blocks_avvisi_ammissioni",
-          "tableTo": "_pagine_v",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public._pagine_v_blocks_modulo_contatti": {
-      "name": "_pagine_v_blocks_modulo_contatti",
-      "schema": "",
-      "columns": {
-        "_order": {
-          "name": "_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_parent_id": {
-          "name": "_parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_path": {
-          "name": "_path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "titolo": {
-          "name": "titolo",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'Richiedi informazioni'"
-        },
-        "_uuid": {
-          "name": "_uuid",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "_pagine_v_blocks_modulo_contatti_order_idx": {
-          "name": "_pagine_v_blocks_modulo_contatti_order_idx",
-          "columns": [
-            {
-              "expression": "_order",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_pagine_v_blocks_modulo_contatti_parent_id_idx": {
-          "name": "_pagine_v_blocks_modulo_contatti_parent_id_idx",
-          "columns": [
-            {
-              "expression": "_parent_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_pagine_v_blocks_modulo_contatti_path_idx": {
-          "name": "_pagine_v_blocks_modulo_contatti_path_idx",
-          "columns": [
-            {
-              "expression": "_path",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "_pagine_v_blocks_modulo_contatti_parent_id_fk": {
-          "name": "_pagine_v_blocks_modulo_contatti_parent_id_fk",
-          "tableFrom": "_pagine_v_blocks_modulo_contatti",
           "tableTo": "_pagine_v",
           "columnsFrom": [
             "_parent_id"
@@ -10824,6 +10598,348 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.profili_studio": {
+      "name": "profili_studio",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "studente_id": {
+          "name": "studente_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "matricola": {
+          "name": "matricola",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "livello": {
+          "name": "livello",
+          "type": "enum_profili_studio_livello",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scuola_id": {
+          "name": "scuola_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "indirizzo": {
+          "name": "indirizzo",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "immatricolazione": {
+          "name": "immatricolazione",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "esame_a_scelta_id": {
+          "name": "esame_a_scelta_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "compilato_dalla_segreteria": {
+          "name": "compilato_dalla_segreteria",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "note": {
+          "name": "note",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "profili_studio_studente_idx": {
+          "name": "profili_studio_studente_idx",
+          "columns": [
+            {
+              "expression": "studente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profili_studio_scuola_idx": {
+          "name": "profili_studio_scuola_idx",
+          "columns": [
+            {
+              "expression": "scuola_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profili_studio_esame_a_scelta_idx": {
+          "name": "profili_studio_esame_a_scelta_idx",
+          "columns": [
+            {
+              "expression": "esame_a_scelta_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profili_studio_updated_at_idx": {
+          "name": "profili_studio_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profili_studio_created_at_idx": {
+          "name": "profili_studio_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "profili_studio_studente_id_users_id_fk": {
+          "name": "profili_studio_studente_id_users_id_fk",
+          "tableFrom": "profili_studio",
+          "tableTo": "users",
+          "columnsFrom": [
+            "studente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "profili_studio_scuola_id_scuole_id_fk": {
+          "name": "profili_studio_scuola_id_scuole_id_fk",
+          "tableFrom": "profili_studio",
+          "tableTo": "scuole",
+          "columnsFrom": [
+            "scuola_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "profili_studio_esame_a_scelta_id_corsi_id_fk": {
+          "name": "profili_studio_esame_a_scelta_id_corsi_id_fk",
+          "tableFrom": "profili_studio",
+          "tableTo": "corsi",
+          "columnsFrom": [
+            "esame_a_scelta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.profili_studio_rels": {
+      "name": "profili_studio_rels",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "order": {
+          "name": "order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "path": {
+          "name": "path",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "corsi_id": {
+          "name": "corsi_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "profili_studio_rels_order_idx": {
+          "name": "profili_studio_rels_order_idx",
+          "columns": [
+            {
+              "expression": "order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profili_studio_rels_parent_idx": {
+          "name": "profili_studio_rels_parent_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profili_studio_rels_path_idx": {
+          "name": "profili_studio_rels_path_idx",
+          "columns": [
+            {
+              "expression": "path",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profili_studio_rels_corsi_id_idx": {
+          "name": "profili_studio_rels_corsi_id_idx",
+          "columns": [
+            {
+              "expression": "corsi_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "profili_studio_rels_parent_fk": {
+          "name": "profili_studio_rels_parent_fk",
+          "tableFrom": "profili_studio_rels",
+          "tableTo": "profili_studio",
+          "columnsFrom": [
+            "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "profili_studio_rels_corsi_fk": {
+          "name": "profili_studio_rels_corsi_fk",
+          "tableFrom": "profili_studio_rels",
+          "tableTo": "corsi",
+          "columnsFrom": [
+            "corsi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.prenotazioni_segreteria": {
       "name": "prenotazioni_segreteria",
       "schema": "",
@@ -13657,335 +13773,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.segnalazioni": {
-      "name": "segnalazioni",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "riassunto": {
-          "name": "riassunto",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "stato": {
-          "name": "stato",
-          "type": "enum_segnalazioni_stato",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'nuova'"
-        },
-        "tipo": {
-          "name": "tipo",
-          "type": "enum_segnalazioni_tipo",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "descrizione": {
-          "name": "descrizione",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "pagina": {
-          "name": "pagina",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "schermata_id": {
-          "name": "schermata_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "note": {
-          "name": "note",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "nome": {
-          "name": "nome",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "email": {
-          "name": "email",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "utente_id": {
-          "name": "utente_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "browser": {
-          "name": "browser",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "chiusa_il": {
-          "name": "chiusa_il",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "segnalazioni_schermata_idx": {
-          "name": "segnalazioni_schermata_idx",
-          "columns": [
-            {
-              "expression": "schermata_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "segnalazioni_utente_idx": {
-          "name": "segnalazioni_utente_idx",
-          "columns": [
-            {
-              "expression": "utente_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "segnalazioni_updated_at_idx": {
-          "name": "segnalazioni_updated_at_idx",
-          "columns": [
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "segnalazioni_created_at_idx": {
-          "name": "segnalazioni_created_at_idx",
-          "columns": [
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "segnalazioni_schermata_id_allegati_segnalazioni_id_fk": {
-          "name": "segnalazioni_schermata_id_allegati_segnalazioni_id_fk",
-          "tableFrom": "segnalazioni",
-          "tableTo": "allegati_segnalazioni",
-          "columnsFrom": [
-            "schermata_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "segnalazioni_utente_id_users_id_fk": {
-          "name": "segnalazioni_utente_id_users_id_fk",
-          "tableFrom": "segnalazioni",
-          "tableTo": "users",
-          "columnsFrom": [
-            "utente_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.allegati_segnalazioni": {
-      "name": "allegati_segnalazioni",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "url": {
-          "name": "url",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "thumbnail_u_r_l": {
-          "name": "thumbnail_u_r_l",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "filename": {
-          "name": "filename",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "mime_type": {
-          "name": "mime_type",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "filesize": {
-          "name": "filesize",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "width": {
-          "name": "width",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "height": {
-          "name": "height",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "focal_x": {
-          "name": "focal_x",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "focal_y": {
-          "name": "focal_y",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "allegati_segnalazioni_updated_at_idx": {
-          "name": "allegati_segnalazioni_updated_at_idx",
-          "columns": [
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "allegati_segnalazioni_created_at_idx": {
-          "name": "allegati_segnalazioni_created_at_idx",
-          "columns": [
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "allegati_segnalazioni_filename_idx": {
-          "name": "allegati_segnalazioni_filename_idx",
-          "columns": [
-            {
-              "expression": "filename",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.payload_kv": {
       "name": "payload_kv",
       "schema": "",
@@ -14218,6 +14005,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "profili_studio_id": {
+          "name": "profili_studio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "prenotazioni_segreteria_id": {
           "name": "prenotazioni_segreteria_id",
           "type": "integer",
@@ -14262,18 +14055,6 @@
         },
         "codici_email_id": {
           "name": "codici_email_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "segnalazioni_id": {
-          "name": "segnalazioni_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "allegati_segnalazioni_id": {
-          "name": "allegati_segnalazioni_id",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
@@ -14505,6 +14286,21 @@
           "method": "btree",
           "with": {}
         },
+        "payload_locked_documents_rels_profili_studio_id_idx": {
+          "name": "payload_locked_documents_rels_profili_studio_id_idx",
+          "columns": [
+            {
+              "expression": "profili_studio_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "payload_locked_documents_rels_prenotazioni_segreteria_id_idx": {
           "name": "payload_locked_documents_rels_prenotazioni_segreteria_id_idx",
           "columns": [
@@ -14615,36 +14411,6 @@
           "columns": [
             {
               "expression": "codici_email_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "payload_locked_documents_rels_segnalazioni_id_idx": {
-          "name": "payload_locked_documents_rels_segnalazioni_id_idx",
-          "columns": [
-            {
-              "expression": "segnalazioni_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "payload_locked_documents_rels_allegati_segnalazioni_id_idx": {
-          "name": "payload_locked_documents_rels_allegati_segnalazioni_id_idx",
-          "columns": [
-            {
-              "expression": "allegati_segnalazioni_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -14826,6 +14592,19 @@
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
+        "payload_locked_documents_rels_profili_studio_fk": {
+          "name": "payload_locked_documents_rels_profili_studio_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "profili_studio",
+          "columnsFrom": [
+            "profili_studio_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
         "payload_locked_documents_rels_prenotazioni_segreteria_fk": {
           "name": "payload_locked_documents_rels_prenotazioni_segreteria_fk",
           "tableFrom": "payload_locked_documents_rels",
@@ -14923,32 +14702,6 @@
           "tableTo": "codici_email",
           "columnsFrom": [
             "codici_email_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "payload_locked_documents_rels_segnalazioni_fk": {
-          "name": "payload_locked_documents_rels_segnalazioni_fk",
-          "tableFrom": "payload_locked_documents_rels",
-          "tableTo": "segnalazioni",
-          "columnsFrom": [
-            "segnalazioni_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "payload_locked_documents_rels_allegati_segnalazioni_fk": {
-          "name": "payload_locked_documents_rels_allegati_segnalazioni_fk",
-          "tableFrom": "payload_locked_documents_rels",
-          "tableTo": "allegati_segnalazioni",
-          "columnsFrom": [
-            "allegati_segnalazioni_id"
           ],
           "columnsTo": [
             "id"
@@ -17371,96 +17124,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.moduli_contatto_uffici": {
-      "name": "moduli_contatto_uffici",
-      "schema": "",
-      "columns": {
-        "_order": {
-          "name": "_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "_parent_id": {
-          "name": "_parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "id": {
-          "name": "id",
-          "type": "varchar",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "nome": {
-          "name": "nome",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "email": {
-          "name": "email",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "moduli_contatto_uffici_order_idx": {
-          "name": "moduli_contatto_uffici_order_idx",
-          "columns": [
-            {
-              "expression": "_order",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "moduli_contatto_uffici_parent_id_idx": {
-          "name": "moduli_contatto_uffici_parent_id_idx",
-          "columns": [
-            {
-              "expression": "_parent_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "moduli_contatto_uffici_parent_id_fk": {
-          "name": "moduli_contatto_uffici_parent_id_fk",
-          "tableFrom": "moduli_contatto_uffici",
-          "tableTo": "moduli_contatto",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.moduli_contatto": {
-      "name": "moduli_contatto",
+    "public.regole_iscrizioni": {
+      "name": "regole_iscrizioni",
       "schema": "",
       "columns": {
         "id": {
@@ -17469,19 +17134,13 @@
           "primaryKey": true,
           "notNull": true
         },
-        "email_segnalazioni": {
-          "name": "email_segnalazioni",
-          "type": "varchar",
+        "controllo_piano": {
+          "name": "controllo_piano",
+          "type": "enum_regole_iscrizioni_controllo_piano",
+          "typeSchema": "public",
           "primaryKey": false,
-          "notNull": false,
-          "default": "'new@albertina.academy'"
-        },
-        "email_accessibilita": {
-          "name": "email_accessibilita",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'rtd@albertina.academy'"
+          "notNull": true,
+          "default": "'avviso'"
         },
         "updated_at": {
           "name": "updated_at",
@@ -18025,6 +17684,14 @@
         "biennio"
       ]
     },
+    "public.enum_profili_studio_livello": {
+      "name": "enum_profili_studio_livello",
+      "schema": "public",
+      "values": [
+        "triennio",
+        "biennio"
+      ]
+    },
     "public.enum_prenotazioni_segreteria_stato": {
       "name": "enum_prenotazioni_segreteria_stato",
       "schema": "public",
@@ -18207,27 +17874,6 @@
         "scollegato"
       ]
     },
-    "public.enum_segnalazioni_stato": {
-      "name": "enum_segnalazioni_stato",
-      "schema": "public",
-      "values": [
-        "nuova",
-        "in-lavorazione",
-        "risolta",
-        "scartata"
-      ]
-    },
-    "public.enum_segnalazioni_tipo": {
-      "name": "enum_segnalazioni_tipo",
-      "schema": "public",
-      "values": [
-        "contenuto",
-        "link",
-        "accessibilita",
-        "tecnico",
-        "altro"
-      ]
-    },
     "public.enum_navigazione_in_evidenza_tipo": {
       "name": "enum_navigazione_in_evidenza_tipo",
       "schema": "public",
@@ -18327,6 +17973,15 @@
         "5",
         "6"
       ]
+    },
+    "public.enum_regole_iscrizioni_controllo_piano": {
+      "name": "enum_regole_iscrizioni_controllo_piano",
+      "schema": "public",
+      "values": [
+        "avviso",
+        "blocco",
+        "spento"
+      ]
     }
   },
   "schemas": {},
@@ -18339,6 +17994,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "81072616-58e7-4dd3-8c57-b35ec1d36b86",
+  "id": "b121b023-df47-478d-8796-1aa17ec44f33",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
