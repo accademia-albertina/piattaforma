@@ -49,7 +49,7 @@ import {
 import { blocchiPagina, tronca, VERSIONE_PAGINE } from './pagine'
 import { estraiPagina, mappaPercorsi, PAGINE_WP, type MappaPercorsi } from './pagine-html'
 import { riscriviLink, type MappaFile } from '../riscrivi'
-import { importaFile, mappaFile, urlFile } from '../sincronizza'
+import { completaFileCollegati, importaFile, mappaFile, urlFile } from '../sincronizza'
 import { chiaveWp, elencoMediaWp, mediaWpPerId, type MediaWp } from '../wordpress'
 import { conta, registraOperazione, type Utente } from '@/lib/registro'
 import { OPERAZIONI } from '@/lib/registro/costanti'
@@ -1094,6 +1094,11 @@ export async function sincronizzaContenutiSuRichiesta(
   payload.logger.info('Albo, Trasparenza e avvisi: sincronizzazione richiesta, parte ora.')
   avviaSincronizzazioneContenuti(payload, { richiesta: RICHIESTA_CONTENUTI, fetch: o.fetch })
   await attendiSincronizzazioneContenuti()
+  // Link a file di WordPress rimasti nei contenuti (anche nelle pagine): file in Media e link
+  // riscritti, così al lancio non resta niente che punti al vecchio sito
+  await completaFileCollegati(payload, { fetch: o.fetch }).catch((e) =>
+    payload.logger.error(`File collegati da WordPress: ${(e as Error).message}`),
+  )
 }
 
 /**

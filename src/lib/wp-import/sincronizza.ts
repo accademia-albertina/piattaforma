@@ -474,3 +474,49 @@ export async function riscriviContenuti(payload: Payload) {
     }
   }
 }
+
+/**
+ * File di WordPress collegati nei contenuti ma non ancora nella piattaforma (link aggiunti dopo
+ * l'importazione, per esempio incollati nel pannello): li importa e poi riscrive i link di tutti i
+ * contenuti verso i file della piattaforma. Cambia solo gli indirizzi dei file, non i testi, e non
+ * segna i contenuti come modificati nel pannello. Rilanciabile: se non manca niente, solo riscrive.
+ */
+export async function completaFileCollegati(payload: Payload, o: { fetch?: typeof fetch } = {}) {
+  const f = o.fetch ?? fetch
+  const mappa = await mappaFile(payload)
+  const mancanti = [...(await chiaviCollegate(payload))].filter((k) => !mappa.has(k))
+  let importati = 0
+  const nonSuWp: string[] = []
+  if (mancanti.length) {
+    const perChiave = new Map((await elencoMediaWp({ fetch: f })).map((m) => [chiaveWp(m.url), m]))
+    for (const k of mancanti) {
+      const m = perChiave.get(k)
+      if (!m) {
+        nonSuWp.push(k)
+        continue
+      }
+      // Già importato con un altro indirizzo (stesso ID WordPress): basta riscrivere il link
+      const { totalDocs } = await payload.count({
+        collection: 'media',
+        where: { wpId: { equals: m.id } },
+        overrideAccess: true,
+      })
+      if (totalDocs) continue
+      try {
+        await importaFile(payload, m, undefined, f)
+        importati++
+      } catch (e) {
+        payload.logger.warn(`File da WordPress non importato (${k}): ${(e as Error).message}`)
+      }
+    }
+  }
+  const prima = stato.linkRiscritti
+  await riscriviContenuti(payload)
+  const riscritti = stato.linkRiscritti - prima
+  payload.logger.info(
+    `File collegati da WordPress: ${importati} importati, ${riscritti} link riscritti` +
+      (nonSuWp.length ? `, ${nonSuWp.length} non trovati su WordPress` : '') +
+      '.',
+  )
+  return { importati, riscritti, nonSuWp }
+}

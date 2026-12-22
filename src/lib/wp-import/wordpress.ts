@@ -75,10 +75,14 @@ export function chiaveWp(urlOPercorso: string): string {
   } catch {
     // percorso con % non valido: si usa com'è
   }
-  return p
-    .replace(/-scaled(?=\.[a-z0-9]+$)/i, '')
-    .replace(/-\d+x\d+(?=\.[a-z0-9]+$)/i, '')
-    .toLowerCase()
+  return (
+    p
+      // Link sbagliati già su WordPress: "file.pdfdf", "file_signed.pdfsigned.pdf"
+      .replace(/(\.pdf)[a-z][\w.-]*$/i, '$1')
+      .replace(/-scaled(?=\.[a-z0-9]+$)/i, '')
+      .replace(/-\d+x\d+(?=\.[a-z0-9]+$)/i, '')
+      .toLowerCase()
+  )
 }
 
 const testo = (html = '') => decodificaEntitaHtml(togliTag(html)).trim()
