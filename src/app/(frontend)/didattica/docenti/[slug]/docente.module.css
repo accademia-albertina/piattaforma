@@ -38,6 +38,7 @@
 
 .corpo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
 }
 
@@ -115,6 +116,14 @@
   width: 1%;
   white-space: nowrap;
   color: var(--color-text-muted);
+}
+
+/* Da telefono (o con lo zoom al 400%) il livello va a capo: la tabella resta nello schermo */
+@media (max-width: 40rem) {
+  .livello {
+    width: auto;
+    white-space: normal;
+  }
 }
 
 .vuoto {

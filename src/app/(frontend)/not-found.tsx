@@ -9,7 +9,7 @@ const LINK_RAPIDI = [
   { label: 'Avvisi', href: '/avvisi' },
   { label: 'Corsi', href: PERCORSI.corsi },
   { label: 'Docenti', href: PERCORSI.docenti },
-  { label: 'Ammissioni', href: '/ammissioni' },
+  { label: 'Ammissioni', href: '/didattica/ammissioni' },
 ]
 
 export default function NotFound() {

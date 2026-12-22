@@ -27,6 +27,39 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.57.0',
+    data: '2026-12-22',
+    titolo: 'Accessibilità: verifica del sito e dichiarazione',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina “Dichiarazione di accessibilità” (link nel footer, prima non portava a niente) scritta sul modello AgID: stato di conformità, cosa non è ancora accessibile, come è stata fatta la verifica, come segnalare un problema e a chi rivolgersi se non si riceve risposta. La versione ufficiale va poi compilata sul portale AgID.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          '“Segnalazioni di accessibilità” rimanda al modulo del sito (prima parlava di un modulo rimasto sul sito WordPress).',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Da telefono e con lo zoom al 400% nessuna pagina scorre più di lato: email e parole lunghe vanno a capo, le tabelle dei docenti e la planimetria restano nello schermo.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Pannello: frecce delle pagine, caselle di selezione, date, menu a tendina ed editor di testo hanno un nome per chi usa un lettore di schermo; testi grigi più leggibili e frecce d’ordinamento più facili da cliccare.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Un solo titolo principale per pagina (le pagine importate da WordPress ne avevano due), i link che si aprono in una nuova scheda lo dicono, il menu “La mia area” si chiama come quello che si vede, il link Ammissioni della pagina 404 funziona e il grigio dei ruoli nei Crediti ha il contrasto giusto.',
+      },
+    ],
+    pr: [127],
+  },
+  {
     versione: '0.56.2',
     data: '2026-12-22',
     titolo: 'Icona dell’archivio tesi nel pannello',

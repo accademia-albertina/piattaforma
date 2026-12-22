@@ -68,6 +68,7 @@ import { aggiornaBandoDottorati } from './seed/dottorati-bando'
 import { correggiLinkMortiWp } from './seed/link-morti-wp'
 import { correzioniRevisione } from './seed/correzioni-revisione'
 import { aggiornaInformative } from './seed/informative'
+import { aggiornaAccessibilita } from './seed/accessibilita'
 import { aggiornaPermalink } from './seed/permalink'
 import { aggiungiArchivioTesiAlMenu } from './seed/archivio-tesi'
 import { importaAlbertinaPress } from './seed/albertina-press'
@@ -113,6 +114,7 @@ export default buildConfig({
         '/components/admin/LinguaDate',
         '/components/admin/RicercaInMinuscolo',
         '/components/admin/ChiudiMenuFuori',
+        '/components/admin/AccessibilitaPannello',
       ],
       beforeLogin: ['/components/admin/PrimaDelLogin'],
       actions: ['/components/admin/ApriSito'],
@@ -255,6 +257,8 @@ export default buildConfig({
       .then(() => correggiLinkMortiWp(payload))
       // Informativa privacy e Cookie policy della nuova piattaforma (2026-12-22)
       .then(() => aggiornaInformative(payload))
+      // Dichiarazione e Segnalazioni di accessibilità (2026-12-22)
+      .then(() => aggiornaAccessibilita(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
       // Voce Archivio tesi sotto Studente (solo se manca)

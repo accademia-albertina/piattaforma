@@ -42,6 +42,7 @@ import { default as default_dc33bb259e89928a16a86a5731c2d2e0 } from '../../../co
 import { default as default_1d1560386b77fb163758726eb0ecea0b } from '../../../components/admin/LinguaDate'
 import { default as default_5d2f3de2fed4353a9cd101be8ea4d5c4 } from '../../../components/admin/RicercaInMinuscolo'
 import { default as default_9bb7a5d9fc39e69ae8b808fbf8074bc8 } from '../../../components/admin/ChiudiMenuFuori'
+import { default as default_8e8cdb012c91a43ba73d49d60f1ee053 } from '../../../components/admin/AccessibilitaPannello'
 import { default as default_16b88e9b8c48e393fa86591406efd08f } from '../../../components/admin/Dashboard'
 import { default as default_c721497151ded15259fac3f312f8e79c } from '../../../components/admin/Changelog'
 import { default as default_8bb67104bfe82c2f1e13622cccef0477 } from '../../../components/admin/Guida'
@@ -94,6 +95,7 @@ export const importMap = {
   "/components/admin/LinguaDate#default": default_1d1560386b77fb163758726eb0ecea0b,
   "/components/admin/RicercaInMinuscolo#default": default_5d2f3de2fed4353a9cd101be8ea4d5c4,
   "/components/admin/ChiudiMenuFuori#default": default_9bb7a5d9fc39e69ae8b808fbf8074bc8,
+  "/components/admin/AccessibilitaPannello#default": default_8e8cdb012c91a43ba73d49d60f1ee053,
   "/components/admin/Dashboard#default": default_16b88e9b8c48e393fa86591406efd08f,
   "/components/admin/Changelog#default": default_c721497151ded15259fac3f312f8e79c,
   "/components/admin/Guida#default": default_8bb67104bfe82c2f1e13622cccef0477,
