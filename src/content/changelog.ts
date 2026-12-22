@@ -47,7 +47,7 @@ export const CHANGELOG: Versione[] = [
           'I PDF delle tesi non si aprono con un link diretto senza accesso, non finiscono nella ricerca del sito né nei motori di ricerca. Voce “Archivio tesi” nel menu Studente e nel menu del proprio account.',
       },
     ],
-    pr: [],
+    pr: [118],
   },
   {
     versione: '0.49.0',
