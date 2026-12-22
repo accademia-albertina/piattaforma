@@ -27,6 +27,8 @@ const ICONE = {
   'nav-pubblicazioni': 'LibraryBig',
   'nav-users': 'Users',
   'nav-email-inviate': 'Mail',
+  'nav-segnalazioni': 'MessageSquareWarning',
+  'nav-global-moduli-contatto': 'Inbox',
   'nav-registro-attivita': 'History',
   'nav-global-navigazione': 'PanelsTopLeft',
   'nav-global-home': 'AppWindow',

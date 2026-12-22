@@ -221,6 +221,40 @@ async function contatti(payload: Payload) {
   if (cambiato) await salvaPagina(payload, p, { blocchi: p.blocchi }, 'pagina Contatti completata')
 }
 
+/**
+ * Contatti: il modulo “Richiedi informazioni” (2026-12-22) prende il posto dell'elenco di email
+ * sotto lo stesso titolo. Una volta sola: se il titolo non c'è più, l'admin ha già deciso.
+ */
+async function moduloContatti(payload: Payload) {
+  const p = await paginaDa(payload, 'contatti')
+  if (!p?.blocchi || p.blocchi.some((b) => b.blockType === 'moduloContatti')) return
+  let trovato = false
+  for (const b of p.blocchi) {
+    const r = radice(b)
+    if (!r?.children) continue
+    const i = r.children.findIndex(
+      (n) => n.type === 'heading' && testoDi(n).trim() === 'Richiedi informazioni',
+    )
+    if (i < 0) continue
+    // Via il titolo e quello che segue fino al titolo successivo (elenco degli uffici)
+    let fine = i + 1
+    while (fine < r.children.length && r.children[fine].type !== 'heading') fine++
+    r.children.splice(i, fine - i)
+    trovato = true
+  }
+  if (!trovato) return
+  const mappa = p.blocchi.findIndex((b) => b.blockType === 'mappa')
+  const blocco = { blockType: 'moduloContatti' as const, titolo: 'Richiedi informazioni' }
+  if (mappa < 0) p.blocchi.push(blocco)
+  else p.blocchi.splice(mappa, 0, blocco)
+  await salvaPagina(
+    payload,
+    p,
+    { blocchi: p.blocchi },
+    'pagina Contatti, modulo Richiedi informazioni',
+  )
+}
+
 /** Storia e sedi: le foto delle sedi tornano una fascia a tutta larghezza, come sul sito attuale. */
 async function sedi(payload: Payload) {
   const p = await paginaDa(payload, 'accademia/storia-e-sedi')
@@ -463,6 +497,7 @@ export async function correzioniRevisione(payload: Payload) {
     pianiDiStudio,
     ordinamento,
     contatti,
+    moduloContatti,
     sedi,
     loghiDottorati,
     assistenza,

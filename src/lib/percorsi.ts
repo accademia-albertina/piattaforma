@@ -20,6 +20,8 @@ export const PERCORSI = {
   trasparenza: '/amministrazione-trasparente',
   dottorandi: '/dottorati/albertina/dottorandi',
   albertinaPress: '/accademia/albertina-press',
+  contatti: '/contatti',
+  segnalaProblema: '/contatti/segnala-un-problema',
 } as const
 
 export const percorsoScuola = (slug: string | null | undefined) =>
@@ -31,6 +33,15 @@ export const percorsoCalendario = (slug: string | null | undefined) =>
   `${PERCORSI.calendari}/${slug ?? ''}`
 export const percorsoAvviso = (slug: string | null | undefined) =>
   `${PERCORSI.avvisi}/${slug ?? ''}`
+
+/** “Segnala un problema” con la pagina di provenienza (e il tipo) già compilati. */
+export const percorsoSegnala = (da?: string | null, tipo?: string) => {
+  const q = new URLSearchParams()
+  if (da) q.set('da', da)
+  if (tipo) q.set('tipo', tipo)
+  const s = q.toString()
+  return s ? `${PERCORSI.segnalaProblema}?${s}` : PERCORSI.segnalaProblema
+}
 
 /**
  * Vecchi indirizzi della piattaforma → nuovi (prefissi: valgono anche per le schede sotto).
