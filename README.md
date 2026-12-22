@@ -61,6 +61,23 @@ Serve a far provare il sito agli admin prima della messa in produzione. Contiene
 
 Ogni push su `main` aggiorna l’anteprima (con il disco collegato il sito resta offline per qualche secondo durante l’aggiornamento). Per azzerare i contenuti demo svuota il database: al riavvio vengono ricaricati.
 
+## Monitoraggio (UptimeRobot)
+
+Due indirizzi rispondono senza la password dell’anteprima e non contengono dati:
+
+| Indirizzo | Cosa controlla | Chi lo usa |
+| --- | --- | --- |
+| `/salute` | Solo che il server risponda (non tocca il database) | Render, per riavviare il servizio |
+| `/salute/completa` | Server **e** database (`SELECT 1`, massimo 5 secondi). 200 con `"ok":true`, altrimenti 503 | Monitoraggio esterno |
+
+Configurazione su [UptimeRobot](https://uptimerobot.com) (piano Free, ammesso anche per uso istituzionale):
+
+1. Crea l’account con una casella dell’ente letta da più persone e attiva l’autenticazione a due fattori.
+2. **New monitor → Keyword**: URL `https://albertina-anteprima.onrender.com/salute/completa` (in produzione il dominio definitivo), parola chiave `"ok":true`, avviso se la parola **non** c’è, intervallo 5 minuti.
+3. In *Alert contacts* aggiungi le email di chi deve intervenire.
+
+Durante un aggiornamento da `main` il sito resta offline qualche secondo: un singolo avviso subito rientrato non richiede interventi.
+
 ## Accesso con Google
 
 Si entra solo con un account Google Workspace `@albertina.academy` (flusso OAuth 2.0 / OpenID Connect con PKCE, codice in `src/auth/`). L’account viene creato al primo accesso:
