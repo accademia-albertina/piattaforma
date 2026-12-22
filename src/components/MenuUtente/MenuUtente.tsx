@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Button, Menu, MenuItem, MenuTrigger, Popover, Separator } from 'react-aria-components'
 
+import { PERCORSI } from '@/lib/percorsi'
+
 import styles from './MenuUtente.module.css'
 
 export type UtenteCollegato = {
@@ -124,6 +126,10 @@ export function MenuUtente({ classePulsante, classeEtichetta, utente: noto }: Me
               Stato dell’account
             </MenuItem>
           ) : null}
+          {/* Riservato a chiunque abbia un account (src/access/tesi.ts) */}
+          <MenuItem className={styles.voce} href={PERCORSI.archivioTesi}>
+            Archivio tesi
+          </MenuItem>
           <Separator className={styles.separatore} />
           <MenuItem className={styles.voce} onAction={esci} textValue="Esci">
             <LogOut size={18} strokeWidth={1.5} aria-hidden /> Esci

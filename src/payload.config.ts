@@ -25,6 +25,7 @@ import { Calendari } from './collections/Calendari'
 import { Corsi } from './collections/Corsi'
 import { Docenti } from './collections/Docenti'
 import { Dottorandi } from './collections/Dottorandi'
+import { Tesi } from './collections/Tesi'
 import { Pubblicazioni } from './collections/Pubblicazioni'
 import { RegistroAttivita } from './collections/RegistroAttivita'
 import { Home } from './globals/Home'
@@ -63,6 +64,7 @@ import { aggiornaBandoDottorati } from './seed/dottorati-bando'
 import { correggiLinkMortiWp } from './seed/link-morti-wp'
 import { correzioniRevisione } from './seed/correzioni-revisione'
 import { aggiornaPermalink } from './seed/permalink'
+import { aggiungiArchivioTesiAlMenu } from './seed/archivio-tesi'
 import { importaAlbertinaPress } from './seed/albertina-press'
 import { completaDipartimentiScuole } from './seed/dipartimenti-scuole'
 import { importaContenutiScuole } from './seed/scuole-contenuti'
@@ -151,6 +153,7 @@ export default buildConfig({
     Corsi,
     Docenti,
     Dottorandi,
+    Tesi,
     Calendari,
     Scuole,
     FinestreIscrizione,
@@ -236,6 +239,8 @@ export default buildConfig({
       .then(() => correggiLinkMortiWp(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
+      // Voce Archivio tesi sotto Studente (solo se manca)
+      .then(() => aggiungiArchivioTesiAlMenu(payload))
       .catch((e) =>
         payload.logger.error(`Importazione pagine non riuscita: ${(e as Error).message}`),
       )
@@ -268,7 +273,8 @@ export default buildConfig({
     cloudStoragePlugin({
       enabled: driveConfigurato(),
       alwaysInsertFields: true,
-      collections: { media: { adapter: adattatoreDrive } },
+      // Anche i PDF dell'archivio tesi: il sito li serve solo a chi ha accesso (src/access/tesi.ts)
+      collections: { media: { adapter: adattatoreDrive }, tesi: { adapter: adattatoreDrive } },
     }),
   ],
 })
