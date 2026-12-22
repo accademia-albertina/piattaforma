@@ -2,10 +2,12 @@ import { LockKeyhole } from 'lucide-react'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 import { LIVELLI, LIVELLO_BREVI, LIVELLO_LABELS } from '@/access/corsi'
+import { archivioTesiAperto, puoConsultareArchivio } from '@/access/tesi'
 import { urlAccesso } from '@/auth/google'
+import { nomeSessione, SESSIONI_TESI } from '@/collections/Tesi'
 import { Breadcrumbs, Pagination, TestataPagina } from '@/components'
 import { trovaScuole } from '@/lib/avvisi'
 import { payloadClient } from '@/lib/payload'
@@ -18,15 +20,16 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Archivio tesi',
-  description: 'Le tesi discusse all’Accademia Albertina, riservate a chi ha un account.',
+  description: 'Le tesi discusse all’Accademia Albertina, ad accesso riservato.',
   robots: { index: false, follow: false },
 }
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 /**
- * Archivio tesi, riservato a chi ha un account sulla piattaforma: senza accesso si va alla
- * pagina di login e poi si torna qui. Le regole di lettura sono in src/access/tesi.ts.
+ * Archivio tesi, riservato: senza accesso si va alla pagina di login e poi si torna qui; chi
+ * non può consultarlo (per ora tutti tranne i supervisori) trova la pagina non trovata.
+ * Le regole di lettura sono in src/access/tesi.ts.
  */
 export default async function ArchivioTesiPage({ searchParams }: Props) {
   const parametri = await searchParams
@@ -34,11 +37,14 @@ export default async function ArchivioTesiPage({ searchParams }: Props) {
   const payload = await payloadClient()
   const { user } = await payload.auth({ headers: await headers() })
   if (!user) redirect(urlAccesso(hrefArchivio(filtri)))
+  // Per ora solo i supervisori (src/access/tesi.ts): per gli altri l’archivio non esiste
+  if (!(await puoConsultareArchivio(payload, user))) notFound()
+  const aperto = await archivioTesiAperto(payload)
 
   const [scuole, anni] = await Promise.all([trovaScuole(), anniArchivio(payload, user)])
   const risultati = await trovaTesi(payload, user, filtri, scuole)
   const scuolaAttiva = scuole.find((s) => s.slug === filtri.scuola)
-  const filtrato = !!(filtri.q || filtri.scuola || filtri.livello || filtri.anno)
+  const filtrato = !!(filtri.q || filtri.scuola || filtri.livello || filtri.anno || filtri.sessione)
   const n = risultati.totalDocs
 
   return (
@@ -58,8 +64,10 @@ export default async function ArchivioTesiPage({ searchParams }: Props) {
       >
         <p className={styles.riservato}>
           <LockKeyhole size={18} strokeWidth={1.75} aria-hidden />
-          Riservato a studenti, docenti e personale dell’Accademia: non è visibile dall’esterno. Le
-          tesi restano dei loro autori: citale sempre e non diffonderle fuori dall’Accademia.
+          {aperto
+            ? 'Riservato a studenti, docenti e personale dell’Accademia: non è visibile dall’esterno.'
+            : 'Per ora lo consultano solo i supervisori dell’archivio: studenti, docenti e personale non lo vedono.'}{' '}
+          Le tesi restano dei loro autori: citale sempre e non diffonderle fuori dall’Accademia.
         </p>
       </TestataPagina>
 
@@ -108,6 +116,17 @@ export default async function ArchivioTesiPage({ searchParams }: Props) {
             ))}
           </select>
         </div>
+        <div className={styles.campo}>
+          <label htmlFor="tesi-sessione">Sessione</label>
+          <select id="tesi-sessione" name="sessione" defaultValue={filtri.sessione ?? ''}>
+            <option value="">Tutte</option>
+            {SESSIONI_TESI.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
         <button type="submit" className="btn btn-primario">
           Cerca
         </button>
@@ -119,6 +138,7 @@ export default async function ArchivioTesiPage({ searchParams }: Props) {
         {scuolaAttiva ? ` · ${scuolaAttiva.nome}` : ''}
         {filtri.livello ? ` · ${LIVELLO_LABELS[filtri.livello]}` : ''}
         {filtri.anno ? ` · A.A. ${filtri.anno.replace('-', '/')}` : ''}
+        {filtri.sessione ? ` · sessione ${nomeSessione(filtri.sessione)?.toLowerCase()}` : ''}
         {filtrato ? (
           <>
             {' · '}
@@ -160,6 +180,9 @@ export default async function ArchivioTesiPage({ searchParams }: Props) {
                   <td data-label="Livello">{t.livello ? LIVELLO_BREVI[t.livello] : '–'}</td>
                   <td data-label="Anno" className={styles.anno}>
                     {t.annoAccademico}
+                    {t.sessione ? (
+                      <span className={styles.sessione}>{nomeSessione(t.sessione)}</span>
+                    ) : null}
                   </td>
                 </tr>
               )
