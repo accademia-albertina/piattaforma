@@ -1,5 +1,5 @@
 /**
- * Informativa privacy e Cookie policy riscritte per la nuova piattaforma (2026-12-22): le
+ * Informativa privacy, Cookie policy e Note legali riscritte per la nuova piattaforma (2026-12-22): le
  * pagine importate da WordPress descrivevano servizi che il sito nuovo non ha (curriculum,
  * geolocalizzazione, profili pubblici). Si applica una volta: se la pagina ha già il testo
  * nuovo (o, per la Cookie policy, la tabella dei cookie) non cambia niente, così le modifiche
@@ -11,10 +11,11 @@ import type { Payload } from 'payload'
 import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 import type { Pagina } from '@/payload-types'
 
-import { COOKIE, EMAIL_PRIVACY, PRIVACY } from './testo'
+import { COOKIE, EMAIL_PRIVACY, NOTE_LEGALI, PRIVACY } from './testo'
 
 export const PERCORSO_PRIVACY = 'privacy-policy'
 export const PERCORSO_COOKIE = 'cookie-policy'
+export const PERCORSO_NOTE_LEGALI = 'termini-e-condizioni'
 
 const CONTESTO = { importazione: true, disableRevalidate: true }
 
@@ -65,5 +66,23 @@ export async function aggiornaInformative(payload: Payload) {
       context: CONTESTO,
     })
     payload.logger.info('Cookie policy aggiornata per la nuova piattaforma.')
+  }
+
+  const note = await pagina(payload, PERCORSO_NOTE_LEGALI)
+  if (note && !JSON.stringify(note.blocchi ?? []).includes(NOTE_LEGALI.marcatore)) {
+    await payload.update({
+      collection: 'pagine',
+      id: note.id,
+      data: {
+        titolo: NOTE_LEGALI.titolo,
+        sommario: NOTE_LEGALI.sommario,
+        blocchi: await blocchiPagina([{ tipo: 'testo', html: NOTE_LEGALI.html }], payload.config),
+        _status: 'published',
+      },
+      depth: 0,
+      overrideAccess: true,
+      context: CONTESTO,
+    })
+    payload.logger.info('Note legali aggiornate per la nuova piattaforma.')
   }
 }

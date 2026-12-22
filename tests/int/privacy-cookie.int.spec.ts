@@ -10,7 +10,7 @@ import { EMAIL_PRIVACY } from '@/seed/informative/testo'
 
 let payload: Payload
 
-const PERCORSI = ['privacy-policy', 'cookie-policy']
+const PERCORSI = ['privacy-policy', 'cookie-policy', 'termini-e-condizioni']
 
 describe('Informativa privacy e Cookie policy', () => {
   const pulisci = () =>
@@ -54,6 +54,14 @@ describe('Informativa privacy e Cookie policy', () => {
     const cookie = await leggi('cookie-policy')
     expect(cookie.titolo).toBe('Cookie policy')
     expect(cookie.blocchi?.map((b) => b.blockType)).toEqual(['testo', 'tabellaCookie', 'testo'])
+
+    const note = await leggi('termini-e-condizioni')
+    expect(note.titolo).toBe('Note legali')
+    const testoNote = JSON.stringify(note.blocchi)
+    expect(testoNote).toContain('EUPL 1.2')
+    // niente più il vecchio testo WordPress (ticket, divieto di scraping)
+    expect(testoNote).not.toContain('ticket')
+    expect(testoNote).toContain('"url":"/contatti/segnala-un-problema"')
   })
 
   it('si applica una volta: le modifiche fatte poi nel pannello restano', async () => {

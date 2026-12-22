@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.54.1',
+    data: '2026-12-22',
+    titolo: 'Note legali',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Note legali riscritte per il sito nuovo (prima c’era il testo di WordPress su ticket e divieto di scraping): chi gestisce il sito, valore legale dei contenuti (fa fede l’Albo), riuso dei dati aperti, codice sorgente libero, link esterni, disponibilità del servizio.',
+      },
+    ],
+    pr: [],
+  },
+  {
     versione: '0.54.0',
     data: '2026-12-22',
     titolo: 'Privacy e cookie',
