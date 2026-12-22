@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { serviziStatistica } from './src/lib/consenso/regole'
 import { PERCORSI, SPOSTAMENTI } from './src/lib/percorsi'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -10,19 +11,42 @@ const dirname = path.dirname(__filename)
 
 const isDev = process.env.NODE_ENV !== 'production'
 
+// Statistiche (si caricano solo dopo il consenso, vedi src/lib/consenso): i loro domini entrano
+// nella CSP solo se lo strumento è configurato.
+const statistiche = serviziStatistica()
+const ga = statistiche.ga
+  ? {
+      script: ['https://www.googletagmanager.com'],
+      connect: [
+        'https://*.google-analytics.com',
+        'https://*.analytics.google.com',
+        'https://www.googletagmanager.com',
+      ],
+      img: ['https://*.google-analytics.com', 'https://www.googletagmanager.com'],
+    }
+  : { script: [], connect: [], img: [] }
+const clarity = statistiche.clarity
+  ? {
+      script: ['https://www.clarity.ms', 'https://*.clarity.ms'],
+      connect: ['https://*.clarity.ms', 'https://c.bing.com'],
+      img: ['https://*.clarity.ms', 'https://c.bing.com'],
+    }
+  : { script: [], connect: [], img: [] }
+const extra = (l: string[]) => (l.length ? ` ${l.join(' ')}` : '')
+
 // CSP iniziale: 'unsafe-inline' sugli script serve a Next e al pannello Payload.
 // Il passaggio a CSP con nonce è tracciato come lavoro successivo.
 const contentSecurityPolicy = [
   "default-src 'self'",
   // 'wasm-unsafe-eval': i decodificatori WebAssembly di PDF.js (immagini JPEG 2000 e JBIG2 nei
   // PDF scansionati). Permette solo di compilare WebAssembly, non eval di JavaScript.
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}${extra([...ga.script, ...clarity.script])}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  // Video delle scuole: solo YouTube senza cookie, caricato al clic (VideoYoutube)
+  `img-src 'self' data: blob:${extra([...ga.img, ...clarity.img])}`,
+  // Video (YouTube senza cookie) e mappe di Google: si caricano solo al clic o col consenso
   'frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com',
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${extra([...ga.connect, ...clarity.connect])}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -97,6 +121,8 @@ const nextConfig: NextConfig = {
         '/privacy': '/privacy-policy',
         '/cookie': '/cookie-policy',
         '/note-legali': '/termini-e-condizioni',
+        // Sezione dell’Albo con un nome diverso su WordPress
+        '/albo/bandi-di-gara-e-avvisi': '/albo/bandi-di-gara',
       }),
       // Il registro delle versioni ora sta nel pannello (solo con accesso)
       { source: '/novita', destination: '/admin/changelog', permanent: false },

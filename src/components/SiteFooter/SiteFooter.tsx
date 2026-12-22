@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { CONTATTI, MENU_FOOTER, MENU_LEGALE, SOCIAL, type VoceMenu } from '@/lib/navigazione'
 
+import { PulsantePreferenzeCookie } from '../Consenso/PulsantePreferenzeCookie'
 import { MenuLink } from '../MenuLink/MenuLink'
 
 import styles from './SiteFooter.module.css'
@@ -131,6 +132,9 @@ export function SiteFooter({
                   <MenuLink voce={v} />
                 </li>
               ))}
+              <li>
+                <PulsantePreferenzeCookie className={styles.pulsanteLink} />
+              </li>
             </ul>
           </nav>
         </div>

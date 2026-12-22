@@ -15,11 +15,15 @@ export const PERCORSI = {
   esami: '/didattica/esami',
   prenotaSegreteria: '/studente/segreteria-didattica/prenota',
   disdiciSegreteria: '/studente/segreteria-didattica/prenota/disdici',
+  /** Riservato a chi ha un account: niente motori di ricerca né ricerca interna. */
+  archivioTesi: '/studente/tesi/archivio',
   avvisi: '/avvisi',
   albo: '/albo',
   trasparenza: '/amministrazione-trasparente',
   dottorandi: '/dottorati/albertina/dottorandi',
   albertinaPress: '/accademia/albertina-press',
+  contatti: '/contatti',
+  segnalaProblema: '/contatti/segnala-un-problema',
   /** Fuori dal menu: link in fondo al footer, come il Design System. */
   statoSito: '/stato',
   /** Fuori dal menu: link in fondo al footer. Stesso indirizzo della pagina del sito WordPress. */
@@ -34,8 +38,19 @@ export const percorsoDocente = (slug: string | null | undefined) =>
   `${PERCORSI.docenti}/${slug ?? ''}`
 export const percorsoCalendario = (slug: string | null | undefined) =>
   `${PERCORSI.calendari}/${slug ?? ''}`
+export const percorsoTesi = (slug: string | null | undefined) =>
+  `${PERCORSI.archivioTesi}/${slug ?? ''}`
 export const percorsoAvviso = (slug: string | null | undefined) =>
   `${PERCORSI.avvisi}/${slug ?? ''}`
+
+/** “Segnala un problema” con la pagina di provenienza (e il tipo) già compilati. */
+export const percorsoSegnala = (da?: string | null, tipo?: string) => {
+  const q = new URLSearchParams()
+  if (da) q.set('da', da)
+  if (tipo) q.set('tipo', tipo)
+  const s = q.toString()
+  return s ? `${PERCORSI.segnalaProblema}?${s}` : PERCORSI.segnalaProblema
+}
 
 /**
  * Vecchi indirizzi della piattaforma → nuovi (prefissi: valgono anche per le schede sotto).

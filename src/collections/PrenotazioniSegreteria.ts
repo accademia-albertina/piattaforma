@@ -6,6 +6,7 @@ import { gestisceSportello, leggiPrenotazioni, nessuno, soloSportello } from '@/
 import { datiStudente } from '@/access/iscrizioni'
 import { avvisaAnnullamento, avvisaConferma, messaggioCodice } from '@/lib/email-sportello'
 import { spedisci } from '@/lib/email'
+import { puliziaSportelloSeServe } from '@/lib/pulizia-sportello'
 import { erroreUtente } from '@/lib/errori'
 import {
   CODICI_PER_ORA,
@@ -374,6 +375,8 @@ export const PrenotazioniSegreteria: CollectionConfig = {
         const codice = req.context.codiceDisdetta as string | undefined
         if (operation === 'create') {
           avvisaConferma(req, p, codice)
+          // Conservazione: via le prenotazioni di oltre 12 mesi fa (una volta al giorno)
+          puliziaSportelloSeServe(req.payload)
         } else if (p.stato === 'annullata' && prima?.stato !== 'annullata') {
           const da = (p.annullataDa ?? 'segreteria') as 'utente' | 'segreteria' | 'chiusura'
           avvisaAnnullamento(

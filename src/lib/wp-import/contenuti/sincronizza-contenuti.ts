@@ -1069,10 +1069,14 @@ async function sincronizza(
 }
 
 /**
- * Pagine il cui testo non viene da WordPress ma da un seed (src/seed/manifesto): la
- * sincronizzazione non le riconverte.
+ * Pagine il cui testo non viene da WordPress ma da un seed (src/seed/manifesto,
+ * src/seed/informative): la sincronizzazione non le riconverte.
  */
-const PAGINE_DA_SEED = new Set(['didattica/manifesto-degli-studi'])
+const PAGINE_DA_SEED = new Set([
+  'didattica/manifesto-degli-studi',
+  'privacy-policy',
+  'cookie-policy',
+])
 
 /**
  * Albo, Trasparenza e avvisi: sincronizzazione chiesta da Fede, lanciata una volta all'avvio

@@ -25,14 +25,18 @@ import { Calendari } from './collections/Calendari'
 import { Corsi } from './collections/Corsi'
 import { Docenti } from './collections/Docenti'
 import { Dottorandi } from './collections/Dottorandi'
+import { Tesi } from './collections/Tesi'
 import { Pubblicazioni } from './collections/Pubblicazioni'
 import { RegistroAttivita } from './collections/RegistroAttivita'
+import { puliziaSegnalazioni, Segnalazioni } from './collections/Segnalazioni'
+import { AllegatiSegnalazioni } from './collections/AllegatiSegnalazioni'
 import { Home } from './globals/Home'
 import { SportelloSegreteria } from './globals/SportelloSegreteria'
 import { RegoleIscrizioni } from './globals/RegoleIscrizioni'
 import { Navigazione } from './globals/Navigazione'
 import { DriveConnessione } from './globals/DriveConnessione'
 import { EsitiImportazione } from './globals/EsitiImportazione'
+import { ModuliContatto } from './globals/ModuliContatto'
 import { adattatoreDrive } from './lib/drive/adattatore'
 import { driveConfigurato } from './lib/drive/api'
 import { endpointsDrive } from './lib/drive/endpoints'
@@ -41,6 +45,7 @@ import { migrations } from './migrations'
 import { adattatoreEmail } from './lib/email'
 import { LIMITE_ASSOLUTO_BYTE } from './lib/limiti-upload'
 import { puliziaRegistroEmail } from './lib/registro-email'
+import { puliziaSportello } from './lib/pulizia-sportello'
 import { registroAttivita } from './lib/registro'
 import { seedCorsi } from './seed/corsi'
 import { importaAvvisiWp } from './seed/avvisi-wp'
@@ -60,8 +65,11 @@ import {
 import { creaPagineNuove } from './seed/pagine-nuove'
 import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
 import { aggiornaBandoDottorati } from './seed/dottorati-bando'
+import { correggiLinkMortiWp } from './seed/link-morti-wp'
 import { correzioniRevisione } from './seed/correzioni-revisione'
+import { aggiornaInformative } from './seed/informative'
 import { aggiornaPermalink } from './seed/permalink'
+import { aggiungiArchivioTesiAlMenu } from './seed/archivio-tesi'
 import { importaAlbertinaPress } from './seed/albertina-press'
 import { completaDipartimentiScuole } from './seed/dipartimenti-scuole'
 import { importaContenutiScuole } from './seed/scuole-contenuti'
@@ -150,6 +158,7 @@ export default buildConfig({
     Corsi,
     Docenti,
     Dottorandi,
+    Tesi,
     Calendari,
     Scuole,
     FinestreIscrizione,
@@ -165,12 +174,15 @@ export default buildConfig({
     EmailInviate,
     RegistroAttivita,
     CodiciEmail,
+    Segnalazioni,
+    AllegatiSegnalazioni,
   ],
   globals: [
     Navigazione,
     Home,
     SportelloSegreteria,
     RegoleIscrizioni,
+    ModuliContatto,
     DriveConnessione,
     EsitiImportazione,
   ],
@@ -205,6 +217,14 @@ export default buildConfig({
     void puliziaRegistroEmail(payload).catch((e) =>
       payload.logger.error(`Pulizia registro email non riuscita: ${(e as Error).message}`),
     )
+    // Sportello: prenotazioni di oltre 12 mesi fa e codici scaduti (informativa privacy)
+    void puliziaSportello(payload).catch((e) =>
+      payload.logger.error(`Pulizia sportello non riuscita: ${(e as Error).message}`),
+    )
+    // Segnalazioni chiuse da più di 12 mesi: via, con gli screenshot
+    void puliziaSegnalazioni(payload).catch((e) =>
+      payload.logger.error(`Pulizia segnalazioni non riuscita: ${(e as Error).message}`),
+    )
     if (process.env.SEED_DEMO !== 'true') return
     await seedDemo(payload)
     await seedCorsi(payload)
@@ -231,8 +251,14 @@ export default buildConfig({
       .then(() => sincronizzaContenutiSuRichiesta(payload))
       // Bando del XLII ciclo nella pagina Dottorati (modificata nel pannello, 2026-12-22)
       .then(() => aggiornaBandoDottorati(payload))
+      // PDF non più esistenti nemmeno su WordPress: documento in vigore (2026-12-22)
+      .then(() => correggiLinkMortiWp(payload))
+      // Informativa privacy e Cookie policy della nuova piattaforma (2026-12-22)
+      .then(() => aggiornaInformative(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
+      // Voce Archivio tesi sotto Studente (solo se manca)
+      .then(() => aggiungiArchivioTesiAlMenu(payload))
       .catch((e) =>
         payload.logger.error(`Importazione pagine non riuscita: ${(e as Error).message}`),
       )
@@ -265,7 +291,8 @@ export default buildConfig({
     cloudStoragePlugin({
       enabled: driveConfigurato(),
       alwaysInsertFields: true,
-      collections: { media: { adapter: adattatoreDrive } },
+      // Anche i PDF dell'archivio tesi: il sito li serve solo a chi ha accesso (src/access/tesi.ts)
+      collections: { media: { adapter: adattatoreDrive }, tesi: { adapter: adattatoreDrive } },
     }),
   ],
 })

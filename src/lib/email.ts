@@ -20,10 +20,7 @@ export function mittente(valore = process.env.EMAIL_MITTENTE): Indirizzo {
 /** Indirizzi di un campo to/cc/bcc in forma leggibile ("a@x, b@y"). */
 export function elencoIndirizzi(campo: SendEmailOptions['to']): string {
   if (!campo) return ''
-  const lista = (Array.isArray(campo) ? campo : [campo]).flat() as (
-    | string
-    | { address?: string }
-  )[]
+  const lista = (Array.isArray(campo) ? campo : [campo]).flat() as (string | { address?: string })[]
   return lista
     .map((v) => (typeof v === 'string' ? v : (v?.address ?? '')))
     .filter(Boolean)
@@ -129,13 +126,20 @@ export async function adattatoreEmail(): Promise<EmailAdapter> {
   return conRegistro(smtp, { soloA })
 }
 
-export type Messaggio = { to: string; subject: string; contenuto: ContenutoEmail }
+export type Messaggio = {
+  to: string
+  subject: string
+  contenuto: ContenutoEmail
+  /** A chi va la risposta (es. chi ha scritto dal modulo Contatti), se non al mittente del sito. */
+  replyTo?: string
+}
 
 /** Email pronta per Payload: testo, HTML del modello e logo incorporato. */
 export function componi(messaggio: Messaggio): SendEmailOptions {
   return {
     to: messaggio.to,
     subject: messaggio.subject,
+    ...(messaggio.replyTo ? { replyTo: messaggio.replyTo } : {}),
     text: testoEmail(messaggio.contenuto),
     html: htmlEmail(messaggio.contenuto),
     attachments: [allegatoLogo()],
