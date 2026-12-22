@@ -83,10 +83,10 @@ export async function aggiornaLinkPagine(payload: Payload) {
   }
   // Lo Stato del sito (monitoraggio) sta in fondo al footer, dopo il Design System
   const inFondo = data.footerLegale as Voce[]
-  if (!inFondo.some((v) => v.url === '/stato')) {
+  if (!inFondo.some((v) => v.url === PERCORSI.statoSito)) {
     data.footerLegale = [
       ...inFondo,
-      { etichetta: 'Stato del sito', tipo: 'percorso', url: '/stato' },
+      { etichetta: 'Stato del sito', tipo: 'percorso', url: PERCORSI.statoSito },
     ]
     cambiato = true
   }
