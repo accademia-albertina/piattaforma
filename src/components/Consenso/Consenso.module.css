@@ -5,10 +5,22 @@
   position: fixed;
   inset: auto 0 0;
   z-index: 90;
-  background: var(--color-bg);
-  border-top: 3px solid var(--color-ink);
-  box-shadow: 0 -6px 24px rgb(18 25 29 / 0.16);
-  color: var(--color-text);
+  /* Fondo scuro come il footer: bianco sopra 13,73; anello di fuoco invertito come nel footer */
+  --color-focus: #ffffff;
+  --color-focus-contrast: #12191d;
+  background: var(--color-footer);
+  box-shadow: 0 -6px 24px rgb(18 25 29 / 0.24);
+  color: var(--color-on-brand);
+}
+
+.banner a,
+.banner .personalizza {
+  color: var(--color-on-brand);
+}
+
+.banner a:hover,
+.banner .personalizza[data-hovered] {
+  color: var(--color-azzurro-200);
 }
 
 .bannerInterno {
@@ -25,7 +37,7 @@
   margin: 0 0 var(--space-1);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
-  color: var(--color-heading);
+  color: var(--color-on-brand);
 }
 
 .bannerTesto p {
@@ -70,14 +82,18 @@
 }
 
 .chiudi {
+  color: var(--color-on-brand);
   position: absolute;
   top: var(--space-2);
   right: calc(var(--container-pad) - var(--space-2));
 }
 
-.chiudi[data-hovered],
 .chiudiFinestra[data-hovered] {
   background: var(--color-azzurro-50);
+}
+
+.chiudi[data-hovered] {
+  background: rgb(255 255 255 / 0.12);
 }
 
 .chiudi[data-focus-visible],

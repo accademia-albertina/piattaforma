@@ -9,11 +9,8 @@ import { SENZA_REGISTRO } from '@/lib/registro/costanti'
  */
 export const MESI_PRENOTAZIONI = 12
 
-/**
- * La cancellazione delle prenotazioni è definitiva: resta spenta finché Fede non conferma il
- * periodo (proposto 12 mesi, 2026-12-22). I codici scaduti si tolgono comunque.
- */
-export const CANCELLA_PRENOTAZIONI = false
+/** Cancellazione delle prenotazioni dopo 12 mesi: confermata da Fede il 2026-12-22. */
+export const CANCELLA_PRENOTAZIONI = true
 
 let ultimaPulizia = 0
 

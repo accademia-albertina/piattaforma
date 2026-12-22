@@ -106,3 +106,41 @@ export const COOKIE = {
 <p>Il titolare è l’Accademia Albertina di Belle Arti di Torino (<a href="mailto:${EMAIL_PRIVACY}">${EMAIL_PRIVACY}</a>); il Responsabile della protezione dei dati risponde a <a href="mailto:${EMAIL_RPD}">${EMAIL_RPD}</a>. Come trattiamo i dati e come esercitare i tuoi diritti è spiegato nell’<a href="/privacy-policy">Informativa privacy</a>.</p>
 `,
 }
+
+export const NOTE_LEGALI = {
+  titolo: 'Note legali',
+  sommario: 'Chi gestisce il sito, valore dei contenuti, riuso di testi e dati, codice sorgente e link esterni.',
+  /** Testo che segna la versione nuova (vedi aggiornaInformative). */
+  marcatore: 'EUPL 1.2',
+  html: `
+<p>Ultimo aggiornamento: ${DATA_INFORMATIVE}.</p>
+
+<h2>Chi gestisce il sito</h2>
+<p>Il sito è dell’Accademia Albertina di Belle Arti di Torino, ${CONTATTI.indirizzo.join(', ')}, codice fiscale ${CONTATTI.codiceFiscale}, PEC <a href="mailto:${CONTATTI.pec}">${CONTATTI.pec}</a>, che ne cura i contenuti.</p>
+
+<h2>Valore dei contenuti</h2>
+<p>Le pagine del sito informano su corsi, servizi e attività dell’Accademia. Hanno valore legale solo gli atti pubblicati nell’<a href="${PERCORSI.albo}">Albo online</a> (articolo 32 della legge 69/2009) e i documenti ufficiali allegati, che prevalgono in caso di differenze con il testo delle pagine. Facciamo il possibile perché le informazioni siano corrette e aggiornate: se trovi un errore, <a href="${PERCORSI.segnalaProblema}">segnalalo</a>.</p>
+
+<h2>Riuso di testi e dati</h2>
+<p>Dati e documenti pubblicati per obbligo di legge, in particolare in <a href="${PERCORSI.trasparenza}">Amministrazione trasparente</a>, sono dati aperti: puoi riutilizzarli liberamente citando la fonte (“Accademia Albertina di Belle Arti di Torino”) e senza alterarne il senso (articolo 7 del D.lgs. 33/2013 e articolo 52 del Codice dell’amministrazione digitale).</p>
+<p>Fotografie, immagini, video, opere di studenti e docenti, il logo e lo stemma dell’Accademia restano dei rispettivi autori e titolari: per usarli serve un’autorizzazione, da chiedere a <a href="mailto:${CONTATTI.peo}">${CONTATTI.peo}</a>.</p>
+
+<h2>Codice sorgente</h2>
+<p>Il sito è software libero, sviluppato dall’Accademia: il codice è pubblico su <a href="https://github.com/accademia-albertina/piattaforma">GitHub</a> con licenza EUPL 1.2, riutilizzabile da altre pubbliche amministrazioni (articolo 69 del Codice dell’amministrazione digitale).</p>
+
+<h2>Accesso all’area riservata</h2>
+<p>All’area riservata si accede con l’account Google istituzionale (@albertina.academy), che è personale: non condividerlo e segnala subito ai Servizi informatici un accesso che non riconosci. Non è consentito usare il sito per aggirarne le protezioni, sovraccaricarlo o raccogliere dati personali altrui.</p>
+
+<h2>Link ad altri siti</h2>
+<p>Il sito rimanda anche a siti di altri enti e servizi (Ministero, Isidata, social network). Non ne controlliamo i contenuti né il modo in cui trattano i dati: valgono le loro condizioni e informative.</p>
+
+<h2>Disponibilità del servizio</h2>
+<p>Il sito può restare irraggiungibile per pochi minuti durante gli aggiornamenti o per guasti; lo stato attuale e gli ultimi disservizi sono nella pagina <a href="/stato">Stato del sito</a>. In quei casi fanno fede le scadenze indicate negli atti ufficiali.</p>
+
+<h2>Privacy, cookie e accessibilità</h2>
+<p>Come trattiamo i dati personali è spiegato nell’<a href="/privacy-policy">Informativa privacy</a>, l’uso dei cookie nella <a href="/cookie-policy">Cookie policy</a>. Per l’accessibilità del sito vedi la <a href="/dichiarazione-accessibilita">Dichiarazione di accessibilità</a>; puoi segnalare un problema di accessibilità dalla pagina <a href="/segnalazioni-di-accessibilita">Segnalazioni di accessibilità</a>.</p>
+
+<h2>Legge applicabile</h2>
+<p>Queste note e l’uso del sito sono regolati dalla legge italiana. Possono cambiare con i servizi del sito: la data dell’ultimo aggiornamento è in alto.</p>
+`,
+}

@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.56.1',
+    versione: '0.56.2',
     data: '2026-12-22',
     titolo: 'Icona dell’archivio tesi nel pannello',
     voci: [
@@ -38,6 +38,29 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [126],
+  },
+  {
+    versione: '0.56.1',
+    data: '2026-12-22',
+    titolo: 'Note legali e banner dei cookie',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Note legali riscritte per il sito nuovo (prima c’era il testo di WordPress su ticket e divieto di scraping): chi gestisce il sito, valore legale dei contenuti (fa fede l’Albo), riuso dei dati aperti, codice sorgente libero, link esterni, disponibilità del servizio.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il banner dei cookie, quando ci saranno le statistiche, ha il fondo scuro come il footer.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le prenotazioni dello sportello si cancellano da sole 12 mesi dopo l’appuntamento, come scritto nell’informativa privacy.',
+      },
+    ],
+    pr: [125],
   },
   {
     versione: '0.56.0',

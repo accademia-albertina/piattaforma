@@ -10,7 +10,7 @@ import { EMAIL_PRIVACY } from '@/seed/informative/testo'
 
 let payload: Payload
 
-const PERCORSI = ['privacy-policy', 'cookie-policy']
+const PERCORSI = ['privacy-policy', 'cookie-policy', 'termini-e-condizioni']
 
 describe('Informativa privacy e Cookie policy', () => {
   const pulisci = () =>
@@ -54,6 +54,14 @@ describe('Informativa privacy e Cookie policy', () => {
     const cookie = await leggi('cookie-policy')
     expect(cookie.titolo).toBe('Cookie policy')
     expect(cookie.blocchi?.map((b) => b.blockType)).toEqual(['testo', 'tabellaCookie', 'testo'])
+
+    const note = await leggi('termini-e-condizioni')
+    expect(note.titolo).toBe('Note legali')
+    const testoNote = JSON.stringify(note.blocchi)
+    expect(testoNote).toContain('EUPL 1.2')
+    // niente più il vecchio testo WordPress (ticket, divieto di scraping)
+    expect(testoNote).not.toContain('ticket')
+    expect(testoNote).toContain('"url":"/contatti/segnala-un-problema"')
   })
 
   it('si applica una volta: le modifiche fatte poi nel pannello restano', async () => {
@@ -94,10 +102,13 @@ describe('Conservazione dei dati dello sportello', () => {
     await codice('2027-06-13T10:00:00Z', 'scaduto@example.org')
     await codice('2027-06-15T10:10:00Z', 'valido@example.org')
 
-    // Spenta finché Fede non conferma il periodo: si tolgono solo i codici scaduti
-    expect(CANCELLA_PRENOTAZIONI).toBe(false)
-    expect(await puliziaSportello(payload, adesso)).toEqual({ prenotazioni: 0, codici: 1 })
-    const esito = await puliziaSportello(payload, adesso, { prenotazioni: true })
+    // Accesa (Fede 2026-12-22): senza prenotazioni si tolgono solo i codici scaduti
+    expect(CANCELLA_PRENOTAZIONI).toBe(true)
+    expect(await puliziaSportello(payload, adesso, { prenotazioni: false })).toEqual({
+      prenotazioni: 0,
+      codici: 1,
+    })
+    const esito = await puliziaSportello(payload, adesso)
     expect(esito).toEqual({ prenotazioni: 1, codici: 0 })
 
     const restano = await payload.find({
