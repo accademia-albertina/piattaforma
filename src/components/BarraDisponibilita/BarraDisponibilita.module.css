@@ -1,0 +1,61 @@
+.figura {
+  margin: 0;
+}
+
+.barra {
+  display: flex;
+  gap: 2px;
+  height: 2.25rem;
+}
+
+.tacca {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Colori grafici (≥ 3:1 sul bianco, WCAG 1.4.11) presi dai token di stato */
+.pieno {
+  background: var(--color-success-text);
+}
+
+.breve {
+  background: var(--color-warning-text);
+}
+
+.lungo {
+  background: var(--color-error-text);
+}
+
+.vuoto {
+  background: var(--color-azzurro-200);
+}
+
+.tacca:hover {
+  opacity: 0.7;
+}
+
+.scala {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-muted);
+}
+
+.corto30 {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .tacca:nth-child(-n + 60) {
+    display: none;
+  }
+
+  .lungo90 {
+    display: none;
+  }
+
+  .corto30 {
+    display: inline;
+  }
+}
