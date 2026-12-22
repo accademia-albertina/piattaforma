@@ -27,6 +27,7 @@ const ICONE = {
   'nav-trasparenza': 'Scale',
   'nav-scuole': 'Landmark',
   'nav-pubblicazioni': 'LibraryBig',
+  'nav-tesi': 'BookMarked',
   'nav-users': 'Users',
   'nav-email-inviate': 'Mail',
   'nav-segnalazioni': 'MessageSquareWarning',
