@@ -37,7 +37,7 @@ export const CHANGELOG: Versione[] = [
           'Pagine come Tesi, Modulistica, Dottorati e Biblioteca avevano ancora link ai PDF del vecchio sito negli elenchi di link: ora aprono i file della piattaforma.',
       },
     ],
-    pr: [0],
+    pr: [116],
   },
   {
     versione: '0.49.0',
