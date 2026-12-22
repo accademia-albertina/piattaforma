@@ -10,7 +10,7 @@ const meta = {
   args: {
     nome: 'Pittura',
     slug: 'pittura',
-    href: '/corsi?scuola=pittura',
+    href: '/didattica/corsi?scuola=pittura',
     dipartimento: 'Dipartimento di Arti Visive',
     immagine: pittura,
     invito: 'Vedi i corsi',

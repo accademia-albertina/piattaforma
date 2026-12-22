@@ -24,6 +24,7 @@ import {
 import { LUNGHEZZA_MINIMA, normalizzaRicerca, type Risultato } from '@/lib/ricerca-testo'
 
 import styles from './RicercaRapida.module.css'
+import { PERCORSI } from '@/lib/percorsi'
 
 export type Suggerimento = Risultato & { etichettaTipo: string }
 
@@ -39,9 +40,9 @@ export type RicercaRapidaProps = {
 
 /** Scorciatoie mostrate prima di scrivere: le pagine che si cercano più spesso. */
 export const SCORCIATOIE: { label: string; href: string }[] = [
-  { label: 'Corsi', href: '/corsi' },
-  { label: 'Docenti', href: '/docenti' },
-  { label: 'Orari e calendari', href: '/calendari' },
+  { label: 'Corsi', href: PERCORSI.corsi },
+  { label: 'Docenti', href: PERCORSI.docenti },
+  { label: 'Orari e calendari', href: PERCORSI.calendari },
   { label: 'Tasse', href: '/studente/tasse' },
   { label: 'Ammissioni', href: '/didattica/ammissioni' },
   { label: 'Segreteria didattica', href: '/studente/segreteria-didattica' },

@@ -59,6 +59,7 @@ import { creaPagineNuove } from './seed/pagine-nuove'
 import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
 import { aggiornaBandoDottorati } from './seed/dottorati-bando'
 import { correzioniRevisione } from './seed/correzioni-revisione'
+import { aggiornaPermalink } from './seed/permalink'
 import { importaAlbertinaPress } from './seed/albertina-press'
 import { completaDipartimentiScuole } from './seed/dipartimenti-scuole'
 import { importaContenutiScuole } from './seed/scuole-contenuti'
@@ -220,6 +221,8 @@ export default buildConfig({
       .then(() => sincronizzaContenutiSuRichiesta(payload))
       // Bando del XLII ciclo nella pagina Dottorati (modificata nel pannello, 2026-12-22)
       .then(() => aggiornaBandoDottorati(payload))
+      // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
+      .then(() => aggiornaPermalink(payload))
       .catch((e) =>
         payload.logger.error(`Importazione pagine non riuscita: ${(e as Error).message}`),
       )

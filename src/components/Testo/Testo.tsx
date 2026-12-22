@@ -8,6 +8,7 @@ import { slugScuolaDaLink } from '@/utilities/linkScuola'
 import { attributiFile, tipoAnteprima } from '@/utilities/pdf'
 
 import styles from './Testo.module.css'
+import { percorsoScuola } from '@/lib/percorsi'
 
 // Gli avvisi importati da WordPress hanno gli indirizzi scritti come testo:
 // qui diventano link, a meno che non siano già dentro un link.
@@ -56,7 +57,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       args.node.fields?.linkType !== 'internal' && slugScuolaDaLink(args.node.fields?.url)
     if (scuola) {
       return (
-        <a href={`/scuole/${scuola}`} className={styles.linkScuola}>
+        <a href={percorsoScuola(scuola)} className={styles.linkScuola}>
           <IconaScuola scuola={scuola} size={28} className={styles.iconaScuola} />
           <span>{args.nodesToJSX({ nodes: args.node.children })}</span>
         </a>

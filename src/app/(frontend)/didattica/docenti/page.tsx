@@ -6,13 +6,14 @@ import { trovaDocenti } from '@/lib/corsi'
 import type { Scuola } from '@/payload-types'
 
 import styles from './docenti.module.css'
+import { PERCORSI, percorsoDocente } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Docenti',
   description: 'Elenco dei docenti dell’Accademia Albertina con corsi, ricevimento e contatti.',
-  alternates: { canonical: '/docenti' },
+  alternates: { canonical: PERCORSI.docenti },
 }
 
 /** Iniziale del cognome senza accenti, per raggruppare l'elenco. */
@@ -29,7 +30,13 @@ export default async function DocentiPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Docenti' }]} />
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Didattica', href: '/didattica' },
+          { label: 'Docenti' },
+        ]}
+      />
       <header className={styles.header}>
         <h1>Docenti</h1>
         <p className={styles.intro}>
@@ -79,7 +86,7 @@ export default async function DocentiPage() {
                     )
                     return (
                       <li key={d.id}>
-                        <Link href={`/docenti/${d.slug}`} className={styles.nome}>
+                        <Link href={percorsoDocente(d.slug)} className={styles.nome}>
                           {d.cognome} {d.nome}
                         </Link>
                         {scuole.length > 0 ? (

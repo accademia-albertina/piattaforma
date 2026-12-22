@@ -18,7 +18,7 @@ describe('Homepage: accessi rapidi sotto lo slider', () => {
       '/didattica/ammissioni',
     )
     expect(screen.getByRole('link', { name: /^Orari e calendari/ }).getAttribute('href')).toBe(
-      '/calendari',
+      '/didattica/calendari',
     )
     expect(await axeViolations(container)).toEqual([])
   })

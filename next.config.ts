@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { PERCORSI, SPOSTAMENTI } from './src/lib/percorsi'
+
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
@@ -58,37 +60,47 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Indirizzi del sito attuale e dei vecchi menu che ora portano alla pagina dei calendari.
+  // Vecchi indirizzi della piattaforma e del sito attuale. Gli indirizzi di WordPress con un
+  // equivalente da cercare nel database (avvisi, corsi, docenti…) li risolve src/lib/redirect-wp.
   async redirects() {
+    const permanenti = (mappa: Record<string, string>) =>
+      Object.entries(mappa).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      }))
     return [
       // Pannello: la pagina Google Drive ora si chiama Integrazioni (Drive e WordPress)
       { source: '/admin/drive', destination: '/admin/integrazioni', permanent: false },
       // Piani di studio oscurata (Fede 2026-11-18): i piani sono nelle pagine delle scuole
-      { source: '/didattica/piani-di-studio', destination: '/scuole', permanent: false },
-    ].concat(
-      ['/didattica/orario-lezioni', '/didattica/calendari', '/orario-lezioni', '/calendario']
-        .map((source) => ({ source, destination: '/calendari', permanent: true }))
-        .concat(
-          // Pagine del sito attuale spostate o con un indirizzo vecchio ancora linkato
-          Object.entries({
-            '/troubleshooting': '/assistenza',
-            '/outgoing': '/erasmus/mobilita-studenti',
-            '/incoming': '/erasmus/incoming-students',
-            '/docenti-e-staff': '/erasmus/mobilita-docenti-staff',
-            '/bandi-erasmus': '/erasmus/bandi',
-            '/erasmus/bandi-erasmus': '/erasmus/bandi',
-            '/studente/trasferimenti': '/didattica/trasferimenti',
-            '/didattica/ammissioni-e-iscrizioni': '/didattica/ammissioni',
-            '/didattica/segreteria': '/studente/segreteria-didattica',
-            '/didattica/docenti': '/docenti',
-            '/privacy': '/privacy-policy',
-            '/cookie': '/cookie-policy',
-            '/note-legali': '/termini-e-condizioni',
-          }).map(([source, destination]) => ({ source, destination, permanent: true })),
-        )
-        // Il registro delle versioni ora sta nel pannello (solo con accesso)
-        .concat([{ source: '/novita', destination: '/admin/changelog', permanent: false }]),
-    )
+      { source: '/didattica/piani-di-studio', destination: PERCORSI.scuole, permanent: false },
+      // Indirizzi uniformati per sezione (Fede 2026-12-22): /corsi → /didattica/corsi e così
+      // via, schede singole comprese. Vedi src/lib/percorsi.ts.
+      ...SPOSTAMENTI.flatMap(([vecchio, nuovo]) => [
+        { source: vecchio, destination: nuovo, permanent: true },
+        { source: `${vecchio}/:resto*`, destination: `${nuovo}/:resto*`, permanent: true },
+      ]),
+      ...permanenti({
+        '/didattica/orario-lezioni': PERCORSI.calendari,
+        '/orario-lezioni': PERCORSI.calendari,
+        '/calendario': PERCORSI.calendari,
+        // Pagine del sito attuale spostate o con un indirizzo vecchio ancora linkato
+        '/troubleshooting': '/assistenza',
+        '/outgoing': '/erasmus/mobilita-studenti',
+        '/incoming': '/erasmus/incoming-students',
+        '/docenti-e-staff': '/erasmus/mobilita-docenti-staff',
+        '/bandi-erasmus': '/erasmus/bandi',
+        '/erasmus/bandi-erasmus': '/erasmus/bandi',
+        '/studente/trasferimenti': '/didattica/trasferimenti',
+        '/didattica/ammissioni-e-iscrizioni': '/didattica/ammissioni',
+        '/didattica/segreteria': '/studente/segreteria-didattica',
+        '/privacy': '/privacy-policy',
+        '/cookie': '/cookie-policy',
+        '/note-legali': '/termini-e-condizioni',
+      }),
+      // Il registro delle versioni ora sta nel pannello (solo con accesso)
+      { source: '/novita', destination: '/admin/changelog', permanent: false },
+    ]
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]

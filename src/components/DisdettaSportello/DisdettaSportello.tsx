@@ -5,6 +5,7 @@ import { useState } from 'react'
 
 import { Alert } from '../Alert/Alert'
 import { Button, classiPulsante } from '../Button/Button'
+import { PERCORSI } from '@/lib/percorsi'
 
 export type DisdettaSportelloProps = {
   id: number
@@ -45,7 +46,7 @@ export function DisdettaSportello({ id, token, documento, quando }: DisdettaSpor
       <Alert tone="success" title="Appuntamento disdetto" live>
         <p>
           Il turno è di nuovo libero. Se ti serve ancora il documento{' '}
-          <Link href="/prenotazioni-segreteria">prenota un altro giorno</Link>.
+          <Link href={PERCORSI.prenotaSegreteria}>prenota un altro giorno</Link>.
         </p>
       </Alert>
     )
@@ -65,7 +66,7 @@ export function DisdettaSportello({ id, token, documento, quando }: DisdettaSpor
         <Button isDisabled={stato === 'inCorso'} onPress={disdici}>
           Sì, disdici
         </Button>
-        <Link className={classiPulsante.ghost} href="/prenotazioni-segreteria">
+        <Link className={classiPulsante.ghost} href={PERCORSI.prenotaSegreteria}>
           No, tienilo
         </Link>
       </div>

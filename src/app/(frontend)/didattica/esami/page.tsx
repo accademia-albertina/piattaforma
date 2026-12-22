@@ -14,6 +14,7 @@ import { payloadClient } from '@/lib/payload'
 import type { Corso } from '@/payload-types'
 
 import styles from './esami.module.css'
+import { PERCORSI, percorsoCorso } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: 'Esami e iscrizioni',
   description:
     'Gli appelli d’esame dell’Accademia Albertina con data, ora, aula e commissione. Gli studenti si iscrivono da qui.',
-  alternates: { canonical: '/esami' },
+  alternates: { canonical: PERCORSI.esami },
 }
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
@@ -66,7 +67,7 @@ export default async function EsamiPage({ searchParams }: Props) {
     const s = new URLSearchParams()
     s.set('livello', l ?? 'tutti')
     if (q) s.set('q', q)
-    return `/esami?${s}`
+    return `${PERCORSI.esami}?${s}`
   }
 
   return (
@@ -74,7 +75,8 @@ export default async function EsamiPage({ searchParams }: Props) {
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Orari e calendari', href: '/calendari' },
+          { label: 'Didattica', href: '/didattica' },
+          { label: 'Orari e calendari', href: PERCORSI.calendari },
           { label: 'Esami e iscrizioni' },
         ]}
       />
@@ -84,7 +86,7 @@ export default async function EsamiPage({ searchParams }: Props) {
         sommario="Gli appelli in programma con data, ora, aula e commissione. Per iscriverti accedi con l’account istituzionale e premi “Iscriviti all’appello”."
       />
 
-      <form className={styles.filtri} action="/esami" role="search">
+      <form className={styles.filtri} action={PERCORSI.esami} role="search">
         <nav aria-label="Livello" className={styles.livelli}>
           {[undefined, ...LIVELLI].map((l) => (
             <Link
@@ -111,7 +113,7 @@ export default async function EsamiPage({ searchParams }: Props) {
       {giorni.size === 0 ? (
         <p className={styles.vuoto}>
           Nessun appello in programma{q || filtroLivello ? ' con questi filtri' : ''}. I calendari
-          delle sessioni passate sono in <Link href="/calendari">Orari e calendari</Link>.
+          delle sessioni passate sono in <Link href={PERCORSI.calendari}>Orari e calendari</Link>.
         </p>
       ) : (
         [...giorni].map(([giorno, voci]) => (
@@ -123,7 +125,7 @@ export default async function EsamiPage({ searchParams }: Props) {
                 return (
                   <li key={a.appello.id}>
                     <SchedaAppello
-                      titolo={<Link href={`/corsi/${corso.slug}`}>{corso.titolo}</Link>}
+                      titolo={<Link href={percorsoCorso(corso.slug)}>{corso.titolo}</Link>}
                       ora={a.appello.ora}
                       aula={a.appello.aula}
                       livelli={etichettaLivelli(a.appello.livelli ?? [])}
@@ -143,7 +145,7 @@ export default async function EsamiPage({ searchParams }: Props) {
                         utente={chiGuarda}
                         livelloAmmesso={a.livelloAmmesso}
                         iscrizioneId={a.iscrizioneId}
-                        accessoHref={urlAccesso('/esami')}
+                        accessoHref={urlAccesso(PERCORSI.esami)}
                       />
                     </SchedaAppello>
                   </li>

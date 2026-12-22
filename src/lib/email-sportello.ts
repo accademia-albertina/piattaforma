@@ -5,6 +5,7 @@ import type { PrenotazioneSegreteria } from '@/payload-types'
 
 import { linkDisdetta, sito, VALIDITA_CODICE_MINUTI } from './sportello'
 import { etichettaAppuntamento } from './sportello-orari'
+import { PERCORSI } from '@/lib/percorsi'
 
 const OCCHIELLO = 'Segreteria didattica'
 const LUOGO = 'Segreteria didattica, Via Accademia Albertina 6, Torino'
@@ -67,7 +68,7 @@ export function messaggioAnnullamento(p: Dati, m: MotivoAnnullamento): Messaggio
       saluto: saluto(p.nome),
       paragrafi,
       dettagli: dettagli(p).slice(0, 2),
-      pulsante: { testo: 'Prenota un nuovo turno', url: `${sito()}/prenotazioni-segreteria` },
+      pulsante: { testo: 'Prenota un nuovo turno', url: `${sito()}${PERCORSI.prenotaSegreteria}` },
     },
   }
 }

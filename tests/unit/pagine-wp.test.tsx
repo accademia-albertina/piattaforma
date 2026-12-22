@@ -60,7 +60,7 @@ describe('Pagine istituzionali: lettura dell’HTML di WordPress', () => {
     const testo = blocchi[1] as { html: string }
     // Titolo h1, data dinamica, briciole e immagini non diventano contenuto
     expect(testo.html).toBe(
-      '<h2>Pagamenti</h2><p>Leggi <a href="/erasmus/mobilita-studenti">Erasmus</a> e il prof. <a href="/docenti/andrea-balzola">Balzola</a>.</p>',
+      '<h2>Pagamenti</h2><p>Leggi <a href="/erasmus/mobilita-studenti">Erasmus</a> e il prof. <a href="/didattica/docenti/andrea-balzola">Balzola</a>.</p>',
     )
     // Il link "Scarica …" allo stesso PDF si fonde nel documento e ne diventa il titolo
     expect(blocchi[2]).toEqual({

@@ -128,7 +128,7 @@ describe('RicercaRapida', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cerca' }))
     const dialogo = await screen.findByRole('dialog', { name: 'Cerca nel sito' })
     expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: 'Cerca nel sito' }))
-    expect(screen.getByRole('menuitem', { name: 'Corsi' }).getAttribute('href')).toBe('/corsi')
+    expect(screen.getByRole('menuitem', { name: 'Corsi' }).getAttribute('href')).toBe('/didattica/corsi')
     expect(await axeViolations(dialogo)).toEqual([])
   })
 

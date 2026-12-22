@@ -1,0 +1,64 @@
+/**
+ * Indirizzi delle pagine con un percorso proprio (non in Pagine). Regola di Fede (2026-12-22):
+ * l’indirizzo segue la sezione del menu, quindi tutto ciò che sta sotto Didattica comincia con
+ * /didattica/, le schede singole comprese (/didattica/corsi/<slug>).
+ *
+ * Nessuna dipendenza: lo usano anche next.config.ts (redirect) e i seed. Per un link interno
+ * usa sempre questi costruttori, non stringhe scritte a mano.
+ */
+
+export const PERCORSI = {
+  scuole: '/didattica/scuole',
+  corsi: '/didattica/corsi',
+  docenti: '/didattica/docenti',
+  calendari: '/didattica/calendari',
+  esami: '/didattica/esami',
+  prenotaSegreteria: '/studente/segreteria-didattica/prenota',
+  disdiciSegreteria: '/studente/segreteria-didattica/prenota/disdici',
+  avvisi: '/avvisi',
+  albo: '/albo',
+  trasparenza: '/amministrazione-trasparente',
+  dottorandi: '/dottorati/albertina/dottorandi',
+  albertinaPress: '/accademia/albertina-press',
+} as const
+
+export const percorsoScuola = (slug: string | null | undefined) =>
+  `${PERCORSI.scuole}/${slug ?? ''}`
+export const percorsoCorso = (slug: string | null | undefined) => `${PERCORSI.corsi}/${slug ?? ''}`
+export const percorsoDocente = (slug: string | null | undefined) =>
+  `${PERCORSI.docenti}/${slug ?? ''}`
+export const percorsoCalendario = (slug: string | null | undefined) =>
+  `${PERCORSI.calendari}/${slug ?? ''}`
+export const percorsoAvviso = (slug: string | null | undefined) =>
+  `${PERCORSI.avvisi}/${slug ?? ''}`
+
+/**
+ * Vecchi indirizzi della piattaforma → nuovi (prefissi: valgono anche per le schede sotto).
+ * Servono ai redirect permanenti e alla correzione dei link già salvati nel database.
+ */
+export const SPOSTAMENTI: readonly (readonly [vecchio: string, nuovo: string])[] = [
+  ['/scuole', PERCORSI.scuole],
+  ['/corsi', PERCORSI.corsi],
+  ['/docenti', PERCORSI.docenti],
+  ['/calendari', PERCORSI.calendari],
+  ['/esami', PERCORSI.esami],
+  ['/prenotazioni-segreteria', PERCORSI.prenotaSegreteria],
+]
+
+/**
+ * Indirizzo aggiornato di un link interno relativo (con eventuali ?query e #ancora), o null se
+ * non è un vecchio indirizzo. I link assoluti a albertina-academy.it sono indirizzi di
+ * WordPress: li traduce src/lib/redirect-wp.
+ */
+export function percorsoAggiornato(url: string): string | null {
+  const m = /^(\/[^?#]*)([?#].*)?$/.exec(url.trim())
+  if (!m) return null
+  const [, percorso, resto = ''] = m
+  const p = percorso.replace(/\/+$/, '') || '/'
+  for (const [vecchio, nuovo] of SPOSTAMENTI) {
+    if (p === vecchio || p.startsWith(`${vecchio}/`)) {
+      return `${nuovo}${p.slice(vecchio.length)}${resto}`
+    }
+  }
+  return null
+}
