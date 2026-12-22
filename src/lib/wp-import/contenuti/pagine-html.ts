@@ -58,12 +58,15 @@ export const PAGINE_WP: Record<number, string> = {
 
 /** Indirizzi del sito attuale diventati sezioni della piattaforma (o spostati). */
 const SPOSTATI: Record<string, string> = {
-  'didattica/docenti': 'docenti',
-  docenti: 'docenti',
-  corsi: 'corsi',
+  // Sotto Didattica anche gli elenchi con un indirizzo proprio (Fede 2026-12-22)
+  'didattica/docenti': 'didattica/docenti',
+  docenti: 'didattica/docenti',
+  corsi: 'didattica/corsi',
+  scuole: 'didattica/scuole',
+  'didattica/piani-di-studio': 'didattica/scuole',
   avvisi: 'avvisi',
-  calendari: 'calendari',
-  calendario: 'calendari',
+  calendari: 'didattica/calendari',
+  calendario: 'didattica/calendari',
   'didattica/segreteria': 'studente/segreteria-didattica',
   'studenti/consulta': 'studente/consulta',
   outgoing: 'erasmus/mobilita-studenti',
@@ -136,9 +139,9 @@ export function nuovoPercorso(p: string, m: MappaPercorsi): string | null {
   if (noto) return noto
   if (p.startsWith('docente/')) {
     const d = m.docenti.get(p.split('/')[1].replace(/\./g, '-'))
-    return d ? `docenti/${d}` : null
+    return d ? `didattica/docenti/${d}` : null
   }
-  if (p.startsWith('calendario/')) return 'calendari'
+  if (p.startsWith('calendario/')) return 'didattica/calendari'
   return null
 }
 

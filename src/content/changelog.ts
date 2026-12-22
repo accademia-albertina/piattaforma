@@ -27,6 +27,57 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.49.0',
+    data: '2026-12-22',
+    titolo: 'Indirizzi ordinati per sezione',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'L’indirizzo di ogni pagina segue la sezione del menu: Scuole, Corsi, Docenti, Orari e calendari ed Esami stanno sotto /didattica (es. /didattica/corsi), la prenotazione della segreteria sotto /studente/segreteria-didattica/prenota. Le briciole di pane mostrano la sezione.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'I vecchi indirizzi della piattaforma e quelli del sito WordPress attuale (avvisi, corsi, docenti, scuole, Albo, Amministrazione trasparente, calendari, Albertina Press) portano alla pagina giusta con un redirect permanente, pronti per il passaggio di dominio.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Menu, home, pagine e avvisi già salvati usano da soli i nuovi indirizzi: non serve correggere nulla nel pannello.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Monitoraggio esterno: il controllo /salute/completa verifica anche il database e avvisa se il sito non risponde.',
+      },
+    ],
+    pr: [113, 110],
+  },
+  {
+    versione: '0.48.1',
+    data: '2026-12-22',
+    titolo: 'Contenuti allineati al sito WordPress attuale',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Avvisi, Albo e Amministrazione trasparente aggiornati con le novità del sito attuale (69 avvisi nuovi, Bilancio 2027 e altre voci). I contenuti modificati nel pannello restano come sono.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Pagine istituzionali: si aggiornano solo quelle cambiate sul sito attuale e non toccate nel pannello (oggi l’Organigramma). Dottorati: aggiunto il bando del XLII ciclo con i suoi allegati.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'I link ai PDF rimasti sul vecchio sito (pagine, Albo) portano ai file della piattaforma, compresi alcuni link già sbagliati su WordPress.',
+      },
+    ],
+    pr: [111],
+  },
+  {
     versione: '0.48.0',
     data: '2026-12-22',
     titolo: 'Ricerca in tutto il sito',

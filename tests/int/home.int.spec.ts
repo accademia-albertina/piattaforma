@@ -67,7 +67,7 @@ describe('Home: chi può modificarla', () => {
       testo: 'Lezioni ed esami',
       icona: 'calendario' as const,
       tipo: 'percorso' as const,
-      url: '/calendari',
+      url: '/didattica/calendari',
     }
     await expect(
       payload.updateGlobal({

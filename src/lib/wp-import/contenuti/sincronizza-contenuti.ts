@@ -49,7 +49,7 @@ import {
 import { blocchiPagina, tronca, VERSIONE_PAGINE } from './pagine'
 import { estraiPagina, mappaPercorsi, PAGINE_WP, type MappaPercorsi } from './pagine-html'
 import { riscriviLink, type MappaFile } from '../riscrivi'
-import { importaFile, mappaFile, urlFile } from '../sincronizza'
+import { completaFileCollegati, importaFile, mappaFile, urlFile } from '../sincronizza'
 import { chiaveWp, elencoMediaWp, mediaWpPerId, type MediaWp } from '../wordpress'
 import { conta, registraOperazione, type Utente } from '@/lib/registro'
 import { OPERAZIONI } from '@/lib/registro/costanti'
@@ -87,6 +87,8 @@ export type StatoContenuti = {
   finitoIl?: string
   /** Prova: al massimo N elementi da creare o aggiornare per raccolta. */
   limite?: number
+  /** Sincronizzazione chiesta da Fede e lanciata all'avvio (RICHIESTA_CONTENUTI). */
+  richiesta?: string
   fatti: number
   daFare: number
   albo: EsitoRaccolta
@@ -203,7 +205,13 @@ async function salvaEsito(payload: Payload) {
 
 export function avviaSincronizzazioneContenuti(
   payload: Payload,
-  o: { limite?: number; fetch?: typeof fetch; solo?: Raccolta[]; utente?: Utente | null } = {},
+  o: {
+    limite?: number
+    fetch?: typeof fetch
+    solo?: Raccolta[]
+    utente?: Utente | null
+    richiesta?: string
+  } = {},
 ) {
   if (stato.inCorso) return false
   interrompi = false
@@ -215,6 +223,7 @@ export function avviaSincronizzazioneContenuti(
     fase: 'albo',
     avviatoIl: new Date().toISOString(),
     limite: o.limite,
+    richiesta: o.richiesta,
   }
   const titolo = o.limite
     ? 'Sincronizzazione di Albo, Trasparenza e avvisi (prova)'
@@ -962,6 +971,24 @@ async function sincronizzaPagine(
   const ordine = Object.keys(PAGINE_WP).map(Number)
   elenco.sort((a, b) => ordine.indexOf(a.id) - ordine.indexOf(b.id))
   const impronta = (r: { modified_gmt: string }) => `${VERSIONE_PAGINE}:${r.modified_gmt}`
+  // Cambio di versione: si riconvertono solo le pagine cambiate su WordPress. A quelle uguali (e
+  // a quelle il cui contenuto viene da un seed) basta la nuova impronta, così restano come sono.
+  for (const r of elenco) {
+    const doc = collegati.get(String(r.id))
+    if (!doc || doc.modificatoNelPannello || doc.wpImpronta === impronta(r)) continue
+    const vecchia = String(doc.wpImpronta ?? '')
+    const dataVecchia = vecchia.slice(vecchia.indexOf(':') + 1)
+    if (dataVecchia !== r.modified_gmt && !PAGINE_DA_SEED.has(PAGINE_WP[r.id])) continue
+    await payload.update({
+      collection: 'pagine',
+      id: doc.id,
+      data: { wpImpronta: impronta(r), wpModificato: r.modified_gmt },
+      depth: 0,
+      overrideAccess: true,
+      context: { ...CONTESTO, disableRevalidate: true },
+    })
+    doc.wpImpronta = impronta(r)
+  }
   const elementi: Elemento[] = elenco.map((r) => ({
     wpId: String(r.id),
     impronta: impronta(r),
@@ -1039,6 +1066,39 @@ async function sincronizza(
     stato.fase = 'pagine'
     await paginePerControllo(f).catch((e) => stato.errori.push(`Pagine: ${(e as Error).message}`))
   }
+}
+
+/**
+ * Pagine il cui testo non viene da WordPress ma da un seed (src/seed/manifesto): la
+ * sincronizzazione non le riconverte.
+ */
+const PAGINE_DA_SEED = new Set(['didattica/manifesto-degli-studi'])
+
+/**
+ * Albo, Trasparenza e avvisi: sincronizzazione chiesta da Fede, lanciata una volta all'avvio
+ * dell'anteprima quando cambia questo valore (oltre al pulsante in /admin/integrazioni).
+ * Stesse regole del pulsante: niente sovrascritture di ciò che è modificato nel pannello, niente
+ * cancellazioni.
+ */
+export const RICHIESTA_CONTENUTI = '2026-12-22'
+
+export async function sincronizzaContenutiSuRichiesta(
+  payload: Payload,
+  o: { fetch?: typeof fetch } = {},
+) {
+  if (stato.inCorso) return
+  const g = await payload
+    .findGlobal({ slug: 'esiti-importazione', overrideAccess: true, depth: 0 })
+    .catch(() => null)
+  if ((g?.contenuti as StatoContenuti | null | undefined)?.richiesta === RICHIESTA_CONTENUTI) return
+  payload.logger.info('Albo, Trasparenza e avvisi: sincronizzazione richiesta, parte ora.')
+  avviaSincronizzazioneContenuti(payload, { richiesta: RICHIESTA_CONTENUTI, fetch: o.fetch })
+  await attendiSincronizzazioneContenuti()
+  // Link a file di WordPress rimasti nei contenuti (anche nelle pagine): file in Media e link
+  // riscritti, così al lancio non resta niente che punti al vecchio sito
+  await completaFileCollegati(payload, { fetch: o.fetch }).catch((e) =>
+    payload.logger.error(`File collegati da WordPress: ${(e as Error).message}`),
+  )
 }
 
 /**

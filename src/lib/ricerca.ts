@@ -22,6 +22,7 @@ import {
 
 export * from './ricerca-testo'
 import { payloadClient } from '@/lib/payload'
+import { percorsoCalendario, percorsoCorso, percorsoDocente, percorsoScuola } from '@/lib/percorsi'
 
 /**
  * Ricerca interna del sito: un'unica interrogazione su pagine, corsi, docenti, scuole, avvisi,
@@ -103,7 +104,7 @@ export const TIPI: Record<TipoRisultato, DefinizioneTipo> = {
     depth: 1,
     risultato: (d) => ({
       titolo: s(d.titolo),
-      href: `/corsi/${s(d.slug)}`,
+      href: percorsoCorso(s(d.slug)),
       dettaglio: nomi(d.docenti) || undefined,
     }),
   },
@@ -118,7 +119,7 @@ export const TIPI: Record<TipoRisultato, DefinizioneTipo> = {
     select: { nomeCompleto: true, slug: true, ruolo: true },
     risultato: (d) => ({
       titolo: s(d.nomeCompleto),
-      href: `/docenti/${s(d.slug)}`,
+      href: percorsoDocente(s(d.slug)),
       dettaglio: RUOLO_DOCENTE_LABELS[s(d.ruolo) as RuoloDocente] ?? undefined,
     }),
   },
@@ -132,7 +133,7 @@ export const TIPI: Record<TipoRisultato, DefinizioneTipo> = {
     select: { nome: true, slug: true, dipartimento: true },
     risultato: (d) => ({
       titolo: `Scuola di ${s(d.nome)}`,
-      href: `/scuole/${s(d.slug)}`,
+      href: percorsoScuola(s(d.slug)),
       dettaglio: nomeDipartimento(s(d.dipartimento)) ?? undefined,
     }),
   },
@@ -188,7 +189,7 @@ export const TIPI: Record<TipoRisultato, DefinizioneTipo> = {
     select: { titolo: true, slug: true, sottotitolo: true },
     risultato: (d) => ({
       titolo: s(d.titolo),
-      href: `/calendari/${s(d.slug)}`,
+      href: percorsoCalendario(s(d.slug)),
       dettaglio: s(d.sottotitolo) || undefined,
     }),
   },

@@ -3,6 +3,7 @@ import type { Pagina } from '@/payload-types'
 import { menuSito } from './menu'
 import type { GruppoMenu, VoceMenu } from './navigazione'
 import { sottopagine } from './pagine'
+import { PERCORSI } from '@/lib/percorsi'
 
 /**
  * Voci di una sezione del sito (Accademia, Didattica, Studente…) per il menu laterale e per
@@ -14,10 +15,10 @@ export type VoceSezione = VoceMenu & { sommario?: string | null }
 
 /** Descrizioni delle pagine che non sono in Pagine (hanno un indirizzo proprio). */
 const SOMMARI: Record<string, string> = {
-  '/scuole': 'Le dieci scuole: Laurea e Laurea Magistrale, piani di studio e docenti.',
-  '/corsi': 'Programmi dei corsi: docenti, crediti, orari e bibliografia.',
-  '/docenti': 'Docenti dell’Accademia: corsi, ricevimento e contatti.',
-  '/calendari': 'Orario delle lezioni, calendari degli esami e delle sessioni di tesi.',
+  [PERCORSI.scuole]: 'Le dieci scuole: Laurea e Laurea Magistrale, piani di studio e docenti.',
+  [PERCORSI.corsi]: 'Programmi dei corsi: docenti, crediti, orari e bibliografia.',
+  [PERCORSI.docenti]: 'Docenti dell’Accademia: corsi, ricevimento e contatti.',
+  [PERCORSI.calendari]: 'Orario delle lezioni, calendari degli esami e delle sessioni di tesi.',
   '/dottorati/albertina/dottorandi': 'I dottorandi e i loro progetti di ricerca.',
 }
 

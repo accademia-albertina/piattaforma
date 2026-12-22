@@ -8,11 +8,11 @@ const meta = {
   args: {
     q: 'pittura',
     risultati: [
-      { tipo: 'corsi', titolo: 'Pittura', href: '/corsi/pittura', dettaglio: 'Massimo Barzagli' },
+      { tipo: 'corsi', titolo: 'Pittura', href: '/didattica/corsi/pittura', dettaglio: 'Massimo Barzagli' },
       {
         tipo: 'scuole',
         titolo: 'Scuola di Pittura',
-        href: '/scuole/pittura',
+        href: '/didattica/scuole/pittura',
         dettaglio: 'Dipartimento di Arti Visive',
       },
       {

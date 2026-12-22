@@ -22,6 +22,7 @@ import { payloadClient } from '@/lib/payload'
 import { etichettaAppuntamento } from '@/lib/sportello-orari'
 
 import styles from './iscrizioni.module.css'
+import { PERCORSI, percorsoCorso } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -120,8 +121,8 @@ export default async function LaMiaArea() {
             <div className={styles.vuoto}>
               <p>Non risultano iscrizioni ai corsi.</p>
               <p>
-                Per iscriverti apri il corso da <Link href="/corsi">Corsi</Link> e premi “Iscriviti
-                al corso” mentre le iscrizioni sono aperte.
+                Per iscriverti apri il corso da <Link href={PERCORSI.corsi}>Corsi</Link> e premi
+                “Iscriviti al corso” mentre le iscrizioni sono aperte.
               </p>
             </div>
           ) : (
@@ -133,7 +134,7 @@ export default async function LaMiaArea() {
                   <li key={iscrizione.id} className={styles.riga}>
                     <div className={styles.corso}>
                       <h3 className={styles.titoloCorso}>
-                        <Link href={`/corsi/${corso.slug}`}>{corso.titolo}</Link>
+                        <Link href={percorsoCorso(corso.slug)}>{corso.titolo}</Link>
                       </h3>
                       <p className={styles.dettagli}>
                         {etichettaLivelli(corso.livelli)}, A.A. {corso.annoAccademico}
@@ -168,8 +169,8 @@ export default async function LaMiaArea() {
             <div className={styles.vuoto}>
               <p>Non risultano iscrizioni ad appelli in programma.</p>
               <p>
-                Gli appelli sono in <Link href="/esami">Esami e iscrizioni</Link> e nella pagina di
-                ogni corso.
+                Gli appelli sono in <Link href={PERCORSI.esami}>Esami e iscrizioni</Link> e nella
+                pagina di ogni corso.
               </p>
             </div>
           ) : (
@@ -179,7 +180,7 @@ export default async function LaMiaArea() {
                 return (
                   <li key={a.appello.id}>
                     <SchedaAppello
-                      titolo={<Link href={`/corsi/${corso.slug}`}>{corso.titolo}</Link>}
+                      titolo={<Link href={percorsoCorso(corso.slug)}>{corso.titolo}</Link>}
                       giorno={giornoAppello(a.appello.data)}
                       ora={a.appello.ora}
                       aula={a.appello.aula}
@@ -212,7 +213,7 @@ export default async function LaMiaArea() {
               <p>Nessun appuntamento in programma.</p>
               <p>
                 Per ritirare libretto, pergamena o certificati{' '}
-                <Link href="/prenotazioni-segreteria">prenota in segreteria</Link>.
+                <Link href={PERCORSI.prenotaSegreteria}>prenota in segreteria</Link>.
               </p>
             </div>
           ) : (
@@ -223,7 +224,7 @@ export default async function LaMiaArea() {
                     <h3 className={styles.titoloCorso}>{a.documento}</h3>
                     <p className={styles.dettagli}>{etichettaAppuntamento(a.inizio)}</p>
                   </div>
-                  <Link href="/prenotazioni-segreteria">Gestisci o disdici</Link>
+                  <Link href={PERCORSI.prenotaSegreteria}>Gestisci o disdici</Link>
                 </li>
               ))}
             </ul>

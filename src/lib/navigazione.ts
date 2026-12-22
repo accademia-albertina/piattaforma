@@ -3,6 +3,8 @@
  * Sono i valori predefiniti: il menu vero si modifica dal pannello (global Navigazione, vedi src/lib/menu.ts).
  */
 
+import { PERCORSI } from '@/lib/percorsi'
+
 export type VoceMenu = { label: string; href: string; esterno?: boolean }
 export type GruppoMenu = { titolo: string; voci: VoceMenu[] }
 
@@ -52,11 +54,11 @@ export const MENU_PRINCIPALE: GruppoMenu[][] = [
     {
       titolo: 'Didattica',
       voci: [
-        { label: 'Scuole', href: '/scuole' },
+        { label: 'Scuole', href: PERCORSI.scuole },
         { label: 'Manifesto degli studi', href: '/didattica/manifesto-degli-studi' },
-        { label: 'Corsi', href: '/corsi' },
-        { label: 'Docenti', href: '/docenti' },
-        { label: 'Orari e calendari', href: '/calendari' },
+        { label: 'Corsi', href: PERCORSI.corsi },
+        { label: 'Docenti', href: PERCORSI.docenti },
+        { label: 'Orari e calendari', href: PERCORSI.calendari },
         { label: 'Ammissioni', href: '/didattica/ammissioni' },
         { label: 'Iscrizioni', href: '/didattica/iscrizioni' },
         { label: 'Trasferimenti', href: '/didattica/trasferimenti' },
@@ -129,7 +131,7 @@ export const CONTATTI = {
 export const MENU_FOOTER: VoceMenu[] = [
   { label: 'Avvisi', href: '/avvisi' },
   { label: 'Guide', href: '/guide' },
-  { label: 'Orari e calendari', href: '/calendari' },
+  { label: 'Orari e calendari', href: PERCORSI.calendari },
   {
     label: 'Isidata',
     href: 'https://servizi13.isidata.net/SSDidatticheAC/MainGeneraleRes.aspx',

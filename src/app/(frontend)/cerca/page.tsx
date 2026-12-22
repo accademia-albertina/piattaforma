@@ -18,6 +18,7 @@ import {
 } from '@/lib/ricerca'
 
 import styles from './cerca.module.css'
+import { PERCORSI } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,9 +30,9 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 const LINK_UTILI = [
-  { label: 'Corsi', href: '/corsi' },
-  { label: 'Docenti', href: '/docenti' },
-  { label: 'Orari e calendari', href: '/calendari' },
+  { label: 'Corsi', href: PERCORSI.corsi },
+  { label: 'Docenti', href: PERCORSI.docenti },
+  { label: 'Orari e calendari', href: PERCORSI.calendari },
   { label: 'Avvisi', href: '/avvisi' },
   { label: 'Segreteria didattica', href: '/studente/segreteria-didattica' },
 ]

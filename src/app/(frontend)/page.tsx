@@ -46,6 +46,7 @@ import { IMMAGINI_SCUOLE } from '@/lib/immagini-scuole'
 import { immagineDiRepertorio } from '@/lib/repertorio'
 
 import styles from './home.module.css'
+import { PERCORSI, percorsoScuola } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -251,7 +252,7 @@ export default async function HomePage() {
           <section aria-labelledby="scuole" className={styles.section}>
             <div className={styles.sectionHead}>
               <h2 id="scuole">Le scuole</h2>
-              <Link href="/scuole">Offerta formativa</Link>
+              <Link href={PERCORSI.scuole}>Offerta formativa</Link>
             </div>
             <ul className={styles.scuole}>
               <li className={styles.introScuole}>
@@ -270,7 +271,7 @@ export default async function HomePage() {
                     <dd>120 CFA</dd>
                   </div>
                 </dl>
-                <Link href="/scuole" className={styles.introLink}>
+                <Link href={PERCORSI.scuole} className={styles.introLink}>
                   Come si arriva alla Laurea <ArrowRight size={18} strokeWidth={1.5} aria-hidden />
                 </Link>
               </li>
@@ -282,7 +283,7 @@ export default async function HomePage() {
                     <SchedaScuola
                       nome={s.nome}
                       slug={s.slug ?? ''}
-                      href={`/scuole/${s.slug}`}
+                      href={percorsoScuola(s.slug)}
                       dipartimento={nomeDipartimento(s.dipartimento)}
                       immagine={
                         caricata

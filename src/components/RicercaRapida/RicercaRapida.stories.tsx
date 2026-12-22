@@ -7,14 +7,14 @@ const ESEMPI: Suggerimento[] = [
     tipo: 'corsi',
     etichettaTipo: 'Corso',
     titolo: 'Pittura',
-    href: '/corsi/pittura',
+    href: '/didattica/corsi/pittura',
     dettaglio: 'Massimo Barzagli',
   },
   {
     tipo: 'scuole',
     etichettaTipo: 'Scuola',
     titolo: 'Scuola di Pittura',
-    href: '/scuole/pittura',
+    href: '/didattica/scuole/pittura',
     dettaglio: 'Dipartimento di Arti Visive',
   },
   {

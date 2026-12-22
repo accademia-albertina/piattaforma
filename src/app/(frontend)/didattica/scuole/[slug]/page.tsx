@@ -27,6 +27,7 @@ import {
 import type { Scuola } from '@/payload-types'
 
 import styles from './scuola.module.css'
+import { PERCORSI, percorsoDocente, percorsoScuola } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description:
       scuola.descrizione ||
       `Scuola di ${scuola.nome} dell’Accademia Albertina: Laurea, Laurea Magistrale, piani di studio e docenti.`,
-    alternates: { canonical: `/scuole/${scuola.slug}` },
+    alternates: { canonical: percorsoScuola(scuola.slug) },
   }
 }
 
@@ -108,7 +109,7 @@ export default async function ScuolaPage({ params }: Props) {
   ) : null
 
   const persona = (d: ReturnType<typeof docenteDi>) =>
-    d ? <Link href={`/docenti/${d.slug}`}>{d.nomeCompleto}</Link> : null
+    d ? <Link href={percorsoDocente(d.slug)}>{d.nomeCompleto}</Link> : null
 
   return (
     <article className={`container ${styles.page}`}>
@@ -116,7 +117,7 @@ export default async function ScuolaPage({ params }: Props) {
         items={[
           { label: 'Home', href: '/' },
           { label: 'Didattica', href: '/didattica' },
-          { label: 'Scuole', href: '/scuole' },
+          { label: 'Scuole', href: PERCORSI.scuole },
           { label: scuola.nome },
         ]}
       />
@@ -150,7 +151,7 @@ export default async function ScuolaPage({ params }: Props) {
           ) : null}
         </dl>
         <div className={styles.azioni}>
-          <Link href={`/corsi?scuola=${scuola.slug}`} className="btn btn-primario">
+          <Link href={`${PERCORSI.corsi}?scuola=${scuola.slug}`} className="btn btn-primario">
             Corsi della scuola
           </Link>
           <Link href="/didattica/ammissioni" className="btn btn-secondario">
@@ -195,7 +196,7 @@ export default async function ScuolaPage({ params }: Props) {
                   <ul className={styles.docenti}>
                     {docenti.map((d) => (
                       <li key={d.id}>
-                        <Link href={`/docenti/${d.slug}`}>{d.nomeCompleto}</Link>
+                        <Link href={percorsoDocente(d.slug)}>{d.nomeCompleto}</Link>
                       </li>
                     ))}
                   </ul>

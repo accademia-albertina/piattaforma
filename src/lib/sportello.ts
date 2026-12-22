@@ -13,6 +13,7 @@ import {
   turniDelGiorno,
   type ImpostazioniOrari,
 } from './sportello-orari'
+import { PERCORSI } from '@/lib/percorsi'
 
 export type Impostazioni = ImpostazioniOrari & {
   attivo: boolean
@@ -254,7 +255,7 @@ export const sito = () =>
   (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
 
 export const linkDisdetta = (p: Pick<PrenotazioneSegreteria, 'id'>, codice: string) =>
-  `${sito()}/prenotazioni-segreteria/disdici?p=${p.id}&token=${encodeURIComponent(codice)}`
+  `${sito()}${PERCORSI.disdiciSegreteria}?p=${p.id}&token=${encodeURIComponent(codice)}`
 
 /** Istante attuale in millisecondi (funzione a parte: i componenti server non chiamano Date.now). */
 export const adesso = () => Date.now()

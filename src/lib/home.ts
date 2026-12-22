@@ -3,6 +3,8 @@
  * iniziali nel pannello; il sito ci ricade se un campo viene lasciato vuoto.
  */
 
+import { PERCORSI } from '@/lib/percorsi'
+
 /** Icone tra cui scegliere per gli accessi rapidi (le icone vere sono in app/(frontend)/page.tsx). */
 export const ICONE_HOME = [
   { value: 'ammissioni', label: 'Porta (ammissioni)' },
@@ -37,14 +39,14 @@ export const HOME_PREDEFINITA = {
       testo: 'Dieci scuole, Laurea e Laurea Magistrale.',
       icona: 'laurea' as IconaHome,
       tipo: 'percorso' as const,
-      url: '/scuole',
+      url: PERCORSI.scuole,
     },
     {
       titolo: 'Orari e calendari',
       testo: 'Lezioni, esami e sessioni di tesi.',
       icona: 'calendario' as IconaHome,
       tipo: 'percorso' as const,
-      url: '/calendari',
+      url: PERCORSI.calendari,
     },
     {
       titolo: 'Segreteria didattica',

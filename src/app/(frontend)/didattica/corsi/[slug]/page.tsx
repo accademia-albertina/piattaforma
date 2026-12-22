@@ -19,6 +19,7 @@ import type { Scuola } from '@/payload-types'
 import { lexicalToText } from '@/utilities/lexicalText'
 
 import styles from './corso.module.css'
+import { PERCORSI, percorsoCorso, percorsoDocente } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${corso.titolo} (${etichettaLivelli(corso.livelli)}, ${corso.annoAccademico})`,
     description,
-    alternates: { canonical: `/corsi/${corso.slug}` },
+    alternates: { canonical: percorsoCorso(corso.slug) },
   }
 }
 
@@ -96,7 +97,8 @@ export default async function CorsoPage({ params }: Props) {
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Corsi', href: '/corsi' },
+          { label: 'Didattica', href: '/didattica' },
+          { label: 'Corsi', href: PERCORSI.corsi },
           { label: corso.titolo },
         ]}
       />
@@ -118,7 +120,7 @@ export default async function CorsoPage({ params }: Props) {
             {docenti.map((d, i) => (
               <span key={d.id}>
                 {i > 0 ? ', ' : ''}
-                <Link href={`/docenti/${d.slug}`}>{d.nomeCompleto}</Link>
+                <Link href={percorsoDocente(d.slug)}>{d.nomeCompleto}</Link>
               </span>
             ))}
           </p>
@@ -130,7 +132,7 @@ export default async function CorsoPage({ params }: Props) {
           <Alert title="Programma di un anno precedente">
             <p>
               Questo è il programma dell’anno accademico {corso.annoAccademico}.{' '}
-              <Link href="/corsi">Vedi i corsi dell’anno in corso</Link>.
+              <Link href={PERCORSI.corsi}>Vedi i corsi dell’anno in corso</Link>.
             </p>
           </Alert>
         </div>
@@ -181,7 +183,7 @@ export default async function CorsoPage({ params }: Props) {
                         utente={chiGuarda}
                         livelloAmmesso={a.livelloAmmesso}
                         iscrizioneId={a.iscrizioneId}
-                        accessoHref={urlAccesso(`/corsi/${corso.slug}#esami`)}
+                        accessoHref={urlAccesso(`${percorsoCorso(corso.slug)}#esami`)}
                       />
                     </SchedaAppello>
                   </li>
@@ -207,7 +209,7 @@ export default async function CorsoPage({ params }: Props) {
               utente={chiGuarda}
               livelloAmmesso={!studente || (corso.livelli ?? []).includes(studente.livello)}
               iscrizioneId={iscrizione?.id ?? null}
-              accessoHref={urlAccesso(`/corsi/${corso.slug}`)}
+              accessoHref={urlAccesso(percorsoCorso(corso.slug))}
             />
           ) : null}
           <aside className={styles.scheda} aria-labelledby="scheda-titolo">

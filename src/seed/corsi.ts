@@ -25,12 +25,6 @@ const SCUOLE: Record<string, string> = {
   cinema: 'Cinema, Fotografia e Audiovisivo',
 }
 
-/** Indirizzi del menu cambiati con l'arrivo delle pagine Corsi e Docenti. */
-const LINK_SPOSTATI: Record<string, string> = {
-  '/didattica/corsi': '/corsi',
-  '/didattica/docenti': '/docenti',
-}
-
 export async function seedCorsi(payload: Payload) {
   const { totalDocs } = await payload.count({ collection: 'corsi' })
   if (totalDocs > 0) return
@@ -81,18 +75,5 @@ export async function seedCorsi(payload: Payload) {
     })
   }
 
-  // Il menu dell'anteprima era già salvato con i vecchi indirizzi.
-  const nav = await payload.findGlobal({ slug: 'navigazione', depth: 0 })
-  const sposta = <T extends { url?: string | null }>(v: T): T =>
-    v.url && LINK_SPOSTATI[v.url] ? { ...v, url: LINK_SPOSTATI[v.url] } : v
-  await payload.updateGlobal({
-    slug: 'navigazione',
-    data: {
-      colonne: (nav.colonne ?? []).map((col) => ({
-        ...col,
-        gruppi: (col.gruppi ?? []).map((g) => ({ ...g, voci: (g.voci ?? []).map(sposta) })),
-      })),
-    },
-  })
   payload.logger.info('Corsi e docenti demo caricati.')
 }

@@ -7,6 +7,7 @@ import { adesso, codiceDisdettaValido } from '@/lib/sportello'
 import { etichettaAppuntamento } from '@/lib/sportello-orari'
 
 import styles from '../prenotazioni.module.css'
+import { PERCORSI } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,7 +42,9 @@ export default async function Disdici({ searchParams }: Props) {
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Prenota in segreteria', href: '/prenotazioni-segreteria' },
+          { label: 'Studente', href: '/studente' },
+          { label: 'Segreteria didattica', href: '/studente/segreteria-didattica' },
+          { label: 'Prenota in segreteria', href: PERCORSI.prenotaSegreteria },
           { label: 'Disdici' },
         ]}
       />
@@ -52,7 +55,7 @@ export default async function Disdici({ searchParams }: Props) {
             <p>
               Il link non corrisponde a un appuntamento. Se hai prenotato con l’account
               istituzionale puoi disdire da{' '}
-              <Link href="/prenotazioni-segreteria">Prenota in segreteria</Link>.
+              <Link href={PERCORSI.prenotaSegreteria}>Prenota in segreteria</Link>.
             </p>
           </Alert>
         ) : prenotazione.stato !== 'prenotata' || !futura ? (

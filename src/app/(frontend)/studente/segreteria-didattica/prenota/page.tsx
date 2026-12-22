@@ -10,6 +10,7 @@ import { payloadClient } from '@/lib/payload'
 import { disponibilita, leggiImpostazioni } from '@/lib/sportello'
 
 import styles from './prenotazioni.module.css'
+import { PERCORSI } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -49,6 +50,7 @@ export default async function PrenotazioniSegreteria() {
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
+          { label: 'Studente', href: '/studente' },
           { label: 'Segreteria didattica', href: '/studente/segreteria-didattica' },
           { label: 'Prenota in segreteria' },
         ]}
@@ -75,7 +77,7 @@ export default async function PrenotazioniSegreteria() {
               }
             : { tipo: 'anonimo' }
         }
-        accessoHref={urlAccesso('/prenotazioni-segreteria')}
+        accessoHref={urlAccesso(PERCORSI.prenotaSegreteria)}
         attivo={imp.attivo}
         documenti={imp.documenti
           .filter((d) => d.attivo)
