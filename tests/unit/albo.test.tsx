@@ -20,13 +20,14 @@ describe('Albo e trasparenza', () => {
         ]}
       />,
     )
-    expect(screen.getByRole('link', { name: /Bando/ }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: /^Bando/ }).getAttribute('href')).toBe(
       'https://example.org/bando.pdf',
     )
     expect(screen.getByText('PDF')).toBeTruthy()
     expect(screen.getByText('Approvato il 3 marzo.')).toBeTruthy()
     expect(screen.queryByText('Senza indirizzo')).toBeNull()
-    expect(screen.getAllByRole('link')).toHaveLength(2)
+    // Bando (anteprima) + Scarica Bando + Piattaforma domande
+    expect(screen.getAllByRole('link')).toHaveLength(3)
     expect(await axeViolations(container)).toEqual([])
   })
 
