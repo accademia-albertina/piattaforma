@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.57.1',
+    data: '2026-12-22',
+    titolo: 'Presentazione del progetto aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF in Crediti: foto della sede al posto di quelle delle scuole sulle slide generiche, e Contatti e indirizzi per sezione segnati come attivi.',
+      },
+    ],
+    pr: [0],
+  },
+  {
     versione: '0.57.0',
     data: '2026-12-22',
     titolo: 'Accessibilità: verifica del sito e dichiarazione',
