@@ -6,6 +6,8 @@ import config from '@/payload.config'
 import {
   attendiSincronizzazioneContenuti,
   avviaSincronizzazioneContenuti,
+  RICHIESTA_CONTENUTI,
+  sincronizzaContenutiSuRichiesta,
   statoContenuti,
   ultimoStatoContenuti,
 } from '@/lib/wp-import/contenuti/sincronizza-contenuti'
@@ -311,5 +313,17 @@ describe('Sincronizzazione dei contenuti da WordPress', () => {
     const s = await sincronizza()
     expect(s.albo.nonPiuSuWpTotale).toBe(prima + 1)
     expect(await trova('albo', 'Prova sync WP – assemblea')).toHaveLength(1)
+  })
+
+  it('la sincronizzazione chiesta parte una sola volta all’avvio', async () => {
+    const f = fintoWp as typeof fetch
+    await sincronizzaContenutiSuRichiesta(payload, { fetch: f })
+    const fatta = statoContenuti()
+    expect(fatta.richiesta).toBe(RICHIESTA_CONTENUTI)
+    const g = await payload.findGlobal({ slug: 'esiti-importazione', overrideAccess: true })
+    expect((g.contenuti as typeof fatta).richiesta).toBe(RICHIESTA_CONTENUTI)
+    // Al riavvio successivo con la stessa richiesta non riparte
+    await sincronizzaContenutiSuRichiesta(payload, { fetch: f })
+    expect(statoContenuti().finitoIl).toBe(fatta.finitoIl)
   })
 })

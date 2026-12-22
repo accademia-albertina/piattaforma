@@ -41,7 +41,7 @@ describe('Scuole', () => {
           <SchedaScuola
             nome="Pittura"
             slug="pittura"
-            href="/corsi?scuola=pittura"
+            href="/didattica/corsi?scuola=pittura"
             dipartimento="Dipartimento di Arti Visive"
             immagine={{ url: '/foto.webp', width: 1200, height: 800 }}
             invito="Vedi i corsi"
@@ -50,7 +50,7 @@ describe('Scuole', () => {
         </li>
       </ul>,
     )
-    expect(screen.getByRole('link').getAttribute('href')).toBe('/corsi?scuola=pittura')
+    expect(screen.getByRole('link').getAttribute('href')).toBe('/didattica/corsi?scuola=pittura')
     expect(screen.getByRole('heading', { level: 2, name: 'Pittura' })).toBeTruthy()
     expect(screen.getByText('Dipartimento di Arti Visive')).toBeTruthy()
     expect(screen.getByText(/Vedi i corsi/)).toBeTruthy()

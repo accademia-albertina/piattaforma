@@ -46,6 +46,7 @@ describe('percorsi esclusi dalla password', () => {
       '/_next/image',
       '/_next/static/media/pittura.webp',
       '/api/media/file/ritratto.webp',
+      '/anteprima-esterna',
       '/apple-touch-icon.png',
       '/salute',
     ]) {

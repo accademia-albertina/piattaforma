@@ -17,6 +17,7 @@ import { rowLabel } from '@/fields/rowLabel'
 import { slugField } from '@/fields/slug'
 import { validaTitolo } from '@/fields/titolo'
 import { linkSulSito } from '@/fields/linkSulSito'
+import { PERCORSI } from '@/lib/percorsi'
 
 export const SEMESTRI = [
   { value: 'primo', label: 'Primo semestre' },
@@ -84,7 +85,7 @@ export const Corsi: CollectionConfig = {
     delete: soloDidattica,
   },
   fields: [
-    linkSulSito('/corsi/'),
+    linkSulSito(`${PERCORSI.corsi}/`),
     {
       name: 'titolo',
       label: 'Titolo',

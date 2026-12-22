@@ -61,6 +61,25 @@ Serve a far provare il sito agli admin prima della messa in produzione. Contiene
 
 Ogni push su `main` aggiorna l’anteprima (con il disco collegato il sito resta offline per qualche secondo durante l’aggiornamento). Per azzerare i contenuti demo svuota il database: al riavvio vengono ricaricati.
 
+## Monitoraggio (UptimeRobot)
+
+Due indirizzi rispondono senza la password dell’anteprima e non contengono dati:
+
+| Indirizzo | Cosa controlla | Chi lo usa |
+| --- | --- | --- |
+| `/salute` | Solo che il server risponda (non tocca il database) | Render, per riavviare il servizio |
+| `/salute/completa` | Server **e** database (`SELECT 1`, massimo 5 secondi). 200 con `"ok":true`, altrimenti 503 | Monitoraggio esterno |
+
+Configurazione su [UptimeRobot](https://uptimerobot.com) (piano Free, ammesso anche per uso istituzionale):
+
+1. Crea l’account con una casella dell’ente letta da più persone e attiva l’autenticazione a due fattori.
+2. **New monitor → Keyword**: URL `https://albertina-anteprima.onrender.com/salute/completa` (in produzione il dominio definitivo), parola chiave `"ok":true`, avviso se la parola **non** c’è, intervallo 5 minuti.
+3. In *Alert contacts* aggiungi le email di chi deve intervenire.
+
+**Pagina pubblica `/stato`** (con la grafica del sito, senza marchio UptimeRobot): mostra stato attuale, disponibilità a 24 ore, 30 e 90 giorni e i disservizi. Legge i dati dall’API v3 con una chiave **di sola lettura** (*Integrations & API → API → Read-only API key*) nella variabile `UPTIMEROBOT_API_KEY` su Render; senza chiave la pagina dice che il monitoraggio non è collegato. I nomi dei servizi sono quelli dati ai monitor su UptimeRobot. Dati in cache 5 minuti (2 richieste ogni aggiornamento, il piano Free ne consente 10 al minuto). Per provarla in locale con dati finti: `UPTIMEROBOT_API_URL` punta a un server che imita l’API.
+
+Durante un aggiornamento da `main` il sito resta offline qualche secondo: un singolo avviso subito rientrato non richiede interventi.
+
 ## Accesso con Google
 
 Si entra solo con un account Google Workspace `@albertina.academy` (flusso OAuth 2.0 / OpenID Connect con PKCE, codice in `src/auth/`). L’account viene creato al primo accesso:

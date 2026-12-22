@@ -5,6 +5,7 @@ import { nascostaA } from '@/access/pannello'
 import { gestisceSportello } from '@/access/sportello'
 import { rowLabel } from '@/fields/rowLabel'
 import { GIORNI_SETTIMANA, ORA_VALIDA } from '@/lib/sportello-orari'
+import { PERCORSI } from '@/lib/percorsi'
 
 const ora: TextFieldSingleValidation = (v) =>
   !v || ORA_VALIDA.test(v) ? true : 'Scrivi l’ora come 10:00 o 14:30.'
@@ -70,7 +71,7 @@ export const SportelloSegreteria: GlobalConfig = {
         const { annullaPerChiusure } = await import('@/collections/PrenotazioniSegreteria')
         await annullaPerChiusure(req)
         try {
-          revalidatePath('/prenotazioni-segreteria')
+          revalidatePath(PERCORSI.prenotaSegreteria)
         } catch {
           // Fuori da Next (script, test) non c'è nulla da rigenerare.
         }

@@ -11,6 +11,7 @@ import { GIORNI, SEMESTRI } from '@/collections/Corsi'
 import type { Corso, Docente, Scuola } from '@/payload-types'
 
 import { payloadClient } from './payload'
+import { PERCORSI } from '@/lib/percorsi'
 
 export type FiltriCorsi = { anno: string; livello?: Livello; scuola?: string; q?: string }
 
@@ -41,7 +42,7 @@ export function hrefCorsi(filtri: Partial<FiltriCorsi>): string {
   if (filtri.anno && filtri.anno !== annoAccademicoCorrente())
     q.set('anno', filtri.anno.replace('/', '-'))
   const s = q.toString()
-  return s ? `/corsi?${s}` : '/corsi'
+  return s ? `${PERCORSI.corsi}?${s}` : PERCORSI.corsi
 }
 
 /** Anni accademici con almeno un corso pubblicato, dal più recente. Include sempre quello in corso. */

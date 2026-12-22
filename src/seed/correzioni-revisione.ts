@@ -10,6 +10,7 @@ import type { Navigazione, Pagina } from '@/payload-types'
 
 import { aggiornaManifesto } from './manifesto'
 import { allineaOffertaFormativa } from './offerta-formativa'
+import { PERCORSI } from '@/lib/percorsi'
 
 type Nodo = {
   type?: string
@@ -271,7 +272,7 @@ async function loghiDottorati(payload: Payload) {
   )
 }
 
-/** Piani di studio oscurata: i piani sono nelle pagine delle scuole (/scuole). */
+/** Piani di studio oscurata: i piani sono nelle pagine delle scuole (/didattica/scuole). */
 async function pianiDiStudio(payload: Payload) {
   const p = await paginaDa(payload, 'didattica/piani-di-studio')
   if (!p || p._status !== 'published') return
@@ -324,7 +325,13 @@ async function menu(payload: Payload) {
     if (voci.some(isPiani)) {
       voci = voci.map((v) =>
         isPiani(v)
-          ? { ...v, etichetta: 'Scuole', tipo: 'percorso' as const, url: '/scuole', pagina: null }
+          ? {
+              ...v,
+              etichetta: 'Scuole',
+              tipo: 'percorso' as const,
+              url: PERCORSI.scuole,
+              pagina: null,
+            }
           : v,
       )
       cambiato = true
@@ -429,14 +436,14 @@ async function terminologia(payload: Payload) {
 async function prenotazioneSegreteria(payload: Payload) {
   const p = await paginaDa(payload, 'studente/segreteria-didattica')
   if (!p) return
-  if (JSON.stringify(p.blocchi ?? []).includes('/prenotazioni-segreteria')) return
+  if (JSON.stringify(p.blocchi ?? []).includes('/prenota')) return
   const link = {
     blockType: 'link' as const,
     voci: [
       {
         etichetta: 'Prenota in segreteria',
         tipo: 'percorso' as const,
-        url: '/prenotazioni-segreteria',
+        url: PERCORSI.prenotaSegreteria,
         descrizione:
           'Appuntamento per ritirare libretto, pergamena, certificati e gli altri documenti.',
       },

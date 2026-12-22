@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 
 import type { Navigazione } from '@/payload-types'
+import { PERCORSI } from '@/lib/percorsi'
 
 /**
  * Indirizzi provvisori del menu → indirizzi veri delle pagine importate dal sito attuale
@@ -8,7 +9,7 @@ import type { Navigazione } from '@/payload-types'
  */
 export const PERCORSI_PAGINE: Record<string, { url: string; etichetta?: string }> = {
   '/accademia/saluto-del-direttore': { url: '/accademia/il-saluto-del-direttore' },
-  '/didattica/offerta-formativa': { url: '/scuole', etichetta: 'Scuole' },
+  '/didattica/offerta-formativa': { url: PERCORSI.scuole, etichetta: 'Scuole' },
   '/studenti/segreteria': { url: '/studente/segreteria-didattica' },
   '/studenti/stage-e-tirocinio': { url: '/studente/stage-tirocinio' },
   '/studenti/modulistica': { url: '/studente/modulistica' },
@@ -77,6 +78,15 @@ export async function aggiornaLinkPagine(payload: Payload) {
     data.footerLegale = [
       ...legale,
       { etichetta: 'Design System', tipo: 'percorso', url: '/design-system' },
+    ]
+    cambiato = true
+  }
+  // Lo Stato del sito (monitoraggio) sta in fondo al footer, dopo il Design System
+  const inFondo = data.footerLegale as Voce[]
+  if (!inFondo.some((v) => v.url === PERCORSI.statoSito)) {
+    data.footerLegale = [
+      ...inFondo,
+      { etichetta: 'Stato del sito', tipo: 'percorso', url: PERCORSI.statoSito },
     ]
     cambiato = true
   }

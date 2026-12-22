@@ -21,6 +21,12 @@ describe('Chiave dei file WordPress', () => {
     ).toBe(k)
     expect(chiaveWp(`${WP}/2024/05/Albertina012-1024x683.jpg`)).toBe('2024/05/albertina012.jpg')
     expect(chiaveWp(`${WP}/2024/05/Albertina012-scaled.jpg`)).toBe('2024/05/albertina012.jpg')
+    // link sbagliati su WordPress
+    expect(chiaveWp(`${WP}/2024/12/CV-Merlino.pdfdf`)).toBe('2024/12/cv-merlino.pdf')
+    expect(chiaveWp(`${WP}/2024/12/Prot-1090_signed.pdfsigned.pdf`)).toBe(
+      '2024/12/prot-1090_signed.pdf',
+    )
+    expect(chiaveWp(`${WP}/2024/12/foto.pdf-1.jpg`)).toBe('2024/12/foto.pdf-1.jpg')
     expect(chiaveWp(`${WP}/2026/01/Graduatoria%20finale.pdf`)).toBe(
       '2026/01/graduatoria finale.pdf',
     )

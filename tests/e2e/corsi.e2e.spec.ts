@@ -109,25 +109,25 @@ test.describe('Corsi e docenti', () => {
   })
 
   test('catalogo dell’anno in corso, filtri e nessuna violazione', async ({ page }) => {
-    await page.goto(`${BASE}/corsi`)
+    await page.goto(`${BASE}/didattica/corsi`)
     await expect(page.getByRole('heading', { level: 1, name: 'Corsi' })).toBeVisible()
     await expect(page.getByRole('status')).toContainText('2 corsi')
     expect(await violazioni(page)).toEqual([])
 
     await page.getByLabel('Livello').selectOption('biennio')
-    await page.getByRole('button', { name: 'Cerca' }).click()
+    await page.locator('#contenuto').getByRole('button', { name: 'Cerca' }).click()
     await expect(page.getByRole('status')).toContainText('1 corso')
     await expect(page.getByRole('link', { name: 'Fotografia' })).toBeVisible()
 
-    await page.goto(`${BASE}/corsi?q=verdi`)
+    await page.goto(`${BASE}/didattica/corsi?q=verdi`)
     await expect(page.getByRole('status')).toContainText('1 corso per “verdi”')
 
-    await page.goto(`${BASE}/corsi?anno=${ANNO_PRIMA.replace('/', '-')}`)
+    await page.goto(`${BASE}/didattica/corsi?anno=${ANNO_PRIMA.replace('/', '-')}`)
     await expect(page.getByRole('status')).toContainText('1 corso')
   })
 
   test('scheda del corso con docente, orari e dati strutturati', async ({ page }) => {
-    await page.goto(`${BASE}/corsi`)
+    await page.goto(`${BASE}/didattica/corsi`)
     await page.getByRole('link', { name: 'Pittura 1' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Pittura 1' })).toBeVisible()
     await expect(
@@ -140,7 +140,7 @@ test.describe('Corsi e docenti', () => {
   })
 
   test('elenco docenti e profilo con corsi degli anni precedenti', async ({ page }) => {
-    await page.goto(`${BASE}/docenti`)
+    await page.goto(`${BASE}/didattica/docenti`)
     await expect(page.getByRole('heading', { level: 1, name: 'Docenti' })).toBeVisible()
     expect(await violazioni(page)).toEqual([])
     await page.getByRole('link', { name: 'Verdi Giulia' }).click()
@@ -153,7 +153,7 @@ test.describe('Corsi e docenti', () => {
   })
 
   test('una bozza o un corso inesistente danno 404', async ({ request }) => {
-    expect((await request.get(`${BASE}/corsi/non-esiste`)).status()).toBe(404)
-    expect((await request.get(`${BASE}/docenti/non-esiste`)).status()).toBe(404)
+    expect((await request.get(`${BASE}/didattica/corsi/non-esiste`)).status()).toBe(404)
+    expect((await request.get(`${BASE}/didattica/docenti/non-esiste`)).status()).toBe(404)
   })
 })

@@ -279,7 +279,7 @@ export const GUIDE: Guida[] = [
     titolo: 'Appuntamenti allo sportello',
     sezione: 'prenotazioni-segreteria',
     intro:
-      'Chi viene in segreteria a ritirare un documento prenota un turno dal sito (/prenotazioni-segreteria). Qui vedi gli appuntamenti e segni chi è passato.',
+      'Chi viene in segreteria a ritirare un documento prenota un turno dal sito (Studente › Segreteria didattica › Prenota). Qui vedi gli appuntamenti e segni chi è passato.',
     passi: [
       'Apri “Appuntamenti”: trovi gli appuntamenti di oggi in ordine di orario, con documento, matricola e telefono.',
       'Scegli “Giorno”, “Settimana” o “Mese”. Le frecce portano al periodo prima o dopo, “Vai al giorno” a una data precisa. Nel mese ogni giorno mostra appuntamenti e posti (es. 23/24): toccalo per aprire l’elenco.',

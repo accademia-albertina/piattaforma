@@ -7,6 +7,7 @@ import type { Payload, PayloadRequest } from 'payload'
 import { datiStudente } from '@/access/iscrizioni'
 import type { Livello, RigaOfferta } from '@/lib/offerta-formativa'
 import type { ProfiloStudio, RegoleIscrizioni } from '@/payload-types'
+import { percorsoCorso } from '@/lib/percorsi'
 import { ANNO as ANNO_OFFERTA } from '@/seed/offerta-formativa'
 import righeOfferta from '@/seed/offerta-formativa/offerta-2026-2027.json'
 
@@ -388,7 +389,7 @@ export async function pianoPerLaMiaArea(
       .map((d) => (typeof d === 'object' ? d.nomeCompleto : null))
       .filter(Boolean)
       .join(', ')
-    return [{ id, titolo: c.titolo, href: `/corsi/${c.slug}`, docenti, iscritto: iscritto.has(id) }]
+    return [{ id, titolo: c.titolo, href: percorsoCorso(c.slug), docenti, iscritto: iscritto.has(id) }]
   }
 
   const gruppi = (['1', '2', '3', 'scelta'] as AnnoVoce[])

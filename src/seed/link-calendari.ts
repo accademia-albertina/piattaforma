@@ -1,14 +1,15 @@
 import type { Payload } from 'payload'
 
 import type { Navigazione } from '@/payload-types'
+import { PERCORSI } from '@/lib/percorsi'
 
-/** Vecchi link del menu (pagine del sito attuale) che ora portano a /calendari. */
-const VECCHI = new Set(['/didattica/orario-lezioni', '/didattica/calendari'])
-const NUOVO = { etichetta: 'Orari e calendari', tipo: 'percorso' as const, url: '/calendari' }
+/** Vecchi link del menu (pagine del sito attuale) che ora portano alla pagina dei calendari. */
+const VECCHI = new Set(['/didattica/orario-lezioni'])
+const NUOVO = { etichetta: 'Orari e calendari', tipo: 'percorso' as const, url: PERCORSI.calendari }
 
 type Voce = NonNullable<Navigazione['footerLink']>[number]
 
-/** Sostituisce i vecchi link con uno solo verso /calendari, senza doppioni nello stesso elenco. */
+/** Sostituisce i vecchi link con uno solo verso la pagina dei calendari, senza doppioni nello stesso elenco. */
 function sistema(voci: Voce[] | null | undefined): { voci: Voce[]; cambiato: boolean } {
   if (!voci) return { voci: [], cambiato: false }
   let cambiato = false

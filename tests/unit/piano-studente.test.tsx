@@ -31,18 +31,23 @@ const gruppi = [
           {
             id: 11,
             titolo: 'Anatomia artistica',
-            href: '/corsi/a',
+            href: '/didattica/corsi/a',
             docenti: 'Paola Verdi',
             iscritto: true,
           },
-          { id: 12, titolo: 'Anatomia artistica', href: '/corsi/b', docenti: 'Luca Neri' },
+          {
+            id: 12,
+            titolo: 'Anatomia artistica',
+            href: '/didattica/corsi/b',
+            docenti: 'Luca Neri',
+          },
         ],
       },
       {
         id: 'b',
         denominazione: 'Stile, storia dell’arte e del costume 1',
         ripiego: true,
-        corsi: [{ id: 20, titolo: 'Storia dell’arte moderna', href: '/corsi/c' }],
+        corsi: [{ id: 20, titolo: 'Storia dell’arte moderna', href: '/didattica/corsi/c' }],
       },
       { id: 'c', denominazione: 'Restauro della carta', corsi: [] },
     ],
@@ -51,7 +56,7 @@ const gruppi = [
 
 describe('PianoStudente', () => {
   it('non ha violazioni axe, con e senza esame a scelta', async () => {
-    for (const esameAScelta of [null, { titolo: 'Regia', href: '/corsi/regia' }]) {
+    for (const esameAScelta of [null, { titolo: 'Regia', href: '/didattica/corsi/regia' }]) {
       const { container, unmount } = render(
         <PianoStudente gruppi={gruppi} esameAScelta={esameAScelta} />,
       )

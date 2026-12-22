@@ -4,6 +4,7 @@ import type { Access, CollectionConfig, GroupField } from 'payload'
 import { hasRole } from '@/access/roles'
 import { documentiField } from '@/fields/documenti'
 import { linkSulSito } from '@/fields/linkSulSito'
+import { PERCORSI } from '@/lib/percorsi'
 import { rowLabel } from '@/fields/rowLabel'
 import { slugField } from '@/fields/slug'
 
@@ -100,7 +101,7 @@ export const Scuole: CollectionConfig = {
     delete: ({ req }) => hasRole(req.user, 'admin'),
   },
   fields: [
-    linkSulSito('/scuole/'),
+    linkSulSito(`${PERCORSI.scuole}/`),
     {
       type: 'tabs',
       tabs: [

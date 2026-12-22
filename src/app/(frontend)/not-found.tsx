@@ -2,12 +2,13 @@ import { ArrowRight, Search } from 'lucide-react'
 import Link from 'next/link'
 
 import styles from './not-found.module.css'
+import { PERCORSI } from '@/lib/percorsi'
 
 /** Pagine più cercate: via d'uscita per chi arriva da un link vecchio o da Google. */
 const LINK_RAPIDI = [
   { label: 'Avvisi', href: '/avvisi' },
-  { label: 'Corsi', href: '/corsi' },
-  { label: 'Docenti', href: '/docenti' },
+  { label: 'Corsi', href: PERCORSI.corsi },
+  { label: 'Docenti', href: PERCORSI.docenti },
   { label: 'Ammissioni', href: '/ammissioni' },
 ]
 

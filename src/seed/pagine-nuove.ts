@@ -8,6 +8,7 @@ import type { Payload } from 'payload'
 import { LINK_ISIDATA } from '@/content/guida-studenti'
 import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 import type { BloccoGrezzo } from '@/lib/wp-import/contenuti/pagine-html'
+import { PERCORSI, percorsoScuola } from '@/lib/percorsi'
 
 type PaginaNuova = { titolo: string; slug: string; sommario: string; blocchi: BloccoGrezzo[] }
 
@@ -161,7 +162,7 @@ const OPEN_DAYS: PaginaNuova = {
       tipo: 'link',
       voci: SCUOLE.map(([nome, slug]) => ({
         etichetta: `Scuola di ${nome}`,
-        url: `/scuole/${slug}`,
+        url: percorsoScuola(slug),
       })),
     },
     {
@@ -172,7 +173,7 @@ const OPEN_DAYS: PaginaNuova = {
       tipo: 'link',
       voci: [
         { etichetta: 'Ammissioni: requisiti e domanda', url: '/didattica/ammissioni' },
-        { etichetta: 'Scuole e piani di studio', url: '/scuole' },
+        { etichetta: 'Scuole e piani di studio', url: PERCORSI.scuole },
         { etichetta: 'Visita virtuale dell’Accademia', url: 'https://tour.albertina-academy.it/' },
         { etichetta: 'Storia e sedi, con la planimetria', url: '/accademia/storia-e-sedi' },
       ],
