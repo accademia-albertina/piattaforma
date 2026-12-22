@@ -47,7 +47,7 @@ export const CHANGELOG: Versione[] = [
           'Si trovano anche parole in campi diversi (“pittura barzagli” trova il corso di Pittura del prof. Barzagli), con apostrofi dritti o tipografici e al singolare o al plurale (“calendario” trova “Orari e calendari”).',
       },
     ],
-    pr: [],
+    pr: [109],
   },
   {
     versione: '0.47.0',
