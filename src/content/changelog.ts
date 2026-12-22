@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.56.2',
+    data: '2026-12-22',
+    titolo: 'Informativa privacy: archivio delle tesi',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'L’informativa privacy dice che l’archivio delle tesi, per ora, lo consultano solo i supervisori nominati dall’Accademia, non più tutti gli account.',
+      },
+    ],
+    pr: [],
+  },
+  {
     versione: '0.57.0',
     data: '2026-12-22',
     titolo: 'Accessibilità: verifica del sito e dichiarazione',
