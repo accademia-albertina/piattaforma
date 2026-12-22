@@ -5,17 +5,17 @@ import { Fragment } from 'react'
 import { IconaScuola } from '@/components/IconaScuola/IconaScuola'
 import { dividiLink } from '@/utilities/autolink'
 import { slugScuolaDaLink } from '@/utilities/linkScuola'
-import { attributiFile, isPdf, tipoAnteprima } from '@/utilities/pdf'
+import { attributiFile, tipoAnteprima } from '@/utilities/pdf'
 
 import styles from './Testo.module.css'
 import { percorsoScuola } from '@/lib/percorsi'
 
 // Gli avvisi importati da WordPress hanno gli indirizzi scritti come testo:
 // qui diventano link, a meno che non siano già dentro un link.
-// I link a PDF e immagini del sito si aprono nel visualizzatore; i PDF di altri siti in una
-// nuova scheda (impostazione “nuova scheda” forzata).
+// I link a tutti i PDF (anche di altri siti) e alle immagini del sito si aprono nel
+// visualizzatore, anche se nell'editor è stata spuntata “nuova scheda”.
 
-/** Link a un file del sito che si apre nel visualizzatore: niente nuova scheda. */
+/** Link a un file che si apre nel visualizzatore: niente nuova scheda. */
 function linkAnteprima(href: string | undefined, children: React.ReactNode) {
   if (!href || !tipoAnteprima(href)) return null
   return (
@@ -67,12 +67,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       args.node.fields?.linkType !== 'internal' &&
       linkAnteprima(args.node.fields?.url, args.nodesToJSX({ nodes: args.node.children }))
     if (anteprima) return anteprima
-    const pdf = isPdf(args.node.fields?.url)
-    return base(
-      pdf
-        ? { ...args, node: { ...args.node, fields: { ...args.node.fields, newTab: true } } }
-        : args,
-    )
+    return base(args)
   },
   autolink: (args) => {
     const base = defaultConverters.autolink
@@ -82,12 +77,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       args.nodesToJSX({ nodes: args.node.children }),
     )
     if (anteprima) return anteprima
-    const pdf = isPdf(args.node.fields?.url)
-    return base(
-      pdf
-        ? { ...args, node: { ...args.node, fields: { ...args.node.fields, newTab: true } } }
-        : args,
-    )
+    return base(args)
   },
   // File caricati nel testo: le immagini si ingrandiscono nel visualizzatore,
   // PDF e altri file diventano link con il nome del file.
@@ -146,12 +136,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
                 {render(p.testo)}
               </a>
             ) : (
-              <a
-                key={i}
-                href={p.href}
-                rel={p.href.startsWith('http') || isPdf(p.href) ? 'noopener' : undefined}
-                target={isPdf(p.href) ? '_blank' : undefined}
-              >
+              <a key={i} href={p.href} rel={p.href.startsWith('http') ? 'noopener' : undefined}>
                 {render(p.testo)}
               </a>
             )

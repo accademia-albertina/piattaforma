@@ -29,7 +29,7 @@ vi.mock('next/link', () => ({
   ),
 }))
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
+vi.mock('next/navigation', () => ({ usePathname: () => '/', useRouter: () => ({ push: vi.fn() }) }))
 
 afterEach(cleanup)
 
@@ -101,7 +101,10 @@ describe('componenti accessibili', () => {
     expect(screen.getByRole('link', { name: 'Accedi' }).getAttribute('href')).toBe(
       '/area-riservata',
     )
-    expect(screen.getByRole('link', { name: 'Cerca' }).getAttribute('href')).toBe('/cerca')
+    // Cerca apre il pannello di ricerca (vedi tests/unit/ricerca.test.tsx)
+    expect(screen.getByRole('button', { name: 'Cerca' }).getAttribute('aria-expanded')).toBe(
+      'false',
+    )
     const toggle = screen.getByRole('button', { name: 'Menu' })
     fireEvent.click(toggle)
     // La ricerca si apre solo dall'icona Cerca: nel menu non c'è un secondo campo

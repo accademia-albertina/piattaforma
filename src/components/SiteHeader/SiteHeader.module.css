@@ -175,6 +175,7 @@
 .iconButton:hover::after,
 .menuToggle[data-hovered]::after,
 .iconButton[aria-current]::after,
+.iconButton[aria-expanded='true']::after,
 .menuToggle[aria-expanded='true']::after {
   transform: scaleX(1);
 }

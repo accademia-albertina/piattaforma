@@ -4,7 +4,7 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { Attachments, ElencoDocumenti } from '@/components'
 import { Visualizzatore } from '@/components/Visualizzatore/Visualizzatore'
 import { zoomVicino } from '@/components/Visualizzatore/strumenti'
-import { apreNuovaScheda, attributiFile, tipoAnteprima } from '@/utilities/pdf'
+import { attributiFile, indirizzoLettura, tipoAnteprima } from '@/utilities/pdf'
 
 import { axeViolations } from './axe'
 
@@ -28,14 +28,26 @@ beforeAll(() => {
 afterEach(cleanup)
 
 describe('visualizzatore: quali file apre', () => {
-  it('PDF e immagini del sito sì, file esterni e altri formati no', () => {
+  it('tutti i PDF e le immagini del sito sì, immagini esterne e altri formati no', () => {
     expect(tipoAnteprima('/api/media/file/bando.pdf')).toBe('pdf')
     expect(tipoAnteprima('/api/media/file/x', 'application/pdf')).toBe('pdf')
     expect(tipoAnteprima('/api/media/file/foto.webp')).toBe('immagine')
     expect(tipoAnteprima('/api/media/file/foto', 'image/jpeg')).toBe('immagine')
     expect(tipoAnteprima('/api/media/file/modulo.docx')).toBeNull()
-    expect(tipoAnteprima('https://example.org/bando.pdf')).toBeNull()
-    expect(tipoAnteprima('//example.org/bando.pdf')).toBeNull()
+    expect(tipoAnteprima('https://example.org/bando.pdf')).toBe('pdf')
+    expect(tipoAnteprima('//example.org/bando.pdf')).toBe('pdf')
+    expect(tipoAnteprima('https://example.org/foto.jpg')).toBeNull()
+    expect(tipoAnteprima('mailto:a@b.it?subject=x.pdf')).toBeNull()
+  })
+
+  it('i PDF di altri siti si leggono dalla rotta /anteprima-esterna', () => {
+    expect(indirizzoLettura('/m/bando.pdf')).toBe('/m/bando.pdf')
+    expect(indirizzoLettura('https://example.org/a b.pdf?x=1')).toBe(
+      '/anteprima-esterna?url=https%3A%2F%2Fexample.org%2Fa%20b.pdf%3Fx%3D1',
+    )
+    expect(indirizzoLettura('//example.org/a.pdf', { scarica: true })).toBe(
+      '/anteprima-esterna?url=https%3A%2F%2Fexample.org%2Fa.pdf&scarica=1',
+    )
   })
 
   it('attributi del link: anteprima con titolo e informazioni', () => {
@@ -48,8 +60,10 @@ describe('visualizzatore: quali file apre', () => {
       'data-file': 'b.pdf',
       'data-info': 'PDF · 1 MB',
     })
-    expect(apreNuovaScheda('/m/bando.pdf')).toBe(false)
-    expect(apreNuovaScheda('https://example.org/bando.pdf')).toBe(true)
+    expect(attributiFile('https://example.org/bando.pdf')).toEqual({
+      'aria-haspopup': 'dialog',
+      'data-anteprima': 'pdf',
+    })
   })
 
   it('zoom: passa al livello successivo o precedente', () => {
@@ -81,7 +95,7 @@ describe('elenchi di file con anteprima', () => {
     expect(await axeViolations(container)).toEqual([])
   })
 
-  it('ElencoDocumenti: link esterno in nuova scheda, file del sito in anteprima', async () => {
+  it('ElencoDocumenti: anteprima anche per i PDF esterni, Scarica dalla rotta', async () => {
     const { container } = render(
       <ElencoDocumenti
         documenti={[
@@ -91,9 +105,12 @@ describe('elenchi di file con anteprima', () => {
       />,
     )
     expect(screen.getByRole('link', { name: /^Atto/ }).getAttribute('data-anteprima')).toBe('pdf')
-    const esterno = screen.getByRole('link', { name: /Esterno/ })
-    expect(esterno.getAttribute('target')).toBe('_blank')
-    expect(esterno.textContent).toContain('nuova scheda')
+    const esterno = screen.getByRole('link', { name: /^Esterno/ })
+    expect(esterno.getAttribute('data-anteprima')).toBe('pdf')
+    expect(esterno.getAttribute('target')).toBeNull()
+    expect(screen.getByRole('link', { name: 'Scarica Esterno' }).getAttribute('href')).toBe(
+      '/anteprima-esterna?url=https%3A%2F%2Fexample.org%2Festerno.pdf&scarica=1',
+    )
     expect(await axeViolations(container)).toEqual([])
   })
 })
@@ -139,6 +156,36 @@ describe('Visualizzatore', () => {
       fireEvent.keyDown(dialogo, { key: 'Escape' })
     })
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  it('apre anche i link a PDF senza attributi (menu, testi, nuova scheda)', async () => {
+    render(
+      <>
+        <a href="https://example.org/bando.pdf" target="_blank" rel="noopener">
+          Bando esterno
+        </a>
+        <a href="/m/modulo.pdf" download>
+          Scarica modulo
+        </a>
+        <Visualizzatore />
+      </>,
+    )
+    // Il pulsante Scarica resta un download
+    const scarica = screen.getByRole('link', { name: 'Scarica modulo' })
+    expect(fireEvent.click(scarica)).toBe(true)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    act(() => {
+      fireEvent.click(screen.getByRole('link', { name: 'Bando esterno' }))
+    })
+    await screen.findByRole('dialog')
+    expect(screen.getByRole('heading', { name: 'Bando esterno' })).toBeTruthy()
+    // «Apri in una nuova scheda» porta all'originale e non riapre il visualizzatore
+    const nuova = screen.getByRole('link', { name: /nuova scheda/ })
+    expect(nuova.getAttribute('href')).toBe('https://example.org/bando.pdf')
+    expect(nuova.hasAttribute('data-no-anteprima')).toBe(true)
+    expect(screen.getByRole('link', { name: /^Scarica/ }).getAttribute('href')).toBe(
+      '/anteprima-esterna?url=https%3A%2F%2Fexample.org%2Fbando.pdf&scarica=1',
+    )
   })
 
   it('Ctrl+clic lascia al browser il link (nuova scheda)', () => {

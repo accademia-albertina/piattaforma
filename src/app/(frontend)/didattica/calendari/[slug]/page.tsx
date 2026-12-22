@@ -16,7 +16,7 @@ import {
 import { trovaCalendario } from '@/lib/calendari-dati'
 import type { Media } from '@/payload-types'
 
-import { NUOVA_SCHEDA, apreNuovaScheda, attributiFile } from '@/utilities/pdf'
+import { attributiFile } from '@/utilities/pdf'
 
 import styles from './calendario.module.css'
 import { PERCORSI, percorsoCalendario } from '@/lib/percorsi'
@@ -151,9 +151,6 @@ export default async function CalendarioPage({ params, searchParams }: Props) {
                 })}
               >
                 <FileText size={18} strokeWidth={1.75} aria-hidden /> Apri il PDF
-                {apreNuovaScheda(pdf.url, pdf.mimeType) ? (
-                  <span className="visually-hidden">{NUOVA_SCHEDA}</span>
-                ) : null}
               </a>
             ) : null}
           </div>
