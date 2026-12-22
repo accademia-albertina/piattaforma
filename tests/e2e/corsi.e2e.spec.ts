@@ -115,7 +115,7 @@ test.describe('Corsi e docenti', () => {
     expect(await violazioni(page)).toEqual([])
 
     await page.getByLabel('Livello').selectOption('biennio')
-    await page.getByRole('button', { name: 'Cerca' }).click()
+    await page.locator('#contenuto').getByRole('button', { name: 'Cerca' }).click()
     await expect(page.getByRole('status')).toContainText('1 corso')
     await expect(page.getByRole('link', { name: 'Fotografia' })).toBeVisible()
 
