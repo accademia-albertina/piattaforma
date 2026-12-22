@@ -56,6 +56,10 @@ const SIGLE = new Set([
   'IVA',
   'INPS',
   'INAIL',
+  // Sigle frequenti nei titoli delle tesi
+  'UX',
+  'UI',
+  'VR',
 ])
 const NOMI = new Set([
   'accademia',
@@ -128,14 +132,16 @@ export const validaMaiuscole = (value: string | null | undefined): true | string
 /**
  * Riscrive in minuscolo le parole maiuscole dei tratti gridati, con la maiuscola a inizio titolo,
  * dopo un trattino o i due punti e per i nomi propri. Sigle, codici e numeri romani restano.
- * I titoli senza tratti gridati restano uguali.
+ * I titoli senza tratti gridati restano uguali. Con `forza` si riscrive anche un titolo breve
+ * tutto maiuscolo (es. «IL SEGNO»), che di solito resta sotto la soglia dei tratti gridati.
  */
-export function inFrase(titolo: string): string {
-  if (!tuttoMaiuscolo(titolo)) return titolo
+export function inFrase(titolo: string, { forza = false } = {}): string {
+  const tuttoGridato = forza && lettere(titolo).length >= 2 && titolo === titolo.toUpperCase()
+  if (!tuttoGridato && !tuttoMaiuscolo(titolo)) return titolo
   // Sul sito attuale la scadenza è spesso attaccata al titolo: "TORINOScadenza: …"
   const testo = titolo.replace(/(\p{Lu}{2,})(Scad(?:enza)?\.?:?)/gu, '$1 – $2')
   const l = lettere(testo)
-  const tutto = l.replace(/[^\p{Lu}]/gu, '').length / l.length > 0.6
+  const tutto = tuttoGridato || l.replace(/[^\p{Lu}]/gu, '').length / l.length > 0.6
   const daRiscrivere = new Set<number>()
   if (tutto) {
     for (const m of testo.matchAll(PAROLA)) daRiscrivere.add(m.index)

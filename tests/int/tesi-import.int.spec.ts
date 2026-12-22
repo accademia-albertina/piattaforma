@@ -1,18 +1,19 @@
 // @vitest-environment node
-import { getPayload, handleEndpoints, type Payload } from 'payload'
+import { createLocalReq, getPayload, handleEndpoints, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import config from '@/payload.config'
 import type { VoceDrive } from '@/lib/drive/api'
 import { importaTesiWp } from '@/lib/tesi-import-server'
 import type { Scuola, User } from '@/payload-types'
+import { up as maiuscoloTesi } from '@/migrations/20261222_211000_maiuscolo_tesi'
 
 let payload: Payload
 const PASSWORD = 'Password-di-prova-1!'
 
 // Nomi inventati: i dati veri non stanno nel repository
 const CSV = `id,data,nome,titolo,sottotitolo,relatore,correlatore,scuola,livello,file
-501,2026-09-20 10:00:00,ANNA PROVA,LUCE E OMBRA NELLA PITTURA DI PROVA,Un sottotitolo,Prof. Uno,,Pittura,1° livello | Triennio,anna_prova.pdf
+501,2026-09-20 10:00:00,ANNA PROVA,IL SEGNO DI PROVA,UN SOTTOTITOLO,Prof. Uno,,Pittura,1° livello | Triennio,anna_prova.pdf
 502,2026-10-02 09:00:00,Bruno Esempio,Il segno inciso,,Prof. Due,,Restauro,2° livello | Biennio,bruno.pdf
 503,2026-10-03 09:00:00,Carla Senza,Tesi senza file,,Prof. Tre,,Pittura,2° livello | Biennio,carla.pdf
 `
@@ -100,7 +101,7 @@ describe('Importazione delle tesi dal sito WordPress', () => {
     })
     const t = docs[0] as (typeof docs)[0] & { driveFileId?: string }
     expect(t).toMatchObject({
-      titolo: 'Luce e ombra nella pittura di prova',
+      titolo: 'Il segno di prova',
       sottotitolo: 'Un sottotitolo',
       autore: 'Anna Prova',
       livello: 'triennio',
@@ -126,6 +127,45 @@ describe('Importazione delle tesi dal sito WordPress', () => {
     await expect(importaTesiWp(payload, 'nome,email\nx,y', admin, cartella)).rejects.toThrow(
       /mancano le colonne/,
     )
+  })
+
+  it('la migrazione toglie il maiuscolo alle tesi importate prima, senza toccare il resto', async () => {
+    const scuola = (await payload.find({ collection: 'scuole', limit: 1 })).docs[0]
+    const base = { scuola: scuola.id, livello: 'biennio' as const, annoAccademico: '2025/2026' }
+    const gridata = await payload.create({
+      collection: 'tesi',
+      data: {
+        ...base,
+        titolo: 'FORME BREVI',
+        autore: 'CARLA MODELLO',
+        relatore: 'PROF. TRE',
+        wpId: 777,
+      },
+      overrideAccess: true,
+    })
+    const aMano = await payload.create({
+      collection: 'tesi',
+      data: { ...base, titolo: 'NUDGE', autore: 'Dario Esempio' },
+      overrideAccess: true,
+    })
+    await maiuscoloTesi({ payload, req: await createLocalReq({}, payload) } as never)
+    const dopo = await payload.findByID({
+      collection: 'tesi',
+      id: gridata.id,
+      overrideAccess: true,
+    })
+    expect(dopo).toMatchObject({
+      titolo: 'Forme brevi',
+      autore: 'Carla Modello',
+      relatore: 'Prof. Tre',
+    })
+    // Tesi caricata a mano, non importata: resta com'è
+    const intatta = await payload.findByID({
+      collection: 'tesi',
+      id: aMano.id,
+      overrideAccess: true,
+    })
+    expect(intatta.titolo).toBe('NUDGE')
   })
 
   it('l’endpoint è solo per gli amministratori e vuole il file', async () => {

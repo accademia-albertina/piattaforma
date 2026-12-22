@@ -360,7 +360,7 @@ export const GUIDE: Guida[] = [
     titolo: 'Archivio tesi',
     sezione: 'tesi',
     intro:
-      'Le tesi discusse in Accademia, in /studente/tesi/archivio. Le vede solo chi ha un account sulla piattaforma (studenti, docenti, personale): non sono pubbliche, nemmeno i PDF.',
+      'Le tesi discusse in Accademia, in /studente/tesi/archivio. Per ora le vedono e le curano solo i supervisori dell’archivio (spunta “Supervisore dell’archivio tesi” nella scheda dell’utente): non sono pubbliche, nemmeno i PDF.',
     passi: [
       'Premi “Crea nuovo” e carica il PDF della tesi (massimo 50 MB; se pesa di più, salvalo con una qualità più bassa).',
       'Scrivi titolo, studente, scuola, livello e anno accademico (es. 2025/2026); relatore, sessione, abstract e parole chiave aiutano a trovarla.',
@@ -369,7 +369,8 @@ export const GUIDE: Guida[] = [
     consigli: [
       'Togli la spunta “Visibile nell’archivio” per tenerla solo nel pannello.',
       'Le tesi consegnate col modulo del sito attuale si importano tutte insieme da Integrazioni (amministratore): il PDF resta nella cartella Tesi su Drive.',
-      'Eliminare una tesi spetta solo all’amministratore. Per una tesi importata, il PDF resta comunque nella cartella Tesi su Drive.',
+      'Per aprire l’archivio a tutti gli account l’amministratore cambia “Consultazione” in Didattica → Consultazione archivio tesi: la voce compare da sola nel menu del sito.',
+      'Eliminando una tesi importata, il PDF resta comunque nella cartella Tesi su Drive.',
     ],
   },
   {

@@ -9,6 +9,7 @@
  * sottotitolo, relatore, correlatore, scuola, livello, file.
  */
 import type { Livello } from '@/access/corsi'
+import { inFrase } from '@/utilities/maiuscole'
 
 export type RigaTesiWp = {
   wpId: number
@@ -209,4 +210,12 @@ export function nomeProprio(s: string): string {
   return t
     .toLowerCase()
     .replace(/(^|[\s'-])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase())
+}
+
+/**
+ * Titolo o sottotitolo come nel resto del sito: niente maiuscolo (anche breve, es. «IL SEGNO»
+ * → «Il segno»); sigle, numeri romani e nomi propri noti restano. Spazi ripuliti.
+ */
+export function testoTesi(s: string): string {
+  return inFrase(s.trim().replace(/\s+/g, ' '), { forza: true })
 }

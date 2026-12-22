@@ -58,8 +58,6 @@ describe('Pannello: cosa vede ogni ruolo', () => {
       'pagine',
       'avvisi',
       'media',
-      // Archivio tesi riservato: lo curano segreteria e biblioteca (2026-12-22)
-      'tesi',
       'calendari',
       'finestre-iscrizione',
       'iscrizioni-corsi',
@@ -75,7 +73,8 @@ describe('Pannello: cosa vede ogni ruolo', () => {
     expect(visibili(['vicedirezione'])).not.toContain('prenotazioni-segreteria')
     expect(visibili(['docente'])).not.toContain('sportello-segreteria')
     expect(visibili(['docente'])).not.toContain('tesi')
-    expect(visibili(['biblioteca'])).toContain('tesi')
+    // Archivio tesi: solo i supervisori, nemmeno biblioteca e admin (Fede, 2026-12-22)
+    expect(visibili(['biblioteca'])).not.toContain('tesi')
     expect(visibili(['vicedirezione'])).not.toContain('users')
     expect(visibili(['vicedirezione'])).not.toContain('navigazione')
     expect(visibili(['vicedirezione'])).not.toContain('pubblicazioni')
@@ -83,7 +82,8 @@ describe('Pannello: cosa vede ogni ruolo', () => {
     // L'interruttore del controllo sul piano di studi è solo dell'admin
     expect(visibili(['vicedirezione'])).toContain('profili-studio')
     expect(visibili(['vicedirezione'])).not.toContain('regole-iscrizioni')
-    expect(visibili(['admin'])).toEqual([...SEZIONI_PANNELLO])
+    // L'admin vede tutto tranne l'archivio tesi, che è dei supervisori (Fede, 2026-12-22)
+    expect(visibili(['admin'])).toEqual(SEZIONI_PANNELLO.filter((s) => s !== 'tesi'))
     expect(visibili(['studente'])).toEqual([])
   })
 

@@ -96,6 +96,7 @@ export const Tesi: CollectionConfig = {
       label: 'Sottotitolo',
       type: 'text',
       maxLength: 300,
+      validate: validaTitolo,
     },
     {
       name: 'autore',

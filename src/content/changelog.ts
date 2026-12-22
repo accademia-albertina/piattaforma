@@ -27,6 +27,28 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.58.0',
+    data: '2026-12-22',
+    titolo: 'Archivio tesi solo per i supervisori, filtro per sessione',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Per ora l’archivio tesi lo vedono e lo curano solo i supervisori (spunta “Supervisore dell’archivio tesi” nella scheda dell’utente, la dà l’amministratore). Per gli altri, admin compresi, pagine, schede e PDF non esistono e la voce sparisce dai menu. In Didattica → Consultazione archivio tesi l’amministratore può riaprirlo a tutti gli account.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Nell’archivio si filtra anche per sessione, mostrata accanto all’anno accademico.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Titoli e sottotitoli delle tesi importate non sono più in maiuscolo, anche quelli brevi; corrette anche le tesi già importate.',
+      },
+    ],
+    pr: [128],
+  },
+  {
     versione: '0.57.0',
     data: '2026-12-22',
     titolo: 'Accessibilità: verifica del sito e dichiarazione',
