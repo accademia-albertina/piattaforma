@@ -6,6 +6,7 @@
 import type { Where } from 'payload'
 
 import { UFFICI_PAGINE } from './pagine'
+import { supervisoreTesi } from './tesi'
 import { hasRole, isAdmin, type Role } from './roles'
 
 type MaybeUser =
@@ -20,6 +21,7 @@ export const SEZIONI_PANNELLO = [
   'docenti',
   'dottorandi',
   'tesi',
+  'archivio-tesi',
   'calendari',
   'finestre-iscrizione',
   'iscrizioni-corsi',
@@ -55,8 +57,9 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
   corsi: ['vicedirezione', 'docente'],
   docenti: ['vicedirezione', 'docente'],
   dottorandi: ['vicedirezione'],
-  // Archivio tesi riservato (2026-12-22): lo curano segreteria e biblioteca
-  tesi: ['vicedirezione', 'segreteria', 'biblioteca'],
+  // Archivio tesi (2026-12-22): solo i supervisori, a prescindere dal ruolo (vedi vedeSezione)
+  tesi: [],
+  'archivio-tesi': [],
   calendari: ['vicedirezione', 'segreteria'],
   'finestre-iscrizione': ['vicedirezione', 'segreteria'],
   'iscrizioni-corsi': ['vicedirezione', 'segreteria', 'docente'],
@@ -81,7 +84,9 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
 }
 
 export const vedeSezione = (user: MaybeUser, sezione: SezionePannello) =>
-  isAdmin(user) || hasRole(user, ...VISIBILITA[sezione])
+  sezione === 'tesi'
+    ? supervisoreTesi(user)
+    : isAdmin(user) || hasRole(user, ...VISIBILITA[sezione])
 
 /** Per `admin.hidden` di collezioni e globali. */
 export const nascostaA =

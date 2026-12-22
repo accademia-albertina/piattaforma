@@ -32,6 +32,7 @@ import { puliziaSegnalazioni, Segnalazioni } from './collections/Segnalazioni'
 import { AllegatiSegnalazioni } from './collections/AllegatiSegnalazioni'
 import { Home } from './globals/Home'
 import { SportelloSegreteria } from './globals/SportelloSegreteria'
+import { ArchivioTesi } from './globals/ArchivioTesi'
 import { RegoleIscrizioni } from './globals/RegoleIscrizioni'
 import { Navigazione } from './globals/Navigazione'
 import { DriveConnessione } from './globals/DriveConnessione'
@@ -70,7 +71,7 @@ import { correzioniRevisione } from './seed/correzioni-revisione'
 import { aggiornaInformative } from './seed/informative'
 import { aggiornaAccessibilita } from './seed/accessibilita'
 import { aggiornaPermalink } from './seed/permalink'
-import { aggiungiArchivioTesiAlMenu } from './seed/archivio-tesi'
+import { allineaVoceArchivioTesi, supervisoriTesiIniziali } from './seed/archivio-tesi'
 import { importaAlbertinaPress } from './seed/albertina-press'
 import { completaDipartimentiScuole } from './seed/dipartimenti-scuole'
 import { importaContenutiScuole } from './seed/scuole-contenuti'
@@ -184,6 +185,7 @@ export default buildConfig({
     Home,
     SportelloSegreteria,
     RegoleIscrizioni,
+    ArchivioTesi,
     ModuliContatto,
     DriveConnessione,
     EsitiImportazione,
@@ -261,8 +263,9 @@ export default buildConfig({
       .then(() => aggiornaAccessibilita(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
-      // Voce Archivio tesi sotto Studente (solo se manca)
-      .then(() => aggiungiArchivioTesiAlMenu(payload))
+      // Voce Archivio tesi sotto Studente solo se l'archivio è aperto; supervisori iniziali
+      .then(() => allineaVoceArchivioTesi(payload))
+      .then(() => supervisoriTesiIniziali(payload))
       .catch((e) =>
         payload.logger.error(`Importazione pagine non riuscita: ${(e as Error).message}`),
       )
