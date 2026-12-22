@@ -48,6 +48,7 @@ const SEZIONI: Sezione[] = [
   { slug: 'docenti', tipo: 'collezione', serve: 'update' },
   { slug: 'media', tipo: 'collezione', serve: 'read', nuovo: 'Carica un file' },
   { slug: 'dottorandi', tipo: 'collezione', serve: 'update' },
+  { slug: 'tesi', tipo: 'collezione', serve: 'update', nuovo: 'Nuova tesi' },
   { slug: 'calendari', tipo: 'collezione', serve: 'update' },
   {
     slug: 'finestre-iscrizione',

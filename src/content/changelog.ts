@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.52.0',
+    versione: '0.53.0',
     data: '2026-12-22',
     titolo: 'Contatti e segnalazioni',
     voci: [
@@ -48,6 +48,29 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [122],
+  },
+  {
+    versione: '0.52.0',
+    data: '2026-12-22',
+    titolo: 'Archivio tesi riservato',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Archivio tesi in /studente/tesi/archivio: tesi con PDF, abstract e parole chiave, da cercare per titolo, studente o relatore e da filtrare per scuola, livello e anno. Lo vede solo chi ha un account sulla piattaforma (studenti, docenti, personale): senza accesso si va alla pagina di login.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel pannello la sezione “Archivio tesi” per segreteria, biblioteca e vicedirezione, con la guida. “Visibile nell’archivio” permette di tenere una tesi solo nel pannello.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'I PDF delle tesi non si aprono con un link diretto senza accesso, non finiscono nella ricerca del sito né nei motori di ricerca. Voce “Archivio tesi” nel menu Studente e nel menu del proprio account.',
+      },
+    ],
+    pr: [118],
   },
   {
     versione: '0.51.0',

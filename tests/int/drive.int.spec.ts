@@ -181,6 +181,16 @@ describe('Google Drive: caricamenti, file serviti e permessi', () => {
     // Scaricato da Drive una volta sola
     expect(chiamate.filter((c) => c.url.includes('alt=media'))).toHaveLength(1)
 
+    // PDF dell'archivio tesi da Drive: riservati, mai in una cache condivisa
+    const tesi = adattatoreDrive({ collection: payload.collections.tesi.config })
+    const pdf = (await tesi.staticHandler(req, {
+      params: { collection: 'tesi', filename: 'tesi-prova.pdf' },
+      doc: { filename: 'tesi-prova.pdf', mimeType: 'application/pdf', [CAMPO_DRIVE]: 'file-drive-1' },
+    } as never)) as Response
+    expect(pdf.status).toBe(200)
+    expect(pdf.headers.get('cache-control')).toBe('private, no-store')
+    expect(pdf.headers.get('x-robots-tag')).toContain('noindex')
+
     await adattatore.handleDelete({
       collection: payload.collections.media.config,
       doc: letto as never,

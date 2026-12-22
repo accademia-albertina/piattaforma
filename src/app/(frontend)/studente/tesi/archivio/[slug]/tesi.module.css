@@ -1,0 +1,61 @@
+.page {
+  padding-block: var(--space-5) var(--section-pad);
+}
+
+.dati {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.dati dt {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.dati dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.corpo {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.sezioneTitolo {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-2xl);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.testo {
+  max-width: var(--measure);
+}
+
+.parole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.senzaPdf {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.torna {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}

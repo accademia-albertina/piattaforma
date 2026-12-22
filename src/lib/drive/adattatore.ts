@@ -161,9 +161,12 @@ export const adattatoreDrive: Adapter = ({ collection }) => ({
         return drive.scarica(id)
       })
       const { size } = await fs.stat(p)
-      return new Response(Readable.toWeb(createReadStream(p)) as ReadableStream, {
-        headers: intestazioni({ mimeType: documento?.mimeType, dimensione: size, etag, req }),
-      })
+      const base = intestazioni({ mimeType: documento?.mimeType, dimensione: size, etag, req })
+      // Le regole della collezione valgono anche qui (es. tesi: niente cache condivisa)
+      const modifica =
+        typeof collection.upload === 'object' && collection.upload.modifyResponseHeaders
+      const headers = (modifica && modifica({ headers: base })) || base
+      return new Response(Readable.toWeb(createReadStream(p)) as ReadableStream, { headers })
     } catch (e) {
       req.payload.logger.error(`Drive: ${params.filename} non disponibile: ${(e as Error).message}`)
       return new Response('File momentaneamente non disponibile', {
