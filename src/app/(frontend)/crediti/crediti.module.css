@@ -1,0 +1,277 @@
+.pagina {
+  padding-block: var(--space-5) var(--section-pad);
+}
+
+/* Etichetta sopra i titoli di sezione: maiuscoletto piccolo, come nella presentazione */
+.etichetta {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+/* Copertina: foto dello scalone con velo uniforme leggero e riquadro bianco (come la copertina A3) */
+.copertina {
+  position: relative;
+  display: grid;
+  min-height: 30rem;
+  align-items: center;
+  /* Da telefono la foto resta visibile sopra il riquadro */
+  padding: 14rem var(--space-3) var(--space-3);
+  isolation: isolate;
+}
+
+.copertina::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-overlay);
+  opacity: 0.45;
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.riquadro {
+  max-width: 34rem;
+  padding: var(--space-5);
+  background: var(--color-bg);
+}
+
+.riquadro p:not(.etichetta) {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.titoloCopertina {
+  margin: 0 0 var(--space-3);
+  color: var(--color-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media screen and (min-width: 48rem) {
+  .copertina {
+    padding: var(--space-7);
+  }
+}
+
+/* Numeri: fascia sobria, cifre medie (niente numeri giganti) */
+.numeri ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.numeri li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-3) var(--space-4) 0;
+}
+
+.numeri strong {
+  color: var(--color-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.numeri span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+@media screen and (min-width: 48rem) {
+  .numeri ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .numeri li + li {
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+.sezione {
+  margin-top: var(--section-pad);
+}
+
+.sezione > h2 {
+  margin: 0 0 var(--space-5);
+  color: var(--color-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+/* Storia: tre anni in colonna, filetto sopra */
+.storia,
+.crediti,
+.report {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.storia li {
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-heading);
+}
+
+.anno {
+  display: block;
+  color: var(--color-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.periodo,
+.ruolo {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.storia h3,
+.crediti h3,
+.report h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.storia p,
+.crediti p,
+.report p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+/* Crediti: schede su azzurro chiaro, senza ombre */
+.crediti li,
+.report li {
+  padding: var(--space-4);
+  background: var(--color-azzurro-50);
+}
+
+@media screen and (min-width: 48rem) {
+  .storia,
+  .crediti {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .report {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Archivio del workshop */
+.archivio {
+  padding-top: var(--section-pad);
+  border-top: 1px solid var(--color-border);
+}
+
+.intro {
+  max-width: var(--measure);
+  margin: calc(var(--space-5) * -0.5) 0 var(--space-5);
+  font-size: var(--font-size-lg);
+}
+
+.fase {
+  max-width: var(--measure);
+}
+
+.fase p,
+.fase ul {
+  margin: 0 0 var(--space-3);
+}
+
+.fase li + li {
+  margin-top: var(--space-2);
+}
+
+.colophon {
+  margin-block: var(--space-6);
+}
+
+.colophon h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.colophon table {
+  width: 100%;
+  max-width: 52rem;
+  border-collapse: collapse;
+}
+
+.colophon th,
+.colophon td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.colophon thead th {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.colophon tbody th {
+  color: var(--color-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.contributi {
+  max-width: 52rem;
+  margin: var(--space-3) 0 0;
+}
+
+.apri {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--target-min);
+  margin-top: var(--space-3);
+  color: var(--color-link);
+  font-weight: var(--font-weight-semibold);
+}
+
+.apri:hover {
+  color: var(--color-link-hover);
+}
