@@ -1102,6 +1102,7 @@ export interface Dottorando {
 export interface Tesi {
   id: number;
   titolo: string;
+  sottotitolo?: string | null;
   /**
    * Nome e cognome di chi ha discusso la tesi.
    */
@@ -1131,6 +1132,11 @@ export interface Tesi {
    * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
    */
   slug?: string | null;
+  wpId?: number | null;
+  /**
+   * Il PDF resta dov’era: eliminando la tesi dal pannello il file su Drive non si tocca.
+   */
+  driveOriginale?: boolean | null;
   driveFileId?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
@@ -2056,6 +2062,7 @@ export interface DottorandiSelect<T extends boolean = true> {
  */
 export interface TesiSelect<T extends boolean = true> {
   titolo?: T;
+  sottotitolo?: T;
   autore?: T;
   scuola?: T;
   livello?: T;
@@ -2067,6 +2074,8 @@ export interface TesiSelect<T extends boolean = true> {
   paroleChiave?: T;
   visibile?: T;
   slug?: T;
+  wpId?: T;
+  driveOriginale?: T;
   driveFileId?: T;
   prefix?: T;
   _objectKey?: T;

@@ -98,6 +98,68 @@ describe('Caricamento su Drive a blocchi', () => {
   })
 })
 
+describe('Elenco della cartella delle tesi su Drive', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('segue le scorciatoie a cartelle e file e scorre le pagine', async () => {
+    const CARTELLA = 'application/vnd.google-apps.folder'
+    const SCORCIATOIA = 'application/vnd.google-apps.shortcut'
+    const figli: Record<string, { files: unknown[]; nextPageToken?: string }[]> = {
+      radice: [
+        {
+          files: [
+            {
+              id: 'scorc',
+              mimeType: SCORCIATOIA,
+              shortcutDetails: { targetId: 'tesi', targetMimeType: CARTELLA },
+            },
+          ],
+        },
+      ],
+      tesi: [
+        {
+          files: [
+            { id: 'a', name: 'a.pdf', mimeType: 'application/pdf', size: '10' },
+            { id: 'sotto', name: '2025', mimeType: CARTELLA },
+          ],
+          nextPageToken: 'p2',
+        },
+        {
+          files: [
+            {
+              id: 'link',
+              name: 'b.pdf',
+              mimeType: SCORCIATOIA,
+              shortcutDetails: { targetId: 'b', targetMimeType: 'application/pdf' },
+            },
+          ],
+        },
+      ],
+      sotto: [{ files: [{ id: 'c', name: 'c.pdf', mimeType: 'application/pdf' }] }],
+    }
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        const q = decodeURIComponent(new URL(url).searchParams.get('q') ?? '')
+        const padre = /'([^']+)' in parents/.exec(q)![1]
+        if (q.includes("name = 'Tesi'")) return Response.json(figli[padre][0])
+        const pagine = figli[padre] ?? [{ files: [] }]
+        return Response.json(url.includes('pageToken=p2') ? pagine[1] : pagine[0])
+      }),
+    )
+    const drive = clientDrive(async () => 'token')
+    const tesi = await drive.trovaCartella('Tesi', 'radice')
+    expect(tesi).toBe('tesi')
+    const file = await drive.elenca(tesi!)
+    expect(file.map((f) => [f.id, f.name, f.cartella])).toEqual([
+      ['a', 'a.pdf', 'tesi'],
+      ['b', 'b.pdf', 'tesi'],
+      ['c', 'c.pdf', 'sotto'],
+    ])
+    expect(file[0]).not.toHaveProperty('shortcutDetails')
+  })
+})
+
 describe('Cache dei file di Drive', () => {
   let dir: string
   beforeEach(async () => {

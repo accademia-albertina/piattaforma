@@ -56,17 +56,16 @@ function condizioneTesto(q: string): Where[] {
     .split(/\s+/)
     .filter((p) => p.length > 1)
     .slice(0, 6)
-    .map(
-      (parola): Where => ({
-        or: [
+    .map((parola): Where => ({
+      or: [
         { titolo: { like: parola } },
         { autore: { like: parola } },
         { relatore: { like: parola } },
         { correlatore: { like: parola } },
         { paroleChiave: { like: parola } },
-        ] satisfies Where[],
-      }),
-    )
+        { sottotitolo: { like: parola } },
+      ] satisfies Where[],
+    }))
 }
 
 export async function trovaTesi(
@@ -94,6 +93,7 @@ export async function trovaTesi(
     overrideAccess: false,
     select: {
       titolo: true,
+      sottotitolo: true,
       slug: true,
       autore: true,
       scuola: true,

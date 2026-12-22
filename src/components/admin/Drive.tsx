@@ -9,6 +9,7 @@ import { accountDrive, driveConfigurato, idCartellaRadice } from '@/lib/drive/ap
 import { driveCollegato, leggiStato } from '@/lib/drive/connessione'
 import { fileSulDisco, statoSpostamento } from '@/lib/drive/sposta'
 import { ultimoStatoContenuti } from '@/lib/wp-import/contenuti/sincronizza-contenuti'
+import { statoImportTesi } from '@/lib/tesi-import-server'
 import { statoSincronizzazione } from '@/lib/wp-import/sincronizza'
 import { contaMediaWp } from '@/lib/wp-import/wordpress'
 
@@ -100,6 +101,16 @@ export default async function Drive({
           contenutiWp={{
             stato: await ultimoStatoContenuti(req.payload),
             collegati: { albo, trasparenza, avvisi },
+          }}
+          tesiWp={{
+            stato: statoImportTesi(),
+            importate: (
+              await req.payload.count({
+                collection: 'tesi',
+                where: { wpId: { exists: true } },
+                overrideAccess: true,
+              })
+            ).totalDocs,
           }}
           esito={typeof searchParams?.esito === 'string' ? searchParams.esito : undefined}
           errore={typeof searchParams?.errore === 'string' ? searchParams.errore : undefined}

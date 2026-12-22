@@ -34,6 +34,7 @@ import * as migration_20261119_105554_avvisi_ammissioni from './20261119_105554_
 import * as migration_20261221_202255_offerta_formativa from './20261221_202255_offerta_formativa';
 import * as migration_20261222_143930_piano_studi from './20261222_143930_piano_studi';
 import * as migration_20261222_150437_archivio_tesi from './20261222_150437_archivio_tesi';
+import * as migration_20261222_152408_import_tesi from './20261222_152408_import_tesi';
 
 export const migrations = [
   {
@@ -214,6 +215,11 @@ export const migrations = [
   {
     up: migration_20261222_150437_archivio_tesi.up,
     down: migration_20261222_150437_archivio_tesi.down,
-    name: '20261222_150437_archivio_tesi'
+    name: '20261222_150437_archivio_tesi',
+  },
+  {
+    up: migration_20261222_152408_import_tesi.up,
+    down: migration_20261222_152408_import_tesi.down,
+    name: '20261222_152408_import_tesi'
   },
 ];

@@ -41,10 +41,9 @@ export default async function TesiPage({ params }: Props) {
     .filter(Boolean)
 
   const tutti: [string, ReactNode][] = [
-    [
-      'Scuola',
-      scuola ? <Link href={percorsoScuola(scuola.slug)}>{scuola.nome}</Link> : null,
-    ],
+    // Col sottotitolo nel sommario, il nome dello studente va tra i dati
+    ['Studente', t.sottotitolo ? t.autore : null],
+    ['Scuola', scuola ? <Link href={percorsoScuola(scuola.slug)}>{scuola.nome}</Link> : null],
     ['Livello', t.livello ? LIVELLO_LABELS[t.livello] : null],
     ['Anno accademico', t.annoAccademico],
     ['Sessione', sessione],
@@ -67,7 +66,7 @@ export default async function TesiPage({ params }: Props) {
       <TestataPagina
         occhiello={t.visibile === false ? 'Archivio tesi · nascosta' : 'Archivio tesi'}
         titolo={t.titolo}
-        sommario={t.autore}
+        sommario={t.sottotitolo || t.autore}
       >
         <dl className={styles.dati} aria-label="Dati della tesi">
           {dati.map(([etichetta, valore]) => (

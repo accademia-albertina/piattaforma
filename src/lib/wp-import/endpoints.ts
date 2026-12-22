@@ -3,6 +3,7 @@
  *   POST /api/wp-import/avvia  → avvia (campo "limite" facoltativo: prova con pochi file)
  *   POST /api/wp-import/ferma  → si ferma dopo il file in corso
  *   POST /api/wp-import/contenuti/avvia, /contenuti/ferma → lo stesso per Albo, Trasparenza, avvisi
+ *   POST /api/wp-import/tesi   → importa nell'archivio le tesi del form WordPress (campo "csv")
  * Tornano a /admin/integrazioni con ?esito= (messaggi nella pagina).
  */
 import type { Endpoint, PayloadRequest } from 'payload'
@@ -14,6 +15,12 @@ import {
   fermaSincronizzazioneContenuti,
 } from './contenuti/sincronizza-contenuti'
 import { avviaSincronizzazione, fermaSincronizzazione } from './sincronizza'
+import { importaTesiWp, salvaStatoImportTesi } from '../tesi-import-server'
+
+let importTesiInCorso = false
+
+/** Il CSV pesa pochi KB: oltre 2 MB non è il file giusto. */
+const MAX_CSV = 2 * 1024 * 1024
 
 const PAGINA = '/admin/integrazioni'
 
@@ -98,6 +105,37 @@ export const endpointsWp: Endpoint[] = [
       if (blocco) return blocco
       fermaSincronizzazioneContenuti(req.user)
       return torna(req, 'wpc-fermata', 'contenuti-wordpress')
+    },
+  },
+  {
+    path: '/wp-import/tesi',
+    method: 'post',
+    handler: async (req) => {
+      const blocco = soloAdmin(req)
+      if (blocco) return blocco
+      if (importTesiInCorso) return torna(req, 'tesi-gia-in-corso', 'tesi')
+      let csv = ''
+      try {
+        const form = await req.formData?.()
+        const f = form?.get('csv')
+        if (f && typeof f === 'object' && 'text' in f && f.size <= MAX_CSV) csv = await f.text()
+      } catch {
+        // modulo non valido: si segnala sotto
+      }
+      if (!csv.trim()) return torna(req, 'tesi-senza-file', 'tesi')
+      importTesiInCorso = true
+      try {
+        const esito = await importaTesiWp(req.payload, csv, req.user)
+        salvaStatoImportTesi(esito)
+        req.payload.logger.info(
+          `Tesi dal WordPress importate da ${req.user!.email}: ${esito.importate} nuove`,
+        )
+      } catch (e) {
+        salvaStatoImportTesi(null, (e as Error).message)
+      } finally {
+        importTesiInCorso = false
+      }
+      return torna(req, 'tesi-importate', 'tesi')
     },
   },
 ]
