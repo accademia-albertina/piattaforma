@@ -52,7 +52,7 @@ export const CHANGELOG: Versione[] = [
           'Le prenotazioni dello sportello si cancellano da sole 12 mesi dopo l’appuntamento, i codici di verifica il giorno dopo la scadenza.',
       },
     ],
-    pr: [],
+    pr: [120],
   },
   {
     versione: '0.51.0',
