@@ -22,23 +22,14 @@ type Story = StoryObj<typeof meta>
 /** Primo accesso: lo studente indica il suo percorso. */
 export const PrimoAccesso: Story = {}
 
-/** Modifica di un profilo già salvato, con l'indirizzo della scuola. */
-export const Modifica: Story = {
-  args: {
-    profilo: { id: 1, scuola: 2, indirizzo: 'Teatro', immatricolazione: '2025/2026' },
-    onAnnulla: () => {},
-  },
-}
-
-/** Riepilogo in “La mia area”. */
+/** Riepilogo in “La mia area”, dopo la conferma: si corregge solo dalla segreteria. */
 export const Riepilogo: Story = {
   render: (args) => (
     <PercorsoStudente
-      {...args}
-      profilo={{ id: 1, scuola: 2, indirizzo: 'Teatro', immatricolazione: '2025/2026' }}
+      livello={args.livello}
+      profilo={{ scuola: 2, indirizzo: 'Teatro', immatricolazione: '2025/2026' }}
       scuolaNome="Scenografia"
       annoDiCorso="2° anno"
-      modificabile
     />
   ),
 }

@@ -126,10 +126,7 @@ export default async function LaMiaArea() {
             <>
               <PercorsoStudente
                 livello={LIVELLO_LABELS[piano.livello]}
-                scuole={piano.opzioniScuole}
-                anni={piano.anni}
                 profilo={{
-                  id: piano.profilo.id,
                   scuola:
                     typeof piano.profilo.scuola === 'object'
                       ? piano.profilo.scuola.id
@@ -139,7 +136,6 @@ export default async function LaMiaArea() {
                 }}
                 scuolaNome={piano.scuolaNome}
                 annoDiCorso={piano.annoDiCorso}
-                modificabile={piano.modificabile}
               />
               <p className={styles.introPiano}>
                 {piano.modo === 'blocco'

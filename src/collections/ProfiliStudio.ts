@@ -31,8 +31,8 @@ const soloUffici: FieldAccess = ({ req }) => gestisceIscrizioni(req.user)
 
 /**
  * Profilo di studio dello studente: da qui si calcola il suo piano (src/lib/piano-studi).
- * Lo compila lo studente al primo accesso da “La mia area”; può correggerlo finché non ha
- * iscrizioni. Dopo lo cambia la segreteria, che può anche autorizzare corsi fuori piano.
+ * Lo compila lo studente al primo accesso da “La mia area”, una volta sola: la scelta è
+ * definitiva. Le correzioni le fa la segreteria, che può anche autorizzare corsi fuori piano.
  * In futuro chi crea gli account potrà compilarlo prima (“Compilato dalla segreteria”).
  */
 export const ProfiliStudio: CollectionConfig = {
@@ -52,8 +52,8 @@ export const ProfiliStudio: CollectionConfig = {
   access: {
     read: leggiProfili,
     create: creaProfilo,
-    // Lo studente modifica il proprio solo finché non ha iscrizioni: lo controlla l'hook
-    update: leggiProfili,
+    // Scelta definitiva: dopo la creazione lo cambiano solo segreteria, vicedirezione e admin
+    update: ({ req }) => gestisceIscrizioni(req.user),
     delete: ({ req }) => gestisceIscrizioni(req.user),
   },
   hooks: {
@@ -67,24 +67,10 @@ export const ProfiliStudio: CollectionConfig = {
         const prima = originalDoc as ProfiloStudio | undefined
 
         if (!ufficio) {
-          if (operation === 'create') data.studente = user.id
-          if (prima?.compilatoDallaSegreteria)
-            return rifiuta(
-              'Il tuo profilo l’ha compilato la segreteria: per cambiarlo scrivile.',
-              403,
-            )
-          if (operation === 'update') {
-            const filtro = { studente: { equals: user.id } }
-            const [corsi, esami] = await Promise.all([
-              req.payload.count({ collection: 'iscrizioni-corsi', where: filtro, req }),
-              req.payload.count({ collection: 'iscrizioni-esami', where: filtro, req }),
-            ])
-            if (corsi.totalDocs + esami.totalDocs > 0)
-              return rifiuta(
-                'Hai già delle iscrizioni: per cambiare scuola, indirizzo o anno scrivi alla segreteria.',
-                403,
-              )
-          }
+          // Lo studente crea solo il proprio profilo; modificarlo non può (access.update)
+          if (operation !== 'create')
+            return rifiuta('Per cambiare il percorso scrivi alla segreteria.', 403)
+          data.studente = user.id
         }
 
         const studenteId = idDi(data.studente ?? prima?.studente)

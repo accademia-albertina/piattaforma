@@ -34,7 +34,7 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'nuovo',
         testo:
-          'La mia area: al primo accesso lo studente indica scuola, indirizzo e anno di immatricolazione e vede il suo piano di studi, anno per anno, con i corsi a cui iscriversi e il suo esame a scelta.',
+          'La mia area: al primo accesso lo studente indica scuola, indirizzo e anno di immatricolazione, rivede il riepilogo e conferma una volta sola (poi corregge solo la segreteria); da lì vede il suo piano di studi, anno per anno, con i corsi a cui iscriversi e il suo esame a scelta.',
       },
       {
         tipo: 'nuovo',

@@ -140,3 +140,8 @@
 .dati dd {
   margin: 0;
 }
+
+.titoloConferma {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}

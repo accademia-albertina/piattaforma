@@ -195,7 +195,7 @@ describe('Iscrizioni secondo il piano di studi', () => {
     expect(await crea({ scuola: pittura, immatricolazione: '2099/2100' })).toMatch(/futuro/)
   })
 
-  it('lo studente vede solo il proprio profilo e non tocca le deroghe', async () => {
+  it('lo studente vede solo il proprio profilo e non può modificarlo, nemmeno senza iscrizioni', async () => {
     const { docs } = await payload.find({
       collection: 'profili-studio',
       user: altro,
@@ -203,14 +203,22 @@ describe('Iscrizioni secondo il piano di studi', () => {
     })
     expect(docs).toHaveLength(0)
     const p = (await profilo(studente))!
-    const agg = await payload.update({
-      collection: 'profili-studio',
-      id: p.id,
-      data: { deroghe: [regia.id] },
-      user: studente,
-      overrideAccess: false,
-    })
-    expect(agg.deroghe ?? []).toEqual([])
+    for (const data of [{ deroghe: [regia.id] }, { immatricolazione: '2024/2025' }]) {
+      expect(
+        await errore(
+          payload.update({
+            collection: 'profili-studio',
+            id: p.id,
+            data,
+            user: studente,
+            overrideAccess: false,
+          }),
+        ),
+      ).not.toBeNull()
+    }
+    const dopo = (await profilo(studente))!
+    expect(dopo.immatricolazione).toBe(p.immatricolazione)
+    expect(dopo.deroghe ?? []).toEqual([])
   })
 
   it('con l’avviso ci si iscrive anche fuori piano; la prima iscrizione fuori piano è l’esame a scelta', async () => {
@@ -250,7 +258,7 @@ describe('Iscrizioni secondo il piano di studi', () => {
     expect(await errore(iscrivi(studente, fotografia))).toBeNull()
   })
 
-  it('con le iscrizioni il profilo lo cambia solo la segreteria', async () => {
+  it('il profilo lo corregge solo la segreteria', async () => {
     const p = (await profilo(studente))!
     expect(
       await errore(
@@ -262,7 +270,7 @@ describe('Iscrizioni secondo il piano di studi', () => {
           overrideAccess: false,
         }),
       ),
-    ).toMatch(/segreteria/)
+    ).not.toBeNull()
     const agg = await payload.update({
       collection: 'profili-studio',
       id: p.id,

@@ -76,30 +76,40 @@ describe('ProfiloStudio', () => {
     expect(await axeViolations(container)).toEqual([])
   })
 
-  it('senza scelte non invia e chiede di completare', async () => {
+  it('senza scelte non prosegue e chiede di completare', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch')
     render(<ProfiloStudio livello="Laurea" scuole={scuole} anni={anni} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Salva il percorso' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Continua' }))
     await waitFor(() => expect(screen.getAllByText('Scegli una voce.')).toHaveLength(2))
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it('con il profilo salvato chiede l’indirizzo della scuola e invia la modifica', async () => {
+  it('chiede l’indirizzo, mostra il riepilogo e salva solo dopo la conferma', async () => {
     const fetch = vi
       .spyOn(globalThis, 'fetch')
-      .mockResolvedValue(new Response(JSON.stringify({ doc: { id: 5 } }), { status: 200 }))
-    render(
-      <ProfiloStudio
-        livello="Laurea"
-        scuole={scuole}
-        anni={anni}
-        profilo={{ id: 5, scuola: 2, indirizzo: 'Teatro', immatricolazione: '2025/2026' }}
-      />,
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Salva il percorso' }))
+      .mockResolvedValue(new Response(JSON.stringify({ doc: { id: 5 } }), { status: 201 }))
+    const { container } = render(<ProfiloStudio livello="Laurea" scuole={scuole} anni={anni} />)
+    const scegli = (indice: number, valore: string) =>
+      fireEvent.change(container.querySelectorAll('select')[indice], {
+        target: { value: valore },
+      })
+    scegli(0, '2')
+    await waitFor(() => expect(container.querySelectorAll('select')).toHaveLength(3))
+    scegli(1, 'Teatro')
+    scegli(2, '2025/2026')
+    fireEvent.click(screen.getByRole('button', { name: 'Continua' }))
+
+    expect(await screen.findByText('Controlla il tuo percorso')).toBeTruthy()
+    expect(screen.getByText('Scenografia – Teatro')).toBeTruthy()
+    expect(screen.getByText('La scelta è definitiva')).toBeTruthy()
+    expect(await axeViolations(container)).toEqual([])
+    expect(fetch).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Conferma il percorso' }))
     await waitFor(() => expect(fetch).toHaveBeenCalled())
     const [url, init] = fetch.mock.calls[0]
-    expect(url).toBe('/api/profili-studio/5')
+    expect(url).toBe('/api/profili-studio')
+    expect(init?.method).toBe('POST')
     expect(JSON.parse(String(init?.body))).toEqual({
       scuola: 2,
       indirizzo: 'Teatro',
@@ -109,25 +119,18 @@ describe('ProfiloStudio', () => {
 })
 
 describe('PercorsoStudente', () => {
-  const props = {
-    livello: 'Laurea',
-    scuole,
-    anni,
-    profilo: { id: 5, scuola: 2, indirizzo: 'Teatro', immatricolazione: '2025/2026' },
-    scuolaNome: 'Scenografia',
-    annoDiCorso: '2° anno',
-  }
-
-  it('non ha violazioni axe; si modifica solo finché è modificabile', async () => {
-    const { container, unmount } = render(<PercorsoStudente {...props} modificabile />)
+  it('non ha violazioni axe e non si modifica: rimanda alla segreteria', async () => {
+    const { container } = render(
+      <PercorsoStudente
+        livello="Laurea"
+        profilo={{ scuola: 2, indirizzo: 'Teatro', immatricolazione: '2025/2026' }}
+        scuolaNome="Scenografia"
+        annoDiCorso="2° anno"
+      />,
+    )
     expect(await axeViolations(container)).toEqual([])
     expect(screen.getByText('Scenografia – Teatro')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Modifica il percorso' }))
-    expect(screen.getByRole('button', { name: 'Salva il percorso' })).toBeTruthy()
-    unmount()
-
-    render(<PercorsoStudente {...props} modificabile={false} />)
-    expect(screen.queryByRole('button', { name: 'Modifica il percorso' })).toBeNull()
+    expect(screen.queryByRole('button')).toBeNull()
     expect(screen.getByText(/scrivi alla segreteria/)).toBeTruthy()
   })
 })

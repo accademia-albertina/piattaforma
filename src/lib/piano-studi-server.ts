@@ -318,7 +318,7 @@ export async function pianoPerLaMiaArea(
 ) {
   const dati = datiStudente(user.email)
   if (!dati) return null
-  const [modo, profilo, corsi, senzaCorso, scuole, iscrizioni, esami] = await Promise.all([
+  const [modo, profilo, corsi, senzaCorso, scuole, iscrizioni] = await Promise.all([
     modoControllo(payload),
     profiloDi(payload, user.id),
     corsiDellAnno(payload, annoAccademico),
@@ -338,11 +338,6 @@ export async function pianoPerLaMiaArea(
       pagination: false,
       overrideAccess: true,
       select: { corso: true },
-    }),
-    payload.count({
-      collection: 'iscrizioni-esami',
-      where: { studente: { equals: user.id } },
-      overrideAccess: true,
     }),
   ])
   if (modo === 'spento') return null
@@ -418,7 +413,6 @@ export async function pianoPerLaMiaArea(
     profilo,
     scuolaNome: scuola?.nome ?? '',
     annoDiCorso: etichettaAnnoDiCorso(piano.annoDiCorso, dati.livello),
-    modificabile: !profilo.compilatoDallaSegreteria && iscritto.size + esami.totalDocs === 0,
     gruppi,
     esameAScelta: esameAScelta ? { titolo: esameAScelta.titolo, href: esameAScelta.href } : null,
   }

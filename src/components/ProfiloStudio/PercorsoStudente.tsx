@@ -1,32 +1,22 @@
-'use client'
-
-import { useState } from 'react'
-
-import { Button } from '../Button/Button'
-import { ProfiloStudio, type ProfiloStudioProps } from './ProfiloStudio'
-
 import styles from './ProfiloStudio.module.css'
 
-export type PercorsoStudenteProps = Omit<ProfiloStudioProps, 'onAnnulla'> & {
-  profilo: NonNullable<ProfiloStudioProps['profilo']>
+export type PercorsoStudenteProps = {
+  /** “Laurea” o “Laurea magistrale”. */
+  livello: string
+  profilo: { scuola: number; indirizzo?: string | null; immatricolazione: string }
   /** “Pittura”, “Scenografia – Teatro”. */
   scuolaNome: string
   /** “2° anno”, “fuori corso (1° anno)”. */
   annoDiCorso: string
-  /** Lo studente può ancora cambiarlo da solo (nessuna iscrizione, non compilato dalla segreteria). */
-  modificabile: boolean
 }
 
-/** Riepilogo del profilo di studio con “Modifica” finché lo studente può cambiarlo da solo. */
+/** Riepilogo del profilo di studio: la scelta è definitiva, la corregge solo la segreteria. */
 export function PercorsoStudente({
+  livello,
+  profilo,
   scuolaNome,
   annoDiCorso,
-  modificabile,
-  ...props
 }: PercorsoStudenteProps) {
-  const [modifica, setModifica] = useState(false)
-  if (modifica) return <ProfiloStudio {...props} onAnnulla={() => setModifica(false)} />
-  const { profilo, livello } = props
   return (
     <div className={styles.riepilogo}>
       <dl className={styles.dati}>
@@ -48,15 +38,9 @@ export function PercorsoStudente({
           </dd>
         </div>
       </dl>
-      {modificabile ? (
-        <Button variant="secondary" onPress={() => setModifica(true)}>
-          Modifica il percorso
-        </Button>
-      ) : (
-        <p className={styles.descrizione}>
-          Per cambiare scuola, indirizzo o anno scrivi alla segreteria didattica.
-        </p>
-      )}
+      <p className={styles.descrizione}>
+        Se c’è un errore scrivi alla segreteria didattica: solo lei può correggerlo.
+      </p>
     </div>
   )
 }
