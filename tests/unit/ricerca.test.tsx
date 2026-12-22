@@ -142,7 +142,7 @@ describe('RicercaRapida', () => {
       await vi.advanceTimersByTimeAsync(300)
     })
     expect(carica).toHaveBeenCalledWith('pittura', expect.any(AbortSignal))
-    const voce = await screen.findByRole('menuitem', { name: 'Pittura' })
+    const voce = await screen.findByRole('menuitem', { name: 'Corso Pittura Massimo Barzagli' })
     expect(voce.getAttribute('href')).toBe('/corsi/pittura')
     expect(screen.getByRole('status').textContent).toBe('2 suggerimenti')
     expect(await axeViolations(screen.getByRole('dialog'))).toEqual([])

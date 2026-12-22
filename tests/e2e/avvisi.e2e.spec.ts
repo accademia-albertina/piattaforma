@@ -132,9 +132,15 @@ test.describe('Avvisi', () => {
 
   test('la ricerca trova gli avvisi per titolo', async ({ page }) => {
     await page.goto(BASE)
-    await page.getByRole('link', { name: 'Cerca', exact: true }).click()
-    await page.getByLabel('Cosa cerchi?').fill('prova 1')
-    await page.getByRole('button', { name: 'Cerca' }).click()
+    // Cerca nell'header apre il pannello con i suggerimenti mentre si scrive
+    await page.getByRole('button', { name: 'Cerca', exact: true }).click()
+    const pannello = page.getByRole('dialog', { name: 'Cerca nel sito' })
+    await pannello.getByRole('searchbox', { name: 'Cerca nel sito' }).fill('prova 1')
+    await expect(pannello.getByRole('menuitem', { name: 'Avviso Avviso di prova 1' })).toBeVisible()
+    expect(await violazioni(page)).toEqual([])
+    // Invio senza scegliere un suggerimento porta a tutti i risultati
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/cerca\?q=prova\+1$/)
     await expect(page.getByRole('status')).toContainText('per “prova 1”')
     await expect(page.getByRole('link', { name: 'Avviso di prova 1', exact: true })).toBeVisible()
     expect(await violazioni(page)).toEqual([])
