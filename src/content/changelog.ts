@@ -37,7 +37,7 @@ export const CHANGELOG: Versione[] = [
           'L’informativa privacy dice che l’archivio delle tesi, per ora, lo consultano solo i supervisori nominati dall’Accademia, non più tutti gli account.',
       },
     ],
-    pr: [],
+    pr: [129],
   },
   {
     versione: '0.57.0',
