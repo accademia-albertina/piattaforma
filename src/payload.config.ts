@@ -60,6 +60,7 @@ import {
 import { creaPagineNuove } from './seed/pagine-nuove'
 import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
 import { aggiornaBandoDottorati } from './seed/dottorati-bando'
+import { correggiLinkMortiWp } from './seed/link-morti-wp'
 import { correzioniRevisione } from './seed/correzioni-revisione'
 import { aggiornaPermalink } from './seed/permalink'
 import { importaAlbertinaPress } from './seed/albertina-press'
@@ -231,6 +232,8 @@ export default buildConfig({
       .then(() => sincronizzaContenutiSuRichiesta(payload))
       // Bando del XLII ciclo nella pagina Dottorati (modificata nel pannello, 2026-12-22)
       .then(() => aggiornaBandoDottorati(payload))
+      // PDF non più esistenti nemmeno su WordPress: documento in vigore (2026-12-22)
+      .then(() => correggiLinkMortiWp(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
       .catch((e) =>
