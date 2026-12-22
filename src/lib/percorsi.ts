@@ -26,6 +26,9 @@ export const PERCORSI = {
   segnalaProblema: '/contatti/segnala-un-problema',
   /** Fuori dal menu: link in fondo al footer, come il Design System. */
   statoSito: '/stato',
+  /** Fuori dal menu: link in fondo al footer. Stesso indirizzo della pagina del sito WordPress. */
+  crediti: '/crediti',
+  presentazione: '/crediti/presentazione',
 } as const
 
 export const percorsoScuola = (slug: string | null | undefined) =>

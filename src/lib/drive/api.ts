@@ -170,6 +170,17 @@ export async function revocaToken(token: string) {
 
 export type FileDrive = { id: string; name: string; mimeType: string; driveId?: string }
 
+/** File di un elenco, con il peso (Drive lo dà come stringa) e la cartella in cui sta. */
+export type VoceDrive = {
+  id: string
+  name: string
+  mimeType: string
+  size?: string
+  cartella: string
+}
+
+const TIPO_SCORCIATOIA = 'application/vnd.google-apps.shortcut'
+
 /** Chiamate all'API Drive con un access token valido. */
 export function clientDrive(token: () => Promise<string>) {
   async function chiama(url: string, init: RequestInit = {}) {
@@ -192,6 +203,67 @@ export function clientDrive(token: () => Promise<string>) {
         `${API}/files/${encodeURIComponent(id)}?${tutti}&fields=id,name,mimeType,driveId`,
       )
       return r.json()
+    },
+
+    /** ID della sottocartella con quel nome dentro `padre` (anche una scorciatoia), o null. */
+    async trovaCartella(nome: string, padre: string): Promise<string | null> {
+      const q = `'${perQuery(padre)}' in parents and name = '${perQuery(nome)}' and (mimeType = '${TIPO_CARTELLA}' or mimeType = '${TIPO_SCORCIATOIA}') and trashed = false`
+      const r = await chiama(
+        `${API}/files?${tutti}&includeItemsFromAllDrives=true&corpora=allDrives&pageSize=5&fields=files(id,mimeType,shortcutDetails)&q=${encodeURIComponent(q)}`,
+      )
+      const { files } = (await r.json()) as {
+        files: { id: string; mimeType: string; shortcutDetails?: { targetId?: string } }[]
+      }
+      const f = files[0]
+      if (!f) return null
+      return f.mimeType === TIPO_SCORCIATOIA ? (f.shortcutDetails?.targetId ?? null) : f.id
+    },
+
+    /**
+     * Tutti i file dentro `cartella` e nelle sue sottocartelle (anche raggiunte da scorciatoie),
+     * senza le cartelle stesse. Al massimo `limite` file, per non girare all'infinito.
+     */
+    async elenca(cartella: string, limite = 5000): Promise<VoceDrive[]> {
+      const risultato: VoceDrive[] = []
+      const daVisitare = [cartella]
+      const visitate = new Set<string>()
+      while (daVisitare.length && risultato.length < limite) {
+        const corrente = daVisitare.shift()!
+        if (visitate.has(corrente)) continue
+        visitate.add(corrente)
+        let pagina: string | undefined
+        do {
+          const q = `'${perQuery(corrente)}' in parents and trashed = false`
+          const r = await chiama(
+            `${API}/files?${tutti}&includeItemsFromAllDrives=true&corpora=allDrives&pageSize=1000&fields=nextPageToken,files(id,name,mimeType,size,shortcutDetails)&q=${encodeURIComponent(q)}${pagina ? `&pageToken=${encodeURIComponent(pagina)}` : ''}`,
+          )
+          const d = (await r.json()) as {
+            nextPageToken?: string
+            files: {
+              id: string
+              name: string
+              mimeType: string
+              size?: string
+              shortcutDetails?: { targetId?: string; targetMimeType?: string }
+            }[]
+          }
+          for (const { shortcutDetails: s, ...f } of d.files) {
+            if (f.mimeType === TIPO_CARTELLA) daVisitare.push(f.id)
+            else if (f.mimeType !== TIPO_SCORCIATOIA) risultato.push({ ...f, cartella: corrente })
+            else if (s?.targetId && s.targetMimeType === TIPO_CARTELLA) daVisitare.push(s.targetId)
+            // Scorciatoia a un file: vale il file a cui punta
+            else if (s?.targetId)
+              risultato.push({
+                id: s.targetId,
+                name: f.name,
+                mimeType: s.targetMimeType ?? '',
+                cartella: corrente,
+              })
+          }
+          pagina = d.nextPageToken
+        } while (pagina && risultato.length < limite)
+      }
+      return risultato
     },
 
     /** Sottocartella con quel nome dentro `padre`, creata se manca. */

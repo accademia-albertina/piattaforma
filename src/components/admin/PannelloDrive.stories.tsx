@@ -130,3 +130,24 @@ export const WordPressProva: Story = {
     },
   },
 }
+
+/** Tesi del modulo WordPress: dopo un’importazione, con il resoconto. */
+export const TesiImportate: Story = {
+  args: {
+    ...Collegato.args,
+    suDisco: 0,
+    esito: 'tesi-importate',
+    tesiWp: {
+      importate: 141,
+      stato: {
+        righe: 147,
+        importate: 141,
+        giaPresenti: 0,
+        senzaPdf: ['Studente Uno – Titolo della tesi', 'Studente Due – Altro titolo'],
+        scartate: [],
+        pdfNonAbbinati: ['tesi-2023-esempio.pdf', 'tesi-2024-esempio.pdf'],
+        finitoIl: '2026-12-22T15:40:00.000Z',
+      },
+    },
+  },
+}

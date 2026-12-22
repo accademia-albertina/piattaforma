@@ -200,3 +200,21 @@
   overflow-wrap: anywhere;
   color: var(--theme-elevation-700);
 }
+
+/* Caricamento del CSV delle tesi: etichetta sopra, file e pulsante sotto */
+.caricaFile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) / 2) var(--base);
+  margin-block-start: var(--base);
+}
+
+.caricaFile label {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+.caricaFile input[type='file'] {
+  max-inline-size: 100%;
+}

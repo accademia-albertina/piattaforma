@@ -27,17 +27,68 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.54.1',
+    versione: '0.56.1',
     data: '2026-12-22',
-    titolo: 'Note legali',
+    titolo: 'Note legali e banner dei cookie',
     voci: [
       {
         tipo: 'migliorato',
         testo:
           'Note legali riscritte per il sito nuovo (prima c’era il testo di WordPress su ticket e divieto di scraping): chi gestisce il sito, valore legale dei contenuti (fa fede l’Albo), riuso dei dati aperti, codice sorgente libero, link esterni, disponibilità del servizio.',
       },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il banner dei cookie, quando ci saranno le statistiche, ha il fondo scuro come il footer.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le prenotazioni dello sportello si cancellano da sole 12 mesi dopo l’appuntamento, come scritto nell’informativa privacy.',
+      },
     ],
     pr: [125],
+  },
+  {
+    versione: '0.56.0',
+    data: '2026-12-22',
+    titolo: 'Tesi del sito attuale nell’archivio',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'In Integrazioni la sezione “Tesi dal sito WordPress”: con il CSV degli invii del modulo Tesi crea nell’archivio una scheda per ogni tesi consegnata, con titolo, sottotitolo, studente, scuola, livello, anno, sessione e relatori. I PDF non si copiano: restano nella cartella Tesi su Drive e il sito li mostra solo a chi ha un account.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il resoconto dice quante tesi sono entrate, quali non hanno il PDF nella cartella e quali PDF della cartella non hanno una tesi corrispondente. Si può rilanciare: le tesi già importate si saltano.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le tesi hanno il sottotitolo, mostrato nell’elenco e nella scheda e incluso nella ricerca dell’archivio.',
+      },
+    ],
+    pr: [123],
+  },
+  {
+    versione: '0.55.0',
+    data: '2026-12-22',
+    titolo: 'Crediti e presentazione del progetto',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina Crediti (link in fondo al footer, stesso indirizzo del sito attuale): la piattaforma con i numeri sempre aggiornati, la storia dal 2019 a oggi, chi l’ha realizzata e l’archivio del Workshop | Tirocinio con i due report.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Presentazione del progetto da sfogliare nel sito (100 slide, anche a schermo intero e con il testo di ogni slide) e da scaricare in PDF.',
+      },
+    ],
+    pr: [124],
   },
   {
     versione: '0.54.0',
