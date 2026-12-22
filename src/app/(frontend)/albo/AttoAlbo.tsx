@@ -8,7 +8,7 @@ import {
 } from '@/lib/albo'
 import type { AttoAlbo as Atto } from '@/payload-types'
 import { formatData } from '@/utilities/format'
-import { NUOVA_SCHEDA, apreNuovaScheda, attributiFile } from '@/utilities/pdf'
+import { attributiFile } from '@/utilities/pdf'
 
 import styles from './albo.module.css'
 
@@ -58,9 +58,6 @@ export function AttoAlbo({
           >
             {atto.titolo}
             {formatoUnico ? <span className={styles.formato}> ({formatoUnico})</span> : null}
-            {apreNuovaScheda(unico, fileUnico?.mimeType) ? (
-              <span className="visually-hidden">{NUOVA_SCHEDA}</span>
-            ) : null}
           </a>
         ) : (
           atto.titolo

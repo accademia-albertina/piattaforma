@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Download, ExternalLink, X } from 'lucide-rea
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Dialog, Heading, Modal, ModalOverlay } from 'react-aria-components'
 
-import type { TipoAnteprima } from '@/utilities/pdf'
+import { type TipoAnteprima, indirizzoLettura, tipoAnteprima } from '@/utilities/pdf'
 
 import { PulsanteIcona } from './strumenti'
 import { VistaImmagine } from './VistaImmagine'
@@ -37,6 +37,19 @@ function nomeDaIndirizzo(url: string) {
   }
 }
 
+/**
+ * Il link si apre nel visualizzatore? Sì se ha `data-anteprima` (vedi attributiFile) e anche
+ * se è un qualsiasi altro link a un PDF, del sito o di altri siti: così nessun PDF sfugge,
+ * nemmeno nei componenti che non usano attributiFile. Restano link normali quelli con
+ * `download` (pulsanti Scarica) o `data-no-anteprima`.
+ */
+export function apreAnteprima(a: HTMLAnchorElement): boolean {
+  const href = a.getAttribute('href')
+  if (!href || a.hasAttribute('data-no-anteprima')) return false
+  if (a.dataset.anteprima) return true
+  return !a.hasAttribute('download') && tipoAnteprima(href) === 'pdf'
+}
+
 export function voceDaLink(a: HTMLAnchorElement): VoceAnteprima {
   const url = a.getAttribute('href') ?? ''
   const tipo = a.dataset.anteprima === 'immagine' ? 'immagine' : 'pdf'
@@ -52,8 +65,9 @@ type Aperto = { voci: VoceAnteprima[]; indice: number }
 
 /**
  * Visualizzatore di PDF e immagini del sito, a schermo intero. È montato una volta nel
- * layout e si apre col clic su qualsiasi link con `data-anteprima` (vedi attributiFile):
- * così funziona anche nei testi dei contenuti e nei componenti renderizzati sul server.
+ * layout e si apre col clic su qualsiasi link con `data-anteprima` (vedi attributiFile) o a
+ * un PDF (vedi apreAnteprima): così funziona anche nei testi dei contenuti e nei componenti
+ * renderizzati sul server. I PDF di altri siti li legge la rotta /anteprima-esterna.
  * I link dentro un contenitore `data-anteprime` formano una raccolta: si scorre con
  * le frecce. Ctrl/Cmd+clic e clic centrale aprono il file come un link normale.
  * Il tasto Indietro (anche su Android) chiude il visualizzatore invece di lasciare la pagina.
@@ -84,12 +98,12 @@ export function Visualizzatore() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
         return
-      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[data-anteprima]')
-      if (!a?.getAttribute('href')) return
+      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]')
+      if (!a || !apreAnteprima(a)) return
       e.preventDefault()
       const gruppo = a.closest('[data-anteprime]')
       const link = gruppo
-        ? Array.from(gruppo.querySelectorAll<HTMLAnchorElement>('a[data-anteprima]'))
+        ? Array.from(gruppo.querySelectorAll<HTMLAnchorElement>('a[href]')).filter(apreAnteprima)
         : [a]
       const voci: VoceAnteprima[] = []
       for (const l of link) {
@@ -180,7 +194,11 @@ function Finestra({
   )
 
   const scarica = (
-    <a className={styles.azione} href={voce.url} download={voce.file || true}>
+    <a
+      className={styles.azione}
+      href={indirizzoLettura(voce.url, { scarica: true })}
+      download={voce.file || true}
+    >
       <Download size={20} strokeWidth={1.75} aria-hidden />
       <span className={styles.testoAzione}>Scarica</span>
       <span className="visually-hidden">{voce.titolo}</span>
@@ -193,6 +211,7 @@ function Finestra({
       target="_blank"
       rel="noopener"
       title="Apri in una nuova scheda"
+      data-no-anteprima=""
     >
       <ExternalLink size={20} strokeWidth={1.75} aria-hidden />
       <span className="visually-hidden">Apri {voce.titolo} in una nuova scheda</span>
@@ -224,10 +243,20 @@ function Finestra({
   )
   const alternativa = (
     <div className={styles.alternativa}>
-      <a className="btn btn-chiaro" href={voce.url} download={voce.file || true}>
+      <a
+        className="btn btn-chiaro"
+        href={indirizzoLettura(voce.url, { scarica: true })}
+        download={voce.file || true}
+      >
         <Download aria-hidden /> Scarica il file
       </a>
-      <a className="btn btn-contorno-chiaro" href={voce.url} target="_blank" rel="noopener">
+      <a
+        className="btn btn-contorno-chiaro"
+        href={voce.url}
+        target="_blank"
+        rel="noopener"
+        data-no-anteprima=""
+      >
         <ExternalLink aria-hidden /> Apri in una nuova scheda
       </a>
     </div>

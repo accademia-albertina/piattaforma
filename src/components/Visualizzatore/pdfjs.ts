@@ -1,5 +1,7 @@
 import type * as Pdfjs from 'pdfjs-dist'
 
+import { indirizzoLettura } from '@/utilities/pdf'
+
 /**
  * PDF.js si carica solo quando serve (primo PDF aperto): la libreria pesa circa 400 KB e il
  * worker, che legge il PDF in un thread a parte, ancora di più. Tutto gira nel browser:
@@ -34,7 +36,8 @@ export async function apriPdf(
   const pdfjs = await caricaPdfjs()
   const base = risorse(pdfjs.version)
   const task = pdfjs.getDocument({
-    url,
+    // I PDF di altri siti passano dalla rotta /anteprima-esterna (CORS e CSP)
+    url: indirizzoLettura(url),
     cMapUrl: `${base}cmaps/`,
     standardFontDataUrl: `${base}standard_fonts/`,
     wasmUrl: `${base}wasm/`,

@@ -10,7 +10,7 @@ import { Breadcrumbs, Fisarmonica, TestataPagina } from '@/components'
 import { corsiDelDocente, etichettaLivelli, trovaDocente } from '@/lib/corsi'
 import type { Media, Scuola } from '@/payload-types'
 import { lexicalToText } from '@/utilities/lexicalText'
-import { NUOVA_SCHEDA, apreNuovaScheda, attributiFile } from '@/utilities/pdf'
+import { attributiFile } from '@/utilities/pdf'
 
 import styles from './docente.module.css'
 import { srcImmagine } from '@/utilities/srcImmagine'
@@ -156,9 +156,6 @@ export default async function DocentePage({ params }: Props) {
                   })}
                 >
                   Apri il PDF
-                  {apreNuovaScheda(cv.url, cv.mimeType) ? (
-                    <span className="visually-hidden">{NUOVA_SCHEDA}</span>
-                  ) : null}
                 </a>
               </dd>
             </div>

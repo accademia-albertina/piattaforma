@@ -45,15 +45,15 @@ describe('TornaSu e IntestazioneStampa', () => {
   })
 })
 
-describe('PDF: visualizzatore per i file del sito, nuova scheda per gli esterni', () => {
+describe('PDF: visualizzatore per tutti, anche per i PDF di altri siti', () => {
   it('riconosce i PDF da tipo o estensione', () => {
     expect(isPdf('/media/bando.pdf')).toBe(true)
     expect(isPdf('/media/bando.PDF?x=1')).toBe(true)
     expect(isPdf('/media/file', 'application/pdf')).toBe(true)
     expect(isPdf('/media/modulo.docx')).toBe(false)
     expect(attributiFile('https://example.org/a.pdf', { scarica: true })).toEqual({
-      target: '_blank',
-      rel: 'noopener',
+      'aria-haspopup': 'dialog',
+      'data-anteprima': 'pdf',
     })
     expect(attributiFile('/a.docx', { scarica: true })).toEqual({ download: true })
   })

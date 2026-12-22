@@ -1,0 +1,37 @@
+import { getPayload, Payload } from 'payload'
+import config from '@/payload.config'
+import { describe, expect, it, beforeAll } from 'vitest'
+
+import { databaseRaggiungibile } from '@/lib/salute'
+import { config as configProxy } from '@/proxy'
+
+describe('Controllo di salute per il monitoraggio esterno', () => {
+  let payload: Payload
+
+  beforeAll(async () => {
+    payload = await getPayload({ config: await config })
+  })
+
+  it('il database risponde', async () => {
+    expect(await databaseRaggiungibile(payload)).toBe(true)
+  })
+
+  it('una query che fallisce dà esito negativo senza lanciare errori', async () => {
+    const guasto = { db: { drizzle: { execute: () => Promise.reject(new Error('connessione rifiutata')) } } }
+    expect(await databaseRaggiungibile(guasto)).toBe(false)
+  })
+
+  it('un database che non risponde in tempo dà esito negativo', async () => {
+    const bloccato = { db: { drizzle: { execute: () => new Promise(() => {}) } } }
+    expect(await databaseRaggiungibile(bloccato, 50)).toBe(false)
+  })
+
+  it('i controlli di salute non chiedono la password dell’anteprima, il resto sì', () => {
+    const regola = new RegExp(`^${configProxy.matcher[0]}$`)
+    expect(regola.test('/salute')).toBe(false)
+    expect(regola.test('/salute/completa')).toBe(false)
+    expect(regola.test('/salute/altro')).toBe(true)
+    expect(regola.test('/pannello-finto')).toBe(true)
+    expect(regola.test('/')).toBe(true)
+  })
+})
