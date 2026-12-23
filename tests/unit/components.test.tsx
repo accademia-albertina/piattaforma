@@ -247,7 +247,7 @@ describe('componenti accessibili', () => {
             blockType: 'link',
             titolo: 'Servizi',
             voci: [
-              { etichetta: 'Isidata', tipo: 'esterno', url: 'https://servizi13.isidata.net/' },
+              { etichetta: 'Isidata', tipo: 'esterno', url: 'https://servizi1.isidata.net/' },
               {
                 etichetta: 'Iscrizioni',
                 tipo: 'interno',

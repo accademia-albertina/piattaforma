@@ -1,4 +1,5 @@
-import { GUIDA_STUDENTI, LINK_ISIDATA } from '@/content/guida-studenti'
+import { GUIDA_STUDENTI } from '@/content/guida-studenti'
+import { LINK_ISIDATA } from '@/lib/isidata'
 
 import { Fisarmonica } from '../Fisarmonica/Fisarmonica'
 import { SchermataSito } from '../SchermataSito/SchermataSito'

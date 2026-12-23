@@ -44,6 +44,19 @@ export const CHANGELOG: Versione[] = [
     pr: [150],
   },
   {
+    versione: '0.67.3',
+    data: '2026-12-23',
+    titolo: 'Nuovo indirizzo di Isidata',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'I link a Isidata nel menu, a fondo pagina, nelle guide, nelle pagine e nelle Domande frequenti portano al nuovo indirizzo.',
+      },
+    ],
+    pr: [151],
+  },
+  {
     versione: '0.67.2',
     data: '2026-12-23',
     titolo: 'Informativa privacy: durata degli account degli studenti',
