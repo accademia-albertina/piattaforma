@@ -4,14 +4,15 @@ import { headers } from 'next/headers'
 import Link from 'next/link'
 
 import { Breadcrumbs, FiltriSchede, Pagination } from '@/components'
+import { RispostaPronta } from '@/components/RispostaPronta/RispostaPronta'
 import { ElencoRisultati } from '@/components/ElencoRisultati/ElencoRisultati'
 import { payloadClient } from '@/lib/payload'
 import {
   LUNGHEZZA_MASSIMA,
   LUNGHEZZA_MINIMA,
   TIPI,
+  cerca,
   cercaPerTipo,
-  cercaTutto,
   isTipo,
   normalizzaRicerca,
   type TipoRisultato,
@@ -35,6 +36,8 @@ const LINK_UTILI = [
   { label: 'Orari e calendari', href: PERCORSI.calendari },
   { label: 'Avvisi', href: '/avvisi' },
   { label: 'Segreteria didattica', href: '/studente/segreteria-didattica' },
+  { label: 'Domande frequenti', href: PERCORSI.domande },
+  { label: 'Contatti', href: PERCORSI.contatti },
 ]
 
 const hrefCerca = (q: string, tipo?: TipoRisultato, pagina = 1) =>
@@ -58,13 +61,15 @@ export default async function CercaPage({ searchParams }: Props) {
   const payload = await payloadClient()
   const { user } = await payload.auth({ headers: await headers() })
 
-  const [gruppi, scheda] = valida
-    ? await Promise.all([
-        cercaTutto(q, { user }),
-        tipo ? cercaPerTipo(q, tipo, pagina, user) : Promise.resolve(null),
-      ])
-    : [[], null]
+  const { gruppi, corretta, risposta } = valida ? await cerca(q, { user }) : { gruppi: [] }
+  // Con un errore di battitura corretto si cerca, si evidenzia e si filtra il testo giusto
+  const cercato = corretta ?? q
+  const scheda = valida && tipo ? await cercaPerTipo(cercato, tipo, pagina, user) : null
   const totale = gruppi.reduce((n, g) => n + g.totale, 0)
+  // La risposta pronta è già in cima: non si ripete nell'elenco delle domande
+  const elenchi = gruppi
+    .map((g) => ({ ...g, risultati: g.risultati.filter((r) => r.href !== risposta?.href) }))
+    .filter((g) => g.risultati.length > 0)
 
   return (
     <div className={`container ${styles.page}`}>
@@ -74,7 +79,7 @@ export default async function CercaPage({ searchParams }: Props) {
       <form method="get" action="/cerca" role="search" className={styles.form}>
         <label htmlFor="cerca-q">Cosa cerchi?</label>
         <p id="cerca-aiuto" className={styles.aiuto}>
-          Pagine, corsi, docenti, avvisi, pubblicazioni, Albo online e altro.
+          Scrivi una parola o una domanda intera, per esempio “Quando scadono le tasse?”.
         </p>
         <div className={styles.row}>
           <input
@@ -97,8 +102,16 @@ export default async function CercaPage({ searchParams }: Props) {
       {valida ? (
         <>
           <p className={styles.count} role="status">
-            {totale === 0 ? `Nessun risultato per “${q}”.` : `${quanti(totale)} per “${q}”`}
+            {totale === 0 ? `Nessun risultato per “${q}”.` : `${quanti(totale)} per “${cercato}”`}
           </p>
+
+          {corretta ? (
+            <p className={styles.corretta}>
+              Non c’è nulla per “{q}”: ecco i risultati per <strong>{corretta}</strong>.
+            </p>
+          ) : null}
+
+          {risposta && !tipo ? <RispostaPronta {...risposta} /> : null}
 
           {totale > 0 ? (
             <FiltriSchede
@@ -106,12 +119,12 @@ export default async function CercaPage({ searchParams }: Props) {
               schede={[
                 {
                   label: `Tutti (${totale.toLocaleString('it-IT')})`,
-                  href: hrefCerca(q),
+                  href: hrefCerca(cercato),
                   attiva: !tipo,
                 },
                 ...gruppi.map((g) => ({
                   label: `${g.etichetta} (${g.totale.toLocaleString('it-IT')})`,
-                  href: hrefCerca(q, g.tipo),
+                  href: hrefCerca(cercato, g.tipo),
                   attiva: g.tipo === tipo,
                 })),
               ]}
@@ -124,25 +137,25 @@ export default async function CercaPage({ searchParams }: Props) {
                 {TIPI[tipo].etichetta}
               </h2>
               {scheda.risultati.length > 0 ? (
-                <ElencoRisultati risultati={scheda.risultati} q={q} headingLevel={3} />
+                <ElencoRisultati risultati={scheda.risultati} q={cercato} headingLevel={3} />
               ) : (
                 <p>Nessun risultato in {TIPI[tipo].etichetta}.</p>
               )}
               <Pagination
                 page={pagina}
                 totalPages={scheda.pagine}
-                hrefFor={(p) => hrefCerca(q, tipo, p)}
+                hrefFor={(p) => hrefCerca(cercato, tipo, p)}
               />
             </section>
           ) : (
-            gruppi.map((g) => (
+            elenchi.map((g) => (
               <section key={g.tipo} className={styles.gruppo} aria-labelledby={`gruppo-${g.tipo}`}>
                 <h2 id={`gruppo-${g.tipo}`} className={styles.titoloGruppo}>
                   {g.etichetta}
                 </h2>
-                <ElencoRisultati risultati={g.risultati} q={q} headingLevel={3} />
-                {g.totale > g.risultati.length ? (
-                  <Link href={hrefCerca(q, g.tipo)} className={styles.tutti}>
+                <ElencoRisultati risultati={g.risultati} q={cercato} headingLevel={3} />
+                {g.totale > g.risultati.length + (g.tipo === 'domande' && risposta ? 1 : 0) ? (
+                  <Link href={hrefCerca(cercato, g.tipo)} className={styles.tutti}>
                     Vedi{' '}
                     {g.totale === 2 ? 'entrambi i' : `tutti i ${g.totale.toLocaleString('it-IT')}`}{' '}
                     risultati in {g.etichetta}
@@ -156,7 +169,7 @@ export default async function CercaPage({ searchParams }: Props) {
           {totale === 0 ? (
             <div className={styles.vuoto}>
               <p>
-                Prova con una parola sola o più generica (per esempio solo il cognome del docente),
+                Prova con parole diverse o più generiche (per esempio solo il cognome del docente),
                 oppure parti da una di queste pagine:
               </p>
               <ul className={styles.utili}>

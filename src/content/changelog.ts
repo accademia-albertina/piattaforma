@@ -27,6 +27,28 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.64.0',
+    data: '2026-12-23',
+    titolo: 'Domande frequenti e ricerca potenziata',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina Domande frequenti, divisa per argomento, con le prime 42 risposte prese dalle pagine del sito. Si modifica dal pannello, in Domande frequenti.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'La ricerca capisce le domande scritte per intero (“come pago la retta”), riconosce i sinonimi, corregge gli errori di battitura e, quando può, mostra subito la risposta.',
+      },
+      {
+        tipo: 'migliorato',
+        testo: 'La ricerca legge il testo intero delle pagine, non solo il titolo.',
+      },
+    ],
+    pr: [143],
+  },
+  {
     versione: '0.63.2',
     data: '2026-12-23',
     titolo: 'Verifica di sicurezza',
@@ -43,7 +65,8 @@ export const CHANGELOG: Versione[] = [
       },
       {
         tipo: 'migliorato',
-        testo: 'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
+        testo:
+          'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
       },
     ],
     pr: [141],
@@ -65,8 +88,7 @@ export const CHANGELOG: Versione[] = [
       },
       {
         tipo: 'corretto',
-        testo:
-          'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
+        testo: 'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
       },
       {
         tipo: 'corretto',

@@ -5,6 +5,8 @@ import { nomeDipartimento } from '@/collections/Scuole'
 import { SEZIONE_ALBO, type SezioneAlbo } from '@/lib/albo'
 import { menuSito } from '@/lib/menu'
 import type { VoceMenu } from '@/lib/navigazione'
+import type { Domanda } from '@/payload-types'
+import { lexicalToText, tronca } from '@/utilities/lexicalText'
 
 import {
   LUNGHEZZA_MINIMA,
@@ -12,6 +14,7 @@ import {
   alternaGruppi,
   ordinaPerPertinenza,
   paroleRicerca,
+  paroleUtili,
   punteggioPertinenza,
   normalizzaRicerca,
   vociMenuTrovate,
@@ -21,25 +24,52 @@ import {
 } from './ricerca-testo'
 
 export * from './ricerca-testo'
+import { inMemoria } from './ricerca-cache'
+import {
+  aggiungiAlVocabolario,
+  cercaNellIndice,
+  correggi,
+  estratto,
+  preparaVoce,
+  type DocumentoIndice,
+  type Vocabolario,
+  type VoceIndice,
+} from './ricerca-indice'
 import { payloadClient } from '@/lib/payload'
-import { percorsoCalendario, percorsoCorso, percorsoDocente, percorsoScuola } from '@/lib/percorsi'
+import {
+  percorsoCalendario,
+  percorsoCorso,
+  percorsoDocente,
+  percorsoDomanda,
+  percorsoScuola,
+} from '@/lib/percorsi'
 
 /**
- * Ricerca interna del sito: un'unica interrogazione su pagine, corsi, docenti, scuole, avvisi,
- * Albertina Press, dottorandi, calendari, Albo e Amministrazione trasparente.
+ * Ricerca interna del sito, senza servizi esterni. Due modi, secondo il contenuto:
  *
- * Si cerca nei titoli e nei campi brevi (sommario, autori, docenti…), non nel testo completo:
- * il database risponde in pochi millisecondi anche sul piano piccolo di Render. Ogni parola
- * deve comparire (in qualunque ordine): "pittura barzagli" trova "Pittura [B] Prof. Barzagli".
+ * - domande frequenti e pagine (poche decine): testo intero, con sinonimi, da un indice tenuto
+ *   in memoria (ricerca-indice.ts). Capisce anche le domande scritte per esteso;
+ * - tutto il resto (corsi, docenti, avvisi, Albo…): titoli e campi brevi nel database, che
+ *   risponde in pochi millisecondi anche sul piano piccolo di Render. Ogni parola deve
+ *   comparire, in qualunque ordine: "pittura barzagli" trova "Pittura [B] Prof. Barzagli".
+ *
+ * Se non si trova nulla si riprova correggendo gli errori di battitura con le parole del sito.
  */
 
 type Doc = Record<string, unknown>
 
-type DefinizioneTipo = {
+type Etichette = {
   /** Etichetta al plurale, per schede e titoli dei gruppi. */
   etichetta: string
   /** Etichetta al singolare, nei suggerimenti dell'header. */
   singolare: string
+}
+
+/** Contenuti cercati nel testo intero, dall'indice in memoria. */
+type TipoIndice = 'domande' | 'pagine'
+type TipoDatabase = Exclude<TipoRisultato, TipoIndice>
+
+type DefinizioneTipo = Etichette & {
   collection: CollectionSlug
   /** Condizione sulla parola cercata; le parole sono già normalizzate. */
   where: (q: string) => Where
@@ -75,21 +105,9 @@ const like =
   })
 
 /** Ordine dei gruppi nella vista "Tutti": prima ciò che si cerca più spesso. */
-export const TIPI: Record<TipoRisultato, DefinizioneTipo> = {
-  pagine: {
-    etichetta: 'Pagine',
-    singolare: 'Pagina',
-    collection: 'pagine',
-    pertinenza: true,
-    where: like(['titolo', 'sommario']),
-    bozze: true,
-    sort: 'titolo',
-    select: { titolo: true, percorso: true, sommario: true },
-    risultato: (d) =>
-      s(d.percorso)
-        ? { titolo: s(d.titolo), href: `/${s(d.percorso)}`, dettaglio: s(d.sommario) || undefined }
-        : null,
-  },
+export const TIPI: Record<TipoIndice, Etichette> & Record<TipoDatabase, DefinizioneTipo> = {
+  domande: { etichetta: 'Domande frequenti', singolare: 'Domanda' },
+  pagine: { etichetta: 'Pagine', singolare: 'Pagina' },
   corsi: {
     etichetta: 'Corsi',
     singolare: 'Corso',
@@ -230,8 +248,6 @@ export const TIPI: Record<TipoRisultato, DefinizioneTipo> = {
   },
 }
 
-export const ORDINE_TIPI = Object.keys(TIPI) as TipoRisultato[]
-
 export const isTipo = (v: unknown): v is TipoRisultato =>
   typeof v === 'string' && Object.hasOwn(TIPI, v)
 
@@ -251,8 +267,8 @@ async function vociMenu(): Promise<VoceMenu[]> {
 
 type Utente = PayloadRequest['user']
 
-async function cercaInTipo(
-  tipo: TipoRisultato,
+async function cercaNelDatabase(
+  tipo: TipoDatabase,
   q: string,
   {
     limite,
@@ -290,6 +306,124 @@ async function cercaInTipo(
   }
 }
 
+type VoceDomanda = DocumentoIndice & { risposta: Domanda['risposta'] }
+
+type Indice = {
+  domande: VoceIndice<VoceDomanda>[]
+  pagine: VoceIndice[]
+  vocabolario: Vocabolario
+}
+
+/** Campi dei blocchi che non sono testo da leggere. */
+const CAMPI_ESCLUSI = new Set(['id', 'blockType', 'blockName', 'url', 'link', 'tipo', 'aspetto'])
+
+/** Tutto il testo dei blocchi di una pagina, in ordine: testi ricchi e campi brevi. */
+export function testoBlocchi(valore: unknown): string {
+  if (typeof valore === 'string') return valore
+  if (Array.isArray(valore)) return valore.map(testoBlocchi).filter(Boolean).join(' ')
+  if (!valore || typeof valore !== 'object') return ''
+  if ('root' in valore) return lexicalToText(valore, Infinity)
+  return Object.entries(valore)
+    .filter(([k]) => !CAMPI_ESCLUSI.has(k))
+    .map(([, v]) => testoBlocchi(v))
+    .filter(Boolean)
+    .join(' ')
+}
+
+/** L'indice si rifà quando cambia una pagina o una domanda, e comunque ogni 10 minuti. */
+const DURATA_INDICE_MS = 10 * 60_000
+
+const indice = () => inMemoria('indice', DURATA_INDICE_MS, creaIndice)
+
+async function creaIndice(): Promise<Indice> {
+  const payload = await payloadClient()
+  const comuni = { depth: 0, pagination: false, overrideAccess: true } as const
+  const pubblicate: Where = { _status: { equals: 'published' } }
+  // Una dopo l'altra, non insieme: le pagine intere sono la parte più pesante in memoria
+  const domande = await payload.find({
+    collection: 'domande',
+    where: pubblicate,
+    sort: 'ordine',
+    select: { domanda: true, risposta: true, altreParole: true, slug: true },
+    ...comuni,
+  })
+  const pagine = await payload.find({
+    collection: 'pagine',
+    where: pubblicate,
+    sort: 'titolo',
+    select: { titolo: true, percorso: true, sommario: true, blocchi: true },
+    ...comuni,
+  })
+  const corsi = await payload.find({
+    collection: 'corsi',
+    where: { and: [pubblicate, { annoAccademico: { equals: annoAccademicoCorrente() } }] },
+    select: { titolo: true },
+    ...comuni,
+  })
+  const docenti = await payload.find({
+    collection: 'docenti',
+    where: { attivo: { equals: true } },
+    select: { nomeCompleto: true },
+    ...comuni,
+  })
+  const voci: Indice = {
+    domande: domande.docs.map((d) =>
+      preparaVoce({
+        titolo: d.domanda,
+        href: percorsoDomanda(d.slug),
+        chiavi: d.altreParole ?? undefined,
+        testo: lexicalToText(d.risposta, Infinity),
+        risposta: d.risposta,
+      }),
+    ),
+    pagine: pagine.docs.flatMap((d) =>
+      d.percorso
+        ? [
+            preparaVoce({
+              titolo: d.titolo,
+              href: `/${d.percorso}`,
+              sommario: d.sommario ?? undefined,
+              testo: testoBlocchi(d.blocchi).replace(/\s+/g, ' '),
+            }),
+          ]
+        : [],
+    ),
+    vocabolario: new Map(),
+  }
+  for (const v of [...voci.domande, ...voci.pagine])
+    aggiungiAlVocabolario(
+      voci.vocabolario,
+      `${v.titolo} ${v.sommario ?? ''} ${v.chiavi ?? ''} ${v.testo}`,
+    )
+  for (const c of corsi.docs) aggiungiAlVocabolario(voci.vocabolario, c.titolo)
+  for (const d of docenti.docs) aggiungiAlVocabolario(voci.vocabolario, d.nomeCompleto ?? '')
+  return voci
+}
+
+/** Domande e pagine trovate nell'indice. Per le domande almeno una parola dev'essere in evidenza. */
+async function cercaInIndice(q: string) {
+  const { domande, pagine } = await indice()
+  const daDomande = cercaNellIndice(domande, q).filter((t) => t.inEvidenza)
+  const daPagine = cercaNellIndice(pagine, q)
+  return {
+    domande: daDomande.map((t): Risultato => ({
+      tipo: 'domande',
+      titolo: t.voce.titolo,
+      href: t.voce.href,
+      dettaglio: tronca(t.voce.testo, 140),
+    })),
+    pagine: daPagine.map((t): Risultato & { inEvidenza: boolean } => ({
+      tipo: 'pagine',
+      titolo: t.voce.titolo,
+      href: t.voce.href,
+      // Se la parola è solo nel testo si mostra il punto in cui compare
+      dettaglio: (t.forte ? undefined : estratto(t.voce.testo, q)) ?? t.voce.sommario,
+      inEvidenza: t.inEvidenza,
+    })),
+    migliore: daDomande[0],
+  }
+}
+
 /** Unisce le pagine della collezione con le voci di menu, senza doppioni. */
 function unisciPagine(daMenu: Risultato[], daPagine: Risultato[], q: string) {
   const hrefs = new Set(daPagine.map((r) => r.href))
@@ -299,51 +433,98 @@ function unisciPagine(daMenu: Risultato[], daPagine: Risultato[], q: string) {
 /** Quanti risultati si leggono per poterli ordinare per pertinenza (tabelle piccole). */
 const LIMITE_PERTINENZA = 50
 
-const limitePer = (t: TipoRisultato, limite: number) =>
+const TIPI_DATABASE = (Object.keys(TIPI) as TipoRisultato[]).filter(
+  (t): t is TipoDatabase => t !== 'domande' && t !== 'pagine',
+)
+
+const limitePer = (t: TipoDatabase, limite: number) =>
   TIPI[t].pertinenza ? Math.max(limite, LIMITE_PERTINENZA) : limite
 
+/** Ogni tipo con i risultati ordinati e il totale, anche i gruppi vuoti. */
+async function cercaGruppi(
+  q: string,
+  { perTipo, conteggio, user }: { perTipo: number; conteggio: boolean; user?: Utente },
+) {
+  const [menu, daIndice, ...risposte] = await Promise.all([
+    vociMenu().then((v) => vociMenuTrovate(v, q)),
+    cercaInIndice(q),
+    ...TIPI_DATABASE.map((t) =>
+      cercaNelDatabase(t, q, { limite: limitePer(t, perTipo), conteggio, user }),
+    ),
+  ])
+  const pagine = unisciPagine(menu, daIndice.pagine, q)
+  const gruppi: Gruppo[] = [
+    { tipo: 'domande', totale: daIndice.domande.length, risultati: daIndice.domande },
+    { tipo: 'pagine', totale: pagine.length, risultati: pagine },
+    ...TIPI_DATABASE.map((tipo, i) => ({
+      tipo,
+      totale: risposte[i].totale,
+      risultati: TIPI[tipo].pertinenza
+        ? ordinaPerPertinenza(risposte[i].risultati, q)
+        : risposte[i].risultati,
+    })),
+  ].map((g) => ({ ...g, etichetta: TIPI[g.tipo as TipoRisultato].etichetta }) as Gruppo)
+  return { gruppi, migliore: daIndice.migliore }
+}
+
+/** Ripete la ricerca con gli errori di battitura corretti, se così com'è non trova nulla. */
+async function conCorrezione<T>(
+  q: string,
+  cerca: (q: string) => Promise<T>,
+  vuoto: (r: T) => boolean,
+): Promise<{ esito: T; corretta?: string }> {
+  const esito = await cerca(q)
+  if (!vuoto(esito)) return { esito }
+  const corretta = correggi(q, (await indice()).vocabolario)
+  if (!corretta) return { esito }
+  const secondo = await cerca(corretta)
+  return vuoto(secondo) ? { esito } : { esito: secondo, corretta }
+}
+
+export type RispostaPronta = { domanda: string; href: string; risposta: Domanda['risposta'] }
+
+export type EsitoRicerca = {
+  gruppi: Gruppo[]
+  /** Testo cercato davvero, se diverso da quello scritto (errore di battitura corretto). */
+  corretta?: string
+  /** Domanda frequente che risponde a ciò che si è scritto: si mostra per intero. */
+  risposta?: RispostaPronta
+}
+
 /**
- * Vista "Tutti": i primi risultati di ogni tipo con il totale. I gruppi vuoti restano fuori.
+ * Vista "Tutti": i primi risultati di ogni tipo con il totale (i gruppi vuoti restano fuori)
+ * e, se c'è, la risposta pronta.
  */
-export async function cercaTutto(
+export async function cerca(
   qGrezza: string,
   { perTipo = 5, user }: { perTipo?: number; user?: Utente } = {},
-): Promise<Gruppo[]> {
+): Promise<EsitoRicerca> {
   const q = normalizzaRicerca(qGrezza)
-  if (q.length < LUNGHEZZA_MINIMA) return []
-  const [menu, ...risposte] = await Promise.all([
-    vociMenu().then((v) => vociMenuTrovate(v, q)),
-    ...ORDINE_TIPI.map((t) => cercaInTipo(t, q, { limite: limitePer(t, perTipo), user })),
-  ])
-  return ORDINE_TIPI.flatMap((tipo, i): Gruppo[] => {
-    const r = risposte[i]
-    if (tipo === 'pagine') {
-      const risultati = unisciPagine(menu, r.risultati, q)
-      const totale = r.totale + risultati.length - r.risultati.length
-      return totale > 0
-        ? [
-            {
-              tipo,
-              etichetta: TIPI[tipo].etichetta,
-              totale,
-              risultati: risultati.slice(0, perTipo),
-            },
-          ]
-        : []
-    }
-    const risultati = TIPI[tipo].pertinenza ? ordinaPerPertinenza(r.risultati, q) : r.risultati
-    return r.totale > 0
-      ? [
-          {
-            tipo,
-            etichetta: TIPI[tipo].etichetta,
-            totale: r.totale,
-            risultati: risultati.slice(0, perTipo),
-          },
-        ]
-      : []
-  })
+  if (q.length < LUNGHEZZA_MINIMA) return { gruppi: [] }
+  const { esito, corretta } = await conCorrezione(
+    q,
+    (testo) => cercaGruppi(testo, { perTipo, conteggio: true, user }),
+    (r) => r.gruppi.every((g) => g.totale === 0),
+  )
+  const m = esito.migliore
+  // Con una parola sola ("tasse") le domande possibili sono tante: meglio l'elenco
+  const pronta = m?.forte && new Set(paroleUtili(corretta ?? q)).size > 1
+  return {
+    gruppi: esito.gruppi
+      .filter((g) => g.totale > 0)
+      .map((g) => ({ ...g, risultati: g.risultati.slice(0, perTipo) })),
+    corretta,
+    risposta: pronta
+      ? { domanda: m.voce.titolo, href: m.voce.href, risposta: m.voce.risposta }
+      : undefined,
+  }
 }
+
+/** Solo i gruppi della vista "Tutti". */
+export const cercaTutto = async (
+  q: string,
+  opzioni: { perTipo?: number; user?: Utente } = {},
+): Promise<Gruppo[]> => (await cerca(q, opzioni)).gruppi
 
 /** Un solo tipo, a pagine (scheda "Corsi", "Avvisi"…). */
 export async function cercaPerTipo(
@@ -354,15 +535,18 @@ export async function cercaPerTipo(
 ): Promise<{ risultati: Risultato[]; totale: number; pagine: number }> {
   const q = normalizzaRicerca(qGrezza)
   if (q.length < LUNGHEZZA_MINIMA) return { risultati: [], totale: 0, pagine: 0 }
-  const r = await cercaInTipo(tipo, q, { limite: RISULTATI_PER_PAGINA, pagina, user })
-  if (tipo !== 'pagine') return r
-  // Le voci di menu stanno in testa alla prima pagina.
-  const menu = vociMenuTrovate(await vociMenu(), q)
-  const extra = unisciPagine(menu, r.risultati, q).length - r.risultati.length
+  if (tipo !== 'domande' && tipo !== 'pagine')
+    return cercaNelDatabase(tipo, q, { limite: RISULTATI_PER_PAGINA, pagina, user })
+  const trovati = await cercaInIndice(q)
+  const tutti =
+    tipo === 'domande'
+      ? trovati.domande
+      : unisciPagine(vociMenuTrovate(await vociMenu(), q), trovati.pagine, q)
+  const da = (pagina - 1) * RISULTATI_PER_PAGINA
   return {
-    risultati: pagina === 1 ? unisciPagine(menu, r.risultati, q) : r.risultati,
-    totale: r.totale + extra,
-    pagine: r.pagine,
+    risultati: tutti.slice(da, da + RISULTATI_PER_PAGINA),
+    totale: tutti.length,
+    pagine: Math.ceil(tutti.length / RISULTATI_PER_PAGINA),
   }
 }
 
@@ -377,35 +561,40 @@ export async function suggerimenti(
   user?: Utente,
   massimo = 8,
 ): Promise<Suggerimento[]> {
-  const q = normalizzaRicerca(qGrezza)
-  if (q.length < LUNGHEZZA_MINIMA) return []
-  const [menu, ...risposte] = await Promise.all([
-    vociMenu().then((v) => vociMenuTrovate(v, q)),
-    ...ORDINE_TIPI.map((t) =>
-      cercaInTipo(t, q, { limite: limitePer(t, 3), conteggio: false, user }),
-    ),
-  ])
-  const gruppi = ORDINE_TIPI.map((tipo, i) =>
-    tipo === 'pagine'
-      ? unisciPagine(menu, risposte[i].risultati, q)
-      : TIPI[tipo].pertinenza
-        ? ordinaPerPertinenza(risposte[i].risultati, q)
-        : risposte[i].risultati,
+  const scritta = normalizzaRicerca(qGrezza)
+  if (scritta.length < LUNGHEZZA_MINIMA) return []
+  const { esito, corretta } = await conCorrezione(
+    scritta,
+    (testo) => cercaGruppi(testo, { perTipo: 3, conteggio: false, user }),
+    (r) => r.gruppi.every((g) => g.risultati.length === 0),
   )
+  const q = corretta ?? scritta
+  // Le pagine che hanno la parola solo nel testo si suggeriscono solo se non c'è altro
+  const inEvidenza = (r: Risultato) => (r as { inEvidenza?: boolean }).inEvidenza !== false
+  const soloTesto = esito.gruppi.every((g) => !g.risultati.some(inEvidenza))
+  const gruppi = esito.gruppi.map((g) => (soloTesto ? g.risultati : g.risultati.filter(inEvidenza)))
   // Prima i gruppi con il risultato più pertinente: cercando "rosa" il docente Federico Rosa
-  // viene prima del corso che insegna.
+  // viene prima del corso che insegna. Una domanda che risponde a più parole scritte viene
+  // prima di tutto, anche se usa parole diverse ("quando pago la retta").
+  const risponde = esito.migliore?.forte && new Set(paroleUtili(q)).size > 1
   // Avvisi e Albo sono tanti e invecchiano: a parità di titolo vengono dopo pagine e corsi.
   const migliore = (g: Risultato[]) =>
-    g[0]
-      ? punteggioPertinenza(g[0].titolo, q) +
-        (g[0].tipo === 'avvisi' || g[0].tipo === 'albo' ? 1 : 0)
-      : 9
+    !g[0]
+      ? 9
+      : g[0].tipo === 'domande' && risponde
+        ? 0.5
+        : punteggioPertinenza(g[0].titolo, q) +
+          (g[0].tipo === 'avvisi' || g[0].tipo === 'albo' ? 1 : 0)
   const ordinati = gruppi
     .map((g, i) => ({ g: g.slice(0, 3), i, p: migliore(g.slice(0, 3)) }))
     .sort((a, b) => a.p - b.p || a.i - b.i)
     .map((x) => x.g)
-  return alternaGruppi(ordinati, massimo).map((r) => ({
-    ...r,
-    etichettaTipo: TIPI[r.tipo].singolare,
+  return alternaGruppi(ordinati, massimo).map(({ tipo, titolo, href, dettaglio, data }) => ({
+    tipo,
+    titolo,
+    href,
+    dettaglio,
+    data,
+    etichettaTipo: TIPI[tipo].singolare,
   }))
 }

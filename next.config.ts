@@ -115,6 +115,7 @@ const nextConfig: NextConfig = {
         '/calendario': PERCORSI.calendari,
         // Pagine del sito attuale spostate o con un indirizzo vecchio ancora linkato
         '/troubleshooting': '/assistenza',
+        '/faq': PERCORSI.domande,
         '/outgoing': '/erasmus/mobilita-studenti',
         '/incoming': '/erasmus/incoming-students',
         '/docenti-e-staff': '/erasmus/mobilita-docenti-staff',

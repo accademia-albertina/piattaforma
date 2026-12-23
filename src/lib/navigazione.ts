@@ -30,6 +30,7 @@ export const MENU_IN_EVIDENZA: VoceMenu[] = [
   { label: 'Open Days', href: '/open-days' },
   { label: 'Segreteria didattica', href: '/studente/segreteria-didattica' },
   { label: 'Albo online', href: '/albo' },
+  { label: 'Domande frequenti', href: PERCORSI.domande },
   { label: 'Assistenza', href: '/assistenza' },
   { label: 'Contatti', href: '/contatti' },
 ]

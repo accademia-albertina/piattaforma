@@ -68,6 +68,6 @@
 
 .trovato {
   background: var(--color-azzurro-100);
-  color: inherit;
+  color: var(--color-heading);
   padding: 0 0.1em;
 }

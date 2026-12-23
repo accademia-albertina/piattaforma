@@ -2,6 +2,7 @@ import {
   BookOpen,
   CalendarClock,
   CalendarCheck,
+  CircleHelp,
   Clock,
   CalendarDays,
   ClipboardCheck,
@@ -35,6 +36,7 @@ import {
 export const ICONE_SEZIONI: Record<string, LucideIcon> = {
   pagine: FileText,
   avvisi: Megaphone,
+  domande: CircleHelp,
   media: Images,
   corsi: BookOpen,
   docenti: GraduationCap,

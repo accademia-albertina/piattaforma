@@ -10,6 +10,7 @@ import * as lucide from 'lucide-react'
 const ICONE = {
   'nav-pagine': 'FileText',
   'nav-avvisi': 'Megaphone',
+  'nav-domande': 'CircleHelp',
   'nav-media': 'Images',
   'nav-corsi': 'BookOpen',
   'nav-docenti': 'GraduationCap',

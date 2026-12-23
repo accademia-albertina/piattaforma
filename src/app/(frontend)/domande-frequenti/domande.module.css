@@ -1,0 +1,43 @@
+.pagina {
+  padding-block: var(--space-5) var(--section-pad);
+}
+
+/* Come le pagine istituzionali: testo a sinistra, indice a destra (sopra, da telefono) */
+.corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.principale {
+  min-width: 0;
+}
+
+.argomento + .argomento {
+  margin-top: var(--space-7);
+}
+
+.argomento h2 {
+  margin: 0 0 var(--space-3);
+  scroll-margin-top: var(--sticky-top);
+}
+
+@media (min-width: 64rem) {
+  .corpo {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+
+  .indice {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: var(--sticky-top);
+  }
+
+  .principale {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
