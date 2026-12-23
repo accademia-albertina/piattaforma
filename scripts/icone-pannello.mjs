@@ -10,6 +10,7 @@ import * as lucide from 'lucide-react'
 const ICONE = {
   'nav-pagine': 'FileText',
   'nav-avvisi': 'Megaphone',
+  'nav-domande': 'CircleHelp',
   'nav-media': 'Images',
   'nav-corsi': 'BookOpen',
   'nav-docenti': 'GraduationCap',
@@ -20,6 +21,7 @@ const ICONE = {
   'nav-appelli': 'NotebookPen',
   'nav-iscrizioni-esami': 'ClipboardPen',
   'nav-profili-studio': 'Route',
+  'nav-global-account-studenti': 'UserRoundX',
   'nav-global-regole-iscrizioni': 'SlidersHorizontal',
   'nav-prenotazioni-segreteria': 'CalendarCheck',
   'nav-global-sportello-segreteria': 'Clock',

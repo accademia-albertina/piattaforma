@@ -57,7 +57,7 @@ export function destinazioneSicura(dopo: unknown): string {
 export type ProfiloGoogle = { email: string; nome?: string; cognome?: string }
 
 export class AccessoNegato extends Error {
-  constructor(public motivo: 'dominio' | 'email' | 'token') {
+  constructor(public motivo: 'dominio' | 'email' | 'token' | 'account-scaduto') {
     super(motivo)
   }
 }

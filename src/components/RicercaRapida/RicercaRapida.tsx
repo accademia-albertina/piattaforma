@@ -46,6 +46,7 @@ export const SCORCIATOIE: { label: string; href: string }[] = [
   { label: 'Tasse', href: '/studente/tasse' },
   { label: 'Ammissioni', href: '/didattica/ammissioni' },
   { label: 'Segreteria didattica', href: '/studente/segreteria-didattica' },
+  { label: 'Domande frequenti', href: PERCORSI.domande },
 ]
 
 const ATTESA_MS = 200
@@ -151,7 +152,7 @@ export function RicercaRapida({
                         <Search className={styles.lente} size={22} strokeWidth={1.5} aria-hidden />
                         <Input
                           className={styles.input}
-                          placeholder="Corsi, docenti, avvisi, pagine…"
+                          placeholder="Una parola o una domanda intera…"
                           maxLength={100}
                         />
                         <Button className={styles.svuota} aria-label="Svuota il campo">

@@ -40,6 +40,11 @@
   margin-bottom: var(--space-3);
 }
 
+.corretta {
+  max-width: var(--measure);
+  margin-bottom: var(--space-4);
+}
+
 .risultati {
   margin-top: var(--space-4);
   max-width: 56rem;

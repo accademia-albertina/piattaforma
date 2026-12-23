@@ -22,6 +22,7 @@ import { ProfiliStudio } from './collections/ProfiliStudio'
 import { PrenotazioniSegreteria } from './collections/PrenotazioniSegreteria'
 import { CodiciEmail } from './collections/CodiciEmail'
 import { Calendari } from './collections/Calendari'
+import { Domande } from './collections/Domande'
 import { Corsi } from './collections/Corsi'
 import { Docenti } from './collections/Docenti'
 import { Dottorandi } from './collections/Dottorandi'
@@ -32,6 +33,7 @@ import { puliziaSegnalazioni, Segnalazioni } from './collections/Segnalazioni'
 import { AllegatiSegnalazioni } from './collections/AllegatiSegnalazioni'
 import { Home } from './globals/Home'
 import { SportelloSegreteria } from './globals/SportelloSegreteria'
+import { AccountStudenti } from './globals/AccountStudenti'
 import { ArchivioTesi } from './globals/ArchivioTesi'
 import { RegoleIscrizioni } from './globals/RegoleIscrizioni'
 import { Navigazione } from './globals/Navigazione'
@@ -42,6 +44,7 @@ import { adattatoreDrive } from './lib/drive/adattatore'
 import { driveConfigurato } from './lib/drive/api'
 import { endpointsDrive } from './lib/drive/endpoints'
 import { endpointsWp } from './lib/wp-import/endpoints'
+import { endpointsAccountStudenti } from './lib/account-studenti-server'
 import { endpointsConsegnaTesi } from './lib/consegna-tesi-endpoints'
 import { migrations } from './migrations'
 import { adattatoreEmail } from './lib/email'
@@ -65,6 +68,7 @@ import {
   aggiornaPagineWp,
   sincronizzaContenutiSuRichiesta,
 } from './lib/wp-import/contenuti/sincronizza-contenuti'
+import { creaDomande } from './seed/domande'
 import { creaPagineNuove } from './seed/pagine-nuove'
 import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
 import { aggiornaBandoDottorati } from './seed/dottorati-bando'
@@ -160,6 +164,7 @@ const config = buildConfig({
   collections: [
     Pagine,
     Avvisi,
+    Domande,
     Pubblicazioni,
     Corsi,
     Docenti,
@@ -190,10 +195,16 @@ const config = buildConfig({
     RegoleIscrizioni,
     ArchivioTesi,
     ModuliContatto,
+    AccountStudenti,
     DriveConnessione,
     EsitiImportazione,
   ],
-  endpoints: [...endpointsDrive, ...endpointsWp, ...endpointsConsegnaTesi],
+  endpoints: [
+    ...endpointsDrive,
+    ...endpointsWp,
+    ...endpointsConsegnaTesi,
+    ...endpointsAccountStudenti,
+  ],
   editor,
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
@@ -251,6 +262,8 @@ const config = buildConfig({
       .then(() => correggiLinkWpPagine(payload))
       .then(() => aggiornaPagineWp(payload))
       .then(() => creaPagineNuove(payload))
+      // Prime domande frequenti e voce nel menu (2026-12-23)
+      .then(() => creaDomande(payload))
       .then(() => convertiAvvisiAmmissioni(payload))
       // Dopo tutto il resto: le correzioni della revisione di Fede (2026-11-18)
       .then(() => correzioniRevisione(payload))

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
 import { VirtualTour } from '@/components'
@@ -34,10 +34,33 @@ describe('Virtual tour incorporato', () => {
     fireEvent.click(await screen.findByRole('button', { name: /^Aula A01/ }))
     const tour = await screen.findByTitle(/Virtual tour.*Aula A01/)
     expect(tour.getAttribute('src')).toBe(`${URL_TOUR}#media-name=A01_(3)`)
-    expect(document.activeElement).toBe(tour)
+    // Il focus si sposta in un effetto, subito dopo che l'iframe è comparso
+    await waitFor(() => expect(document.activeElement).toBe(tour))
 
     fireEvent.click(screen.getByRole('button', { name: /^Torna/ }))
     expect(container.querySelector('iframe')).toBeNull()
+  })
+
+  it('dal tour, scegliere un piano riporta al modello su quel piano', async () => {
+    const { container } = render(<VirtualTour src={URL_TOUR} immagine={foto} />)
+    fireEvent.click(await screen.findByRole('button', { name: /^Cortile/ }))
+    await screen.findByTitle(/Virtual tour.*Cortile/)
+    fireEvent.click(screen.getByRole('radio', { name: 'Secondo piano' }))
+    expect(container.querySelector('iframe')).toBeNull()
+    expect(screen.getByRole('button', { name: /^Scalone/ })).toBeTruthy()
+  })
+
+  it('il tour non può portare fuori dal sito né, senza schermo intero, aprire finestre', async () => {
+    render(<VirtualTour src={URL_TOUR} immagine={foto} />)
+    fireEvent.click(await screen.findByRole('button', { name: /^Cortile/ }))
+    const permessi = (await screen.findByTitle(/Virtual tour.*Cortile/)).getAttribute('sandbox')
+    expect(permessi).toContain('allow-scripts')
+    expect(permessi).not.toMatch(/top-navigation|popups/)
+
+    // Il nostro schermo intero funziona anche dove il browser non lo offre
+    fireEvent.click(screen.getByRole('button', { name: 'Schermo intero' }))
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(await screen.findByRole('button', { name: 'Schermo intero' })).toBeTruthy()
   })
 
   it('scegliendo un piano l’elenco mostra solo i suoi ambienti', async () => {

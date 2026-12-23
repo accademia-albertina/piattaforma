@@ -24,6 +24,7 @@ const FISSE: string[] = [
   PERCORSI.calendari,
   PERCORSI.esami,
   PERCORSI.prenotaSegreteria,
+  PERCORSI.domande,
   PERCORSI.avvisi,
   PERCORSI.albo,
   ...SEZIONI_ALBO.map((s) => `${PERCORSI.albo}/${s}`),

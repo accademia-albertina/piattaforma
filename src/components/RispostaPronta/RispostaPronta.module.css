@@ -1,0 +1,43 @@
+.riquadro {
+  max-width: 56rem;
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-azzurro-50);
+}
+
+.etichetta {
+  margin: 0 0 var(--space-2);
+  color: var(--color-heading);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.domanda {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xl);
+}
+
+.domanda a {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.domanda a:hover {
+  text-decoration: underline;
+}
+
+.riquadro > div > :last-child {
+  margin-bottom: 0;
+}
+
+.tutte {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}

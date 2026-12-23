@@ -15,6 +15,7 @@ type MaybeUser =
 export const SEZIONI_PANNELLO = [
   'pagine',
   'avvisi',
+  'domande',
   'pubblicazioni',
   'media',
   'corsi',
@@ -35,6 +36,7 @@ export const SEZIONI_PANNELLO = [
   'albo',
   'trasparenza',
   'users',
+  'account-studenti',
   'registro-attivita',
   'integrazioni',
   'navigazione',
@@ -52,6 +54,7 @@ const UFFICI: Role[] = ['segreteria', 'amministrativo', 'erasmus', 'biblioteca']
 export const VISIBILITA: Record<SezionePannello, Role[]> = {
   pagine: ['vicedirezione', 'redazione', ...UFFICI],
   avvisi: ['vicedirezione', 'redazione', ...UFFICI, 'docente'],
+  domande: ['vicedirezione', 'redazione', 'segreteria'],
   pubblicazioni: ['redazione', 'biblioteca'],
   media: ['vicedirezione', 'redazione', ...UFFICI, 'docente'],
   corsi: ['vicedirezione', 'docente'],
@@ -73,6 +76,7 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
   albo: ['vicedirezione', 'amministrativo'],
   trasparenza: ['vicedirezione', 'amministrativo'],
   users: [],
+  'account-studenti': [],
   'registro-attivita': [],
   integrazioni: [],
   navigazione: [],

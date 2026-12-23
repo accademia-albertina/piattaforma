@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto'
 import type { Endpoint, Payload, PayloadRequest } from 'payload'
 
 import { canAccessBackend, hasRole } from '@/access/roles'
+import { accessoScaduto } from '@/lib/account-studenti-server'
 import type { User } from '@/payload-types'
 
 import {
@@ -181,6 +182,8 @@ export const endpointsGoogle: Endpoint[] = [
           redirectUri: origine(req) + PERCORSO_CALLBACK,
         })
         const utente = await trovaOCreaUtente(req.payload, profilo, req)
+        if (await accessoScaduto(req.payload, utente, req))
+          throw new AccessoNegato('account-scaduto')
         const cookie = await apriSessione(req.payload, utente, req)
         let dopo = destinazioneSicura(salvato.dopo)
         // Personale non ancora abilitato: pagina di attesa. Gli studenti vanno alle loro iscrizioni.

@@ -2,6 +2,7 @@ import {
   BookOpen,
   CalendarClock,
   CalendarCheck,
+  CircleHelp,
   Clock,
   CalendarDays,
   ClipboardCheck,
@@ -25,6 +26,7 @@ import {
   Microscope,
   PanelsTopLeft,
   Scale,
+  UserRoundX,
   Users,
 } from 'lucide-react'
 
@@ -35,6 +37,7 @@ import {
 export const ICONE_SEZIONI: Record<string, LucideIcon> = {
   pagine: FileText,
   avvisi: Megaphone,
+  domande: CircleHelp,
   media: Images,
   corsi: BookOpen,
   docenti: GraduationCap,
@@ -53,6 +56,7 @@ export const ICONE_SEZIONI: Record<string, LucideIcon> = {
   scuole: Landmark,
   pubblicazioni: LibraryBig,
   users: Users,
+  'account-studenti': UserRoundX,
   'registro-attivita': History,
   integrazioni: Plug,
   navigazione: PanelsTopLeft,

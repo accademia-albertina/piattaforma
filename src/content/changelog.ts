@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.64.2',
+    versione: '0.67.1',
     data: '2026-12-23',
     titolo: 'Presentazione più nitida e aggiornata',
     voci: [
@@ -39,15 +39,86 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'migliorato',
         testo:
-          'Presentazione e PDF aggiornati con le ultime funzioni (modello 3D, consegna della tesi, contatti, accessibilità), infografiche nuove e testi che non escono più dalle pagine.',
+          'Presentazione e PDF aggiornati con le ultime funzioni (modello 3D, consegna della tesi, domande frequenti, contatti), infografiche nuove e testi che non escono più dalle pagine.',
       },
       {
         tipo: 'corretto',
         testo:
-          'Pagina Crediti: ruoli aggiornati del Prof. Gerardo De Pasquale, coordinatore del Dipartimento di Arti della Progettazione, e del Prof. Federico Rosa.',
+          'Pagina Crediti: ruoli aggiornati del Prof. Gerardo De Pasquale, Coordinatore del Dipartimento di Arti della Progettazione, e del Prof. Federico Rosa.',
       },
     ],
     pr: [148],
+  },
+  {
+    versione: '0.67.0',
+    data: '2026-12-23',
+    titolo: 'Domande frequenti e ricerca potenziata',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Pagina Domande frequenti, divisa per argomento, con le prime 42 risposte prese dalle pagine del sito. Si modifica dal pannello, in Domande frequenti.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'La ricerca capisce le domande scritte per intero (“come pago la retta”), riconosce i sinonimi, corregge gli errori di battitura e, quando può, mostra subito la risposta.',
+      },
+      {
+        tipo: 'migliorato',
+        testo: 'La ricerca legge il testo intero delle pagine, non solo il titolo.',
+      },
+    ],
+    pr: [147],
+  },
+  {
+    versione: '0.66.0',
+    data: '2026-12-23',
+    titolo: 'Account degli studenti: scadenza e cancellazione, per ora spente',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Sistema → Account degli studenti (solo amministratori): due interruttori, spenti, per chiudere l’accesso dopo 4 anni accademici (triennio) o 3 (biennio) e per cancellare gli account da 3 mesi dopo la consegna della tesi. Gli account da cancellare si scelgono da un elenco e si confermano: nessuno viene cancellato da solo e non parte nessuna email.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nella scheda di uno studente, “Accesso fino al” gli dà più tempo rispetto alla regola.',
+      },
+    ],
+    pr: [145],
+  },
+  {
+    versione: '0.65.0',
+    data: '2026-12-23',
+    titolo: 'Virtual tour: modello più fedele e tutto navigabile',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Anche “Tutto il complesso” si naviga: passando sul palazzo si illumina il piano, con un clic si apre. Le etichette scure (Ingresso, Rotonda, Cortile, Salone d’onore, Terrazza) portano subito nelle foto a 360 gradi.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Dentro il tour c’è il pulsante “Schermo intero”, che funziona anche su iPhone.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Da telefono il tour non apre più una nuova scheda su tour.albertina-academy.it: si resta nel sito.',
+      },
+      {
+        tipo: 'corretto',
+        testo: 'Mentre si è nel tour, i pulsanti dei piani riportano al modello sul piano scelto.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il modello 3D non ha più buchi: facciate sul cortile, terrazza, tetti, Rotonda, giardino e campanile vicino somigliano di più al vero.',
+      },
+    ],
+    pr: [146],
   },
   {
     versione: '0.64.1',

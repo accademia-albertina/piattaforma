@@ -44,7 +44,7 @@ export default function PresentazionePage() {
       <TestataPagina occhiello="Crediti" titolo={PRESENTAZIONE.titolo} sommario={SOMMARIO}>
         <a href={PRESENTAZIONE.pdf} download className="btn btn-secondario">
           <Download size={18} strokeWidth={1.75} aria-hidden />
-          Scarica il PDF <span className={styles.peso}>({SLIDE.length} slide, 21 MB)</span>
+          Scarica il PDF <span className={styles.peso}>({SLIDE.length} slide, 20 MB)</span>
         </a>
       </TestataPagina>
       <SfogliaSlide slides={SLIDE} titolo={PRESENTAZIONE.titolo} />

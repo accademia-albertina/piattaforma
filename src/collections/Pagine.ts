@@ -18,6 +18,7 @@ import { campiProvenienzaWp, segnaModificaNelPannello } from '@/fields/provenien
 import { BLOCCHI } from '@/blocks'
 import { slugField } from '@/fields/slug'
 import { validaTitolo } from '@/fields/titolo'
+import { svuotaIndiceRicerca } from '@/lib/ricerca-cache'
 import { linkSulSito } from '@/fields/linkSulSito'
 
 /** Indirizzi già usati da pagine fisse del sito: una pagina di primo livello non può prenderli. */
@@ -36,6 +37,8 @@ export const SLUG_RISERVATI = [
   'design-system',
   'stato',
   'crediti',
+  'domande-frequenti',
+  'faq',
 ]
 
 const idDi = (v: unknown) =>
@@ -119,7 +122,8 @@ export const Pagine: CollectionConfig = {
   },
   hooks: {
     beforeChange: [segnaModificaNelPannello, calcolaPercorso],
-    afterChange: [aggiornaSottopagine],
+    afterChange: [aggiornaSottopagine, svuotaIndiceRicerca],
+    afterDelete: [svuotaIndiceRicerca],
   },
   fields: [
     linkSulSito('/', 'percorso'),

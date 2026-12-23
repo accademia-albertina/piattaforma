@@ -10,6 +10,8 @@ export const ERRORI_ACCESSO: Record<string, string> = {
   annullato: 'Accesso annullato. Puoi riprovare quando vuoi.',
   scaduto: 'La richiesta è scaduta. Riprova.',
   token: 'Google non ha confermato l’accesso. Riprova tra qualche istante.',
+  'account-scaduto':
+    'L’accesso per gli studenti con il tuo anno di immatricolazione è scaduto. Se studi ancora in Accademia scrivi alla segreteria didattica.',
   'non-attivo': 'L’accesso con Google non è ancora attivo.',
 }
 

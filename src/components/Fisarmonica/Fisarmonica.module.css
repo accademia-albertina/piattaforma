@@ -38,6 +38,10 @@
   box-shadow: var(--focus-ring);
 }
 
+.ancora {
+  scroll-margin-top: var(--sticky-top);
+}
+
 .icon {
   flex-shrink: 0;
   transition: transform var(--duration-fast) ease;

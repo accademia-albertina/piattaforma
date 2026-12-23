@@ -10,6 +10,7 @@ export const LUNGHEZZA_MASSIMA = 100
 export const RISULTATI_PER_PAGINA = 20
 
 export type TipoRisultato =
+  | 'domande'
   | 'pagine'
   | 'corsi'
   | 'docenti'
@@ -57,15 +58,40 @@ export function normalizzaRicerca(q: string | null | undefined): string {
 export const radice = (parola: string) =>
   parola.length >= 6 && /[aeiouàèéìòù]$/i.test(parola) ? parola.slice(0, -1) : parola
 
-/** Parole cercate (minuscole, almeno 2 lettere, ridotte alla radice). */
-export const paroleRicerca = (q: string) =>
-  normalizzaRicerca(q)
+/**
+ * Parole che servono solo a costruire la frase: in "Quando scadono le tasse?" contano
+ * "scadono" e "tasse". Senza toglierle una domanda per esteso non troverebbe nulla.
+ */
+const PAROLE_VUOTE = new Set(
+  `il lo la gli le un uno una di da in con su per tra fra a e ed o od i l
+  del dello della dei degli delle dell al allo alla ai agli alle all dal dallo dalla dai dagli dalle dall
+  nel nello nella nei negli nelle nell sul sullo sulla sui sugli sulle sull
+  ma se che chi cui non come quando dove dov quale quali qual quanto quanta quanti quante cosa cos perche
+  mi ti si ci vi ne me te io tu noi voi mio mia miei mie tuo tua
+  sono sei siamo siete essere c ho hai ha abbiamo hanno avere
+  devo devi deve dobbiamo devono bisogna posso puoi puo possiamo possono potrei vorrei voglio vuole
+  fare faccio fa fanno serve servono questo questa questi queste qui anche piu gia ancora
+  trovo trova trovare sapere informazioni info`
+    .split(/\s+/)
+    .filter(Boolean),
+)
+
+/** Testo senza accenti e minuscolo. */
+export const piega = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+/** Parole della ricerca senza punteggiatura né parole vuote; se resta nulla, tutte. */
+export function paroleUtili(q: string): string[] {
+  const tutte = normalizzaRicerca(q)
     .toLowerCase()
     .split(' ')
+    .map((p) => p.replace(/^[?!.,;:()[\]…]+|[?!.,;:()[\]…]+$/g, ''))
     .filter((p) => p.length >= LUNGHEZZA_MINIMA)
-    .map(radice)
+  const utili = tutte.filter((p) => !PAROLE_VUOTE.has(piega(p)))
+  return utili.length > 0 ? utili : tutte
+}
 
-const piega = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+/** Parole cercate (minuscole, almeno 2 lettere, senza parole vuote, ridotte alla radice). */
+export const paroleRicerca = (q: string) => paroleUtili(q).map(radice)
 
 /**
  * Voci dei menu del sito che contengono tutte le parole cercate: coprono le pagine che non

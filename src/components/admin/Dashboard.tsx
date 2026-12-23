@@ -43,6 +43,7 @@ const SEZIONI: Sezione[] = [
   { slug: 'sportello-segreteria', tipo: 'globale', serve: 'update' },
   { slug: 'avvisi', tipo: 'collezione', serve: 'update', nuovo: 'Nuovo avviso' },
   { slug: 'pagine', tipo: 'collezione', serve: 'update', nuovo: 'Nuova pagina' },
+  { slug: 'domande', tipo: 'collezione', serve: 'update', nuovo: 'Nuova domanda' },
   { slug: 'pubblicazioni', tipo: 'collezione', serve: 'update', nuovo: 'Nuovo volume' },
   { slug: 'corsi', tipo: 'collezione', serve: 'update' },
   { slug: 'docenti', tipo: 'collezione', serve: 'update' },
@@ -66,6 +67,7 @@ const SEZIONI: Sezione[] = [
   { slug: 'trasparenza', tipo: 'collezione', serve: 'update' },
   { slug: 'navigazione', tipo: 'globale', serve: 'update' },
   { slug: 'users', tipo: 'collezione', serve: 'create' },
+  { slug: 'account-studenti', tipo: 'globale', serve: 'update' },
   // Strumenti degli admin: qui e non tra i link in alto, così su telefono restano ordinati
   { slug: 'registro-attivita', tipo: 'collezione', serve: 'read' },
   { slug: 'segnalazioni', tipo: 'collezione', serve: 'update' },
