@@ -50,6 +50,19 @@ export const CHANGELOG: Versione[] = [
     pr: [134],
   },
   {
+    versione: '0.59.3',
+    data: '2026-12-23',
+    titolo: 'Presentazione del progetto aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF in Crediti rifiniti: immagini allineate e a tutta altezza, schermate da telefono più pulite, pagine dei colori e della tipografia più incisive, foto della sede sulle slide generiche, Contatti e indirizzi per sezione segnati come attivi.',
+      },
+    ],
+    pr: [131],
+  },
+  {
     versione: '0.59.2',
     data: '2026-12-23',
     titolo: 'Informativa privacy: archivio delle tesi',
