@@ -1,0 +1,95 @@
+/* Sedi dell'Accademia nella pagina Contatti: foto larga e riquadro bianco, come i Crediti. */
+.sedi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* niente scorrimento orizzontale a 320 px */
+}
+
+.sedi[data-con-foto] {
+  position: relative;
+  min-height: 30rem;
+  align-items: center;
+  /* Da telefono la foto resta visibile sopra il riquadro */
+  padding: 14rem var(--space-3) var(--space-3);
+  isolation: isolate;
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 67%; /* bandiere e portone, anche in larghezza */
+}
+
+.riquadro {
+  background: var(--color-bg);
+}
+
+.sedi[data-con-foto] .riquadro {
+  max-width: 36rem;
+  padding: var(--space-4);
+}
+
+.titolo {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.elenco {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elenco li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.nome {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.indirizzo {
+  display: grid;
+  font-style: normal;
+}
+
+.nota {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.indicazioni {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-self: start;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (min-width: 48rem) {
+  .sedi[data-con-foto] {
+    padding: var(--space-7);
+  }
+
+  .sedi[data-con-foto] .riquadro {
+    padding: var(--space-5);
+  }
+
+  .elenco {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

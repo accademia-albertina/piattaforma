@@ -13,6 +13,7 @@ import { allineaOffertaFormativa } from './offerta-formativa'
 import { allineaProgrammiWp } from './programmi-wp'
 import { PERCORSI } from '@/lib/percorsi'
 import { ETICHETTA_STATO } from './pagine-nuove'
+import { paginaContatti } from './pagina-contatti'
 
 type Nodo = {
   type?: string
@@ -517,6 +518,7 @@ export async function correzioniRevisione(payload: Payload) {
     ordinamento,
     contatti,
     moduloContatti,
+    paginaContatti,
     sedi,
     loghiDottorati,
     assistenza,
