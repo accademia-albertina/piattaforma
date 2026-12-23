@@ -39,6 +39,8 @@ describe('Relatori delle tesi', () => {
     ["Prof.ssa Chiara D'Aleo", 'Chiara D’Aleo'],
     ['Mauro Borella', 'Mauro Afro Borella'],
     ['TRAVERSA ROMEO', 'Romeo Traversa'],
+    ['Maria de stefano', 'Marilena De Stefano'],
+    ['Prof.ssa Elena Roberto', 'Elena Ribero'],
     ['Azzari, Prof. Centrone', 'Aldo Azzari, Gaetano Centrone'],
   ])('«%s» → «%s»', (scritto, atteso) => {
     expect(nomiRelatori(scritto, DOCENTI)).toBe(atteso)

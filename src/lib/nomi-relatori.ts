@@ -24,6 +24,13 @@ export function senzaTitolo(s: string): string {
   return t
 }
 
+/** Refusi del vecchio modulo del WordPress, confermati da Fede il 23/12/2026. */
+const REFUSI: Record<string, string> = {
+  'elena roberto': 'Elena Ribero',
+  'marile de stefano': 'Marilena De Stefano',
+  'maria de stefano': 'Marilena De Stefano',
+}
+
 const parole = (s?: string | null) =>
   normalizza(s ?? '')
     .split(' ')
@@ -51,7 +58,8 @@ function corrisponde(scritte: string[], d: DocenteNoto): boolean {
 }
 
 function unNome(scritto: string, docenti: DocenteNoto[]): string {
-  const pulito = senzaTitolo(scritto)
+  const senza = senzaTitolo(scritto)
+  const pulito = REFUSI[normalizza(senza)] ?? senza
   const scritte = parole(pulito)
   if (!scritte.length) return pulito
   const trovati = new Set(
