@@ -204,6 +204,10 @@ export const Home: GlobalConfig = {
               name: 'tourUrl',
               label: 'Indirizzo del tour',
               type: 'text',
+              admin: {
+                description:
+                  'Il tour di tour.albertina-academy.it si apre nella pagina Virtual tour del sito; un altro indirizzo si apre in una nuova scheda.',
+              },
               defaultValue: P.tour.url,
               validate: (v: unknown) =>
                 !v || (typeof v === 'string' && /^https:\/\/\S+$/.test(v))

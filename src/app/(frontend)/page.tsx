@@ -46,7 +46,7 @@ import { IMMAGINI_SCUOLE } from '@/lib/immagini-scuole'
 import { immagineDiRepertorio } from '@/lib/repertorio'
 
 import styles from './home.module.css'
-import { PERCORSI, percorsoScuola } from '@/lib/percorsi'
+import { hrefTour, PERCORSI, percorsoScuola } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
 
@@ -306,7 +306,7 @@ export default async function HomePage() {
       </div>
 
       <InvitoTour
-        href={home.tour.url}
+        href={hrefTour(home.tour.url)}
         immagine={home.tour.foto}
         titolo={home.tour.titolo}
         testo={home.tour.testo}
