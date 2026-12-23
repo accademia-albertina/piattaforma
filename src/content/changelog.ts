@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.61.0',
+    data: '2026-12-23',
+    titolo: 'Il virtual tour dentro il sito',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il virtual tour ha una pagina sua, Accademia → Virtual tour, e si visita senza uscire dal sito. Si carica solo quando si preme “Entra nel tour”. I suoi file restano dove sono, su tour.albertina-academy.it, quindi non pesano sulla piattaforma.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'L’invito in fondo alla home, il footer e i link nelle pagine portano alla nuova pagina invece di aprire una nuova scheda.',
+      },
+    ],
+    pr: [],
+  },
+  {
     versione: '0.60.0',
     data: '2026-12-23',
     titolo: 'Gli studenti consegnano la tesi da soli',

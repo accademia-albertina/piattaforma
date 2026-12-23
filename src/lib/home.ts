@@ -3,7 +3,7 @@
  * iniziali nel pannello; il sito ci ricade se un campo viene lasciato vuoto.
  */
 
-import { PERCORSI } from '@/lib/percorsi'
+import { PERCORSI, URL_TOUR } from '@/lib/percorsi'
 
 /** Icone tra cui scegliere per gli accessi rapidi (le icone vere sono in app/(frontend)/page.tsx). */
 export const ICONE_HOME = [
@@ -74,6 +74,6 @@ export const HOME_PREDEFINITA = {
     titolo: 'Esplora l’Accademia',
     testo:
       'Entra nelle aule, nei laboratori e negli spazi storici di via Accademia Albertina, da dove vuoi.',
-    url: 'https://tour.albertina-academy.it/',
+    url: URL_TOUR,
   },
 }

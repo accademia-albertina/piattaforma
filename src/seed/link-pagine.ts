@@ -1,7 +1,7 @@
 import type { Payload } from 'payload'
 
 import type { Navigazione } from '@/payload-types'
-import { PERCORSI } from '@/lib/percorsi'
+import { isTourEsterno, PERCORSI } from '@/lib/percorsi'
 
 /**
  * Indirizzi provvisori del menu → indirizzi veri delle pagine importate dal sito attuale
@@ -46,6 +46,24 @@ function sistema(voci: Voce[] | null | undefined) {
   return { voci: nuove, cambiato }
 }
 
+/** Colonne del menu con «Virtual tour» dopo «Storia e sedi», o null se c’è già o manca il gruppo. */
+export function conVirtualTour(colonne: Navigazione['colonne']): Navigazione['colonne'] | null {
+  const gruppi = (colonne ?? []).flatMap((c) => c.gruppi ?? [])
+  const accademia = gruppi.find((g) => g.titolo === 'Accademia')
+  if (!accademia || (accademia.voci ?? []).some((v) => v.url === PERCORSI.virtualTour)) return null
+  const voci = [...(accademia.voci ?? [])]
+  const sedi = voci.findIndex((v) => v.etichetta === 'Storia e sedi')
+  voci.splice(sedi + 1 || voci.length, 0, {
+    etichetta: 'Virtual tour',
+    tipo: 'percorso',
+    url: PERCORSI.virtualTour,
+  })
+  return (colonne ?? []).map((c) => ({
+    ...c,
+    gruppi: (c.gruppi ?? []).map((g) => (g === accademia ? { ...g, voci } : g)),
+  }))
+}
+
 const ELENCHI = [
   'footerLink',
   'footerLegale',
@@ -88,6 +106,14 @@ export async function aggiornaLinkPagine(payload: Payload) {
       ...inFondo,
       { etichetta: 'Stato del sito', tipo: 'percorso', url: PERCORSI.statoSito },
     ]
+    cambiato = true
+  }
+  // Il virtual tour ha una pagina sua: la voce entra nel menu Accademia una volta sola, finché
+  // nel footer c’è ancora il vecchio link esterno (che poi permalink.ts porta alla pagina).
+  const conTour = (n.footerLink ?? []).some((v) => isTourEsterno(v.url ?? ''))
+  const colonneTour = conTour ? conVirtualTour(data.colonne as Navigazione['colonne']) : null
+  if (colonneTour) {
+    data.colonne = colonneTour
     cambiato = true
   }
   if (!cambiato) return
