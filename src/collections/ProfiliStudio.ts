@@ -192,7 +192,7 @@ export const ProfiliStudio: CollectionConfig = {
       label: 'Esame a scelta',
       type: 'relationship',
       relationTo: 'corsi',
-      access: { update: soloUffici },
+      access: { create: soloUffici, update: soloUffici },
       admin: {
         description:
           'Il corso fuori piano scelto dallo studente (uno per livello). Si compila da solo alla prima iscrizione fuori piano e si libera se lo studente la annulla.',

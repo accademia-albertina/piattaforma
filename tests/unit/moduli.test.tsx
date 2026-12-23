@@ -7,6 +7,7 @@ import { ModuloContatti, SegnalaPagina, SegnalaProblema } from '@/components'
 import {
   azzeraLimiti,
   consentiInvio,
+  ipDi,
   indirizzi,
   INVII_PER_ORA,
   paginaInterna,
@@ -47,6 +48,16 @@ describe('Regole dei moduli', () => {
     expect(sembraSpam({ sitoWeb: 'http://spam' }, adesso)).toBe(true)
     expect(sembraSpam({ apertoIl: adesso - 1000 }, adesso)).toBe(true)
     expect(sembraSpam({ apertoIl: adesso - 10_000, sitoWeb: '' }, adesso)).toBe(false)
+  })
+
+  it('l’indirizzo di chi invia è quello di Cloudflare, non quello dichiarato', () => {
+    const ip = (h: Record<string, string>) => ipDi(new Headers(h))
+    expect(ip({ 'cf-connecting-ip': '8.8.8.8', 'x-forwarded-for': '1.1.1.1' })).toBe('8.8.8.8')
+    expect(ip({ 'x-forwarded-for': '1.1.1.1, 2.2.2.2' })).toBe('1.1.1.1')
+    // Stessa rete /64: stesso utente
+    expect(ip({ 'cf-connecting-ip': '2a01:e0a:1:2::5' })).toBe('2a01:e0a:1:2')
+    expect(ip({ 'cf-connecting-ip': '2a01:e0a:1:2:aaaa:b:c:d' })).toBe('2a01:e0a:1:2')
+    expect(ip({ 'cf-connecting-ip': '2a01::1' })).toBe('2a01:0:0:0')
   })
 
   it('limita gli invii per IP e per modulo', () => {

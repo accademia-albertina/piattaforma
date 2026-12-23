@@ -93,10 +93,26 @@ export const paragrafiDi = (testo: string) =>
     .map((p) => p.trim())
     .filter(Boolean)
 
-/** Indirizzo IP di chi invia (dietro il proxy di Render arriva in X-Forwarded-For). */
+/**
+ * Indirizzo IP di chi invia. Render è dietro Cloudflare, che scrive l'indirizzo vero in
+ * CF-Connecting-IP; il primo valore di X-Forwarded-For può averlo scritto chi invia, quindi si
+ * usa solo dove Cloudflare non c'è. Un IPv6 vale per la sua rete /64, che è di un solo utente.
+ */
 export function ipDi(headers: Headers): string {
+  const cloudflare = headers.get('cf-connecting-ip')?.trim()
+  if (cloudflare) return reteDi(cloudflare)
   const inoltrato = headers.get('x-forwarded-for')?.split(',')[0]?.trim()
   return inoltrato || headers.get('x-real-ip') || 'sconosciuto'
+}
+
+/** Prime quattro parti di un IPv6 (rete /64); un IPv4 resta com'è. */
+function reteDi(ip: string): string {
+  if (!ip.includes(':')) return ip
+  const [prima, dopo] = ip.toLowerCase().split('::')
+  const inizio = prima ? prima.split(':') : []
+  const fine = dopo ? dopo.split(':') : []
+  const zeri = ip.includes('::') ? Math.max(0, 8 - inizio.length - fine.length) : 0
+  return [...inizio, ...Array(zeri).fill('0'), ...fine].slice(0, 4).join(':')
 }
 
 const ORA_MS = 60 * 60 * 1000
@@ -106,10 +122,15 @@ const invii = new Map<string, number[]>()
  * true se l'IP può ancora inviare con questo modulo (e conta l'invio), false se ha superato il
  * limite dell'ultima ora. In memoria: un riavvio azzera i conteggi, che va bene per lo spam.
  */
-export function consentiInvio(modulo: string, ip: string, adesso = Date.now()): boolean {
+export function consentiInvio(
+  modulo: string,
+  ip: string,
+  adesso = Date.now(),
+  massimo = INVII_PER_ORA,
+): boolean {
   const chiave = `${modulo}:${ip}`
   const recenti = (invii.get(chiave) ?? []).filter((t) => adesso - t < ORA_MS)
-  if (recenti.length >= INVII_PER_ORA) {
+  if (recenti.length >= massimo) {
     invii.set(chiave, recenti)
     return false
   }
