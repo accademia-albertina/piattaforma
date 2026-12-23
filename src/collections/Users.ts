@@ -13,6 +13,7 @@ import {
   puoUsareLaPassword,
 } from '@/access/roles'
 import { archivioTesiAperto } from '@/access/tesi'
+import { accessoScaduto } from '@/lib/account-studenti-server'
 import { assicuraProfiloDocente } from '@/lib/profilo-docente'
 import type { User } from '@/payload-types'
 
@@ -68,7 +69,13 @@ export const Users: CollectionConfig = {
         const email = (args as { data?: { email?: unknown } }).data?.email
         const { docs } = await req.payload.find({
           collection: 'users',
-          where: { email: { equals: String(email ?? '').trim().toLowerCase() } },
+          where: {
+            email: {
+              equals: String(email ?? '')
+                .trim()
+                .toLowerCase(),
+            },
+          },
           limit: 1,
           depth: 0,
           overrideAccess: true,
@@ -81,12 +88,21 @@ export const Users: CollectionConfig = {
     // gli account di prova. L'accesso con Google non passa da qui: apre la sessione direttamente
     // (src/auth/sessione.ts).
     beforeLogin: [
-      ({ user }) => {
+      async ({ user, req }) => {
         if (ssoAttivo() && !puoUsareLaPassword(user)) {
           throw new APIError(
             'Usa “Accedi con Google” con il tuo account @albertina.academy.',
             403,
             { motivo: 'solo-google' }, // con data il messaggio arriva al modulo di accesso
+            true,
+          )
+        }
+        // Vale solo se la scadenza è accesa in “Account degli studenti”
+        if (await accessoScaduto(req.payload, user as User, req)) {
+          throw new APIError(
+            'Il tuo accesso è scaduto. Se studi ancora in Accademia scrivi alla segreteria didattica.',
+            403,
+            { motivo: 'account-scaduto' },
             true,
           )
         }
@@ -215,6 +231,23 @@ export const Users: CollectionConfig = {
         position: 'sidebar',
         description:
           'Entra con email e password invece che con Google, per vedere il sito come uno studente o un docente. Solo per account finti.',
+      },
+    },
+    {
+      name: 'accessoFinoAl',
+      label: 'Accesso fino al',
+      type: 'date',
+      access: {
+        create: adminOnlyField,
+        read: adminOnlyField,
+        update: adminOnlyField,
+      },
+      admin: {
+        position: 'sidebar',
+        condition: (data) => Boolean(data?.roles?.includes('studente')),
+        date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' },
+        description:
+          'Proroga per questo studente: vale al posto della scadenza calcolata dall’anno di immatricolazione. Vuoto: regola normale.',
       },
     },
     {

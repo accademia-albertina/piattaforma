@@ -15238,6 +15238,12 @@
           "notNull": false,
           "default": false
         },
+        "accesso_fino_al": {
+          "name": "accesso_fino_al",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -19842,6 +19848,51 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.account_studenti": {
+      "name": "account_studenti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scadenza_attiva": {
+          "name": "scadenza_attiva",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "cancellazione_attiva": {
+          "name": "cancellazione_attiva",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.drive_connessione": {
       "name": "drive_connessione",
       "schema": "",
@@ -20770,6 +20821,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "1cba59dc-04b1-453c-a8ec-30ce3a7d1d5f",
+  "id": "7e1079f4-9902-43ca-b4de-83c5690fefe2",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

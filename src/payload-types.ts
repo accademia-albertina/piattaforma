@@ -147,6 +147,7 @@ export interface Config {
     'regole-iscrizioni': RegoleIscrizioni;
     'archivio-tesi': ImpostazioniArchivioTesi;
     'moduli-contatto': ModuliContatto;
+    'account-studenti': ImpostazioniAccountStudenti;
     'drive-connessione': DriveConnessione;
     'esiti-importazione': EsitiImportazione;
   };
@@ -157,6 +158,7 @@ export interface Config {
     'regole-iscrizioni': RegoleIscrizioniSelect<false> | RegoleIscrizioniSelect<true>;
     'archivio-tesi': ArchivioTesiSelect<false> | ArchivioTesiSelect<true>;
     'moduli-contatto': ModuliContattoSelect<false> | ModuliContattoSelect<true>;
+    'account-studenti': AccountStudentiSelect<false> | AccountStudentiSelect<true>;
     'drive-connessione': DriveConnessioneSelect<false> | DriveConnessioneSelect<true>;
     'esiti-importazione': EsitiImportazioneSelect<false> | EsitiImportazioneSelect<true>;
   };
@@ -347,6 +349,10 @@ export interface User {
    * Entra con email e password invece che con Google, per vedere il sito come uno studente o un docente. Solo per account finti.
    */
   accountDiProva?: boolean | null;
+  /**
+   * Proroga per questo studente: vale al posto della scadenza calcolata dall’anno di immatricolazione. Vuoto: regola normale.
+   */
+  accessoFinoAl?: string | null;
   scuoleCoordinate?: number[] | null;
   updatedAt: string;
   createdAt: string;
@@ -1265,6 +1271,9 @@ export interface Tesi {
   livello: 'triennio' | 'biennio';
   annoAccademico: string;
   sessione?: ('estiva' | 'autunnale' | 'invernale' | 'straordinaria') | null;
+  /**
+   * Nome e cognome, senza “Prof.”: al salvataggio il sito lo toglie da solo.
+   */
   relatore?: string | null;
   /**
    * Se più di uno, separali con una virgola.
@@ -2667,6 +2676,7 @@ export interface UsersSelect<T extends boolean = true> {
   supervisoreTesi?: T;
   vedeArchivioTesi?: T;
   accountDiProva?: T;
+  accessoFinoAl?: T;
   scuoleCoordinate?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3139,6 +3149,25 @@ export interface ModuliContatto {
   createdAt?: string | null;
 }
 /**
+ * Quanto durano gli account degli studenti e quali si possono cancellare dopo la tesi. Agli studenti non arriva nessuna email.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "account-studenti".
+ */
+export interface ImpostazioniAccountStudenti {
+  id: number;
+  /**
+   * Lo studente non entra più dal 1° aprile che segue i suoi 4 anni accademici (triennio) o 3 (biennio), cioè dopo l’ultima sessione di tesi. Esempio: triennio 2025/2026, fino al 31 marzo 2030. Non si cancella niente. Per dare più tempo a uno studente scrivi una data in “Accesso fino al” nella sua scheda. Chi non ha compilato il profilo di studio non scade.
+   */
+  scadenzaAttiva?: boolean | null;
+  /**
+   * Gli account si possono cancellare da 3 mesi dopo la consegna, se la tesi è verificata. Nessuno viene cancellato da solo: scegli tu dall’elenco qui sotto.
+   */
+  cancellazioneAttiva?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "drive-connessione".
  */
@@ -3380,6 +3409,17 @@ export interface ModuliContattoSelect<T extends boolean = true> {
       };
   emailSegnalazioni?: T;
   emailAccessibilita?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "account-studenti_select".
+ */
+export interface AccountStudentiSelect<T extends boolean = true> {
+  scadenzaAttiva?: T;
+  cancellazioneAttiva?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

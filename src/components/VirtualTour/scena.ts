@@ -2,7 +2,18 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
 import { AMBIENTI, type Vista } from './ambienti'
-import { creaPalazzo, falde, PORTONI, scatola, solido } from './palazzo'
+import {
+  aPasso,
+  contornoCasa,
+  contornoRotonda,
+  creaPalazzo,
+  falde,
+  finestreCasa,
+  finestreRotonda,
+  involucro,
+  scatola,
+  solido,
+} from './palazzo'
 
 /** Poligono: contorno e fori, ciascuno [x, z, x, z…] in centimetri dall'angolo tra le due vie. */
 type Poligono = number[][]
@@ -28,23 +39,23 @@ export type Scena = {
   chiudi: () => void
 }
 
-/* Altezze in metri: stimate dalle foto, le tavole hanno solo le piante. `da`/`a`: parapetto e architrave. */
+/* Altezze in metri: stimate dalle foto, le tavole hanno solo le piante. `da`: parapetto. */
 const CASA = [
-  { y: 0, h: 4.6, da: 1.2, a: 3.95 },
-  { y: 4.6, h: 3.9, da: 0.75, a: 2.6 },
-  { y: 8.5, h: 4.7, da: 0.75, a: 3.3 },
-  { y: 13.2, h: 3.8, da: 0.65, a: 2.7 },
-  { y: 17, h: 3.2, da: 0.8, a: 2.4 },
+  { y: 0, h: 4.6, da: 1.2 },
+  { y: 4.6, h: 3.9, da: 0.75 },
+  { y: 8.5, h: 4.7, da: 0.75 },
+  { y: 13.2, h: 3.8, da: 0.65 },
+  { y: 17, h: 3.2, da: 0.8 },
 ]
 const ROTONDA = [
-  { y: 0, h: 4.8, da: 1, a: 4.1 },
-  { y: 4.8, h: 5.5, da: 1.2, a: 4.4 },
-  { y: 10.3, h: 3.9, da: 0.8, a: 2.7 },
+  { y: 0, h: 5.2, da: 1 },
+  { y: 5.2, h: 6.9, da: 1.1 },
+  { y: 12.1, h: 4.5, da: 0.9 },
 ]
 const TAGLIO = 2.6
 /** Assi delle finestre su via Principe Amedeo, metri dall'angolo. */
 const LATO = [1.9, 5.2, 8.4, 11.7, 14.9, 18.6, 21.9, 25.1, 28.1, 31.3, 34.4, 37.6, 40.8]
-const UNIVERSITA = { y: 4.75, h: 9 }
+const UNIVERSITA = { y: 4.6, h: 7 }
 
 export function creaScena(
   tela: HTMLCanvasElement,
@@ -62,7 +73,7 @@ export function creaScena(
   const S = new THREE.Scene()
   S.background = colore('--tour-cielo')
   S.fog = new THREE.Fog(S.background, 260, 620)
-  S.add(new THREE.HemisphereLight(0xffffff, 0xc9c2b4, 1.95))
+  S.add(new THREE.HemisphereLight(0xffffff, 0xc9c2b4, 1.8))
   const sole = new THREE.DirectionalLight(0xfff4e2, 2.1)
   sole.position.set(-20, 120, -115)
   sole.target.position.set(-50, 0, 25)
@@ -77,7 +88,10 @@ export function creaScena(
     far: 330,
   })
   sole.shadow.normalBias = 0.25
-  S.add(sole, sole.target)
+  // Luce di riempimento dal cortile: il retro resta in ombra, ma leggibile
+  const cielo = new THREE.DirectionalLight(0xe9f0f5, 0.9)
+  cielo.position.set(40, 70, 140)
+  S.add(sole, sole.target, cielo)
 
   const mat = (v: string, extra?: THREE.MeshLambertMaterialParameters) =>
     new THREE.MeshLambertMaterial({ color: colore(v), ...extra })
@@ -94,6 +108,8 @@ export function creaScena(
     legno: mat('--tour-legno'),
     insegna: mat('--color-brand'),
     verde: mat('--tour-verde', { flatShading: true }),
+    mattone: mat('--tour-mattone'),
+    tettiIsolato: mat('--tour-tetti-isolato', doppio),
     tettiVicini: mat('--tour-tetti-vicini', doppio),
     base: mat('--color-surface'),
     foto: mat('--color-ardesia'),
@@ -116,7 +132,7 @@ export function creaScena(
     t.anisotropy = 4
     return new THREE.MeshLambertMaterial({ map: t, ...doppio })
   }
-  const P = { vicini: parete('--tour-vicini'), universita: parete('--tour-intonaco') }
+  const P = { vicini: parete('--tour-vicini') }
 
   /* ---------- geometrie ---------- */
   const punti = (r: number[]) => {
@@ -156,32 +172,23 @@ export function creaScena(
     return falde(v, t.t)
   }
   /** Edificio dell'isolato o dei dintorni: pareti con finestre e tetto a falde. */
-  function edificio(p: Poligono, t: Falde | undefined, y: number, h: number, m: THREE.Material) {
+  function edificio(
+    p: Poligono,
+    t: Falde | undefined,
+    y: number,
+    h: number,
+    m: THREE.Material,
+    tegole: THREE.Material,
+  ) {
     const g = new THREE.Group()
     const muri = new THREE.Mesh(pareti(p, 0, h), m)
     muri.castShadow = muri.receiveShadow = true
     g.add(
       muri,
-      t ? solido([tetto(t, h)], M.tettiVicini) : solido([estrudi(p, h - 0.1, 0.1)], M.tettiVicini),
+      t ? solido([tetto(t, h)], tegole) : solido([estrudi(p, h - 0.1, 0.1)], M.tettiVicini),
     )
     g.position.y = y
     return g
-  }
-  /** Assottiglia un'apertura attorno al suo asse: il vetro resta incassato nel muro. */
-  const incassa = (r: number[]) => {
-    let [lx, lz, l] = [1, 0, 0]
-    for (let i = 0; i < r.length; i += 2) {
-      const dx = r[(i + 2) % r.length] - r[i]
-      const dz = r[(i + 3) % r.length] - r[i + 1]
-      const n = Math.hypot(dx, dz)
-      if (n > l) [lx, lz, l] = [dx / n, dz / n, n]
-    }
-    const [cx, cz] = centro(r).map((x) => x * 100)
-    return r.map((_, i) => {
-      const j = i - (i % 2)
-      const s = ((r[j + 1] - cz) * lx - (r[j] - cx) * lz) * 0.65
-      return i % 2 ? r[i] - s * lx : r[i] + s * lz
-    })
   }
   const centro = (r: number[]) => {
     let x = 0
@@ -194,47 +201,29 @@ export function creaScena(
   }
 
   type Quota = (typeof CASA)[number]
-  /** Un livello: muri, parapetti, architravi e vetri. `taglio`: sezione all'altezza degli occhi. */
-  function livello(tutto: Livello, q: Quota, taglio: boolean) {
-    // Il quarto piano è arretrato: verso la strada sta sotto la falda del tetto
-    const attico = q === CASA[4] && !taglio
-    const corpo = (x: number, z: number) => z > 14 || (x > -65 && x < -51.5 && z > 12.5)
-    const fuori = (p: Poligono) => !attico || corpo(...(centro(p[0]) as [number, number]))
-    const l = {
-      base: tutto.base,
-      muri: tutto.muri.filter(fuori),
-      aperture: tutto.aperture.filter(fuori),
-    }
-    const h = taglio ? TAGLIO : q.h
-    const muri = l.muri.map((p) => estrudi(p, q.y, h))
-    const vetri: THREE.BufferGeometry[] = []
-    for (const p of l.aperture) {
-      const [x, z] = centro(p[0])
-      const portone = q.y === 0 && z < 1 && PORTONI.some((d) => Math.abs(d - x) < 2.6)
-      const da = portone ? 0 : q.da
-      if (da) muri.push(estrudi(p, q.y, da))
-      if (!taglio) {
-        muri.push(estrudi(p, q.y + q.a, q.h - q.a))
-        vetri.push(estrudi([incassa(p[0])], q.y + da, q.a - da))
-      }
-    }
+  /** Sezione di un piano all'altezza degli occhi: pavimento, muri e parapetti dalle planimetrie. */
+  function sezione(l: Livello, q: Quota) {
+    const muri = l.muri.map((p) => estrudi(p, q.y, TAGLIO))
+    for (const p of l.aperture) muri.push(estrudi(p, q.y, q.da))
     const g = new THREE.Group()
     g.add(
       solido(
         l.base.map((p) => estrudi([p[0]], q.y - 0.12, 0.17)),
-        // Sotto il piano aperto si intravede solo dalle finestre: scuro come i vetri
-        taglio ? M.base : M.vetro,
+        M.base,
       ),
+      solido(muri, M.intonaco),
     )
-    if (!taglio && !attico)
-      g.add(
-        solido(
-          l.base.map((p) => estrudi([p[0]], q.y + q.h - 0.3, 0.18)),
-          M.cortile,
-        ),
-      )
-    if (muri.length) g.add(solido(muri, M.intonaco))
-    if (vetri.length) g.add(solido(vetri, M.vetro, false))
+    return g
+  }
+  const inCm = (c: number[][]) => c.flat().map((v) => v * 100)
+  /** Un piano visto da fuori: pareti chiuse con le finestre e solaio sopra. */
+  function chiuso(
+    contorno: number[][],
+    q: { y: number; h: number },
+    finestre: Parameters<typeof involucro>[3],
+  ) {
+    const g = involucro(contorno, q.y, q.h, finestre, M)
+    g.add(solido([estrudi([inCm(contorno)], q.y + q.h - 0.12, 0.1)], M.cortile))
     return g
   }
 
@@ -246,35 +235,46 @@ export function creaScena(
   // Marciapiede e cortile dell'isolato
   S.add(solido([scatola(-119, -0.3, -2.4, 2.6, -0.13, 93)], M.cortile, false))
   const vicini = dati.vicini.map((v) => {
-    const o = edificio(v.p, v.t, -0.15, v.h / 100, P.vicini)
+    const o = edificio(v.p, v.t, -0.15, v.h / 100, P.vicini, v.i ? M.tettiIsolato : M.tettiVicini)
     const [x, z] = centro(v.p[0])
     S.add(o)
     return { o, x, z, mobile: v.h > 1000 }
   })
-  // Sopra Incisione, dal primo piano in su, è Università: volume neutro, nascosto al piano terra
-  const universita = edificio(
-    dati.universita.p,
-    dati.universita.t,
+  // Manica di Incisione al piano terra; sopra, dal primo piano in su, è Università
+  const manica = dati.universita.p[0].reduce<number[][]>((l, v, i, r) => {
+    if (i % 2) l.push([r[i - 1] / 100, v / 100])
+    return l
+  }, [])
+  const incisione = chiuso(manica, CASA[0], aPasso(4, { l: 2.4, y0: 0.9, y1: 4, arco: true }))
+  const universita = involucro(
+    manica,
     UNIVERSITA.y,
     UNIVERSITA.h,
-    P.universita,
+    aPasso(4, { l: 1.3, y0: 2.2, y1: 4.8 }),
+    M,
+  )
+  universita.add(
+    solido([tetto(dati.universita.t, UNIVERSITA.y + UNIVERSITA.h + 0.25)], M.tettiIsolato),
   )
   S.add(universita)
 
   const { c: rc, r: rr } = dati.rotonda
   const [rx, rz] = [rc[0] / 100, rc[1] / 100]
-  const { palazzo, tetti, cupola } = creaPalazzo(M, LATO, [rx, rz, rr / 100])
+  const tonda: [number, number, number] = [rx, rz, rr / 100]
+  const { palazzo, tetti, cupola } = creaPalazzo(M, LATO, tonda)
   S.add(palazzo, tetti, cupola)
 
-  const blocchi = dati.piani.map((p, k) => {
+  const blocchi = dati.piani.map((_, k) => {
     const gruppi = {
       pieno: new THREE.Group(),
       taglio: new THREE.Group(),
       rotPiena: new THREE.Group(),
       rotTaglio: new THREE.Group(),
     }
-    gruppi.pieno.add(livello(p.casa, CASA[k], false))
-    if (ROTONDA[k]) gruppi.rotPiena.add(livello(p.rotonda, ROTONDA[k], false))
+    gruppi.pieno.add(chiuso(contornoCasa(k), CASA[k], finestreCasa(k, LATO)))
+    if (!k) gruppi.pieno.add(incisione)
+    if (ROTONDA[k])
+      gruppi.rotPiena.add(chiuso(contornoRotonda(tonda), ROTONDA[k], finestreRotonda(k, tonda)))
     S.add(...Object.values(gruppi))
     return gruppi
   })
@@ -282,8 +282,8 @@ export function creaScena(
   function preparaTaglio(k: number) {
     const b = blocchi[k]
     if (b.taglio.children.length) return
-    b.taglio.add(livello(dati.piani[k].casa, CASA[k], true))
-    if (ROTONDA[k]) b.rotTaglio.add(livello(dati.piani[k].rotonda, ROTONDA[k], true))
+    b.taglio.add(sezione(dati.piani[k].casa, CASA[k]))
+    if (ROTONDA[k]) b.rotTaglio.add(sezione(dati.piani[k].rotonda, ROTONDA[k]))
   }
 
   const pavimenti = new Map<string, THREE.Mesh>()
@@ -309,12 +309,33 @@ export function creaScena(
     if (a.foto) cliccabili.push(o)
     S.add(o)
   }
+  // Vista d'insieme: ogni piano del palazzo si illumina e si apre con un clic
+  const velo = new THREE.MeshBasicMaterial({
+    color: colore('--color-heading'),
+    transparent: true,
+    opacity: 0.45,
+    depthTest: false,
+  })
+  const fasce = CASA.map((q, k) => {
+    const g = [estrudi([inCm(contornoCasa(k))], q.y + 0.1, q.h - 0.2)]
+    if (ROTONDA[k])
+      g.push(estrudi([inCm(contornoRotonda(tonda))], ROTONDA[k].y + 0.1, ROTONDA[k].h - 0.2))
+    const o = solido(g, velo, false)
+    o.receiveShadow = o.visible = false
+    o.renderOrder = 2
+    o.userData = { id: `p-${k}` }
+    S.add(o)
+    return o
+  })
   // Riferimenti della vista d'insieme
   const luoghi: Record<string, [number, number, number]> = {
     'n-8': [-16.6, 7, -1],
-    'n-6': [-50.2, 7, -1],
+    'n-6': [-50.2, 5, -1],
     'n-4': [-83.7, 7, -1],
-    'l-rotonda': [rx, 20, rz],
+    'l-rotonda': [rx, 21.5, rz],
+    'l-cortile': [-46, 1, 27],
+    'l-terrazza': [-66.7, 18.5, 16.5],
+    'l-salone': [-42, 12, 19.8],
     'l-pinacoteca': [-5, 27, 24],
     'v-accademia': [-62, 0.5, -10],
     'v-principe': [9.5, 0.5, 22],
@@ -342,6 +363,8 @@ export function creaScena(
   let volo = 0
   let vivo = true
   let prima: [THREE.Vector3, THREE.Vector3] | null = null
+  /** Dove sta andando la vista, se è in movimento. */
+  let meta: [THREE.Vector3, THREE.Vector3] | null = null
 
   /** Distanza minima che fa entrare i punti nel riquadro, con il centro ricalcolato. */
   function posa(theta: number, phi: number): [THREE.Vector3, THREE.Vector3] {
@@ -379,6 +402,7 @@ export function creaScena(
   }
   function vai([p1, t1]: [THREE.Vector3, THREE.Vector3], ms = 700) {
     const n = ++volo
+    meta = [p1, t1]
     const p0 = cam.position.clone()
     const t0 = orb.target.clone()
     return new Promise<void>((fine) => {
@@ -392,7 +416,10 @@ export function creaScena(
         orb.update()
         chiedi()
         if (k < 1) requestAnimationFrame(passo)
-        else fine()
+        else {
+          meta = null
+          fine()
+        }
       }
       passo(calmo || !ms ? t + 1 : t)
     })
@@ -403,6 +430,7 @@ export function creaScena(
   function mostra(v: Vista, ms = 700) {
     const cambiaLato = (v === 'complesso') !== (vista === 'complesso')
     vista = v
+    prima = null
     const tutto = v === 'complesso'
     if (!tutto) preparaTaglio(v)
     blocchi.forEach((b, k) => {
@@ -433,6 +461,7 @@ export function creaScena(
 
   function evidenzia(id: string | null) {
     if (id === acceso) return
+    for (const f of fasce) f.visible = f.userData.id === id
     const via = acceso && pavimenti.get(acceso)
     if (via) via.material = fondo(via.userData.id, via.userData.foto)
     acceso = id
@@ -447,8 +476,21 @@ export function creaScena(
     const r = tela.getBoundingClientRect()
     mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2)
     raggio.setFromCamera(mouse, cam)
-    return (raggio.intersectObjects(cliccabili.filter((o) => o.visible))[0]?.object.userData.id ??
-      null) as string | null
+    if (vista !== 'complesso')
+      return (raggio.intersectObjects(cliccabili.filter((o) => o.visible))[0]?.object.userData.id ??
+        null) as string | null
+    // Un palazzo davanti copre il clic; tetto e cupola valgono come l'ultimo piano sotto
+    const tocco = raggio.intersectObjects([
+      ...fasce,
+      ...tetti.children,
+      cupola,
+      universita,
+      ...vicini.map((e) => e.o),
+    ])[0]?.object
+    if (!tocco) return null
+    if (tocco.userData.id) return tocco.userData.id as string
+    if (tocco.parent === tetti) return 'p-4'
+    return tocco === cupola || tocco.parent === cupola ? 'p-2' : null
   }
   let giu = [0, 0]
   const ascolta = new AbortController()
@@ -458,6 +500,7 @@ export function creaScena(
     (e) => {
       giu = [e.clientX, e.clientY]
       volo++
+      meta = null
       orb.enableZoom = e.pointerType === 'touch'
     },
     { ...opz, capture: true },
@@ -542,7 +585,9 @@ export function creaScena(
           ? cam.position.z < 0 && cam.position.y < 45
           : id === 'v-principe'
             ? cam.position.x < 5 && cam.position.z > -20
-            : /^[nv]-/.test(id) && cam.position.z > 0)
+            : /^[nv]-/.test(id)
+              ? cam.position.z > 0
+              : /cortile|terrazza|salone/.test(id) && cam.position.z < 30 && cam.position.y < 150)
       const mostrabile =
         cima &&
         !dietro &&
@@ -595,8 +640,11 @@ export function creaScena(
     async avvicina(id) {
       const c = cime.get(id)
       if (!c) return
-      prima = [cam.position.clone(), orb.target.clone()]
-      const verso = prima[0].clone().sub(prima[1]).setLength(22)
+      prima = meta ?? [cam.position.clone(), orb.target.clone()]
+      const verso = prima[0]
+        .clone()
+        .sub(prima[1])
+        .setLength(vista === 'complesso' ? 45 : 22)
       await vai([c.clone().add(verso), c.clone()], 800)
     },
     torna() {
@@ -627,6 +675,7 @@ export function creaScena(
       orb.dispose()
       S.traverse((o) => o instanceof THREE.Mesh && o.geometry.dispose())
       Object.values(P).forEach((m) => m.map?.dispose())
+      velo.dispose()
       Object.values({ ...M, ...P }).forEach((m) => m.dispose())
       R.dispose()
     },
