@@ -47,7 +47,7 @@ export const CHANGELOG: Versione[] = [
           'Pagina Crediti: ruoli aggiornati del Prof. Gerardo De Pasquale, coordinatore del Dipartimento di Arti della Progettazione, e del Prof. Federico Rosa.',
       },
     ],
-    pr: [0],
+    pr: [148],
   },
   {
     versione: '0.63.3',
