@@ -38,7 +38,14 @@
   height: var(--altezza-testata-museo);
   margin-bottom: calc(-1 * var(--altezza-testata-museo));
   border-bottom: 1px solid rgb(255 255 255 / 0.22);
-  transition: background-color var(--duration-base) ease;
+  transition:
+    background-color var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-out);
+}
+
+/* Scendendo sparisce, risalendo di poco torna; con la tastiera si rivede subito */
+.testata[data-nascosta]:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
 }
 
 .testata[data-pieno] {

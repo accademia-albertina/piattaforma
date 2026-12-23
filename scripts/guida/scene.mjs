@@ -10,6 +10,10 @@ const apriScheda = (testo) => async (page) => {
   await scheda(testo)(page).first().click()
   await page.waitForTimeout(300)
 }
+const schedaSezione = (titolo) => (page) =>
+  page.locator('section > ul > li', {
+    has: page.getByRole('heading', { level: 3, name: titolo, exact: true }),
+  })
 const primo =
   (collezione, filtro = '') =>
   async ({ api }) => {
@@ -247,6 +251,66 @@ export const SCENE = [
     url: '/admin/collections/pubblicazioni/create',
     segni: [
       { n: 1, sel: '#field-titolo, #field-autori, #field-copertina, #field-descrizione' },
+      { n: 3, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'pinacoteca',
+    ruolo: 'pinacoteca',
+    url: '/admin',
+    altezza: 860,
+    segni: [
+      { n: 1, sel: schedaSezione('Mostre ed eventi') },
+      { n: 2, sel: schedaSezione('Opere') },
+      { n: 3, sel: schedaSezione('Orari e prezzi') },
+      { n: 4, sel: schedaSezione('File e immagini') },
+    ],
+  },
+  {
+    id: 'mostre',
+    ruolo: 'pinacoteca',
+    url: '/admin/collections/mostre/create',
+    altezza: 860,
+    segni: [
+      { n: 1, sel: '#field-tipo' },
+      { n: 2, sel: '#field-titolo, #field-sommario' },
+      { n: 3, sel: '#field-immagine, .rich-text-lexical' },
+      { n: 4, sel: '#field-inizio, #field-fine' },
+      { n: 5, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'opere',
+    ruolo: 'pinacoteca',
+    url: async ({ api }) => {
+      const { docs } = await api('/opere?limit=1&depth=0&sort=ordine')
+      return `/admin/collections/opere/${docs[0].id}`
+    },
+    altezza: 860,
+    segni: [
+      { n: 2, sel: '#dipinti-row-0' },
+      { n: 4, sel: '#field-inHome, #field-ordine' },
+      { n: 5, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'pinacoteca-immagini',
+    ruolo: 'pinacoteca',
+    url: primo('media', '&where[filename][like]=pinacoteca-lippi'),
+    segni: [
+      { n: 1, sel: '.file-field' },
+      { n: 2, sel: '#field-alt' },
+      { n: 3, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'orari-pinacoteca',
+    ruolo: 'pinacoteca',
+    url: '/admin/globals/orari-pinacoteca',
+    prima: apriScheda('Biglietti'),
+    segni: [
+      { n: 1, sel: '.tabs-field__tabs' },
+      { n: 2, sel: '#field-intero, #field-ridotto, #field-scuole' },
       { n: 3, sel: '#action-save' },
     ],
   },

@@ -15,7 +15,7 @@ const leggiFile: Access = ({ req, isReadingStaticFile }) =>
 
 const backendUser: Access = ({ req }) => canAccessBackend(req.user)
 
-/** Il docente modifica ed elimina solo i file che ha caricato lui; gli altri ruoli tutti. */
+/** Il docente modifica solo i file che ha caricato lui, la Pinacoteca quelli del museo; gli altri ruoli tutti. */
 const modificaFile: Access = ({ req }) =>
   canAccessBackend(req.user) && (filtroPannello(req.user, 'media') ?? true)
 

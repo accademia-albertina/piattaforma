@@ -8,7 +8,7 @@ import type { VoceMenu } from '@/lib/navigazione'
 
 import { BarraServizi } from '../BarraServizi/BarraServizi'
 import { MenuLink } from '../MenuLink/MenuLink'
-import { useCompatto } from '../SiteHeader/hooks'
+import { useTestata } from '../SiteHeader/hooks'
 
 import styles from './TestataPinacoteca.module.css'
 
@@ -28,7 +28,7 @@ export type TestataPinacotecaProps = {
  */
 export function TestataPinacoteca({ home, accademia, voci, servizi }: TestataPinacotecaProps) {
   const [aperto, setAperto] = useState(false)
-  const compatto = useCompatto()
+  const { compatto, nascosta } = useTestata(aperto)
   const percorso = usePathname() ?? ''
 
   const elenco = (
@@ -52,7 +52,11 @@ export function TestataPinacoteca({ home, accademia, voci, servizi }: TestataPin
         destra={servizi}
       />
 
-      <header className={styles.testata} data-pieno={compatto || aperto || undefined}>
+      <header
+        className={styles.testata}
+        data-pieno={compatto || aperto || undefined}
+        data-nascosta={nascosta || undefined}
+      >
         <Disclosure isExpanded={aperto} onExpandedChange={setAperto}>
           <div className={`container ${styles.riga}`}>
             <a href={home} className={styles.logo}>

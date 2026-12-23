@@ -145,8 +145,18 @@ export function filtroPannello(user: MaybeUser, sezione: SezionePannello): Where
         ],
       }
     }
-    case 'media':
-      return { creatoDa: { equals: user.id } }
+    case 'media': {
+      const suoi: Where = { creatoDa: { equals: user.id } }
+      // Chi cura la Pinacoteca lavora sugli stessi file: quelli importati e quelli dei colleghi
+      if (!hasRole(user, 'pinacoteca')) return suoi
+      return {
+        or: [
+          suoi,
+          { filename: { like: 'pinacoteca-' } },
+          { 'creatoDa.roles': { in: ['pinacoteca'] } },
+        ],
+      }
+    }
     case 'corsi':
       return hasRole(user, 'docente') ? { 'docenti.account': { equals: user.id } } : null
     case 'iscrizioni-corsi':
