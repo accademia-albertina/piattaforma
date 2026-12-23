@@ -39,7 +39,8 @@ import * as migration_20261222_155239_informative_cookie from './20261222_155239
 import * as migration_20261222_160819_import_tesi from './20261222_160819_import_tesi';
 import * as migration_20261222_210840_archivio_supervisori from './20261222_210840_archivio_supervisori';
 import * as migration_20261222_211000_maiuscolo_tesi from './20261222_211000_maiuscolo_tesi';
-import * as migration_20261223_005107_contatti_sedi_recapiti from './20261223_005107_contatti_sedi_recapiti';
+import * as migration_20261222_213149_consegna_tesi from './20261222_213149_consegna_tesi';
+import * as migration_20261223_012451_contatti_sedi_recapiti from './20261223_012451_contatti_sedi_recapiti';
 
 export const migrations = [
   {
@@ -248,8 +249,13 @@ export const migrations = [
     name: '20261222_211000_maiuscolo_tesi',
   },
   {
-    up: migration_20261223_005107_contatti_sedi_recapiti.up,
-    down: migration_20261223_005107_contatti_sedi_recapiti.down,
-    name: '20261223_005107_contatti_sedi_recapiti'
+    up: migration_20261222_213149_consegna_tesi.up,
+    down: migration_20261222_213149_consegna_tesi.down,
+    name: '20261222_213149_consegna_tesi',
+  },
+  {
+    up: migration_20261223_012451_contatti_sedi_recapiti.up,
+    down: migration_20261223_012451_contatti_sedi_recapiti.down,
+    name: '20261223_012451_contatti_sedi_recapiti'
   },
 ];

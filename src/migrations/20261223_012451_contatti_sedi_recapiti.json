@@ -9963,6 +9963,32 @@
           "notNull": false,
           "default": true
         },
+        "stato": {
+          "name": "stato",
+          "type": "enum_tesi_stato",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'approvata'"
+        },
+        "consegna_studente_id": {
+          "name": "consegna_studente_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "consegna_consegnata_il": {
+          "name": "consegna_consegnata_il",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "consegna_ricarica_consentita": {
+          "name": "consegna_ricarica_consentita",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
         "slug": {
           "name": "slug",
           "type": "varchar",
@@ -10115,6 +10141,36 @@
           "method": "btree",
           "with": {}
         },
+        "tesi_stato_idx": {
+          "name": "tesi_stato_idx",
+          "columns": [
+            {
+              "expression": "stato",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tesi_consegna_consegna_studente_idx": {
+          "name": "tesi_consegna_consegna_studente_idx",
+          "columns": [
+            {
+              "expression": "consegna_studente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "tesi_slug_idx": {
           "name": "tesi_slug_idx",
           "columns": [
@@ -10198,6 +10254,19 @@
           "tableTo": "scuole",
           "columnsFrom": [
             "scuola_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "tesi_consegna_studente_id_users_id_fk": {
+          "name": "tesi_consegna_studente_id_users_id_fk",
+          "tableFrom": "tesi",
+          "tableTo": "users",
+          "columnsFrom": [
+            "consegna_studente_id"
           ],
           "columnsTo": [
             "id"
@@ -19774,6 +19843,14 @@
         "straordinaria"
       ]
     },
+    "public.enum_tesi_stato": {
+      "name": "enum_tesi_stato",
+      "schema": "public",
+      "values": [
+        "approvata",
+        "da-verificare"
+      ]
+    },
     "public.enum_calendari_tipo": {
       "name": "enum_calendari_tipo",
       "schema": "public",
@@ -20209,6 +20286,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "01cb270f-20cb-490e-ba85-9cd78feaee6a",
+  "id": "9fa14149-0e6f-4665-926a-d7a28df6533a",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

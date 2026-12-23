@@ -10,6 +10,7 @@ import type { Navigazione, Pagina } from '@/payload-types'
 
 import { aggiornaManifesto } from './manifesto'
 import { allineaOffertaFormativa } from './offerta-formativa'
+import { allineaProgrammiWp } from './programmi-wp'
 import { PERCORSI } from '@/lib/percorsi'
 import { ETICHETTA_STATO } from './pagine-nuove'
 import { paginaContatti } from './pagina-contatti'
@@ -526,6 +527,8 @@ export async function correzioniRevisione(payload: Payload) {
     assistenzaStatoSito,
     aggiornaManifesto,
     allineaOffertaFormativa,
+    // Programmi completi dal WP (la prima importazione li aveva troncati, 2026-12-22)
+    allineaProgrammiWp,
   ]) {
     await passo(payload).catch((e) =>
       payload.logger.error(`Revisione (${passo.name}) non riuscita: ${(e as Error).message}`),

@@ -1234,6 +1234,18 @@ export interface Tesi {
    */
   visibile?: boolean | null;
   /**
+   * Le tesi consegnate dagli studenti arrivano “Da verificare”: controlla dati e PDF, poi scegli “Verificata”.
+   */
+  stato?: ('approvata' | 'da-verificare') | null;
+  consegna?: {
+    studente?: (number | null) | User;
+    consegnataIl?: string | null;
+    /**
+     * Lo studente potrà caricare di nuovo la tesi una volta: il nuovo PDF sostituisce questo, che finisce nel cestino di Drive.
+     */
+    ricaricaConsentita?: boolean | null;
+  };
+  /**
    * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
    */
   slug?: string | null;
@@ -2283,6 +2295,14 @@ export interface TesiSelect<T extends boolean = true> {
   abstract?: T;
   paroleChiave?: T;
   visibile?: T;
+  stato?: T;
+  consegna?:
+    | T
+    | {
+        studente?: T;
+        consegnataIl?: T;
+        ricaricaConsentita?: T;
+      };
   slug?: T;
   wpId?: T;
   driveOriginale?: T;
