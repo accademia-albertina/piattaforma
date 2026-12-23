@@ -14,6 +14,8 @@ export type UtenteCollegato = {
   cognome?: string | null
   email: string
   roles?: string[] | null
+  /** Supervisore dell’archivio tesi, o archivio aperto a tutti gli account. */
+  vedeArchivioTesi?: boolean | null
 }
 
 export type MenuUtenteProps = {
@@ -126,10 +128,12 @@ export function MenuUtente({ classePulsante, classeEtichetta, utente: noto }: Me
               Stato dell’account
             </MenuItem>
           ) : null}
-          {/* Riservato a chiunque abbia un account (src/access/tesi.ts) */}
-          <MenuItem className={styles.voce} href={PERCORSI.archivioTesi}>
-            Archivio tesi
-          </MenuItem>
+          {/* Solo a chi può consultarlo (src/access/tesi.ts) */}
+          {utente.vedeArchivioTesi ? (
+            <MenuItem className={styles.voce} href={PERCORSI.archivioTesi}>
+              Archivio tesi
+            </MenuItem>
+          ) : null}
           <Separator className={styles.separatore} />
           <MenuItem className={styles.voce} onAction={esci} textValue="Esci">
             <LogOut size={18} strokeWidth={1.5} aria-hidden /> Esci

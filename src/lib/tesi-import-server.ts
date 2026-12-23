@@ -12,7 +12,6 @@ import { idCartellaRadice, type VoceDrive } from '@/lib/drive/api'
 import { driveCollegato } from '@/lib/drive/connessione'
 import { conta, registraOperazione, type Utente } from '@/lib/registro'
 import { OPERAZIONI, SENZA_REGISTRO } from '@/lib/registro/costanti'
-import { inFrase } from '@/utilities/maiuscole'
 
 import {
   abbinaPdf,
@@ -20,6 +19,7 @@ import {
   livelloDa,
   nomeProprio,
   righeTesiWp,
+  testoTesi,
   trovaScuola,
   ultimiInvii,
   type RigaTesiWp,
@@ -140,8 +140,8 @@ export async function importaTesiWp(
       const doc = await payload.create({
         collection: 'tesi',
         data: {
-          titolo: inFrase(riga.titolo).slice(0, 300),
-          sottotitolo: riga.sottotitolo ? inFrase(riga.sottotitolo).slice(0, 300) : undefined,
+          titolo: testoTesi(riga.titolo).slice(0, 300),
+          sottotitolo: riga.sottotitolo ? testoTesi(riga.sottotitolo).slice(0, 300) : undefined,
           autore: nomeProprio(riga.nome).slice(0, 120),
           scuola: scuola.id,
           livello,

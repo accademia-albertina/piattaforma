@@ -4,6 +4,7 @@ import { Fragment, type ReactNode, cloneElement, isValidElement } from 'react'
 
 import { IconaScuola } from '@/components/IconaScuola/IconaScuola'
 import { dividiLink } from '@/utilities/autolink'
+import { ATTRIBUTI_ESTERNO, AVVISO_NUOVA_SCHEDA, linkEsterno } from '@/utilities/linkEsterno'
 import { lexicalToText } from '@/utilities/lexicalText'
 import { slugify } from '@/utilities/slugify'
 import { slugScuolaDaLink } from '@/utilities/linkScuola'
@@ -16,6 +17,24 @@ import { percorsoScuola } from '@/lib/percorsi'
 // qui diventano link, a meno che non siano già dentro un link.
 // I link a tutti i PDF (anche di altri siti) e alle immagini del sito si aprono nel
 // visualizzatore, anche se nell'editor è stata spuntata “nuova scheda”.
+// I link ad altri siti si aprono sempre in una nuova scheda, anche senza la spunta.
+
+/** Avviso per i lettori di schermo in fondo a un link che apre una nuova scheda. */
+const nuovaScheda = (
+  <span key="nuova-scheda" className="visually-hidden">
+    {AVVISO_NUOVA_SCHEDA}
+  </span>
+)
+
+/** Link a un altro sito: nuova scheda, senza passare il sito di provenienza. */
+function linkFuori(href: string, children: ReactNode, key?: number) {
+  return (
+    <a key={key} href={href} {...ATTRIBUTI_ESTERNO}>
+      {children}
+      {nuovaScheda}
+    </a>
+  )
+}
 
 /** Link a un file che si apre nel visualizzatore: niente nuova scheda. */
 function linkAnteprima(href: string | undefined, children: React.ReactNode) {
@@ -80,17 +99,13 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       args.node.fields?.linkType !== 'internal' &&
       linkAnteprima(args.node.fields?.url, args.nodesToJSX({ nodes: args.node.children }))
     if (anteprima) return anteprima
+    const url = args.node.fields?.url
+    if (args.node.fields?.linkType !== 'internal' && url && linkEsterno(url))
+      return linkFuori(url, args.nodesToJSX({ nodes: args.node.children }))
     const link = base(args)
     // “Nuova scheda” spuntata nell'editor: chi usa un lettore di schermo deve saperlo (G201)
     if (args.node.fields?.newTab && isValidElement<{ children?: ReactNode }>(link)) {
-      return cloneElement(
-        link,
-        undefined,
-        link.props.children,
-        <span key="nuova-scheda" className="visually-hidden">
-          {' (si apre in una nuova scheda)'}
-        </span>,
-      )
+      return cloneElement(link, undefined, link.props.children, nuovaScheda)
     }
     return link
   },
@@ -102,6 +117,9 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       args.nodesToJSX({ nodes: args.node.children }),
     )
     if (anteprima) return anteprima
+    const url = args.node.fields?.url
+    if (url && linkEsterno(url))
+      return linkFuori(url, args.nodesToJSX({ nodes: args.node.children }))
     return base(args)
   },
   // File caricati nel testo: le immagini si ingrandiscono nel visualizzatore,
@@ -160,8 +178,10 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
               <a key={i} href={p.href} {...attributiFile(p.href)}>
                 {render(p.testo)}
               </a>
+            ) : linkEsterno(p.href) ? (
+              linkFuori(p.href, render(p.testo), i)
             ) : (
-              <a key={i} href={p.href} rel={p.href.startsWith('http') ? 'noopener' : undefined}>
+              <a key={i} href={p.href}>
                 {render(p.testo)}
               </a>
             )
