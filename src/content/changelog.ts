@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.63.3',
+    data: '2026-12-23',
+    titolo: 'Relatori delle tesi scritti in un modo solo',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Nell’archivio tesi relatori e correlatori compaiono con nome e cognome, senza “Prof.”: “Prof Azzari” diventa “Aldo Azzari”. Vale anche per le tesi che arrivano d’ora in poi.',
+      },
+    ],
+    pr: [143],
+  },
+  {
     versione: '0.63.2',
     data: '2026-12-23',
     titolo: 'Verifica di sicurezza',
@@ -43,7 +56,8 @@ export const CHANGELOG: Versione[] = [
       },
       {
         tipo: 'migliorato',
-        testo: 'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
+        testo:
+          'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
       },
     ],
     pr: [141],
@@ -65,8 +79,7 @@ export const CHANGELOG: Versione[] = [
       },
       {
         tipo: 'corretto',
-        testo:
-          'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
+        testo: 'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
       },
       {
         tipo: 'corretto',

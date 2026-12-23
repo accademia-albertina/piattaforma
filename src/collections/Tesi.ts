@@ -8,6 +8,7 @@ import { eliminaTesi, leggiTesi, modificaTesi } from '@/access/tesi'
 import { linkSulSito } from '@/fields/linkSulSito'
 import { slugField } from '@/fields/slug'
 import { validaTitolo } from '@/fields/titolo'
+import { nomiRelatori } from '@/lib/nomi-relatori'
 import { PERCORSI } from '@/lib/percorsi'
 
 export const SESSIONI_TESI = [
@@ -71,6 +72,28 @@ export const Tesi: CollectionConfig = {
     create: modificaTesi,
     update: modificaTesi,
     delete: eliminaTesi,
+  },
+  hooks: {
+    beforeChange: [
+      // Relatori sempre come nome e cognome, senza «Prof»: vale per il pannello,
+      // l'importazione e le consegne degli studenti
+      async ({ data, originalDoc, req }) => {
+        const campi = (['relatore', 'correlatore'] as const).filter(
+          (c) => data[c] && data[c] !== originalDoc?.[c],
+        )
+        if (!campi.length) return data
+        const { docs } = await req.payload.find({
+          collection: 'docenti',
+          pagination: false,
+          depth: 0,
+          overrideAccess: true,
+          select: { nome: true, cognome: true, nomeCompleto: true },
+          req,
+        })
+        for (const c of campi) data[c] = nomiRelatori(data[c], docs)
+        return data
+      },
+    ],
   },
   upload: {
     // Fuori dalla cartella dei file pubblici (MEDIA_DIR): stesso disco, cartella a parte.
@@ -167,7 +190,10 @@ export const Tesi: CollectionConfig = {
           label: 'Relatore',
           type: 'text',
           maxLength: 120,
-          admin: { width: '50%' },
+          admin: {
+            width: '50%',
+            description: 'Nome e cognome, senza “Prof.”: al salvataggio il sito lo toglie da solo.',
+          },
         },
         {
           name: 'correlatore',
