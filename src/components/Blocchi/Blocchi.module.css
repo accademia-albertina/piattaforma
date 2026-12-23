@@ -329,8 +329,8 @@
   position: relative;
 }
 
-/* “Apri in Google Maps” sopra la mappa, in alto a destra (lì l'incorporamento non ha controlli):
-   niente fascia bianca tra mappa e “Segnala un problema”. Bianco con testo scuro: 13,79. */
+/* “Apri in Google Maps” sul riquadro del consenso, in alto a destra. A mappa aperta sparisce:
+   lì c'è già il pulsante di Google. Bianco con testo scuro: 13,79. */
 .apriMappa {
   position: absolute;
   top: var(--space-3);
