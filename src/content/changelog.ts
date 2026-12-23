@@ -37,7 +37,7 @@ export const CHANGELOG: Versione[] = [
           'Il link alla pagina Crediti compare in fondo al footer, dopo Stato del sito: prima mancava perché il menu salvato nel pannello non lo aveva.',
       },
     ],
-    pr: [0],
+    pr: [137],
   },
   {
     versione: '0.59.3',
