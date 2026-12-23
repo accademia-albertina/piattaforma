@@ -37,7 +37,7 @@ export const CHANGELOG: Versione[] = [
           'Quando la mappa è aperta resta solo il pulsante di Google per aprirla in Maps: il nostro si vede solo prima, quando la mappa non è ancora caricata.',
       },
     ],
-    pr: [0],
+    pr: [144],
   },
   {
     versione: '0.63.2',
