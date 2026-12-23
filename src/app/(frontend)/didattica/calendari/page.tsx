@@ -1,10 +1,12 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CalendarCheck, CalendarDays, Clock, Presentation } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { Breadcrumbs, TestataPagina } from '@/components'
-import { TIPI_CALENDARIO, TIPO_LABELS } from '@/lib/calendari'
+import { contaAppelliFuturi } from '@/lib/appelli'
+import { TIPI_CALENDARIO, TIPO_LABELS, type TipoCalendario } from '@/lib/calendari'
 import { elencoCalendari } from '@/lib/calendari-dati'
+import { payloadClient } from '@/lib/payload'
 
 import styles from './calendari.module.css'
 import { PERCORSI, percorsoCalendario } from '@/lib/percorsi'
@@ -18,6 +20,12 @@ export const metadata: Metadata = {
   alternates: { canonical: PERCORSI.calendari },
 }
 
+const ICONE: Record<TipoCalendario, typeof Clock> = {
+  lezioni: Clock,
+  esami: CalendarDays,
+  presentazioni: Presentation,
+}
+
 const dataIt = (iso: string) =>
   new Intl.DateTimeFormat('it-IT', {
     day: 'numeric',
@@ -26,11 +34,11 @@ const dataIt = (iso: string) =>
   }).format(new Date(iso))
 
 export default async function CalendariPage() {
-  const calendari = await elencoCalendari()
-  const gruppi = TIPI_CALENDARIO.map((tipo) => ({
-    tipo,
-    voci: calendari.filter((c) => c.tipo === tipo),
-  })).filter((g) => g.voci.length > 0)
+  const appelli = await contaAppelliFuturi(await payloadClient())
+  // Prima l'orario delle lezioni, poi esami e presentazioni (ordine di TIPI_CALENDARIO)
+  const calendari = [...(await elencoCalendari())].sort(
+    (a, b) => TIPI_CALENDARIO.indexOf(a.tipo) - TIPI_CALENDARIO.indexOf(b.tipo),
+  )
 
   return (
     <div className={`container ${styles.page}`}>
@@ -47,55 +55,63 @@ export default async function CalendariPage() {
         sommario="Orario delle lezioni, esami e presentazioni: si consultano qui, con i filtri, e si stampano."
       />
 
-      <section aria-labelledby="esami-iscrizioni" className={styles.gruppo}>
-        <h2 id="esami-iscrizioni">Esami e iscrizioni</h2>
-        <ul>
+      {/* Una griglia sola a tutta larghezza (due colonne fino a quattro schede, poi tre): con poche voci per tipo le
+          sezioni separate lasciavano mezza pagina vuota. Il tipo sta nell'occhiello della scheda. */}
+      <section aria-labelledby="tutti-calendari">
+        <h2 id="tutti-calendari" className="visually-hidden">
+          Calendari
+        </h2>
+        <ul className={styles.griglia} data-poche={calendari.length <= 3 ? true : undefined}>
           <li>
-            <Link href={PERCORSI.esami}>
-              <span className={styles.anno}>Sessione in corso</span>
+            <Link href={PERCORSI.esami} className={styles.scheda}>
+              <span className={styles.tipo}>
+                <CalendarCheck size={20} strokeWidth={1.5} aria-hidden />
+                Esami e iscrizioni
+              </span>
               <span className={styles.titolo}>Appelli d’esame</span>
               <span className={styles.sottotitolo}>
                 Data, ora, aula e commissione; gli studenti si iscrivono da qui.
               </span>
               <span className={styles.piede}>
-                <span>Sempre aggiornato</span>
+                {appelli > 0 ? (
+                  <span className={styles.inCorso}>
+                    {appelli === 1 ? '1 appello' : `${appelli} appelli`} in programma
+                  </span>
+                ) : null}
                 <span className={styles.apri} aria-hidden="true">
                   Apri <ArrowRight size={16} strokeWidth={1.5} />
                 </span>
               </span>
             </Link>
           </li>
-        </ul>
-      </section>
-
-      {gruppi.length === 0 ? (
-        <p className={styles.vuoto}>Non ci sono ancora calendari pubblicati.</p>
-      ) : (
-        gruppi.map((g) => (
-          <section key={g.tipo} aria-labelledby={`tipo-${g.tipo}`} className={styles.gruppo}>
-            <h2 id={`tipo-${g.tipo}`}>{TIPO_LABELS[g.tipo]}</h2>
-            <ul>
-              {g.voci.map((c) => (
-                <li key={c.id}>
-                  <Link href={percorsoCalendario(c.slug)}>
-                    <span className={styles.anno}>A.A. {c.annoAccademico}</span>
-                    <span className={styles.titolo}>{c.titolo}</span>
-                    {c.sottotitolo ? (
-                      <span className={styles.sottotitolo}>{c.sottotitolo}</span>
-                    ) : null}
-                    <span className={styles.piede}>
-                      <span>Aggiornato il {dataIt(c.updatedAt)}</span>
-                      <span className={styles.apri} aria-hidden="true">
-                        Apri <ArrowRight size={16} strokeWidth={1.5} />
-                      </span>
+          {calendari.map((c) => {
+            const Icona = ICONE[c.tipo]
+            return (
+              <li key={c.id}>
+                <Link href={percorsoCalendario(c.slug)} className={styles.scheda}>
+                  <span className={styles.tipo}>
+                    <Icona size={20} strokeWidth={1.5} aria-hidden />
+                    {TIPO_LABELS[c.tipo]} · A.A.&nbsp;{c.annoAccademico}
+                  </span>
+                  <span className={styles.titolo}>{c.titolo}</span>
+                  {c.sottotitolo ? (
+                    <span className={styles.sottotitolo}>{c.sottotitolo}</span>
+                  ) : null}
+                  <span className={styles.piede}>
+                    <span>Aggiornato il {dataIt(c.updatedAt)}</span>
+                    <span className={styles.apri} aria-hidden="true">
+                      Apri <ArrowRight size={16} strokeWidth={1.5} />
                     </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+        {calendari.length === 0 ? (
+          <p className={styles.vuoto}>Non ci sono ancora altri calendari pubblicati.</p>
+        ) : null}
+      </section>
     </div>
   )
 }

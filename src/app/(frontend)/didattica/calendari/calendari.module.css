@@ -3,20 +3,12 @@
 }
 
 .vuoto {
+  margin-top: var(--space-4);
   color: var(--color-text-muted);
 }
 
-.gruppo + .gruppo {
-  margin-top: var(--space-7);
-}
-
-.gruppo h2 {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-2xl);
-  letter-spacing: var(--letter-spacing-tight);
-}
-
-.gruppo ul {
+/* Griglia unica a tutta larghezza: 3 colonne da computer (2 fino a quattro schede), 1 da telefono */
+.griglia {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   gap: var(--gap);
@@ -25,30 +17,51 @@
   list-style: none;
 }
 
-.gruppo a {
+@media (min-width: 64rem) {
+  .griglia {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .griglia[data-poche] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.scheda {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   height: 100%;
+  min-height: 15rem;
   padding: var(--space-5);
   color: var(--color-heading);
   background: var(--color-azzurro-200);
   text-decoration: none;
 }
 
-.gruppo a:hover {
+.scheda:hover {
   background: var(--color-azzurro-100);
 }
 
-.gruppo a:hover .titolo {
+.scheda:hover .titolo {
   text-decoration: underline;
 }
 
-.anno {
+.tipo {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-2);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
   color: var(--color-ardesia-dark);
+}
+
+.tipo svg {
+  flex: none;
+  color: var(--color-heading);
 }
 
 .titolo {
@@ -74,7 +87,19 @@
   color: var(--color-ardesia-dark);
 }
 
+/* Etichetta, non pulsante: maiuscoletto piccolo su fondo scuro */
+.inCorso {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  color: var(--color-on-brand);
+  background: var(--color-heading);
+}
+
 .apri {
+  margin-left: auto;
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
@@ -84,7 +109,7 @@
   border: 1px solid var(--color-heading);
 }
 
-.gruppo a:hover .apri {
+.scheda:hover .apri {
   color: var(--color-on-brand);
   background: var(--color-heading);
 }
