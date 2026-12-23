@@ -17,6 +17,8 @@ export type ContenutoEsternoProps = {
   /** Testo del pulsante, es. “Mostra la mappa”. */
   azione: string
   children: ReactNode
+  /** Mostrato solo finché il contenuto non è aperto, es. il link al servizio in una nuova scheda. */
+  alternativa?: ReactNode
   className?: string
 }
 
@@ -30,6 +32,7 @@ export function ContenutoEsterno({
   cosa,
   azione,
   children,
+  alternativa,
   className,
 }: ContenutoEsternoProps) {
   const { consentito, pronto } = useConsensoCategoria('esterni')
@@ -38,26 +41,29 @@ export function ContenutoEsterno({
   if (consentito || aperto) return <>{children}</>
 
   return (
-    <div className={[styles.segnaposto, className].filter(Boolean).join(' ')}>
-      <div className={styles.segnapostoInterno}>
-        <p>
-          Per mostrare {cosa} carichiamo un contenuto di {servizio}: da quel momento Google può
-          usare cookie e ricevere il tuo indirizzo IP.{' '}
-          <Link href="/cookie-policy">Cookie policy</Link>
-        </p>
-        <div className={styles.segnapostoAzioni}>
-          <Button variant="primary" onPress={() => setAperto(true)} isDisabled={!pronto}>
-            {azione}
-          </Button>
-          <Button
-            variant="ghost"
-            onPress={() => consentiCategoria('esterni')}
-            isDisabled={!pronto}
-          >
-            Mostra sempre mappe e video
-          </Button>
+    <>
+      <div className={[styles.segnaposto, className].filter(Boolean).join(' ')}>
+        <div className={styles.segnapostoInterno}>
+          <p>
+            Per mostrare {cosa} carichiamo un contenuto di {servizio}: da quel momento Google può
+            usare cookie e ricevere il tuo indirizzo IP.{' '}
+            <Link href="/cookie-policy">Cookie policy</Link>
+          </p>
+          <div className={styles.segnapostoAzioni}>
+            <Button variant="primary" onPress={() => setAperto(true)} isDisabled={!pronto}>
+              {azione}
+            </Button>
+            <Button
+              variant="ghost"
+              onPress={() => consentiCategoria('esterni')}
+              isDisabled={!pronto}
+            >
+              Mostra sempre mappe e video
+            </Button>
+          </div>
         </div>
       </div>
-    </div>
+      {alternativa}
+    </>
   )
 }

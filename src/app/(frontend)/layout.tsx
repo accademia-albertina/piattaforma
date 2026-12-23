@@ -13,15 +13,20 @@ import { GestoreConsenso } from '@/components/Consenso/GestoreConsenso'
 import { Visualizzatore } from '@/components/Visualizzatore/Visualizzatore'
 import { serviziStatistica } from '@/lib/consenso/regole'
 import { menuSito } from '@/lib/menu'
+import { DESCRIZIONE_SITO, NOME_SITO, OPEN_GRAPH_BASE, URL_SITO } from '@/lib/seo'
 import '@/styles/global.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
+  metadataBase: new URL(URL_SITO),
   title: {
-    default: 'Accademia Albertina di Belle Arti di Torino',
+    default: NOME_SITO,
     template: '%s · Accademia Albertina',
   },
-  description: 'Sito istituzionale dell’Accademia Albertina di Belle Arti di Torino.',
+  description: DESCRIZIONE_SITO,
+  openGraph: OPEN_GRAPH_BASE,
+  twitter: { card: 'summary_large_image' },
+  // Google può usare le foto grandi nei risultati e in Discover
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
 }
 
 export const viewport: Viewport = {

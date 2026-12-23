@@ -97,7 +97,8 @@ test.describe('Avvisi', () => {
     await expect(page).toHaveURL(/\/avvisi\/avviso-di-prova-1$/)
     await expect(page.getByRole('heading', { level: 1, name: 'Avviso di prova 1' })).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Percorso' })).toBeVisible()
-    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent()
+    // Il primo blocco sono le briciole di pane, l'ultimo il contenuto della pagina
+    const jsonLd = await page.locator('script[type="application/ld+json"]').last().textContent()
     expect(JSON.parse(jsonLd ?? '{}')['@type']).toBe('NewsArticle')
     expect(await violazioni(page)).toEqual([])
   })

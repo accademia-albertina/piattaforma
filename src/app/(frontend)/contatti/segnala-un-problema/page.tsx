@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   title: 'Segnala un problema',
   description:
     'Hai trovato un errore, un link che non funziona o un problema di accessibilità sul sito? Segnalacelo.',
+  // Il link in fondo a ogni pagina aggiunge ?da=…: per Google è sempre la stessa pagina
+  alternates: { canonical: PERCORSI.segnalaProblema },
 }
 
 type Props = { searchParams: Promise<{ da?: string; tipo?: string }> }

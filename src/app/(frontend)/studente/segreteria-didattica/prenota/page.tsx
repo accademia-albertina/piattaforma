@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: 'Prenota in segreteria',
   description:
     'Prenota un appuntamento in segreteria didattica per ritirare libretto, pergamena, certificati e altri documenti.',
+  alternates: { canonical: PERCORSI.prenotaSegreteria },
 }
 
 /** Prenotazione dei turni allo sportello della segreteria didattica (al posto di Amelia). */

@@ -26,6 +26,8 @@ import {
 } from '@/lib/scuole'
 import type { Scuola } from '@/payload-types'
 
+import { immagineSocial, metadati } from '@/lib/seo'
+import { IMMAGINI_SCUOLE } from '@/lib/immagini-scuole'
 import styles from './scuola.module.css'
 import { PERCORSI, percorsoDocente, percorsoScuola } from '@/lib/percorsi'
 
@@ -33,16 +35,23 @@ export const dynamic = 'force-dynamic'
 
 type Props = { params: Promise<{ slug: string }> }
 
+/** Foto di repertorio della scuola, per l'anteprima social. */
+function fotoRepertorio(slug: string | null | undefined) {
+  const foto = IMMAGINI_SCUOLE[slug ?? '']
+  return foto ? { url: foto.src, width: foto.width, height: foto.height } : null
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const scuola = await trovaScuola((await params).slug)
   if (!scuola) return { title: 'Scuola non trovata' }
-  return {
-    title: `Scuola di ${scuola.nome}`,
-    description:
+  return metadati({
+    titolo: `Scuola di ${scuola.nome}`,
+    descrizione:
       scuola.descrizione ||
       `Scuola di ${scuola.nome} dell’Accademia Albertina: Laurea, Laurea Magistrale, piani di studio e docenti.`,
-    alternates: { canonical: percorsoScuola(scuola.slug) },
-  }
+    percorso: percorsoScuola(scuola.slug),
+    immagine: immagineSocial(scuola.immagine) ?? fotoRepertorio(scuola.slug),
+  })
 }
 
 type Livello = keyof typeof LIVELLI
