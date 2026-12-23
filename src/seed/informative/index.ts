@@ -11,7 +11,14 @@ import type { Payload } from 'payload'
 import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 import type { Pagina } from '@/payload-types'
 
-import { COOKIE, EMAIL_PRIVACY, NOTE_LEGALI, PRIVACY } from './testo'
+import {
+  ARCHIVIO_TESI,
+  ARCHIVIO_TESI_VECCHIO,
+  COOKIE,
+  EMAIL_PRIVACY,
+  NOTE_LEGALI,
+  PRIVACY,
+} from './testo'
 
 export const PERCORSO_PRIVACY = 'privacy-policy'
 export const PERCORSO_COOKIE = 'cookie-policy'
@@ -48,6 +55,23 @@ export async function aggiornaInformative(payload: Payload) {
       context: CONTESTO,
     })
     payload.logger.info('Informativa privacy aggiornata per la nuova piattaforma.')
+  } else if (privacy) {
+    // Correzione una tantum: l’archivio tesi non è più aperto a tutti gli account (2026-12-22)
+    const json = JSON.stringify(privacy.blocchi ?? [])
+    if (json.includes(ARCHIVIO_TESI_VECCHIO)) {
+      await payload.update({
+        collection: 'pagine',
+        id: privacy.id,
+        data: {
+          blocchi: JSON.parse(json.split(ARCHIVIO_TESI_VECCHIO).join(ARCHIVIO_TESI)),
+          _status: 'published',
+        },
+        depth: 0,
+        overrideAccess: true,
+        context: CONTESTO,
+      })
+      payload.logger.info('Informativa privacy: corretto il paragrafo sull’archivio delle tesi.')
+    }
   }
 
   const cookie = await pagina(payload, PERCORSO_COOKIE)
