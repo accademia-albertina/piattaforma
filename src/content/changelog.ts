@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.67.2',
+    data: '2026-12-23',
+    titolo: 'Presentazione leggibile anche su iPhone',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Nel PDF della presentazione aperto su iPhone le ombre delle schermate diventavano rettangoli grigi: ora c’è un bordo sottile. Il file è anche più leggero.',
+      },
+    ],
+    pr: [0],
+  },
+  {
     versione: '0.67.1',
     data: '2026-12-23',
     titolo: 'Presentazione più nitida e aggiornata',
