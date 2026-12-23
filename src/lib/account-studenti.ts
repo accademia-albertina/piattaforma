@@ -10,8 +10,11 @@ import { classifyEmail, studentAccessExpiry } from '@/access/roles'
 /** Mesi tra la consegna della tesi e la cancellazione dell'account. */
 export const MESI_DOPO_LA_TESI = 3
 
-/** Gli anni accademici cambiano il 1° novembre: a quella data scade l'accesso. */
-const MESE_CAMBIO_ANNO = 10
+/**
+ * L'ultima sessione di tesi di un anno accademico è quella invernale, a febbraio-marzo dell'anno
+ * accademico dopo: l'accesso scade il 1° aprile, così chi si laurea a marzo può consegnare.
+ */
+const MESE_SCADENZA = 3
 
 type Account = {
   email: string
@@ -42,7 +45,8 @@ export function scadenzaAccesso(u: Account, immatricolazione?: string | null): D
   if (!soloStudente(u)) return null
   if (u.accessoFinoAl) return fineGiornata(u.accessoFinoAl)
   if (!isAnnoAccademico(immatricolazione)) return null
-  const inizio = new Date(Date.UTC(Number(immatricolazione.slice(0, 4)), MESE_CAMBIO_ANNO, 1))
+  // 2025/2026 → 1° aprile 2026, più 4 anni (triennio) = 1° aprile 2030
+  const inizio = new Date(Date.UTC(Number(immatricolazione.slice(0, 4)) + 1, MESE_SCADENZA, 1))
   return studentAccessExpiry(classifyEmail(u.email)!, inizio)
 }
 

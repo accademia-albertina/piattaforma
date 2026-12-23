@@ -136,8 +136,8 @@ describe('Account degli studenti: scadenza e cancellazione', () => {
   })
 
   it('la scadenza vale solo se accesa, e solo per chi ha un anno di immatricolazione', async () => {
-    const dopo = new Date('2029-11-01T00:00:00.000Z')
-    const prima = new Date('2029-10-31T00:00:00.000Z')
+    const dopo = new Date('2030-04-01T00:00:00.000Z')
+    const prima = new Date('2030-03-31T00:00:00.000Z')
     expect(await accessoScaduto(payload, u.iscritta, undefined, dopo)).toBe(false)
     await imposta({ scadenzaAttiva: true })
     expect(await accessoScaduto(payload, u.iscritta, undefined, prima)).toBe(false)

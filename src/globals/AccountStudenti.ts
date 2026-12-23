@@ -29,7 +29,7 @@ export const AccountStudenti: GlobalConfig = {
       defaultValue: false,
       admin: {
         description:
-          'Lo studente non entra più dal 1° novembre dopo 4 anni accademici (triennio) o 3 (biennio) dall’immatricolazione. Non si cancella niente. Per dare più tempo a uno studente scrivi una data in “Accesso fino al” nella sua scheda. Chi non ha compilato il profilo di studio non scade.',
+          'Lo studente non entra più dal 1° aprile che segue i suoi 4 anni accademici (triennio) o 3 (biennio), cioè dopo l’ultima sessione di tesi. Esempio: triennio 2025/2026, fino al 31 marzo 2030. Non si cancella niente. Per dare più tempo a uno studente scrivi una data in “Accesso fino al” nella sua scheda. Chi non ha compilato il profilo di studio non scade.',
       },
     },
     {

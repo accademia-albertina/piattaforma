@@ -43,12 +43,12 @@ afterEach(() => {
 describe('Regole di durata degli account', () => {
   const studente = (email: string) => ({ email, roles: ['studente'] })
 
-  it('scade il 1° novembre dopo 4 o 3 anni accademici', () => {
+  it('scade il 1° aprile dopo la sessione invernale del quarto o terzo anno accademico', () => {
     expect(scadenzaAccesso(studente('1t@albertina.academy'), '2025/2026')?.toISOString()).toBe(
-      '2029-11-01T00:00:00.000Z',
+      '2030-04-01T00:00:00.000Z',
     )
     expect(scadenzaAccesso(studente('1b@albertina.academy'), '2025/2026')?.toISOString()).toBe(
-      '2028-11-01T00:00:00.000Z',
+      '2029-04-01T00:00:00.000Z',
     )
     expect(scadenzaAccesso(studente('1t@albertina.academy'))).toBeNull()
   })
