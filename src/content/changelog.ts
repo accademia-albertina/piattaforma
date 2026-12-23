@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.59.3',
+    data: '2026-12-23',
+    titolo: 'Accessibilità: seconda verifica',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'La Dichiarazione di accessibilità descrive le verifiche fatte davvero: un campione di circa 200 pagine, e la prova con un lettore di schermo ancora da fare.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Etichette del riquadro “Persone” nelle pagine delle scuole più leggibili; alcune pagine di corsi, avvisi, Albo e trasparenza non scorrono più di lato da telefono.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Amministrazione trasparente: le note dei documenti non mostrano più i codici HTML arrivati da WordPress.',
+      },
+    ],
+    pr: [138],
+  },
+  {
     versione: '0.59.2',
     data: '2026-12-23',
     titolo: 'Informativa privacy: archivio delle tesi',

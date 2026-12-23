@@ -46,6 +46,11 @@
   color: var(--color-text-muted);
 }
 
+/* Sul riquadro azzurro il grigio non arriva a 4,5:1 */
+.persone dt {
+  color: var(--color-ardesia-dark);
+}
+
 .dati dd,
 .persone dd {
   margin: 0;

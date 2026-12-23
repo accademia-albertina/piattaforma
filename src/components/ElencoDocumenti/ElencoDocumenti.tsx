@@ -1,10 +1,17 @@
 import { Download, FileText, Image as IconaImmagine, Link2 } from 'lucide-react'
 
 import { type Documento, formatoDocumento, hrefDocumento } from '@/lib/albo'
+import { decodificaEntitaHtml, togliTag } from '@/lib/wp-import/html-testo'
 import { formatDimensione } from '@/utilities/format'
 import { attributiFile, indirizzoLettura, tipoAnteprima } from '@/utilities/pdf'
 
 import styles from './ElencoDocumenti.module.css'
+
+/** Le note importate da WordPress contengono HTML: si mostra solo il testo, con gli a capo. */
+const testoNota = (nota?: string | null) =>
+  decodificaEntitaHtml(togliTag(nota ?? ''))
+    .replace(/\n\s*\n\s*/g, '\n\n')
+    .trim()
 
 /**
  * Documenti di un atto dell'Albo o di una sottosezione della trasparenza: nome, formato e,
@@ -56,7 +63,7 @@ export function ElencoDocumenti({
                 </a>
               ) : null}
             </div>
-            {d.nota ? <p className={styles.nota}>{d.nota}</p> : null}
+            {testoNota(d.nota) ? <p className={styles.nota}>{testoNota(d.nota)}</p> : null}
           </li>
         )
       })}

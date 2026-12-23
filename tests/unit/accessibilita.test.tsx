@@ -2,6 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { nominaElementi } from '@/components/admin/AccessibilitaPannello'
+import { ElencoDocumenti } from '@/components/ElencoDocumenti/ElencoDocumenti'
 import { Testo } from '@/components/Testo/Testo'
 import { DICHIARAZIONE, SEGNALAZIONI } from '@/seed/accessibilita/testo'
 
@@ -98,6 +99,17 @@ describe('Pannello: nomi accessibili che Payload non dà', () => {
     expect(document.querySelector('.dropdown-indicator')?.getAttribute('tabindex')).toBe('-1')
     // se Payload il nome lo dà già, resta il suo
     expect(nome('[aria-label="Avanti"]')).toBe('Avanti')
+  })
+})
+
+describe('Note dei documenti', () => {
+  it('l’HTML importato da WordPress non si vede come testo', () => {
+    const nota = '<strong>Relazioni</strong>\n&nbsp;\n\n<strong>Provvedimenti</strong>'
+    const { container } = render(
+      <ElencoDocumenti documenti={[{ nome: 'Piano', url: '/piano.pdf', nota }]} />,
+    )
+    expect(container.textContent).toContain('Relazioni\n\nProvvedimenti')
+    expect(container.textContent).not.toContain('<strong>')
   })
 })
 
