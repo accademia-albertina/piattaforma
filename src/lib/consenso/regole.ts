@@ -70,7 +70,10 @@ export const statisticheAttive = (s: ServiziStatistica) => Boolean(s.ga || s.cla
 export const serveBanner = (s: ServiziStatistica) => statisticheAttive(s)
 
 /** Valore del cookie → consenso, o null se manca, è illeggibile, vecchio o scaduto. */
-export function leggiValore(valore: string | null | undefined, adesso = new Date()): Consenso | null {
+export function leggiValore(
+  valore: string | null | undefined,
+  adesso = new Date(),
+): Consenso | null {
   if (!valore) return null
   try {
     const dati = JSON.parse(decodeURIComponent(valore)) as Partial<Consenso>

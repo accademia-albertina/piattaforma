@@ -14,11 +14,12 @@ import {
   type VoceMenu,
 } from '@/lib/navigazione'
 
+import { BarraServizi } from '../BarraServizi/BarraServizi'
 import { MenuLink } from '../MenuLink/MenuLink'
 import { MenuUtente, type UtenteCollegato } from '../MenuUtente/MenuUtente'
 import { RicercaRapida } from '../RicercaRapida/RicercaRapida'
 
-import { useCompatto, useMediaQuery } from './hooks'
+import { useMediaQuery, useTestata } from './hooks'
 
 import styles from './SiteHeader.module.css'
 
@@ -30,6 +31,8 @@ export type SiteHeaderProps = {
   colonne?: GruppoMenu[][]
   /** Utente collegato (storie e test); se assente lo chiede al server. */
   utente?: UtenteCollegato | null
+  /** Home della Pinacoteca: se c’è, la barra in alto permette di passare da un sito all’altro. */
+  pinacoteca?: string
 }
 
 export function SiteHeader({
@@ -38,6 +41,7 @@ export function SiteHeader({
   inEvidenza = MENU_IN_EVIDENZA,
   colonne = MENU_PRINCIPALE,
   utente,
+  pinacoteca,
 }: SiteHeaderProps) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -111,7 +115,7 @@ export function SiteHeader({
     }
   }, [open])
 
-  const compatto = useCompatto()
+  const { compatto, nascosta } = useTestata(open)
   const desktop = useMediaQuery('(min-width: 64rem)', true)
 
   const current = (href: string) => (path === href ? 'page' : undefined)
@@ -129,26 +133,17 @@ export function SiteHeader({
   return (
     <>
       {/* La barra dei servizi scorre via con la pagina; resta fissa solo la barra rossa. */}
-      <div className={styles.topBar}>
-        <nav aria-label="Servizi" className={`container ${styles.topBarInner}`}>
-          <ul className={`${styles.utilityList} ${styles.utilitySinistra}`}>
-            {servizi.sinistra.map((v) => (
-              <li key={v.href}>
-                <MenuLink voce={v} />
-              </li>
-            ))}
-          </ul>
-          <ul className={styles.utilityList}>
-            {servizi.destra.map((v) => (
-              <li key={v.href}>
-                <MenuLink voce={v} />
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      <BarraServizi
+        siti={pinacoteca ? { attuale: 'accademia', accademia: '/', pinacoteca } : undefined}
+        {...servizi}
+      />
 
-      <header ref={headerRef} className={styles.header} data-compatto={compatto || undefined}>
+      <header
+        ref={headerRef}
+        className={styles.header}
+        data-compatto={compatto || undefined}
+        data-nascosta={nascosta || undefined}
+      >
         <Disclosure isExpanded={open} onExpandedChange={setOpen} className={styles.main}>
           <div className={`container ${styles.mainInner}`}>
             <Link href="/" className={styles.brand}>

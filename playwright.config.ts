@@ -44,5 +44,7 @@ export default defineConfig({
     command: process.env.CI ? 'pnpm start' : 'pnpm dev',
     reuseExistingServer: true,
     url: 'http://localhost:3000',
+    // Secondo sito sul suo dominio: i browser portano *.localhost alla macchina locale
+    env: { PINACOTECA_DOMINI: 'pinacoteca.localhost' },
   },
 })

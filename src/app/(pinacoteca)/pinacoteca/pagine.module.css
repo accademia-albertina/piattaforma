@@ -1,0 +1,324 @@
+/* Impaginazione comune alle pagine interne della Pinacoteca */
+.pagina {
+  padding-block: var(--space-6) var(--section-pad);
+}
+
+.pagina h2 {
+  font-size: var(--font-size-2xl);
+}
+
+.pagina h3 {
+  font-size: var(--font-size-xl);
+}
+
+.sezione + .sezione {
+  margin-top: var(--section-pad);
+}
+
+.sezione > h2 {
+  margin-bottom: var(--space-4);
+}
+
+.nota {
+  max-width: var(--measure);
+  color: var(--color-ardesia-dark);
+  font-size: var(--font-size-xs);
+}
+
+/* Testi scritti nel pannello */
+.testo {
+  max-width: var(--measure);
+}
+
+.testo > :first-child {
+  margin-top: 0;
+}
+
+.testo > :last-child {
+  margin-bottom: 0;
+}
+
+.testo h2 {
+  margin-block: var(--space-6) var(--space-3);
+}
+
+.testo li::marker {
+  color: var(--color-oro);
+}
+
+/* Il testo che segue una tabella o un elenco non sta appoggiato all'ultimo filetto */
+:is(.dati, .tabella, .voci, .opere) + p,
+.provenienza {
+  margin-top: var(--space-4);
+}
+
+.intro {
+  max-width: var(--measure);
+}
+
+.colonne {
+  display: grid;
+  gap: var(--space-6) calc(var(--gap) * 2);
+  align-items: start;
+}
+
+.opere {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--gap);
+}
+
+.voci {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.voci li {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.dati {
+  margin: 0;
+}
+
+.dati > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.dati > div:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dati dt {
+  color: var(--color-oro-testo);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dati dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tabella {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabella :is(th, td) {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabella :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabella thead th {
+  color: var(--color-oro-testo);
+  font-size: var(--font-size-xs);
+}
+
+.tabella tbody th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.foto {
+  width: 100%;
+  height: auto;
+}
+
+.fotoAlta {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+
+.quadri {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.figura {
+  margin: 0;
+}
+
+.figura figcaption p {
+  margin: 0;
+}
+
+.fotoArticolo {
+  max-width: 50rem;
+  margin-bottom: var(--space-5);
+}
+
+.quadri figure {
+  margin: 0;
+}
+
+.quadri figcaption p {
+  margin: 0;
+}
+
+.titoloOpera {
+  font-family: var(--font-family-museo);
+  font-style: italic;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-snug);
+}
+
+.navigazione {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--section-pad);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-oro);
+}
+
+.navigazione a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+}
+
+.capitolo {
+  display: grid;
+  gap: var(--space-4) calc(var(--gap) * 2);
+  align-items: start;
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.capitolo h3 {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-2xl);
+}
+
+.sottotitolo {
+  margin: 0 0 var(--space-3);
+  color: var(--color-oro-testo);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.video {
+  display: grid;
+  gap: var(--gap);
+  margin-top: var(--space-5);
+}
+
+/* Cartoni: pagina scura come la sala */
+.sala {
+  --color-focus: #ffffff;
+  --color-focus-contrast: #12191d;
+  background: var(--color-sala);
+  color: var(--color-on-brand);
+}
+
+.sala :is(h2, h3, a) {
+  color: inherit;
+}
+
+.sala .sottotitolo {
+  color: var(--color-oro);
+}
+
+.muro {
+  --altezza-opera: 24rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-5) var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.muro li {
+  max-width: 100%;
+}
+
+.muro p {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 40rem) {
+  .muro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .opere {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .colonne,
+  .video {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capitolo[data-con-foto] {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .opere {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .articolo {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  }
+
+  .scheda {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  /* Il quadro resta accanto al testo lungo */
+  .quadroFisso {
+    position: sticky;
+    top: calc(var(--altezza-testata-museo) + var(--space-4));
+    --altezza-opera: calc(100vh - var(--altezza-testata-museo) - 11rem);
+  }
+}
+
+@media print {
+  .sala {
+    background: none;
+    color: #000;
+  }
+
+  .sala .sottotitolo {
+    color: #000;
+  }
+
+  .navigazione,
+  .azioni {
+    display: none;
+  }
+}

@@ -25,6 +25,10 @@ services:
           property: connectionString
       - key: PAYLOAD_SECRET
         generateValue: true
+      # Con i quadri della Pinacoteca la memoria saliva a 560 MB e il server ripartiva: glibc ne
+      # trattiene una riserva per ogni filo. Con due sole riserve il picco è 360 MB.
+      - key: MALLOC_ARENA_MAX
+        value: '2'
       - key: MEDIA_DIR
         value: /var/data/media
       - key: SEED_DEMO

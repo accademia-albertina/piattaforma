@@ -12,6 +12,8 @@
   --font-family: 'Albert Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Corsivo da libro antico, solo per il motto in home (Fede, 2026-11-07: niente script calligrafici) */
   --font-family-motto: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  /* Titoli della Pinacoteca: sempre in peso regolare (Fede, 2026-11-17) */
+  --font-family-museo: 'EB Garamond', Garamond, 'Times New Roman', serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -26,6 +28,8 @@
   --font-size-2xl: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem); /* 26→36 */
   --font-size-3xl: clamp(2rem, 1.5rem + 1.6vw, 2.75rem); /* 32→44 */
   --font-size-display: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem); /* 36→52: titoli di pagina e hero */
+
+  --font-size-museo: clamp(2.6rem, 1.6rem + 3.9vw, 4.9rem); /* 42→78: titolo della home della Pinacoteca */
 
   --letter-spacing-tight: -0.015em; /* titoli grandi */
   --letter-spacing-caps: 0.08em; /* etichette maiuscole */
@@ -50,7 +54,9 @@
   --container-pad: clamp(1rem, 3vw, 2rem);
   /* Altezza dell’header ridotto (desktop): i box laterali sticky stanno sotto, con aria */
   --altezza-header-compatto: 68px;
-  --sticky-top: calc(var(--altezza-header-compatto) + var(--space-5));
+  /* Dove finisce la testata adesso: 0 quando è nascosta (in fondo al file) */
+  --sotto-testata: var(--altezza-header-compatto);
+  --sticky-top: calc(var(--sotto-testata) + var(--space-5));
   --gap: 1.875rem; /* 30 */
   --section-pad: clamp(3rem, 2rem + 4vw, 5.625rem); /* fino a 90 */
 
@@ -77,4 +83,9 @@
     --duration-fast: 0ms;
     --duration-base: 0ms;
   }
+}
+
+/* Scendendo la testata sparisce (useTestata): ciò che le sta attaccato sotto sale con lei */
+:root[data-testata-nascosta] {
+  --sotto-testata: 0px;
 }

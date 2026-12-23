@@ -27,6 +27,108 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.72.1',
+    data: '2026-12-23',
+    titolo: 'La Pinacoteca nella presentazione',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'La presentazione della pagina Crediti ha un capitolo sulla Pinacoteca: il nuovo sito, la collezione, il ruolo e le guide per chi la cura. Le schermate mostrano la nuova barra in alto.',
+      },
+    ],
+    pr: [158],
+  },
+  {
+    versione: '0.72.0',
+    data: '2026-12-23',
+    titolo: 'Guide per la Pinacoteca e testata che lascia spazio',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Scendendo la testata sparisce e basta risalire di poco per rivederla, sul sito dell’Accademia e su quello della Pinacoteca.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Guida del pannello: cinque guide con schermate per chi aggiorna la Pinacoteca, dai primi passi alle immagini.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Chi ha il ruolo Pinacoteca vede e corregge tutte le immagini del museo, anche quelle caricate dai colleghi.',
+      },
+    ],
+    pr: [157],
+  },
+  {
+    versione: '0.71.1',
+    data: '2026-12-23',
+    titolo: 'Sito stabile anche con molte immagini',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Aprendo una dopo l’altra molte pagine con quadri il server poteva riavviarsi e il sito restava irraggiungibile per qualche minuto: ora usa molta meno memoria.',
+      },
+    ],
+    pr: [156],
+  },
+  {
+    versione: '0.71.0',
+    data: '2026-12-23',
+    titolo: 'La Pinacoteca si aggiorna dal pannello',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel menu del pannello c’è il gruppo Pinacoteca: opere della collezione, mostre ed eventi, orari e prezzi. Ogni modifica si vede subito sul sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nuovo ruolo Pinacoteca, per chi cura il museo: vede solo queste sezioni e i file che carica.',
+      },
+    ],
+    pr: [155],
+  },
+  {
+    versione: '0.70.0',
+    data: '2026-12-23',
+    titolo: 'Le pagine della Pinacoteca',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il sito della Pinacoteca in anteprima ha tutte le sue pagine: visita e prezzi, mostre ed eventi, collezione con una scheda per ogni autore, Cartoni Gaudenziani, scuole e famiglie, storia e contatti.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Le opere e i cartoni si aprono ingranditi, a tutto schermo.',
+      },
+    ],
+    pr: [154],
+  },
+  {
+    versione: '0.69.0',
+    data: '2026-12-23',
+    titolo: 'Prime fondamenta del sito della Pinacoteca',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nell’anteprima, all’indirizzo /pinacoteca, c’è la prima home del nuovo sito della Pinacoteca. Il sito attuale della Pinacoteca e quello dell’Accademia non cambiano.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nella barra in alto si passa dall’Accademia alla Pinacoteca e viceversa. La barra resta una sola: il link al Ministero si sposta a destra, accanto a Isidata.',
+      },
+    ],
+    pr: [153],
+  },
+  {
     versione: '0.68.1',
     data: '2026-12-23',
     titolo: 'Presentazione leggibile anche su iPhone',

@@ -104,7 +104,8 @@
 @media (min-width: 48rem) {
   .table thead th {
     position: sticky;
-    top: var(--altezza-header-compatto);
+    top: var(--sotto-testata);
+    transition: top var(--duration-base) var(--ease-out);
     z-index: 1;
     background: var(--color-bg);
     border-bottom: 0;

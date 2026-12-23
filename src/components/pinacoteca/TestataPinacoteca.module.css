@@ -1,0 +1,171 @@
+.testata {
+  --color-focus: #ffffff;
+  --color-focus-contrast: #12191d;
+  color: var(--color-on-brand);
+}
+
+.menu ul,
+.pannello ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.testata a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.pannello a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.menu a[aria-current],
+.pannello a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-oro);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+/* L'altezza non cambia mai: la prima fascia di ogni pagina sale sotto la testata della stessa misura */
+.testata {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--altezza-testata-museo);
+  margin-bottom: calc(-1 * var(--altezza-testata-museo));
+  border-bottom: 1px solid rgb(255 255 255 / 0.22);
+  transition:
+    background-color var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-out);
+}
+
+/* Scendendo sparisce, risalendo di poco torna; con la tastiera si rivede subito */
+.testata[data-nascosta]:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+
+.testata[data-pieno] {
+  background: var(--color-sala);
+}
+
+.riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--altezza-testata-museo);
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: calc(var(--altezza-testata-museo) - var(--space-4));
+}
+
+.menu {
+  display: none;
+}
+
+.pulsanteMenu {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pulsanteMenu[data-focus-visible] {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Due linee, come nel sito attuale della Pinacoteca */
+.righe {
+  display: grid;
+  gap: 6px;
+  width: 26px;
+}
+
+.righe span {
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--duration-fast) ease;
+}
+
+.righe[data-aperto] span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.righe[data-aperto] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.pannello {
+  background: var(--color-sala);
+}
+
+.pannello nav {
+  padding-block: var(--space-2) var(--space-5);
+}
+
+.pannello li + li {
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.pannello a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: var(--font-family-museo);
+  font-size: var(--font-size-xl);
+}
+
+@media (min-width: 64rem) {
+  .menu {
+    display: block;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    white-space: nowrap;
+  }
+
+  .pulsanteMenu,
+  .pannello {
+    display: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  .menu ul {
+    gap: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testata,
+  .righe span {
+    transition: none;
+  }
+}

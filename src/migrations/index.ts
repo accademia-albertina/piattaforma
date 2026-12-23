@@ -44,6 +44,7 @@ import * as migration_20261223_012451_contatti_sedi_recapiti from './20261223_01
 import * as migration_20261223_082000_relatori_tesi from './20261223_082000_relatori_tesi'
 import * as migration_20261223_082119_account_studenti from './20261223_082119_account_studenti'
 import * as migration_20261223_090422_domande_frequenti from './20261223_090422_domande_frequenti'
+import * as migration_20261223_160827_pinacoteca from './20261223_160827_pinacoteca'
 
 export const migrations = [
   {
@@ -275,5 +276,10 @@ export const migrations = [
     up: migration_20261223_090422_domande_frequenti.up,
     down: migration_20261223_090422_domande_frequenti.down,
     name: '20261223_090422_domande_frequenti',
+  },
+  {
+    up: migration_20261223_160827_pinacoteca.up,
+    down: migration_20261223_160827_pinacoteca.down,
+    name: '20261223_160827_pinacoteca',
   },
 ]

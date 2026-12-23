@@ -1,0 +1,72 @@
+.fascia {
+  --color-focus: #ffffff;
+  --color-focus-contrast: #12191d;
+  position: relative;
+  padding-block: calc(var(--altezza-testata-museo) + var(--space-6)) var(--space-6);
+  background: var(--color-sala);
+  color: var(--color-on-brand);
+}
+
+.fascia[data-con-foto] {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 58vh, 34rem);
+}
+
+.fascia[data-con-foto]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--velo-quadreria);
+}
+
+.sfondo {
+  object-fit: cover;
+}
+
+.interno {
+  position: relative;
+  z-index: 2;
+}
+
+/* “p” rende la regola più forte di quella del sito, qualunque sia l’ordine dei fogli di stile */
+.interno p:global(.eyebrow) {
+  color: inherit;
+}
+
+.interno h1 {
+  max-width: 22ch;
+  margin-bottom: 0;
+  color: inherit;
+  font-size: var(--font-size-display);
+  text-wrap: balance;
+}
+
+.sommario {
+  max-width: 60ch;
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-snug);
+}
+
+.briciole {
+  padding-block: var(--space-3) 0;
+}
+
+@media print {
+  .fascia,
+  .fascia[data-con-foto] {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: #000;
+  }
+
+  .fascia::before,
+  .sfondo,
+  .briciole {
+    display: none;
+  }
+}

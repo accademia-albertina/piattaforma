@@ -85,7 +85,9 @@ export function htmlEmail(c: ContenutoEmail): string {
         <tr><td style="padding:16px 20px">
           ${c.dettagli
             .map(
-              (d) => `<p style="margin:0 0 8px;font-family:${FONT};font-size:15px;line-height:1.5;color:${COLORI.testo}">
+              (
+                d,
+              ) => `<p style="margin:0 0 8px;font-family:${FONT};font-size:15px;line-height:1.5;color:${COLORI.testo}">
             <span style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${COLORI.secondario}">${escape(d.etichetta)}</span>
             <strong style="font-weight:600;color:${COLORI.titolo}">${escape(d.valore)}</strong></p>`,
             )

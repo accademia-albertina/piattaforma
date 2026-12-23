@@ -1,0 +1,32 @@
+/*
+ * Differenze della Pinacoteca rispetto al sito dell'Accademia: stessi token e stessa griglia,
+ * titoli in EB Garamond (mai in grassetto) e filetti oro. Si carica solo nel suo layout.
+ */
+[data-sito='pinacoteca'] :is(h1, h2, h3) {
+  font-family: var(--font-family-museo);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.005em;
+  line-height: 1.12;
+}
+
+/* :where: i componenti possono cambiare la misura con una sola classe */
+:where([data-sito='pinacoteca']) h2 {
+  font-size: clamp(2.1rem, 1.6rem + 1.9vw, 3.1rem);
+}
+
+[data-sito='pinacoteca'] .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-oro-testo);
+}
+
+[data-sito='pinacoteca'] .eyebrow::before {
+  content: '';
+  flex: none;
+  width: 2rem;
+  height: 1px;
+  background: var(--color-oro);
+}
