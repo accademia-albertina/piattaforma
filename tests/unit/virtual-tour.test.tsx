@@ -40,6 +40,28 @@ describe('Virtual tour incorporato', () => {
     expect(container.querySelector('iframe')).toBeNull()
   })
 
+  it('dal tour, scegliere un piano riporta al modello su quel piano', async () => {
+    const { container } = render(<VirtualTour src={URL_TOUR} immagine={foto} />)
+    fireEvent.click(await screen.findByRole('button', { name: /^Cortile/ }))
+    await screen.findByTitle(/Virtual tour.*Cortile/)
+    fireEvent.click(screen.getByRole('radio', { name: 'Secondo piano' }))
+    expect(container.querySelector('iframe')).toBeNull()
+    expect(screen.getByRole('button', { name: /^Scalone/ })).toBeTruthy()
+  })
+
+  it('il tour non può portare fuori dal sito né, senza schermo intero, aprire finestre', async () => {
+    render(<VirtualTour src={URL_TOUR} immagine={foto} />)
+    fireEvent.click(await screen.findByRole('button', { name: /^Cortile/ }))
+    const permessi = (await screen.findByTitle(/Virtual tour.*Cortile/)).getAttribute('sandbox')
+    expect(permessi).toContain('allow-scripts')
+    expect(permessi).not.toMatch(/top-navigation|popups/)
+
+    // Il nostro schermo intero funziona anche dove il browser non lo offre
+    fireEvent.click(screen.getByRole('button', { name: 'Schermo intero' }))
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(await screen.findByRole('button', { name: 'Schermo intero' })).toBeTruthy()
+  })
+
   it('scegliendo un piano l’elenco mostra solo i suoi ambienti', async () => {
     render(<VirtualTour src={URL_TOUR} immagine={foto} />)
     fireEvent.click(await screen.findByRole('radio', { name: 'Terzo piano' }))

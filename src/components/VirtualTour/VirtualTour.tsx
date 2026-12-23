@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowLeft, ArrowUpRight, Minus, Plus } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Maximize2, Minimize2, Minus, Plus } from 'lucide-react'
 import Image, { type StaticImageData } from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { Label, Radio, RadioGroup } from 'react-aria-components'
@@ -20,15 +20,32 @@ export type VirtualTourProps = {
 
 const CARTELLA = '/virtual-tour'
 const VISTE: Vista[] = ['complesso', 0, 1, 2, 3, 4]
-const LUOGHI = [
-  ['l-rotonda', 'Rotonda'],
+/** Etichette della vista d'insieme. Con il terzo valore si entra nel tour in quell'ambiente. */
+const LUOGHI: [id: string, nome: string, ambiente?: string][] = [
+  ['n-6', 'Civico 6, ingresso', 'ingresso'],
+  ['l-rotonda', 'Rotonda', 'rotonda'],
+  ['l-cortile', 'Cortile', 'cortile'],
+  ['l-salone', 'Salone d’onore', 'salone'],
+  ['l-terrazza', 'Terrazza', 'terrazza'],
   ['l-pinacoteca', 'Pinacoteca'],
-  ['n-6', 'Civico 6, ingresso'],
   ['n-8', 'Civico 8'],
   ['n-4', 'Civico 4'],
   ['v-accademia', 'via Accademia Albertina'],
   ['v-principe', 'via Principe Amedeo'],
 ]
+/**
+ * Il tour non deve portare fuori dal sito: niente navigazione della pagina. Dove lo schermo intero
+ * non esiste (iPhone) il tour aprirebbe se stesso in una nuova scheda, quindi lì niente finestre.
+ */
+const recinto = () =>
+  [
+    'allow-scripts',
+    'allow-same-origin',
+    'allow-forms',
+    'allow-pointer-lock',
+    'allow-orientation-lock',
+    ...(document.fullscreenEnabled ? ['allow-popups', 'allow-popups-to-escape-sandbox'] : []),
+  ].join(' ')
 const nomeVista = (v: Vista) => (v === 'complesso' ? 'Tutto il complesso' : PIANI_TOUR[v])
 
 /**
@@ -47,25 +64,56 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
   const tour = useRef<HTMLIFrameElement>(null)
   const riquadro = useRef<HTMLDivElement>(null)
   const partenza = useRef<HTMLElement | null>(null)
+  const [pianoSopra, setPianoSopra] = useState<number | null>(null)
+  const [intero, setIntero] = useState(false)
 
-  async function entra(a: Ambiente) {
+  async function entra(a: Ambiente, luogo = a.id) {
     partenza.current = document.activeElement as HTMLElement | null
     riquadro.current?.scrollIntoView({ block: 'nearest' })
-    await scena.current?.avvicina(a.id)
+    await scena.current?.avvicina(luogo)
     setDentro(a)
   }
   function esci() {
+    riduci()
     setDentro(null)
     scena.current?.torna()
     requestAnimationFrame(() => partenza.current?.focus({ preventScroll: true }))
   }
-  const entraDa = useRef(entra)
+  function riduci() {
+    setIntero(false)
+    if (document.fullscreenElement) void document.exitFullscreen()
+  }
+  async function allarga() {
+    // Senza schermo intero del browser (iPhone) il riquadro copre comunque tutta la pagina
+    setIntero(true)
+    await riquadro.current?.requestFullscreen?.().catch(() => {})
+  }
+  // Clic sul modello: un piano si apre, un ambiente porta nel tour
+  const scegli = useRef<(id: string) => void>(() => {})
   useEffect(() => {
-    entraDa.current = entra
+    scegli.current = (id) => {
+      if (id.startsWith('p-')) return cambia(Number(id.slice(2)) as Vista)
+      const a = CON_FOTO.find((x) => x.id === id)
+      if (a) void entra(a)
+    }
   })
+  useEffect(() => {
+    if (!intero) return
+    const uscito = () => !document.fullscreenElement && setIntero(false)
+    const tasto = (e: KeyboardEvent) => e.key === 'Escape' && setIntero(false)
+    document.addEventListener('fullscreenchange', uscito)
+    document.addEventListener('keydown', tasto)
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('fullscreenchange', uscito)
+      document.removeEventListener('keydown', tasto)
+      document.documentElement.style.overflow = ''
+    }
+  }, [intero])
 
   function sopra(id: string | null) {
     scena.current?.evidenzia(id)
+    setPianoSopra(id?.startsWith('p-') ? Number(id.slice(2)) : null)
     for (const [k, e] of segni.current) e.toggleAttribute('data-su', k === id)
   }
 
@@ -82,10 +130,7 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
       const dati = (await risposta.json()) as Modello
       if (!vivo) return
       scena.current = creaScena(el, segni.current, dati, {
-        suEntra: (id) => {
-          const a = CON_FOTO.find((x) => x.id === id)
-          if (a) void entraDa.current(a)
-        },
+        suEntra: (id) => scegli.current(id),
         suSopra: sopra,
       })
       setStato('pronto')
@@ -103,7 +148,20 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
     if (dentro) tour.current?.focus({ preventScroll: true })
   }, [dentro])
 
+  // Su telefono i piani scorrono in orizzontale: quello scelto dal modello resta in vista
+  const piani = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const riga = piani.current
+    const scelto = riga?.querySelector<HTMLElement>('[data-selected]')
+    if (riga && scelto)
+      riga.scrollTo?.({ left: scelto.offsetLeft - (riga.clientWidth - scelto.offsetWidth) / 2 })
+  }, [vista])
+
   function cambia(v: Vista) {
+    // Dal tour, scegliere un piano riporta al modello su quel piano
+    if (dentro) riduci()
+    setDentro(null)
+    setPianoSopra(null)
     setVista(v)
     scena.current?.mostra(v)
   }
@@ -117,6 +175,7 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
   return (
     <div className={styles.tour}>
       <RadioGroup
+        ref={piani}
         className={styles.piani}
         orientation="horizontal"
         value={String(vista)}
@@ -130,7 +189,12 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
         ))}
       </RadioGroup>
 
-      <div ref={riquadro} className={styles.riquadro} data-dentro={dentro ? '' : undefined}>
+      <div
+        ref={riquadro}
+        className={styles.riquadro}
+        data-dentro={dentro ? '' : undefined}
+        data-intero={intero ? '' : undefined}
+      >
         {assente ? (
           <Image
             src={immagine}
@@ -146,7 +210,7 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
               className={styles.tela}
               tabIndex={0}
               role="img"
-              aria-label={`Modello 3D della sede: ${nomeVista(vista)}. Con le frecce lo giri, con più e meno cambi lo zoom. Gli ambienti sono nell’elenco sotto.`}
+              aria-label={`Modello 3D della sede: ${nomeVista(vista)}. Con le frecce lo giri, con più e meno cambi lo zoom. I piani si aprono con i pulsanti sopra. Gli ambienti sono nell’elenco sotto.`}
               onKeyDown={(e) => {
                 if (scena.current?.tasto(e.key)) e.preventDefault()
               }}
@@ -173,19 +237,42 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
                   </span>
                 ),
               )}
-              {LUOGHI.map(([id, nome]) => (
-                <span
-                  key={id}
-                  ref={registra(id)}
-                  className={id.startsWith('v-') ? styles.via : styles.luogo}
-                >
-                  {nome}
-                </span>
-              ))}
+              {LUOGHI.map(([id, nome, ambiente]) => {
+                const a = CON_FOTO.find((x) => x.id === ambiente)
+                return a ? (
+                  <button
+                    key={id}
+                    ref={registra(id)}
+                    type="button"
+                    tabIndex={-1}
+                    className={styles.segno}
+                    onClick={() => void entra(a, id)}
+                  >
+                    {nome}
+                  </button>
+                ) : (
+                  <span
+                    key={id}
+                    ref={registra(id)}
+                    className={id.startsWith('v-') ? styles.via : styles.luogo}
+                  >
+                    {nome}
+                  </span>
+                )
+              })}
             </div>
             {stato === 'carica' && (
               <p className={styles.attesa} role="status">
                 Preparo il modello…
+              </p>
+            )}
+            {stato === 'pronto' && (
+              <p className={styles.guida} aria-hidden>
+                {vista !== 'complesso'
+                  ? 'Scegli un’etichetta scura per entrare'
+                  : pianoSopra === null
+                    ? 'Clicca un piano per aprirlo o un’etichetta scura per entrare'
+                    : `Apri: ${PIANI_TOUR[pianoSopra]}`}
               </p>
             )}
             {stato === 'pronto' && (
@@ -222,14 +309,27 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
                 {assente ? 'Torna all’elenco' : 'Torna al modello'}
               </Button>
               <p role="status">
+                <span>Punto di partenza</span>
                 <strong>{dentro.nome}</strong>
-                {dentro.sotto && <span>{dentro.sotto}</span>}
               </p>
+              <Button
+                variant="light"
+                className={styles.allarga}
+                aria-label={intero ? 'Esci da schermo intero' : 'Schermo intero'}
+                onPress={() => (intero ? riduci() : void allarga())}
+              >
+                {intero ? (
+                  <Minimize2 size={20} strokeWidth={1.75} aria-hidden />
+                ) : (
+                  <Maximize2 size={20} strokeWidth={1.75} aria-hidden />
+                )}
+              </Button>
             </div>
             <iframe
               ref={tour}
               src={hrefAmbiente(src, dentro.foto)}
               title={`Virtual tour dell’Accademia Albertina: ${dentro.nome}`}
+              sandbox={recinto()}
               allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking"
               referrerPolicy="strict-origin-when-cross-origin"
             />

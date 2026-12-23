@@ -27,6 +27,37 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.64.0',
+    data: '2026-12-23',
+    titolo: 'Virtual tour: modello più fedele e tutto navigabile',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Anche “Tutto il complesso” si naviga: passando sul palazzo si illumina il piano, con un clic si apre. Le etichette scure (Ingresso, Rotonda, Cortile, Salone d’onore, Terrazza) portano subito nelle foto a 360 gradi.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Dentro il tour c’è il pulsante “Schermo intero”, che funziona anche su iPhone.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Da telefono il tour non apre più una nuova scheda su tour.albertina-academy.it: si resta nel sito.',
+      },
+      {
+        tipo: 'corretto',
+        testo: 'Mentre si è nel tour, i pulsanti dei piani riportano al modello sul piano scelto.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il modello 3D non ha più buchi: facciate sul cortile, terrazza, tetti, Rotonda, giardino e campanile vicino somigliano di più al vero.',
+      },
+    ],
+    pr: [144],
+  },
+  {
     versione: '0.63.2',
     data: '2026-12-23',
     titolo: 'Verifica di sicurezza',
@@ -43,7 +74,8 @@ export const CHANGELOG: Versione[] = [
       },
       {
         tipo: 'migliorato',
-        testo: 'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
+        testo:
+          'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
       },
     ],
     pr: [141],
@@ -65,8 +97,7 @@ export const CHANGELOG: Versione[] = [
       },
       {
         tipo: 'corretto',
-        testo:
-          'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
+        testo: 'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
       },
       {
         tipo: 'corretto',
