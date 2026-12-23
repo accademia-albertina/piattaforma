@@ -50,6 +50,19 @@ export const CHANGELOG: Versione[] = [
     pr: [134],
   },
   {
+    versione: '0.61.2',
+    data: '2026-12-23',
+    titolo: 'Link ai Crediti nel footer',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Il link alla pagina Crediti compare in fondo al footer, dopo Stato del sito: prima mancava perché il menu salvato nel pannello non lo aveva.',
+      },
+    ],
+    pr: [137],
+  },
+  {
     versione: '0.61.1',
     data: '2026-12-23',
     titolo: 'Pagina Tesi: istruzioni per la consegna online',

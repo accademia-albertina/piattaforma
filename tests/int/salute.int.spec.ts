@@ -36,7 +36,7 @@ describe('Controllo di salute per il monitoraggio esterno', () => {
   })
 })
 
-describe('Link alla pagina Stato del sito', () => {
+describe('Link a Stato del sito e Crediti', () => {
   it('compare in fondo al footer, una sola volta anche se l’avvio si ripete', async () => {
     const payload = await getPayload({ config: await config })
     const { aggiornaLinkPagine } = await import('@/seed/link-pagine')
@@ -47,6 +47,8 @@ describe('Link alla pagina Stato del sito', () => {
     }
     const stato = (nav.footerLegale ?? []).filter((v) => v.url === '/stato')
     expect(stato).toHaveLength(1)
+    const crediti = (nav.footerLegale ?? []).filter((v) => v.url === '/crediti')
+    expect(crediti).toHaveLength(1)
   })
 })
 
