@@ -11,6 +11,10 @@ import { altriAvvisi, categorieAvviso, hrefAvvisi, sommarioAvviso, trovaAvviso }
 import type { Media, Scuola } from '@/payload-types'
 import { formatData } from '@/utilities/format'
 
+import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
+import { ACCADEMIA } from '@/lib/dati-strutturati'
+import { immagineSocial, metadati } from '@/lib/seo'
+import { percorsoAvviso } from '@/lib/percorsi'
 import styles from './avviso.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -20,18 +24,14 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const avviso = await trovaAvviso((await params).slug)
   if (!avviso) return { title: 'Avviso non trovato' }
-  const description = sommarioAvviso(avviso)
-  return {
-    title: avviso.titolo,
-    description,
-    alternates: { canonical: `/avvisi/${avviso.slug}` },
-    openGraph: {
-      type: 'article',
-      title: avviso.titolo,
-      description,
-      publishedTime: avviso.pubblicatoIl,
-    },
-  }
+  return metadati({
+    titolo: avviso.titolo,
+    descrizione: sommarioAvviso(avviso),
+    percorso: percorsoAvviso(avviso.slug),
+    immagine: immagineSocial(avviso.immagine),
+    pubblicatoIl: avviso.pubblicatoIl,
+    modificatoIl: avviso.updatedAt,
+  })
 }
 
 export default async function AvvisoPage({ params }: Props) {
@@ -58,15 +58,11 @@ export default async function AvvisoPage({ params }: Props) {
   })
 
   const jsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: avviso.titolo,
     datePublished: avviso.pubblicatoIl,
     dateModified: avviso.updatedAt,
-    publisher: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Accademia Albertina di Belle Arti di Torino',
-    },
+    publisher: ACCADEMIA,
   }
 
   return (
@@ -148,10 +144,7 @@ export default async function AvvisoPage({ params }: Props) {
         </aside>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <DatiStrutturati dati={jsonLd} />
     </article>
   )
 }

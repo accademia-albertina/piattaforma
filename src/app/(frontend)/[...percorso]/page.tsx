@@ -12,23 +12,41 @@ import { indirizzoDaWp } from '@/lib/redirect-wp'
 import { cercaSlug } from '@/lib/redirect-wp/cerca'
 import { type VoceSezione, vociSezione } from '@/lib/sezioni'
 
+import { immagineSocial, metadati } from '@/lib/seo'
+import type { Pagina } from '@/payload-types'
+import { lexicalToText } from '@/utilities/lexicalText'
 import styles from './pagina.module.css'
 
 export const dynamic = 'force-dynamic'
 
 type Props = { params: Promise<{ percorso: string[] }> }
 
+/** Senza sommario, la descrizione per Google è l'inizio del testo della pagina. */
+function testoIniziale(pagina: Pagina) {
+  const blocco = (pagina.blocchi ?? []).find((b) => b.blockType === 'testo')
+  return blocco ? lexicalToText(blocco.testo) : null
+}
+
+/** Prima immagine orizzontale della pagina, per l'anteprima social. */
+function immaginePagina(pagina: Pagina) {
+  for (const b of pagina.blocchi ?? []) {
+    const foto = b.blockType === 'immagine' ? immagineSocial(b.immagine) : null
+    if (foto?.width && foto.height && foto.width > foto.height) return foto
+  }
+  return null
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const trovata = await trovaPagina((await params).percorso)
   if (!trovata) return { title: 'Pagina non trovata' }
   const { pagina, bozza } = trovata
-  return {
-    title: pagina.titolo,
-    description: pagina.sommario ?? undefined,
-    alternates: { canonical: `/${pagina.percorso}` },
-    openGraph: { title: pagina.titolo, description: pagina.sommario ?? undefined },
-    robots: bozza ? { index: false } : undefined,
-  }
+  return metadati({
+    titolo: pagina.titolo,
+    descrizione: pagina.sommario || testoIniziale(pagina),
+    percorso: `/${pagina.percorso}`,
+    immagine: immaginePagina(pagina),
+    bozza,
+  })
 }
 
 export default async function PaginaIstituzionale({ params }: Props) {

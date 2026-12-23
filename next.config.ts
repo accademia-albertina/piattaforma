@@ -4,7 +4,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 import { serviziStatistica } from './src/lib/consenso/regole'
-import { PERCORSI, SPOSTAMENTI } from './src/lib/percorsi'
+import { REDIRECT_PERMANENTI, REDIRECT_TEMPORANEI, SPOSTAMENTI } from './src/lib/percorsi'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -96,34 +96,18 @@ const nextConfig: NextConfig = {
     return [
       // Pannello: la pagina Google Drive ora si chiama Integrazioni (Drive e WordPress)
       { source: '/admin/drive', destination: '/admin/integrazioni', permanent: false },
-      // Piani di studio oscurata (Fede 2026-11-18): i piani sono nelle pagine delle scuole
-      { source: '/didattica/piani-di-studio', destination: PERCORSI.scuole, permanent: false },
+      ...Object.entries(REDIRECT_TEMPORANEI).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: false,
+      })),
       // Indirizzi uniformati per sezione (Fede 2026-12-22): /corsi → /didattica/corsi e così
       // via, schede singole comprese. Vedi src/lib/percorsi.ts.
       ...SPOSTAMENTI.flatMap(([vecchio, nuovo]) => [
         { source: vecchio, destination: nuovo, permanent: true },
         { source: `${vecchio}/:resto*`, destination: `${nuovo}/:resto*`, permanent: true },
       ]),
-      ...permanenti({
-        '/didattica/orario-lezioni': PERCORSI.calendari,
-        '/orario-lezioni': PERCORSI.calendari,
-        '/calendario': PERCORSI.calendari,
-        // Pagine del sito attuale spostate o con un indirizzo vecchio ancora linkato
-        '/troubleshooting': '/assistenza',
-        '/outgoing': '/erasmus/mobilita-studenti',
-        '/incoming': '/erasmus/incoming-students',
-        '/docenti-e-staff': '/erasmus/mobilita-docenti-staff',
-        '/bandi-erasmus': '/erasmus/bandi',
-        '/erasmus/bandi-erasmus': '/erasmus/bandi',
-        '/studente/trasferimenti': '/didattica/trasferimenti',
-        '/didattica/ammissioni-e-iscrizioni': '/didattica/ammissioni',
-        '/didattica/segreteria': '/studente/segreteria-didattica',
-        '/privacy': '/privacy-policy',
-        '/cookie': '/cookie-policy',
-        '/note-legali': '/termini-e-condizioni',
-        // Sezione dell’Albo con un nome diverso su WordPress
-        '/albo/bandi-di-gara-e-avvisi': '/albo/bandi-di-gara',
-      }),
+      ...permanenti(REDIRECT_PERMANENTI),
       // Il registro delle versioni ora sta nel pannello (solo con accesso)
       { source: '/novita', destination: '/admin/changelog', permanent: false },
     ]
