@@ -181,6 +181,36 @@ export type VoceDrive = {
 
 const TIPO_SCORCIATOIA = 'application/vnd.google-apps.shortcut'
 
+/** Dimensione dei blocchi di caricamento: multiplo di 256 KB, come chiede Drive. */
+export const BLOCCO_CARICAMENTO = BLOCCO
+
+/**
+ * Manda un blocco a una sessione aperta con `avviaCaricamento` (l'indirizzo vale da solo, senza
+ * token). Restituisce l'ID del file quando era l'ultimo blocco, null se Drive ne aspetta altri.
+ */
+export async function inviaBlocco(
+  sessione: string,
+  parte: Uint8Array,
+  inizio: number,
+  totale: number,
+): Promise<string | null> {
+  const fine = inizio + parte.byteLength
+  const r = await fetch(sessione, {
+    method: 'PUT',
+    headers: {
+      'content-length': String(parte.byteLength),
+      ...(totale > 0 ? { 'content-range': `bytes ${inizio}-${fine - 1}/${totale}` } : {}),
+    },
+    body: parte as BodyInit,
+  })
+  if (r.ok) return ((await r.json()) as { id: string }).id
+  if (r.status === 308) {
+    await r.body?.cancel()
+    return null
+  }
+  throw new ErroreDrive(`Drive caricamento ${r.status}`, r.status)
+}
+
 /** Chiamate all'API Drive con un access token valido. */
 export function clientDrive(token: () => Promise<string>) {
   async function chiama(url: string, init: RequestInit = {}) {
@@ -282,7 +312,30 @@ export function clientDrive(token: () => Promise<string>) {
       return ((await nuova.json()) as { id: string }).id
     },
 
-    /** Caricamento "resumable": funziona anche per PDF grandi. Restituisce l'ID del file. */
+    /**
+     * Apre un caricamento "resumable" e restituisce l'indirizzo della sessione, dove poi si
+     * mandano i blocchi con `inviaBlocco` (anche da richieste diverse, es. dal browser via server).
+     */
+    async avviaCaricamento(o: {
+      nome: string
+      mimeType: string
+      totale: number
+      padre: string
+    }): Promise<string> {
+      const avvio = await chiama(`${CARICA}?uploadType=resumable&${tutti}&fields=id`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json; charset=UTF-8',
+          'x-upload-content-type': o.mimeType,
+          'x-upload-content-length': String(o.totale),
+        },
+        body: JSON.stringify({ name: o.nome, mimeType: o.mimeType, parents: [o.padre] }),
+      })
+      const sessione = avvio.headers.get('location')
+      if (!sessione) throw new ErroreDrive('Drive: manca l’indirizzo di caricamento')
+      return sessione
+    },
+
     /**
      * Caricamento "resumable" a blocchi da 8 MB: in memoria c'è al massimo un blocco alla volta,
      * anche per PDF molto grandi (il server dell'anteprima ha 512 MB). `dati` è il contenuto già
@@ -297,18 +350,7 @@ export function clientDrive(token: () => Promise<string>) {
       const file = typeof o.dati === 'string' ? await fs.open(o.dati, 'r') : null
       try {
         const totale = file ? (await file.stat()).size : (o.dati as Buffer).length
-        const avvio = await chiama(`${CARICA}?uploadType=resumable&${tutti}&fields=id`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json; charset=UTF-8',
-            'x-upload-content-type': o.mimeType,
-            'x-upload-content-length': String(totale),
-          },
-          body: JSON.stringify({ name: o.nome, mimeType: o.mimeType, parents: [o.padre] }),
-        })
-        const sessione = avvio.headers.get('location')
-        if (!sessione) throw new ErroreDrive('Drive: manca l’indirizzo di caricamento')
-
+        const sessione = await this.avviaCaricamento({ ...o, totale })
         const blocco = file ? Buffer.allocUnsafe(Math.min(BLOCCO, Math.max(totale, 1))) : null
         let inizio = 0
         do {
@@ -320,18 +362,8 @@ export function clientDrive(token: () => Promise<string>) {
           } else {
             parte = (o.dati as Buffer).subarray(inizio, fine)
           }
-          const r = await fetch(sessione, {
-            method: 'PUT',
-            headers: {
-              'content-length': String(fine - inizio),
-              ...(totale > 0 ? { 'content-range': `bytes ${inizio}-${fine - 1}/${totale}` } : {}),
-            },
-            body: parte as BodyInit,
-          })
-          if (r.ok) return ((await r.json()) as { id: string }).id
-          // 308 = blocco ricevuto, manda il successivo
-          if (r.status !== 308) throw new ErroreDrive(`Drive caricamento ${r.status}`, r.status)
-          await r.body?.cancel()
+          const id = await inviaBlocco(sessione, parte, inizio, totale)
+          if (id) return id
           inizio = fine
         } while (inizio < totale)
         throw new ErroreDrive('Drive: caricamento incompleto')

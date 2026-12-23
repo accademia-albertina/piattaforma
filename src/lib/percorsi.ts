@@ -17,6 +17,8 @@ export const PERCORSI = {
   disdiciSegreteria: '/studente/segreteria-didattica/prenota/disdici',
   /** Riservato a chi ha un account: niente motori di ricerca né ricerca interna. */
   archivioTesi: '/studente/tesi/archivio',
+  /** Consegna della tesi da parte dello studente (una volta sola). */
+  consegnaTesi: '/studente/tesi/consegna',
   avvisi: '/avvisi',
   albo: '/albo',
   trasparenza: '/amministrazione-trasparente',

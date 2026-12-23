@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.60.0',
+    data: '2026-12-23',
+    titolo: 'Gli studenti consegnano la tesi da soli',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'In La mia area → Consegna la tesi lo studente carica il PDF della sua tesi (al massimo 100 MB) con titolo, sottotitolo, relatore e correlatore. Si fa una volta sola: prima dell’invio un controllo automatico (PDF vero, peso, niente titoli in maiuscolo) e una finestra di riepilogo da confermare. Scuola, livello, anno accademico e sessione li calcola il sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'La tesi consegnata entra subito nell’archivio come “Da verificare”: i supervisori controllano dati e PDF e scelgono “Verificata”. Se lo studente ha sbagliato, la spunta “Consenti un nuovo caricamento” gli permette di ricaricarla una volta. Chi consegna vede solo la sua ricevuta, non l’archivio.',
+      },
+    ],
+    pr: [135],
+  },
+  {
     versione: '0.59.0',
     data: '2026-12-22',
     titolo: 'Loghi Erasmus e Consulta, link esterni, dottorandi e categorie degli avvisi',
