@@ -78,3 +78,13 @@ export async function appelliConStato(
     }),
   )
 }
+
+/** Quanti appelli sono ancora in programma: segna la sessione aperta in Orari e calendari. */
+export async function contaAppelliFuturi(payload: Payload): Promise<number> {
+  const { totalDocs } = await payload.count({
+    collection: 'appelli',
+    where: { data: { greater_than_equal: oggi() } },
+    overrideAccess: false,
+  })
+  return totalDocs
+}

@@ -115,6 +115,33 @@ export async function ultimiAvvisi(limit = 3, categorie?: CategoriaAvviso[]) {
   return res.docs
 }
 
+/**
+ * Altri avvisi della stessa categoria (la prima diversa da In evidenza), dal più recente, per
+ * la colonna laterale dell'avviso. Senza categorie utili: gli ultimi avvisi.
+ */
+export async function altriAvvisi(avviso: Pick<Avviso, 'id' | 'categorie'>, limit = 3) {
+  const categoria = (avviso.categorie ?? []).find((c) => c !== 'in-evidenza') ?? null
+  const payload = await payloadClient()
+  const res = await payload.find({
+    collection: 'avvisi',
+    where: {
+      and: [
+        { id: { not_equals: avviso.id } },
+        categoria
+          ? { categorie: { in: [categoria] } }
+          : { categorie: { not_in: CATEGORIE_SOLO_ARCHIVIO } },
+      ],
+    },
+    sort: '-pubblicatoIl',
+    limit,
+    overrideAccess: false,
+    depth: 0,
+    pagination: false,
+    select: { titolo: true, slug: true, pubblicatoIl: true },
+  })
+  return { categoria, avvisi: res.docs }
+}
+
 /** Avvisi della categoria In evidenza per lo slider della homepage, con l'immagine. */
 export async function avvisiInEvidenza(limit = 5) {
   const payload = await payloadClient()
