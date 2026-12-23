@@ -1,29 +1,43 @@
-import type { Access } from 'payload'
-
-import { hasRole, type Role } from '@/access/roles'
+import type { Access, Payload, PayloadRequest } from 'payload'
 
 /**
- * Archivio tesi: riservato a chi ha un account sulla piattaforma (studenti, docenti, personale),
- * mai pubblico. Lo curano segreteria didattica e biblioteca, con vicedirezione e admin.
+ * Archivio tesi, mai pubblico. Decisione di Fede del 2026-12-22: per ora lo vedono e lo curano
+ * solo i supervisori (utenti con «Supervisore dell’archivio tesi», all’inizio Fede e Gerardo).
+ * L’impostazione «Archivio tesi» del pannello (globale archivio-tesi, solo admin) può riaprire
+ * la consultazione a tutti gli account: allora gli altri vedono le tesi visibili.
  */
-export const RUOLI_ARCHIVIO_TESI: Role[] = ['admin', 'vicedirezione', 'segreteria', 'biblioteca']
+type MaybeUser = { supervisoreTesi?: boolean | null } | null | undefined
 
-type MaybeUser = Parameters<typeof hasRole>[0]
+export const supervisoreTesi = (user: MaybeUser | unknown) =>
+  Boolean((user as MaybeUser)?.supervisoreTesi)
 
-export const curaArchivioTesi = (user: MaybeUser) => hasRole(user, ...RUOLI_ARCHIVIO_TESI)
-
-/**
- * Lettura (schede e PDF): serve un account. Chi cura l'archivio vede anche le tesi nascoste;
- * gli altri solo quelle visibili. Senza accesso: niente, nemmeno dall'API o da un link diretto
- * al PDF (Payload applica questa regola anche a /api/tesi/file/…).
- */
-export const leggiTesi: Access = ({ req }) => {
-  if (!req.user) return false
-  if (curaArchivioTesi(req.user)) return true
-  return { visibile: { equals: true } }
+/** true se l’archivio è aperto a chiunque abbia un account. */
+export async function archivioTesiAperto(payload: Payload): Promise<boolean> {
+  try {
+    const g = await payload.findGlobal({ slug: 'archivio-tesi', depth: 0, overrideAccess: true })
+    return g.consultazione === 'account'
+  } catch {
+    return false
+  }
 }
 
-export const modificaTesi: Access = ({ req }) => curaArchivioTesi(req.user)
+/** Chi può aprire le pagine dell’archivio (elenco e schede). */
+export async function puoConsultareArchivio(payload: Payload, user: MaybeUser | unknown) {
+  if (!user) return false
+  return supervisoreTesi(user) || (await archivioTesiAperto(payload))
+}
 
-/** Eliminare una tesi dall'archivio spetta solo agli admin. */
-export const eliminaTesi: Access = ({ req }) => hasRole(req.user, 'admin')
+/**
+ * Lettura (schede e PDF). Senza accesso: niente, nemmeno dall’API o da un link diretto al PDF
+ * (Payload applica questa regola anche a /api/tesi/file/…).
+ */
+export const leggiTesi: Access = async ({ req }: { req: PayloadRequest }) => {
+  if (!req.user) return false
+  if (supervisoreTesi(req.user)) return true
+  if (await archivioTesiAperto(req.payload)) return { visibile: { equals: true } }
+  return false
+}
+
+export const modificaTesi: Access = ({ req }) => supervisoreTesi(req.user)
+
+export const eliminaTesi: Access = ({ req }) => supervisoreTesi(req.user)

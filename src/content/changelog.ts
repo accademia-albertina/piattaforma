@@ -27,8 +27,8 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.57.1',
-    data: '2026-12-22',
+    versione: '0.59.1',
+    data: '2026-12-23',
     titolo: 'Presentazione del progetto aggiornata',
     voci: [
       {
@@ -38,6 +38,61 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [131],
+  },
+  {
+    versione: '0.59.0',
+    data: '2026-12-22',
+    titolo: 'Loghi Erasmus e Consulta, link esterni, dottorandi e categorie degli avvisi',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Guida del pannello, sezione Avvisi: tabella con ogni categoria, chi può pubblicarla e dove compare. Le tue categorie sono segnate.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Nelle pagine Erasmus compaiono in fondo i loghi “Finanziato dall’Unione europea”, Agenzia Erasmus+ INDIRE e Commissione europea; nella pagina della Consulta il suo logo. Sul sito WordPress c’erano, qui mancavano.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'I link ad altri siti dentro i testi di pagine, avvisi e Amministrazione trasparente si aprono sempre in una nuova scheda, anche senza la spunta nell’editor.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Elenco dei dottorandi più pulito: niente foto né iniziali, solo nome, curriculum e progetto. La foto resta nel profilo.',
+      },
+    ],
+    pr: [132],
+  },
+  {
+    versione: '0.58.0',
+    data: '2026-12-22',
+    titolo: 'Archivio tesi solo per i supervisori, filtro per sessione',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Per ora l’archivio tesi lo vedono e lo curano solo i supervisori (spunta “Supervisore dell’archivio tesi” nella scheda dell’utente, la dà l’amministratore). Per gli altri, admin compresi, pagine, schede e PDF non esistono e la voce sparisce dai menu. In Didattica → Consultazione archivio tesi l’amministratore può riaprirlo a tutti gli account.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Nell’archivio si filtra anche per sessione, mostrata accanto all’anno accademico.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Titoli e sottotitoli delle tesi importate non sono più in maiuscolo, anche quelli brevi; corrette anche le tesi già importate.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Sessione invernale a cavallo dell’anno: una tesi consegnata a febbraio chiude l’anno accademico finito l’autunno prima (es. febbraio 2027 → 2025/2026).',
+      },
+    ],
+    pr: [130],
   },
   {
     versione: '0.57.0',

@@ -1,42 +1,44 @@
-import * as migration_20261020_155718_iniziale from './20261020_155718_iniziale';
-import * as migration_20261021_140338_avvisi from './20261021_140338_avvisi';
-import * as migration_20261021_144732_avvisi_immagine from './20261021_144732_avvisi_immagine';
-import * as migration_20261022_164339_pagine from './20261022_164339_pagine';
-import * as migration_20261022_170417_menu_e_etichette from './20261022_170417_menu_e_etichette';
-import * as migration_20261023_083849_corsi_docenti from './20261023_083849_corsi_docenti';
-import * as migration_20261105_071837_calendari from './20261105_071837_calendari';
-import * as migration_20261105_081212_albo_trasparenza from './20261105_081212_albo_trasparenza';
-import * as migration_20261105_132425_dottorandi from './20261105_132425_dottorandi';
-import * as migration_20261105_165306_media_alt_facoltativo from './20261105_165306_media_alt_facoltativo';
-import * as migration_20261105_170559_scuole_dipartimento_immagine from './20261105_170559_scuole_dipartimento_immagine';
-import * as migration_20261105_234342_albertina_press from './20261105_234342_albertina_press';
-import * as migration_20261106_000151_ruolo_biblioteca from './20261106_000151_ruolo_biblioteca';
-import * as migration_20261106_082749_pagine_scuole from './20261106_082749_pagine_scuole';
-import * as migration_20261106_115509_ruoli_pannello from './20261106_115509_ruoli_pannello';
-import * as migration_20261106_144426_iscrizioni_corsi from './20261106_144426_iscrizioni_corsi';
-import * as migration_20261106_154742_appelli_esami from './20261106_154742_appelli_esami';
-import * as migration_20261113_105519_drive_file from './20261113_105519_drive_file';
-import * as migration_20261113_141554_terminologia_lauree from './20261113_141554_terminologia_lauree';
-import * as migration_20261113_151332_registro_email from './20261113_151332_registro_email';
-import * as migration_20261113_153457_registro_attivita from './20261113_153457_registro_attivita';
-import * as migration_20261113_162527_media_wordpress from './20261113_162527_media_wordpress';
-import * as migration_20261114_113913_provenienza_wp_contenuti from './20261114_113913_provenienza_wp_contenuti';
-import * as migration_20261118_090022_esiti_importazione from './20261118_090022_esiti_importazione';
-import * as migration_20261118_103717_registro_operazioni from './20261118_103717_registro_operazioni';
-import * as migration_20261118_140434_pagine_wp_documento from './20261118_140434_pagine_wp_documento';
-import * as migration_20261118_141711_home_modificabile from './20261118_141711_home_modificabile';
-import * as migration_20261118_145945_guida_studenti from './20261118_145945_guida_studenti';
-import * as migration_20261118_190532_blocchi_mappa_fascia from './20261118_190532_blocchi_mappa_fascia';
-import * as migration_20261118_203542_account_di_prova from './20261118_203542_account_di_prova';
-import * as migration_20261118_235858_prenotazioni_segreteria from './20261118_235858_prenotazioni_segreteria';
-import * as migration_20261119_072115_sportello_preavviso from './20261119_072115_sportello_preavviso';
-import * as migration_20261119_105554_avvisi_ammissioni from './20261119_105554_avvisi_ammissioni';
-import * as migration_20261221_202255_offerta_formativa from './20261221_202255_offerta_formativa';
-import * as migration_20261222_143930_piano_studi from './20261222_143930_piano_studi';
-import * as migration_20261222_150437_archivio_tesi from './20261222_150437_archivio_tesi';
-import * as migration_20261222_152319_contatti_segnalazioni from './20261222_152319_contatti_segnalazioni';
-import * as migration_20261222_155239_informative_cookie from './20261222_155239_informative_cookie';
-import * as migration_20261222_160819_import_tesi from './20261222_160819_import_tesi';
+import * as migration_20261020_155718_iniziale from './20261020_155718_iniziale'
+import * as migration_20261021_140338_avvisi from './20261021_140338_avvisi'
+import * as migration_20261021_144732_avvisi_immagine from './20261021_144732_avvisi_immagine'
+import * as migration_20261022_164339_pagine from './20261022_164339_pagine'
+import * as migration_20261022_170417_menu_e_etichette from './20261022_170417_menu_e_etichette'
+import * as migration_20261023_083849_corsi_docenti from './20261023_083849_corsi_docenti'
+import * as migration_20261105_071837_calendari from './20261105_071837_calendari'
+import * as migration_20261105_081212_albo_trasparenza from './20261105_081212_albo_trasparenza'
+import * as migration_20261105_132425_dottorandi from './20261105_132425_dottorandi'
+import * as migration_20261105_165306_media_alt_facoltativo from './20261105_165306_media_alt_facoltativo'
+import * as migration_20261105_170559_scuole_dipartimento_immagine from './20261105_170559_scuole_dipartimento_immagine'
+import * as migration_20261105_234342_albertina_press from './20261105_234342_albertina_press'
+import * as migration_20261106_000151_ruolo_biblioteca from './20261106_000151_ruolo_biblioteca'
+import * as migration_20261106_082749_pagine_scuole from './20261106_082749_pagine_scuole'
+import * as migration_20261106_115509_ruoli_pannello from './20261106_115509_ruoli_pannello'
+import * as migration_20261106_144426_iscrizioni_corsi from './20261106_144426_iscrizioni_corsi'
+import * as migration_20261106_154742_appelli_esami from './20261106_154742_appelli_esami'
+import * as migration_20261113_105519_drive_file from './20261113_105519_drive_file'
+import * as migration_20261113_141554_terminologia_lauree from './20261113_141554_terminologia_lauree'
+import * as migration_20261113_151332_registro_email from './20261113_151332_registro_email'
+import * as migration_20261113_153457_registro_attivita from './20261113_153457_registro_attivita'
+import * as migration_20261113_162527_media_wordpress from './20261113_162527_media_wordpress'
+import * as migration_20261114_113913_provenienza_wp_contenuti from './20261114_113913_provenienza_wp_contenuti'
+import * as migration_20261118_090022_esiti_importazione from './20261118_090022_esiti_importazione'
+import * as migration_20261118_103717_registro_operazioni from './20261118_103717_registro_operazioni'
+import * as migration_20261118_140434_pagine_wp_documento from './20261118_140434_pagine_wp_documento'
+import * as migration_20261118_141711_home_modificabile from './20261118_141711_home_modificabile'
+import * as migration_20261118_145945_guida_studenti from './20261118_145945_guida_studenti'
+import * as migration_20261118_190532_blocchi_mappa_fascia from './20261118_190532_blocchi_mappa_fascia'
+import * as migration_20261118_203542_account_di_prova from './20261118_203542_account_di_prova'
+import * as migration_20261118_235858_prenotazioni_segreteria from './20261118_235858_prenotazioni_segreteria'
+import * as migration_20261119_072115_sportello_preavviso from './20261119_072115_sportello_preavviso'
+import * as migration_20261119_105554_avvisi_ammissioni from './20261119_105554_avvisi_ammissioni'
+import * as migration_20261221_202255_offerta_formativa from './20261221_202255_offerta_formativa'
+import * as migration_20261222_143930_piano_studi from './20261222_143930_piano_studi'
+import * as migration_20261222_150437_archivio_tesi from './20261222_150437_archivio_tesi'
+import * as migration_20261222_152319_contatti_segnalazioni from './20261222_152319_contatti_segnalazioni'
+import * as migration_20261222_155239_informative_cookie from './20261222_155239_informative_cookie'
+import * as migration_20261222_160819_import_tesi from './20261222_160819_import_tesi'
+import * as migration_20261222_210840_archivio_supervisori from './20261222_210840_archivio_supervisori'
+import * as migration_20261222_211000_maiuscolo_tesi from './20261222_211000_maiuscolo_tesi'
 
 export const migrations = [
   {
@@ -232,6 +234,16 @@ export const migrations = [
   {
     up: migration_20261222_160819_import_tesi.up,
     down: migration_20261222_160819_import_tesi.down,
-    name: '20261222_160819_import_tesi'
+    name: '20261222_160819_import_tesi',
   },
-];
+  {
+    up: migration_20261222_210840_archivio_supervisori.up,
+    down: migration_20261222_210840_archivio_supervisori.down,
+    name: '20261222_210840_archivio_supervisori',
+  },
+  {
+    up: migration_20261222_211000_maiuscolo_tesi.up,
+    down: migration_20261222_211000_maiuscolo_tesi.down,
+    name: '20261222_211000_maiuscolo_tesi',
+  },
+]

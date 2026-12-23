@@ -42,7 +42,7 @@
 
 @media (min-width: 64rem) {
   .filtri {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   }
 }
 
@@ -118,6 +118,12 @@
 .sottotitolo {
   display: block;
   margin-top: var(--space-1);
+}
+
+.sessione {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
 }
 
 .relatore {

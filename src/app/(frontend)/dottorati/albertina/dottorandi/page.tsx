@@ -4,7 +4,6 @@ import { Blocchi, Breadcrumbs, SchedaDottorando, TestataPagina } from '@/compone
 import { CURRICULUM_LABELS } from '@/collections/Dottorandi'
 import { trovaDottorandi } from '@/lib/dottorandi'
 import { antenati, trovaPagina } from '@/lib/pagine'
-import type { Media } from '@/payload-types'
 
 import styles from './dottorandi.module.css'
 
@@ -43,21 +42,17 @@ export default async function DottorandiPage() {
 
   const schede = (voci: (typeof gruppi)[number]['voci']) => (
     <ul className={styles.schede}>
-      {voci.map((d) => {
-        const foto = typeof d.foto === 'object' ? (d.foto as Media | null) : null
-        return (
-          <li key={d.id}>
-            <SchedaDottorando
-              nome={d.nomeCompleto ?? `${d.nome} ${d.cognome}`}
-              href={`/${PERCORSO.join('/')}/${d.slug}`}
-              dettaglio={d.curriculum ? CURRICULUM_LABELS[d.curriculum] : null}
-              progetto={d.titoloProgetto}
-              foto={foto?.url ? { url: foto.url, width: foto.width, height: foto.height } : null}
-              livello={conGruppi ? 3 : 2}
-            />
-          </li>
-        )
-      })}
+      {voci.map((d) => (
+        <li key={d.id}>
+          <SchedaDottorando
+            nome={d.nomeCompleto ?? `${d.nome} ${d.cognome}`}
+            href={`/${PERCORSO.join('/')}/${d.slug}`}
+            dettaglio={d.curriculum ? CURRICULUM_LABELS[d.curriculum] : null}
+            progetto={d.titoloProgetto}
+            livello={conGruppi ? 3 : 2}
+          />
+        </li>
+      ))}
     </ul>
   )
 

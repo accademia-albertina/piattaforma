@@ -63,7 +63,15 @@ describe('Importazione delle tesi: scuola, livello, periodo', () => {
       sessione: 'autunnale',
     })
     expect(annoESessione('2026-06-10')?.sessione).toBe('estiva')
-    expect(annoESessione('2026-12-16')?.sessione).toBe('invernale')
+    expect(annoESessione('2026-12-16')).toEqual({
+      annoAccademico: '2025/2026',
+      sessione: 'invernale',
+    })
+    // Invernale a cavallo dell'anno: febbraio 2027 chiude ancora il 2025/2026
+    expect(annoESessione('2027-02-10')).toEqual({
+      annoAccademico: '2025/2026',
+      sessione: 'invernale',
+    })
     expect(annoESessione('ieri')).toBeNull()
   })
   it('scrive i nomi tutti maiuscoli come nomi propri', () => {
