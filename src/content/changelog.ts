@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.68.1',
+    versione: '0.67.2',
     data: '2026-12-23',
     titolo: 'Informativa privacy: durata degli account degli studenti',
     voci: [
@@ -38,6 +38,29 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [149],
+  },
+  {
+    versione: '0.67.1',
+    data: '2026-12-23',
+    titolo: 'Presentazione più nitida e aggiornata',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Le slide della presentazione in Crediti sono ad alta definizione: nel visualizzatore del sito non risultano più sgranate, nemmeno a schermo intero.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF aggiornati con le ultime funzioni (modello 3D, consegna della tesi, domande frequenti, contatti), infografiche nuove e testi che non escono più dalle pagine.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Pagina Crediti: ruoli aggiornati del Prof. Gerardo De Pasquale, Coordinatore del Dipartimento di Arti della Progettazione, e del Prof. Federico Rosa.',
+      },
+    ],
+    pr: [148],
   },
   {
     versione: '0.67.0',
