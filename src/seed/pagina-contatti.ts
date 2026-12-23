@@ -99,6 +99,26 @@ export function leggiComeArrivare(r: Nodo) {
   return { intro, sedi, telefono, peo, pec }
 }
 
+const titoloComeArrivare: Nodo = {
+  type: 'heading',
+  tag: 'h3',
+  format: '',
+  indent: 0,
+  version: 1,
+  direction: null,
+  children: [
+    {
+      type: 'text',
+      text: 'Come arrivare',
+      format: 0,
+      mode: 'normal',
+      style: '',
+      detail: 0,
+      version: 1,
+    },
+  ],
+}
+
 const FOTO_SEDI: Record<string, [string, string, string]> = {
   centrale: [
     'facciata.webp',
@@ -160,19 +180,19 @@ export async function paginaContatti(payload: Payload) {
   const bloccoSedi = {
     blockType: 'sedi' as const,
     titolo: 'Le sedi',
-    testo: letto.intro.length
-      ? ({ root: { ...r, children: letto.intro } } as unknown as Extract<
-          Blocco,
-          { blockType: 'sedi' }
-        >['testo'])
-      : null,
     voci: sedi,
   }
 
   const resto = p.blocchi.filter((b) => !via.has(b))
   const modulo = resto.find((b) => b.blockType === 'moduloContatti')
-  if (modulo && modulo.blockType === 'moduloContatti' && !modulo.recapiti?.length)
+  if (modulo?.blockType === 'moduloContatti' && !modulo.recapiti?.length) {
     modulo.recapiti = recapiti
+    // “Come raggiungere l'Accademia” va sotto i recapiti, con un titolo più breve
+    if (letto.intro.length)
+      modulo.testo = {
+        root: { ...r, children: [titoloComeArrivare, ...letto.intro] },
+      } as unknown as typeof modulo.testo
+  }
   // Ordine: sedi, modulo con i recapiti, poi il resto (uffici…), mappa in fondo
   const ordinati = [
     bloccoSedi,

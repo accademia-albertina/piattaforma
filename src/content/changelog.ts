@@ -34,7 +34,7 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'migliorato',
         testo:
-          'La pagina Contatti si apre con le due sedi, con foto, indirizzo e link a Google Maps. Telefono, PEO, PEC ed elenco docenti stanno accanto al modulo “Richiedi informazioni”; sotto, gli uffici e la mappa.',
+          'La pagina Contatti si apre con le due sedi, con foto, indirizzo e link a Google Maps. Telefono, PEO, PEC, elenco docenti e come arrivare stanno accanto al modulo “Richiedi informazioni”; sotto, gli uffici e la mappa.',
       },
       {
         tipo: 'migliorato',

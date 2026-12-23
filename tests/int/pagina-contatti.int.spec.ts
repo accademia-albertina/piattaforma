@@ -121,12 +121,12 @@ describe('Pagina Contatti con sedi e recapiti', () => {
     const nomi = sedi.voci.map((v) => (typeof v.foto === 'object' && v.foto?.filename) || '')
     expect(nomi[0]).toMatch(/^sede-centrale/)
     expect(nomi[1]).toMatch(/^sede-ex-incet/)
-    // L'introduzione resta testo formattato, senza titoli
-    const intro = (sedi.testo as unknown as { root: { children: { type: string }[] } }).root
-    expect(intro.children.map((n) => n.type)).toEqual(['paragraph', 'paragraph'])
 
     const modulo = pagina.blocchi![1]
     if (modulo.blockType !== 'moduloContatti') throw new Error('manca il modulo')
+    // Sotto i recapiti l'introduzione resta testo formattato
+    const arrivare = (modulo.testo as unknown as { root: { children: { type: string }[] } }).root
+    expect(arrivare.children.map((n) => n.type)).toEqual(['heading', 'paragraph', 'paragraph'])
     expect(modulo.recapiti?.map((r) => [r.etichetta, r.testo, r.link])).toEqual([
       ['Telefono', '+39 011 88 90 20', 'tel:+39011889020'],
       ['PEO', 'protocollo@albertina.academy', 'mailto:protocollo@albertina.academy'],

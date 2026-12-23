@@ -347,7 +347,9 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
           className={`${styles.blocco} ${styles.moduloRecapiti}`}
           data-con-recapiti={recapiti.length ? true : undefined}
         >
-          {recapiti.length ? <Recapiti voci={recapiti} /> : null}
+          {recapiti.length ? (
+            <Recapiti voci={recapiti}>{b.testo ? <Testo data={b.testo} /> : null}</Recapiti>
+          ) : null}
           <ModuloContattiDalDatabase titolo={b.titolo} />
         </div>
       )
@@ -358,7 +360,6 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
         <div className={styles.blocco}>
           <Sedi
             titolo={b.titolo || undefined}
-            intro={b.testo ? <Testo data={b.testo} /> : undefined}
             sedi={b.voci.map((v) => {
               const m = media(v.foto)
               return {

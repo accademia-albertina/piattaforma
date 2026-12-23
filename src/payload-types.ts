@@ -593,18 +593,8 @@ export interface BloccoModuloContatti {
         id?: string | null;
       }[]
     | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'moduloContatti';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BloccoSedi".
- */
-export interface BloccoSedi {
-  titolo?: string | null;
   /**
-   * Come arrivare, mezzi pubblici e simili.
+   * Come arrivare, mezzi pubblici e simili. Si vede solo se ci sono dei recapiti.
    */
   testo?: {
     root: {
@@ -621,6 +611,16 @@ export interface BloccoSedi {
     };
     [k: string]: unknown;
   } | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'moduloContatti';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloccoSedi".
+ */
+export interface BloccoSedi {
+  titolo?: string | null;
   voci: {
     nome: string;
     /**
@@ -2070,6 +2070,7 @@ export interface BloccoModuloContattiSelect<T extends boolean = true> {
         link?: T;
         id?: T;
       };
+  testo?: T;
   id?: T;
   blockName?: T;
 }
@@ -2079,7 +2080,6 @@ export interface BloccoModuloContattiSelect<T extends boolean = true> {
  */
 export interface BloccoSediSelect<T extends boolean = true> {
   titolo?: T;
-  testo?: T;
   voci?:
     | T
     | {

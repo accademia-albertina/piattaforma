@@ -9,12 +9,6 @@ const meta = {
   title: 'Componenti/Sedi',
   component: Sedi,
   args: {
-    intro: (
-      <p>
-        L’Accademia Albertina è in Via Accademia Albertina 6, nel cuore della vecchia Torino, a due
-        passi dal Museo Egizio e quasi sotto la Mole Antonelliana.
-      </p>
-    ),
     sedi: [
       {
         nome: 'Sede Centrale',

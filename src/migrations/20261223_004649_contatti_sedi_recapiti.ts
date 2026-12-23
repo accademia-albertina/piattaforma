@@ -27,7 +27,6 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_path" text NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL,
   	"titolo" varchar DEFAULT 'Le sedi',
-  	"testo" jsonb,
   	"block_name" varchar
   );
   
@@ -58,11 +57,12 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_path" text NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"titolo" varchar DEFAULT 'Le sedi',
-  	"testo" jsonb,
   	"_uuid" varchar,
   	"block_name" varchar
   );
   
+  ALTER TABLE "pagine_blocks_modulo_contatti" ADD COLUMN "testo" jsonb;
+  ALTER TABLE "_pagine_v_blocks_modulo_contatti" ADD COLUMN "testo" jsonb;
   ALTER TABLE "pagine_blocks_modulo_contatti_recapiti" ADD CONSTRAINT "pagine_blocks_modulo_contatti_recapiti_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pagine_blocks_modulo_contatti"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "pagine_blocks_sedi_voci" ADD CONSTRAINT "pagine_blocks_sedi_voci_foto_id_media_id_fk" FOREIGN KEY ("foto_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "pagine_blocks_sedi_voci" ADD CONSTRAINT "pagine_blocks_sedi_voci_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pagine_blocks_sedi"("id") ON DELETE cascade ON UPDATE no action;
@@ -96,5 +96,7 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "pagine_blocks_sedi" CASCADE;
   DROP TABLE "_pagine_v_blocks_modulo_contatti_recapiti" CASCADE;
   DROP TABLE "_pagine_v_blocks_sedi_voci" CASCADE;
-  DROP TABLE "_pagine_v_blocks_sedi" CASCADE;`)
+  DROP TABLE "_pagine_v_blocks_sedi" CASCADE;
+  ALTER TABLE "pagine_blocks_modulo_contatti" DROP COLUMN "testo";
+  ALTER TABLE "_pagine_v_blocks_modulo_contatti" DROP COLUMN "testo";`)
 }

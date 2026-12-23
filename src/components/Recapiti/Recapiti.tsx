@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 
 import styles from './Recapiti.module.css'
 
@@ -13,6 +14,8 @@ export type Recapito = {
 export type RecapitiProps = {
   titolo?: string
   voci: Recapito[]
+  /** Testo sotto l'elenco (come arrivare, mezzi pubblici…). */
+  children?: ReactNode
 }
 
 const esterno = (l: string) => /^https?:\/\//.test(l)
@@ -32,7 +35,7 @@ function Valore({ testo, link }: Recapito) {
 }
 
 /** Recapiti principali (telefono, PEO, PEC…) accanto al modulo della pagina Contatti. */
-export function Recapiti({ titolo = 'Recapiti', voci }: RecapitiProps) {
+export function Recapiti({ titolo = 'Recapiti', voci, children }: RecapitiProps) {
   return (
     <div className={styles.recapiti}>
       <h2 className={styles.titolo}>{titolo}</h2>
@@ -46,6 +49,7 @@ export function Recapiti({ titolo = 'Recapiti', voci }: RecapitiProps) {
           </div>
         ))}
       </dl>
+      {children ? <div className={styles.testo}>{children}</div> : null}
     </div>
   )
 }

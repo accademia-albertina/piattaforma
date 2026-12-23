@@ -2108,6 +2108,12 @@
           "notNull": false,
           "default": "'Richiedi informazioni'"
         },
+        "testo": {
+          "name": "testo",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "block_name": {
           "name": "block_name",
           "type": "varchar",
@@ -2345,12 +2351,6 @@
           "primaryKey": false,
           "notNull": false,
           "default": "'Le sedi'"
-        },
-        "testo": {
-          "name": "testo",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
         },
         "block_name": {
           "name": "block_name",
@@ -5049,6 +5049,12 @@
           "notNull": false,
           "default": "'Richiedi informazioni'"
         },
+        "testo": {
+          "name": "testo",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "_uuid": {
           "name": "_uuid",
           "type": "varchar",
@@ -5298,12 +5304,6 @@
           "primaryKey": false,
           "notNull": false,
           "default": "'Le sedi'"
-        },
-        "testo": {
-          "name": "testo",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
         },
         "_uuid": {
           "name": "_uuid",
@@ -20129,6 +20129,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "03083e2f-53c4-4763-a613-81ec7163a291",
+  "id": "d1526326-d10d-4136-96ce-fb90e048740c",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -378,6 +378,15 @@ export const BloccoModuloContatti: Block = {
         },
       ],
     },
+    {
+      name: 'testo',
+      label: 'Testo sotto i recapiti',
+      type: 'richText',
+      admin: {
+        description:
+          'Come arrivare, mezzi pubblici e simili. Si vede solo se ci sono dei recapiti.',
+      },
+    },
   ],
 }
 
@@ -388,12 +397,6 @@ export const BloccoSedi: Block = {
   interfaceName: 'BloccoSedi',
   fields: [
     { name: 'titolo', label: 'Titolo', type: 'text', maxLength: 120, defaultValue: 'Le sedi' },
-    {
-      name: 'testo',
-      label: 'Testo accanto al titolo',
-      type: 'richText',
-      admin: { description: 'Come arrivare, mezzi pubblici e simili.' },
-    },
     {
       name: 'voci',
       label: 'Sedi',

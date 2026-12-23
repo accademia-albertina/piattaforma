@@ -1,31 +1,13 @@
-/* Sedi dell'Accademia nella pagina Contatti: titolo con testo accanto, poi le schede con foto. */
+/* Sedi dell'Accademia nella pagina Contatti: titolo e schede con foto. */
 .sedi {
   display: grid;
-  gap: var(--space-5);
-}
-
-.testa {
-  display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .titolo {
   margin: 0;
   font-size: var(--font-size-2xl);
   letter-spacing: var(--letter-spacing-tight);
-}
-
-.intro {
-  max-width: var(--measure);
-  color: var(--color-text-muted);
-}
-
-.intro :where(p) {
-  margin: 0 0 var(--space-2);
-}
-
-.intro :where(p:last-child) {
-  margin-bottom: 0;
 }
 
 .elenco {
@@ -100,14 +82,5 @@
 
   .elenco[data-numero='3'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  /* Due metà uguali: il testo parte dove inizia la seconda sede (e il modulo, più sotto) */
-  .testa {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--gap);
-    align-items: start;
   }
 }

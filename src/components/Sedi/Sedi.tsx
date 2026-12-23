@@ -1,5 +1,4 @@
 import { ArrowUpRight, MapPin } from 'lucide-react'
-import type { ReactNode } from 'react'
 
 import styles from './Sedi.module.css'
 
@@ -14,8 +13,6 @@ export type Sede = {
 
 export type SediProps = {
   titolo?: string
-  /** Testo accanto al titolo (come arrivare, mezzi pubblici…). */
-  intro?: ReactNode
   sedi: Sede[]
 }
 
@@ -26,15 +23,12 @@ const cercaMappa = (indirizzo: string) =>
   )}`
 
 /** Le sedi dell'Accademia con foto, indirizzo e link alle indicazioni (pagina Contatti). */
-export function Sedi({ titolo = 'Le sedi', intro, sedi }: SediProps) {
+export function Sedi({ titolo = 'Le sedi', sedi }: SediProps) {
   return (
     <section className={styles.sedi} aria-labelledby="sedi-titolo">
-      <div className={styles.testa}>
-        <h2 id="sedi-titolo" className={styles.titolo}>
-          {titolo}
-        </h2>
-        {intro ? <div className={styles.intro}>{intro}</div> : null}
-      </div>
+      <h2 id="sedi-titolo" className={styles.titolo}>
+        {titolo}
+      </h2>
       <ul className={styles.elenco} data-numero={sedi.length}>
         {sedi.map((s) => (
           <li key={s.nome} className={styles.sede}>
