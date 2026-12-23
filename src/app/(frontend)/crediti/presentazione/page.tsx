@@ -20,9 +20,15 @@ export const metadata: Metadata = {
   alternates: { canonical: PERCORSI.presentazione },
 }
 
+/** Due misure per slide: 1440 px per i telefoni, 2880 px per computer e schermi ad alta densità. */
+function immagineSlide(numero: number) {
+  const base = `${PRESENTAZIONE.cartellaSlide}/${String(numero).padStart(3, '0')}`
+  return { src: `${base}.avif`, srcSet: `${base}-1440.avif 1440w, ${base}.avif 2880w` }
+}
+
 const SLIDE = testi.map((t, i) => ({
   ...t,
-  src: `${PRESENTAZIONE.cartellaSlide}/${String(i + 1).padStart(3, '0')}.webp`,
+  ...immagineSlide(i + 1),
 }))
 
 export default function PresentazionePage() {
@@ -38,7 +44,7 @@ export default function PresentazionePage() {
       <TestataPagina occhiello="Crediti" titolo={PRESENTAZIONE.titolo} sommario={SOMMARIO}>
         <a href={PRESENTAZIONE.pdf} download className="btn btn-secondario">
           <Download size={18} strokeWidth={1.75} aria-hidden />
-          Scarica il PDF <span className={styles.peso}>({SLIDE.length} slide, 11 MB)</span>
+          Scarica il PDF <span className={styles.peso}>({SLIDE.length} slide, 20 MB)</span>
         </a>
       </TestataPagina>
       <SfogliaSlide slides={SLIDE} titolo={PRESENTAZIONE.titolo} />
