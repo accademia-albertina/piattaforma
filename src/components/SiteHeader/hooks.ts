@@ -32,19 +32,42 @@ export function useMediaQuery(query: string, serverValue: boolean): boolean {
 const SOGLIA = 72
 const RITORNO = 44
 
+/** Oltre questo punto la testata sparisce scendendo: prima si è ancora in cima alla pagina. */
+const INIZIO = 240
+/** Quanto bisogna muoversi perché la testata cambi: ignora i tremolii del dito o del trackpad. */
+const SCENDENDO = 24
+const SALENDO = 8
+
 /**
- * Vero quando la pagina è stata scorsa oltre la soglia: l'header si fa più basso
- * (logo più piccolo, meno spazio) con una transizione.
+ * Stato della testata mentre si scorre.
+ * - `compatto`: oltre la soglia l’header si fa più basso (logo più piccolo, meno spazio).
+ * - `nascosta`: scendendo sparisce e lascia spazio alla pagina; basta risalire di poco e torna.
+ *   Con `ferma` (menu aperto) resta visibile. Quando è nascosta <html> ha
+ *   `data-testata-nascosta`: ciò che sta attaccato sotto la testata sale con lei (tokens.css).
  */
-export function useCompatto(): boolean {
+export function useTestata(ferma = false): { compatto: boolean; nascosta: boolean } {
   const [compatto, setCompatto] = useState(false)
+  const [giu, setGiu] = useState(false)
 
   useEffect(() => {
     let inAttesa = false
+    // Punto da cui si misura il movimento: segue lo scorrimento finché la direzione non cambia
+    let appoggio = window.scrollY
+    let nascosta = false
     const aggiorna = () => {
       inAttesa = false
       // Isteresi: evita lo sfarfallio quando ci si ferma proprio sulla soglia
       setCompatto((prima) => (prima ? window.scrollY > RITORNO : window.scrollY > SOGLIA))
+
+      // Il rimbalzo di iPhone porta fuori dai limiti della pagina: non è una risalita
+      const fondo = document.documentElement.scrollHeight - window.innerHeight
+      const y = Math.max(0, Math.min(window.scrollY, fondo))
+      if (y < INIZIO) nascosta = false
+      else if (!nascosta && y - appoggio > SCENDENDO) nascosta = true
+      else if (nascosta && appoggio - y > SALENDO) nascosta = false
+      appoggio = nascosta ? Math.max(appoggio, y) : Math.min(appoggio, y)
+      if (y < INIZIO) appoggio = y
+      setGiu(nascosta)
     }
     const onScroll = () => {
       if (inAttesa) return
@@ -56,5 +79,11 @@ export function useCompatto(): boolean {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return compatto
+  const nascosta = giu && !ferma
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-testata-nascosta', nascosta)
+    return () => document.documentElement.removeAttribute('data-testata-nascosta')
+  }, [nascosta])
+
+  return { compatto, nascosta }
 }

@@ -19,7 +19,7 @@ import { MenuLink } from '../MenuLink/MenuLink'
 import { MenuUtente, type UtenteCollegato } from '../MenuUtente/MenuUtente'
 import { RicercaRapida } from '../RicercaRapida/RicercaRapida'
 
-import { useCompatto, useMediaQuery } from './hooks'
+import { useMediaQuery, useTestata } from './hooks'
 
 import styles from './SiteHeader.module.css'
 
@@ -115,7 +115,7 @@ export function SiteHeader({
     }
   }, [open])
 
-  const compatto = useCompatto()
+  const { compatto, nascosta } = useTestata(open)
   const desktop = useMediaQuery('(min-width: 64rem)', true)
 
   const current = (href: string) => (path === href ? 'page' : undefined)
@@ -138,7 +138,12 @@ export function SiteHeader({
         {...servizi}
       />
 
-      <header ref={headerRef} className={styles.header} data-compatto={compatto || undefined}>
+      <header
+        ref={headerRef}
+        className={styles.header}
+        data-compatto={compatto || undefined}
+        data-nascosta={nascosta || undefined}
+      >
         <Disclosure isExpanded={open} onExpandedChange={setOpen} className={styles.main}>
           <div className={`container ${styles.mainInner}`}>
             <Link href="/" className={styles.brand}>

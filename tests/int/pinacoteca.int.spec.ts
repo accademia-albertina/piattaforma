@@ -128,6 +128,35 @@ describe('Pinacoteca nel pannello', () => {
     ).rejects.toThrow()
   })
 
+  it('sui file del museo lavora chi ha il ruolo Pinacoteca, anche se li ha caricati un altro', async () => {
+    const png = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+      'base64',
+    )
+    const file = (name: string) => ({ data: png, name, mimetype: 'image/png', size: png.length })
+    // `id` ha il ruolo Pinacoteca: un file di un collega, uno importato e uno dell'Accademia
+    await payload.update({ collection: 'users', id, data: { roles: ['pinacoteca'] } })
+    const crea = (nome: string, user?: User) =>
+      payload.create({ collection: 'media', data: { alt: 'Prova' }, file: file(nome), user })
+    const collega = await crea('sala-museo-prova.png', utente(['pinacoteca']))
+    const importato = await crea('pinacoteca-prova.png')
+    const accademia = await crea('avviso-prova.png')
+    const cambia = (doc: number, roles: Role[]) =>
+      payload.update({
+        collection: 'media',
+        id: doc,
+        data: { alt: 'Nuovo testo' },
+        user: { ...utente(roles), id: 999_999 } as User,
+        overrideAccess: false,
+      })
+    await expect(cambia(collega.id, ['pinacoteca'])).resolves.toBeTruthy()
+    await expect(cambia(importato.id, ['pinacoteca'])).resolves.toBeTruthy()
+    await expect(cambia(accademia.id, ['pinacoteca'])).rejects.toThrow()
+    await expect(cambia(importato.id, ['docente'])).rejects.toThrow()
+    for (const d of [collega, importato, accademia])
+      await payload.delete({ collection: 'media', id: d.id })
+  })
+
   it('il pubblico non vede le bozze', async () => {
     await payload.create({
       collection: 'mostre',

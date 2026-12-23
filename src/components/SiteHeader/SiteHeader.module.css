@@ -24,6 +24,13 @@
   transform: translateY(calc(-1 * var(--riduzione)));
 }
 
+/* Scendendo sparisce, risalendo di poco torna (Fede 2026-12-23). Chi arriva a un suo comando
+   con la tastiera la rivede subito. */
+.header[data-nascosta]:not(:has(:focus-visible)) {
+  box-shadow: none;
+  transform: translateY(-100%);
+}
+
 /* Velo sopra la pagina quando il mega menu è aperto (sotto la barra rossa). */
 /* Fuori dall'header: dentro un elemento trasformato "fixed" non coprirebbe la pagina */
 .velo {

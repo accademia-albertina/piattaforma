@@ -81,6 +81,7 @@
   .colonna {
     position: sticky;
     top: var(--sticky-top);
+    transition: top var(--duration-base) var(--ease-out);
   }
 }
 

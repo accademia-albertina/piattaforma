@@ -50,6 +50,16 @@ test.describe('Pinacoteca', () => {
   })
 
   // Dal browser: Node non sa risolvere *.localhost
+  test('la testata sparisce scendendo e torna risalendo di poco', async ({ page }) => {
+    await page.goto(SITO)
+    const testata = page.locator('header').first()
+    await page.mouse.move(400, 400)
+    await page.mouse.wheel(0, 700)
+    await expect(testata).not.toBeInViewport()
+    await page.mouse.wheel(0, -60)
+    await expect(testata).toBeInViewport()
+  })
+
   test('i due siti restano separati', async ({ page }) => {
     for (const percorso of ['/avvisi', '/admin', '/api/users/me'])
       expect((await page.goto(`${SITO}${percorso}`))?.status()).toBe(404)

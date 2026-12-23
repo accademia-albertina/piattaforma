@@ -374,17 +374,43 @@ export const GUIDE: Guida[] = [
     schermate: [{ id: 'press', didascalia: 'Un nuovo volume del catalogo.' }],
   },
   {
+    id: 'pinacoteca',
+    titolo: 'Pinacoteca: da dove si comincia',
+    ruoli: ['admin', 'redazione', 'pinacoteca'],
+    intro:
+      'Il sito della Pinacoteca si aggiorna dallo stesso pannello dell’Accademia. Con il ruolo Pinacoteca vedi solo ciò che riguarda il museo: non puoi modificare per sbaglio il sito dell’Accademia.',
+    passi: [
+      '“Mostre ed eventi”: il programma, i laboratori e gli approfondimenti.',
+      '“Opere”: le schede della collezione, una per autore.',
+      '“Orari e prezzi”: apertura, biglietti, riduzioni e contatti.',
+      '“File e immagini”: le riproduzioni e le foto del museo, comprese quelle dei colleghi.',
+    ],
+    consigli: [
+      'Ogni modifica pubblicata si vede subito sul sito: ricarica la pagina per controllarla.',
+      'Cartoni Gaudenziani, storia e organizzazione non si modificano dal pannello: per correggerli scrivi all’amministratore.',
+      'Se sbagli, apri la scheda “Versioni” di un’opera o di una mostra e ripristina quella di prima.',
+    ],
+    schermate: [
+      { id: 'pinacoteca', didascalia: 'La pagina iniziale di chi ha il ruolo Pinacoteca.' },
+    ],
+  },
+  {
     id: 'mostre',
     titolo: 'Pinacoteca: mostre, eventi e approfondimenti',
     sezione: 'mostre',
     intro: 'Il programma del sito della Pinacoteca, in home e nella pagina Mostre ed eventi.',
     passi: [
       'Premi “Crea nuovo” e scegli il tipo: mostra, evento o approfondimento.',
-      'Scrivi titolo, sommario e testo; aggiungi una foto se avete i diritti per pubblicarla.',
+      'Scrivi titolo e sommario: il sommario compare negli elenchi e su Google.',
+      'Aggiungi una foto, se avete i diritti per pubblicarla, e il testo.',
       'Indica le date: “In arrivo”, “In corso” e “Conclusa” compaiono da sole nel giorno giusto.',
       'Premi “Pubblica modifiche”.',
     ],
-    consigli: ['Se una mostra è prorogata basta cambiare “Ultimo giorno”.'],
+    consigli: [
+      'Se una mostra è prorogata basta cambiare “Ultimo giorno”.',
+      'Non eliminare le mostre finite: restano nell’archivio del sito come concluse.',
+    ],
+    schermate: [{ id: 'mostre', didascalia: 'Una nuova mostra.' }],
   },
   {
     id: 'opere',
@@ -395,12 +421,30 @@ export const GUIDE: Guida[] = [
       'Apri la scheda dell’autore, oppure premi “Crea nuovo”.',
       'Per ogni dipinto scrivi titolo, tecnica e misure e carica la riproduzione intera, non ritagliata.',
       'Scrivi il testo e la provenienza.',
-      'Con “Mostra in home” la scheda compare tra i capolavori: ne bastano quattro.',
+      'Con “Mostra in home” la scheda compare tra i capolavori: se ne vedono al massimo quattro. “Posizione” decide l’ordine, i numeri più bassi vengono prima.',
       'Premi “Pubblica modifiche”.',
     ],
     consigli: [
       'Per gli autori morti da meno di 70 anni servono i diritti: senza immagine la scheda resta con il solo testo.',
     ],
+    schermate: [{ id: 'opere', didascalia: 'La scheda di un autore.' }],
+  },
+  {
+    id: 'pinacoteca-immagini',
+    titolo: 'Pinacoteca: immagini',
+    ruoli: ['admin', 'redazione', 'pinacoteca'],
+    intro: 'Riproduzioni e foto si caricano dalle schede o da “File e immagini”.',
+    passi: [
+      'Scegli un file grande e nitido: almeno 1.800 pixel sul lato lungo, massimo 20 MB. Il sito prepara da solo le versioni più leggere.',
+      'Scrivi il “Testo alternativo”: che cosa si vede, in una frase. Lo leggono i lettori di schermo.',
+      'Premi “Salva”.',
+    ],
+    consigli: [
+      'Per cambiare la foto di un dipinto apri la sua scheda in “Opere”, togli quella vecchia con la × e carica la nuova.',
+      'Prima di eliminare un file controlla che nessuna scheda lo usi: l’immagine sparirebbe dal sito.',
+      'Carica solo immagini di cui l’Accademia ha i diritti.',
+    ],
+    schermate: [{ id: 'pinacoteca-immagini', didascalia: 'La scheda di una riproduzione.' }],
   },
   {
     id: 'orari-pinacoteca',
@@ -409,9 +453,10 @@ export const GUIDE: Guida[] = [
     intro: 'Orari, biglietti, riduzioni e contatti: si scrivono qui una volta sola.',
     passi: [
       'Apri la scheda da cambiare: Orari, Biglietti, Gruppi e scuole o Contatti.',
-      'Correggi i valori.',
+      'Correggi i valori: un campo lasciato vuoto torna al valore predefinito.',
       'Premi “Salva”: cambiano subito home, visita, scuole e fondo pagina.',
     ],
+    schermate: [{ id: 'orari-pinacoteca', didascalia: 'I prezzi dei biglietti e le riduzioni.' }],
   },
   {
     id: 'tesi',

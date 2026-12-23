@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.72.0',
+    data: '2026-12-23',
+    titolo: 'Guide per la Pinacoteca e testata che lascia spazio',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Scendendo la testata sparisce e basta risalire di poco per rivederla, sul sito dell’Accademia e su quello della Pinacoteca.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Guida del pannello: cinque guide con schermate per chi aggiorna la Pinacoteca, dai primi passi alle immagini.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Chi ha il ruolo Pinacoteca vede e corregge tutte le immagini del museo, anche quelle caricate dai colleghi.',
+      },
+    ],
+    pr: [157],
+  },
+  {
     versione: '0.71.1',
     data: '2026-12-23',
     titolo: 'Sito stabile anche con molte immagini',
