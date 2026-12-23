@@ -151,6 +151,16 @@
   border-top: 1px solid var(--color-heading);
 }
 
+.avviso {
+  max-width: var(--measure);
+  margin-bottom: var(--space-5);
+}
+
+.tutte {
+  margin-top: var(--space-4);
+}
+
+.tutte,
 .pubblici a {
   display: inline-flex;
   align-items: center;

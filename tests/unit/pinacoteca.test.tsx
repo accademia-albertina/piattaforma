@@ -3,12 +3,19 @@ import { describe, expect, it } from 'vitest'
 
 import { ElencoMostre } from '@/components/pinacoteca/ElencoMostre'
 import { FooterPinacoteca } from '@/components/pinacoteca/FooterPinacoteca'
+import { ImmagineOpera } from '@/components/pinacoteca/ImmagineOpera'
 import { SchedaOpera } from '@/components/pinacoteca/SchedaOpera'
+import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
 import { TestataPinacoteca } from '@/components/pinacoteca/TestataPinacoteca'
-import { CAPOLAVORI, MOSTRE } from '@/content/pinacoteca'
+import { TestoMuseo } from '@/components/pinacoteca/TestoMuseo'
+import { APPROFONDIMENTI, EVENTI } from '@/content/pinacoteca/articoli'
+import { COLLEZIONE } from '@/content/pinacoteca/collezione'
+import { STORIA } from '@/content/pinacoteca/storia'
 import { oggiATorino, ordinaMostre, periodoMostra, statoMostra } from '@/lib/mostre'
 
 import { axeViolations } from './axe'
+
+const FOTO = { src: '/x.webp', width: 800, height: 900 }
 
 describe('stato delle mostre', () => {
   it('si ricava dalle date, estremi compresi', () => {
@@ -24,7 +31,12 @@ describe('stato delle mostre', () => {
   })
 
   it('mette prima quelle aperte, che chiudono prima; poi in arrivo; poi concluse', () => {
-    const m = (titolo: string, fine: string, inizio?: string) => ({ titolo, testo: '', fine, inizio })
+    const m = (titolo: string, fine: string, inizio?: string) => ({
+      titolo,
+      testo: '',
+      fine,
+      inizio,
+    })
     const ordine = ordinaMostre(
       [
         m('vecchia', '2026-01-01'),
@@ -69,7 +81,9 @@ describe('componenti della Pinacoteca', () => {
   })
 
   it('il footer non ripete i loghi', async () => {
-    const { container } = render(<FooterPinacoteca accademia="https://accademia.test" legale={[]} />)
+    const { container } = render(
+      <FooterPinacoteca accademia="https://accademia.test" legale={[]} />,
+    )
     expect(container.querySelector('img')).toBeNull()
     expect(await axeViolations(container)).toEqual([])
   })
@@ -79,15 +93,68 @@ describe('componenti della Pinacoteca', () => {
       <main>
         <h1>Prova</h1>
         <h2>Sezione</h2>
-        <ElencoMostre mostre={MOSTRE} oggi="2026-12-10" />
-        {CAPOLAVORI.map((o) => (
+        <ElencoMostre mostre={EVENTI} oggi="2026-12-10" radice="/mostre" />
+        {COLLEZIONE.map((c) => (
           // In Vitest l'import di un'immagine è solo il suo indirizzo: le misure si aggiungono qui
-          <SchedaOpera key={o.autore} {...o} immagine={{ src: '/x.webp', width: 800, height: 900 }} />
+          <SchedaOpera
+            key={c.slug}
+            autore={c.autore}
+            {...c.opere[0]}
+            immagine={c.opere[0].immagine && FOTO}
+            href={`/collezione/${c.slug}`}
+          />
         ))}
       </main>,
     )
-    expect(screen.getAllByText('Conclusa')).toHaveLength(2)
+    expect(screen.getAllByText('Conclusa')).toHaveLength(EVENTI.length - 1)
     expect(screen.getByText('In corso')).toBeTruthy()
+    expect(screen.getByText('Riproduzione non disponibile')).toBeTruthy()
     expect(await axeViolations(container)).toEqual([])
+  })
+
+  it('apertura di pagina, testo lungo e opera ingrandibile sono accessibili', async () => {
+    const { container } = render(
+      <main>
+        <TestataMuseo
+          occhiello="Collezione"
+          titolo="Filippo Lippi"
+          briciole={[{ label: 'Home', href: '/' }, { label: 'Filippo Lippi' }]}
+        />
+        <ImmagineOpera immagine={FOTO} alt="Due santi" titolo="Lippi, I santi" sizes="10rem" />
+        <TestoMuseo
+          blocchi={[
+            'Un _corsivo_ e un [link](/visita).',
+            '## Orari',
+            '- Ore 10',
+            '- Ore 11',
+            'Fine',
+          ]}
+        />
+      </main>,
+    )
+    expect(container.querySelector('em')?.textContent).toBe('corsivo')
+    expect(screen.getByRole('link', { name: 'link' }).getAttribute('href')).toBe('/visita')
+    expect(
+      within(container.querySelector('main > div:last-child ul')!).getAllByRole('listitem'),
+    ).toHaveLength(2)
+    expect(
+      screen.getByRole('link', { name: /Ingrandisci: Lippi/ }).getAttribute('data-anteprima'),
+    ).toBe('immagine')
+    expect(await axeViolations(container)).toEqual([])
+  })
+})
+
+describe('contenuti', () => {
+  it('indirizzi unici e testi senza segni di formattazione rimasti aperti', () => {
+    for (const voci of [EVENTI, COLLEZIONE, APPROFONDIMENTI]) {
+      const slug = voci.map((v) => v.slug)
+      expect(new Set(slug).size).toBe(slug.length)
+    }
+    const testi = [...EVENTI, ...APPROFONDIMENTI].flatMap((v) => v.corpo)
+    testi.push(...COLLEZIONE.flatMap((v) => v.testo), ...STORIA.flatMap((v) => v.testo))
+    for (const t of testi) {
+      expect((t.match(/_/g) ?? []).length % 2, t.slice(0, 60)).toBe(0)
+      expect(t).not.toMatch(/<|&nbsp;|https?:\/\/[^)]*pinacotecalbertina/)
+    }
   })
 })

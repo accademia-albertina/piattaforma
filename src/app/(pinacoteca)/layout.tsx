@@ -4,13 +4,14 @@ import React from 'react'
 import { SkipLink, TornaSu } from '@/components'
 import { FooterPinacoteca } from '@/components/pinacoteca/FooterPinacoteca'
 import { TestataPinacoteca } from '@/components/pinacoteca/TestataPinacoteca'
+import { Visualizzatore } from '@/components/Visualizzatore/Visualizzatore'
 import { DESCRIZIONE_PINACOTECA, NOME_PINACOTECA, VISITA } from '@/content/pinacoteca'
 import { URL_SITO } from '@/lib/seo'
 import '@/styles/global.css'
 import '@/styles/pinacoteca.css'
 
 import styles from './layout.module.css'
-import { homePinacoteca, urlPinacoteca } from './pinacoteca/sito'
+import { homePinacoteca, radicePinacoteca, urlPinacoteca } from './pinacoteca/sito'
 
 export function generateMetadata(): Metadata {
   const url = urlPinacoteca()
@@ -46,13 +47,14 @@ export const viewport: Viewport = { themeColor: '#5b1b1b' }
 
 export default async function LayoutPinacoteca({ children }: { children: React.ReactNode }) {
   const home = await homePinacoteca()
-  // Finché c'è solo la home, le voci portano alle sue sezioni
+  const radice = await radicePinacoteca()
   const voci = [
-    { label: 'Visita', href: `${home}#visita` },
-    { label: 'Mostre ed eventi', href: `${home}#mostre` },
-    { label: 'Collezione', href: `${home}#collezione` },
-    { label: 'Cartoni Gaudenziani', href: `${home}#cartoni` },
-    { label: 'Scuole e famiglie', href: `${home}#scuole` },
+    { label: 'Visita', href: `${radice}/visita` },
+    { label: 'Mostre ed eventi', href: `${radice}/mostre` },
+    { label: 'Collezione', href: `${radice}/collezione` },
+    { label: 'Cartoni Gaudenziani', href: `${radice}/cartoni-gaudenziani` },
+    { label: 'Scuole e famiglie', href: `${radice}/scuole-e-famiglie` },
+    { label: 'La Pinacoteca', href: `${radice}/la-pinacoteca` },
   ]
   return (
     <html lang="it" data-sito="pinacoteca">
@@ -90,9 +92,11 @@ export default async function LayoutPinacoteca({ children }: { children: React.R
           legale={[
             { label: 'Privacy', href: `${URL_SITO}/privacy-policy` },
             { label: 'Cookie', href: `${URL_SITO}/cookie-policy` },
+            { label: 'Accessibilità', href: `${URL_SITO}/dichiarazione-accessibilita` },
           ]}
         />
         <TornaSu />
+        <Visualizzatore />
       </body>
     </html>
   )

@@ -38,6 +38,20 @@ describe('due siti, una applicazione', () => {
     })
   })
 
+  it('gli indirizzi del vecchio sito della Pinacoteca portano alle pagine nuove', () => {
+    const verso = (p: string) => vai('museo.test', p)
+    expect(verso('/prezzi/')).toEqual({ tipo: 'redirect', verso: '/visita' })
+    expect(verso('/portfolio-item/filippo-lippi')).toEqual({
+      tipo: 'redirect',
+      verso: '/collezione/filippo-lippi',
+    })
+    expect(vai('www.museo.test', '/incisione')).toEqual({
+      tipo: 'redirect',
+      verso: 'https://museo.test/approfondimenti/le-tecniche-dell-incisione',
+    })
+    expect(vai('accademia.test', '/prezzi')).toEqual({ tipo: 'avanti' })
+  })
+
   it('sul dominio dell’Accademia non cambia nulla', () => {
     for (const p of ['/', '/avvisi', '/admin', '/pinacoteca-storica'])
       expect(vai('accademia.test', p)).toEqual({ tipo: 'avanti' })

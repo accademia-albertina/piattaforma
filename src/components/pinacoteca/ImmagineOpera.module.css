@@ -1,0 +1,35 @@
+.opera {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.opera img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--altezza-opera, 46rem);
+  box-shadow: var(--ombra-quadro);
+}
+
+.invito {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  font-size: var(--font-size-xs);
+}
+
+.opera:hover .invito {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+@media print {
+  .invito {
+    display: none;
+  }
+}

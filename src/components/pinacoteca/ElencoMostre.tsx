@@ -5,7 +5,16 @@ import { ETICHETTE_STATO, type Mostra, ordinaMostre, periodoMostra } from '@/lib
 import styles from './ElencoMostre.module.css'
 
 /** Mostre in ordine di interesse per chi visita; lo stato si aggiorna da solo con le date. */
-export function ElencoMostre({ mostre, oggi }: { mostre: Mostra[]; oggi: string }) {
+export function ElencoMostre({
+  mostre,
+  oggi,
+  radice,
+}: {
+  mostre: Mostra[]
+  oggi: string
+  /** Indirizzo dell’elenco: i titoli portano a <radice>/<slug>. */
+  radice?: string
+}) {
   return (
     <ul className={styles.elenco}>
       {ordinaMostre(mostre, oggi).map((m) => (
@@ -15,7 +24,7 @@ export function ElencoMostre({ mostre, oggi }: { mostre: Mostra[]; oggi: string 
             {periodoMostra(m)}
           </p>
           <div>
-            <h3>{m.titolo}</h3>
+            <h3>{radice && m.slug ? <a href={`${radice}/${m.slug}`}>{m.titolo}</a> : m.titolo}</h3>
             <p>{m.testo}</p>
           </div>
           <div className={styles.dove}>

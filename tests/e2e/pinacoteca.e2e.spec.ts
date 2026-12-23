@@ -27,6 +27,15 @@ test.describe('Pinacoteca', () => {
     await expect(page.getByRole('heading', { name: 'I capolavori' })).toBeInViewport()
   })
 
+  test('scheda di un autore: accessibile, con il quadro che si ingrandisce', async ({ page }) => {
+    await page.goto(`${SITO}/collezione/filippo-lippi`)
+    await expect(page.getByRole('heading', { level: 1, name: 'Filippo Lippi' })).toBeVisible()
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+    await page.locator('[data-anteprima="immagine"]').first().click()
+    await expect(page.getByRole('dialog')).toContainText('1 di 2')
+  })
+
   // Dal browser: Node non sa risolvere *.localhost
   test('i due siti restano separati', async ({ page }) => {
     for (const percorso of ['/avvisi', '/admin', '/api/users/me'])

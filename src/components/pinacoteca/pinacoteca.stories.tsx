@@ -1,12 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
-import { CAPOLAVORI, MOSTRE } from '@/content/pinacoteca'
+import { EVENTI } from '@/content/pinacoteca/articoli'
+import { COLLEZIONE } from '@/content/pinacoteca/collezione'
 import '@/styles/pinacoteca.css'
 
 import { ElencoMostre } from './ElencoMostre'
 import { FooterPinacoteca } from './FooterPinacoteca'
+import { ImmagineOpera } from './ImmagineOpera'
 import { SchedaOpera } from './SchedaOpera'
+import { TestataMuseo } from './TestataMuseo'
 import { TestataPinacoteca } from './TestataPinacoteca'
+import { TestoMuseo } from './TestoMuseo'
 
 const meta = {
   title: 'Pinacoteca/Componenti',
@@ -52,7 +56,7 @@ export const Footer: Story = {
 export const Opera: Story = {
   render: () => (
     <div style={{ maxWidth: '20rem', padding: 'var(--space-4)', background: 'var(--color-carta)' }}>
-      <SchedaOpera {...CAPOLAVORI[0]} />
+      <SchedaOpera autore={COLLEZIONE[0].autore} {...COLLEZIONE[0].opere[0]} href="#" />
     </div>
   ),
 }
@@ -60,7 +64,39 @@ export const Opera: Story = {
 export const Mostre: Story = {
   render: () => (
     <div className="container">
-      <ElencoMostre mostre={MOSTRE} oggi="2026-12-10" />
+      <ElencoMostre mostre={EVENTI} oggi="2026-12-10" />
+    </div>
+  ),
+}
+
+export const AperturaPagina: Story = {
+  render: () => (
+    <TestataMuseo
+      occhiello="Collezione permanente"
+      titolo="Filippo Lippi"
+      sommario="Firenze, 1406 – Spoleto, 1469"
+      briciole={[{ label: 'Home', href: '#' }, { label: 'Filippo Lippi' }]}
+    />
+  ),
+}
+
+export const TestoLungo: Story = {
+  render: () => (
+    <div className="container">
+      <TestoMuseo blocchi={EVENTI[3].corpo} />
+    </div>
+  ),
+}
+
+export const OperaIngrandibile: Story = {
+  render: () => (
+    <div style={{ maxWidth: '30rem', padding: 'var(--space-4)' }}>
+      <ImmagineOpera
+        immagine={COLLEZIONE[0].opere[0].immagine!}
+        alt="I due santi vescovi in piedi"
+        titolo="Filippo Lippi, Sant’Agostino e Sant’Ambrogio"
+        sizes="30rem"
+      />
     </div>
   ),
 }

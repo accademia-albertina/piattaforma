@@ -7,18 +7,14 @@ import salaRossa from '@/assets/pinacoteca/sala-rossa.webp'
 import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
 import { ElencoMostre } from '@/components/pinacoteca/ElencoMostre'
 import { SchedaOpera } from '@/components/pinacoteca/SchedaOpera'
-import {
-  CAPOLAVORI,
-  DESCRIZIONE_PINACOTECA,
-  MOSTRE,
-  NOME_PINACOTECA,
-  VISITA,
-} from '@/content/pinacoteca'
-import { oggiATorino } from '@/lib/mostre'
+import { DESCRIZIONE_PINACOTECA, NOME_PINACOTECA, VISITA } from '@/content/pinacoteca'
+import { EVENTI } from '@/content/pinacoteca/articoli'
+import { COLLEZIONE } from '@/content/pinacoteca/collezione'
+import { oggiATorino, ordinaMostre } from '@/lib/mostre'
 import { URL_SITO } from '@/lib/seo'
 
 import styles from './home.module.css'
-import { urlPinacoteca } from './sito'
+import { radicePinacoteca, urlPinacoteca } from './sito'
 
 // Le mostre cambiano stato con la data: la pagina si compone a ogni richiesta
 export const dynamic = 'force-dynamic'
@@ -26,6 +22,10 @@ export const dynamic = 'force-dynamic'
 export function generateMetadata(): Metadata {
   return { alternates: { canonical: urlPinacoteca() } }
 }
+
+/** Le quattro schede in home, dalla collezione. */
+const IN_HOME = ['filippo-lippi', 'defendente-ferrari', 'bartolomeo-cavarozzi', 'viviano-codazzi']
+const CAPOLAVORI = COLLEZIONE.filter((s) => IN_HOME.includes(s.slug))
 
 const INFO = [
   {
@@ -42,25 +42,29 @@ const INFO = [
   { nome: 'Dove siamo', valore: VISITA.via, nota: `${VISITA.cap} ${VISITA.citta}` },
 ]
 
-const PUBBLICI = [
+const pubblici = (radice: string) => [
   {
     titolo: 'Scuole e gruppi',
     testo: 'Visite e laboratori da concordare, tutti i giorni tranne il mercoledì.',
-    link: { label: 'Scrivi alla Pinacoteca', href: `mailto:${VISITA.email}` },
+    link: { label: 'Scopri le proposte', href: `${radice}/scuole-e-famiglie` },
   },
   {
     titolo: 'Famiglie',
     testo: 'Museo Family and Kids Friendly: fasciatoio, area relax e materiali per i più piccoli.',
-    link: { label: 'Chiama per i laboratori', href: VISITA.telefono.href },
+    link: { label: 'Vieni con i bambini', href: `${radice}/scuole-e-famiglie#famiglie` },
   },
   {
     titolo: 'Studenti dell’Albertina',
     testo: 'La collezione nacque per formare gli allievi. Per voi l’ingresso è gratuito.',
-    link: { label: 'Vai al sito dell’Accademia', href: URL_SITO },
+    link: { label: 'Tutte le gratuità', href: `${radice}/visita#gratis` },
   },
 ]
 
-export default function HomePinacoteca() {
+export default async function HomePinacoteca() {
+  const radice = await radicePinacoteca()
+  const oggi = oggiATorino()
+  const ordinate = ordinaMostre(EVENTI, oggi)
+  const aperte = ordinate.filter((m) => m.stato !== 'conclusa')
   return (
     <>
       <DatiStrutturati
@@ -84,12 +88,23 @@ export default function HomePinacoteca() {
             opens: VISITA.apertura,
             closes: VISITA.chiusura,
           },
-          parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Accademia Albertina', url: URL_SITO },
+          parentOrganization: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Accademia Albertina',
+            url: URL_SITO,
+          },
         }}
       />
 
       <div className={styles.hero}>
-        <Image src={salaRossa} alt="" fill priority sizes="(max-width: 48rem) 220vw, 100vw" className={styles.sfondo} />
+        <Image
+          src={salaRossa}
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 48rem) 220vw, 100vw"
+          className={styles.sfondo}
+        />
         <div className={`container ${styles.heroTesto}`}>
           <p className="eyebrow">Collezione permanente</p>
           <h1>La quadreria dell’Accademia</h1>
@@ -108,7 +123,7 @@ export default function HomePinacoteca() {
               <ArrowUpRight strokeWidth={1.75} aria-hidden />
               <span className="visually-hidden"> (CoopCulture, si apre in una nuova scheda)</span>
             </a>
-            <a href="#collezione" className="btn btn-contorno-chiaro">
+            <a href={`${radice}/collezione`} className="btn btn-contorno-chiaro">
               Guarda la collezione
               <ArrowRight strokeWidth={1.75} aria-hidden />
             </a>
@@ -132,7 +147,21 @@ export default function HomePinacoteca() {
         <div className="container">
           <p className="eyebrow">Pinacoteca</p>
           <h2 id="mostre-titolo">Mostre ed eventi</h2>
-          <ElencoMostre mostre={MOSTRE} oggi={oggiATorino()} />
+          {aperte.length === 0 && (
+            <p className={styles.avviso}>
+              In questo momento non ci sono mostre temporanee: la collezione permanente ti aspetta.
+              Queste sono le ultime che abbiamo ospitato.
+            </p>
+          )}
+          <ElencoMostre
+            mostre={aperte.length ? aperte : ordinate.slice(0, 3)}
+            oggi={oggi}
+            radice={`${radice}/mostre`}
+          />
+          <a href={`${radice}/mostre`} className={styles.tutte}>
+            Tutte le mostre e gli eventi
+            <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
+          </a>
         </div>
       </section>
 
@@ -145,10 +174,19 @@ export default function HomePinacoteca() {
           <p className="eyebrow">Collezione permanente</p>
           <h2 id="collezione-titolo">I capolavori</h2>
           <div className={styles.opere}>
-            {CAPOLAVORI.map((o) => (
-              <SchedaOpera key={o.autore} {...o} />
+            {CAPOLAVORI.map((s) => (
+              <SchedaOpera
+                key={s.slug}
+                autore={s.autore}
+                {...s.opere[0]}
+                href={`${radice}/collezione/${s.slug}`}
+              />
             ))}
           </div>
+          <a href={`${radice}/collezione`} className={styles.tutte}>
+            Tutta la collezione
+            <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
+          </a>
           <p className={styles.crediti}>Fotografie delle opere: Fabio Amerio</p>
         </div>
       </section>
@@ -167,8 +205,13 @@ export default function HomePinacoteca() {
           <h2 id="cartoni-titolo">I Cartoni Gaudenziani</h2>
           <p>
             Cinquantanove cartoni preparatori di Gaudenzio Ferrari e della sua scuola, donati da re
-            Carlo Alberto nel 1832. La luce è fioca per proteggere la carta, e invita ad avvicinarsi.
+            Carlo Alberto nel 1832. La luce è fioca per proteggere la carta, e invita ad
+            avvicinarsi.
           </p>
+          <a href={`${radice}/cartoni-gaudenziani`} className="btn btn-contorno-chiaro">
+            Entra nella sala
+            <ArrowRight strokeWidth={1.75} aria-hidden />
+          </a>
         </div>
       </section>
 
@@ -177,7 +220,7 @@ export default function HomePinacoteca() {
           <p className="eyebrow">Visita</p>
           <h2 id="scuole-titolo">Con chi vieni?</h2>
           <ul className={styles.pubblici}>
-            {PUBBLICI.map((p) => (
+            {pubblici(radice).map((p) => (
               <li key={p.titolo}>
                 <h3>{p.titolo}</h3>
                 <p>{p.testo}</p>
