@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.73.0',
+    data: '2026-12-23',
+    titolo: 'La Pinacoteca nella presentazione',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'La presentazione della pagina Crediti ha un capitolo sulla Pinacoteca: il nuovo sito, la collezione, il ruolo e le guide per chi la cura. Le schermate mostrano la nuova barra in alto.',
+      },
+    ],
+    pr: [158],
+  },
+  {
     versione: '0.72.0',
     data: '2026-12-23',
     titolo: 'Guide per la Pinacoteca e testata che lascia spazio',

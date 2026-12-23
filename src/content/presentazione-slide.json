@@ -9,7 +9,7 @@
  },
  {
   "titolo": "Tutta l'Accademia in un'unica piattaforma.",
-  "testo": "A COLPO D'OCCHIO\nTutta l'Accademia in un'unica piattaforma.\n10\nscuole, ognuna con la sua icona\n259\ncorsi pubblicati\n109\ndocenti con profilo\n1.289\navvisi pubblicati\n427\natti dell'Albo online\n3.492\nfile e documenti\nAPERTURA · ALBERTINA.ACADEMY\n03"
+  "testo": "A COLPO D'OCCHIO\nTutta l'Accademia in un'unica piattaforma.\n10\nscuole, ognuna con la sua icona\n259\ncorsi pubblicati\n109\ndocenti con profilo\n1.289\navvisi pubblicati\n427\natti dell'Albo online\n3.508\nfile e documenti\nAPERTURA · ALBERTINA.ACADEMY\n03"
  },
  {
   "titolo": "Dal 2019 a oggi, un'unica identità.",
@@ -17,15 +17,15 @@
  },
  {
   "titolo": "Cosa trovate in queste pagine.",
-  "testo": "INDICE\nCosa trovate in queste pagine.\n01 · Vetrina\nLe funzioni che prima non esistevano\n02 · Per chi è fatta\nUn percorso per ogni persona\n03 · Le funzioni\nContenuti, servizi, gestione, misure\n04 · Design system\nDalla ricerca del 2022 a oggi\n05 · Le icone\nDieci scuole, dieci segni\n06 · Rilettura visiva\nPagine, componenti, stampa\n07 · Tecnologia\nCome è costruita e perché\n08 · Conformità\nNorme, accessibilità, riuso\n09 · Percorso e futuro\nFatto, in arrivo, previsto\n10 · Storia e crediti\nChi ha fatto cosa, dal 2019\nAPERTURA · ALBERTINA.ACADEMY\n05"
+  "testo": "INDICE\nCosa trovate in queste pagine.\n01 · Vetrina\nLe funzioni che prima non esistevano\n02 · Per chi è fatta\nUn percorso per ogni persona\n03 · Le funzioni\nContenuti, servizi, gestione, misure\n04 · La Pinacoteca\nIl museo sulla stessa piattaforma\n05 · Design system\nDalla ricerca del 2022 a oggi\n06 · Le icone\nDieci scuole, dieci segni\n07 · Rilettura visiva\nPagine, componenti, stampa\n08 · Tecnologia\nCome è costruita e perché\n09 · Conformità\nNorme, accessibilità, riuso\n10 · Percorso e futuro\nFatto, in arrivo, previsto\n11 · Storia e crediti\nChi ha fatto cosa, dal 2019\nAPERTURA · ALBERTINA.ACADEMY\n05"
  },
  {
   "titolo": "Vetrina",
   "testo": "01\nVetrina\nLe funzioni che prima non esistevano."
  },
  {
-  "titolo": "Un sito, un pannello, tutti i servizi.",
-  "testo": "IN SINTESI\nUn sito, un pannello, tutti i servizi.\nPer la prima volta l'Accademia comunica, insegna e si organizza da un'unica piattaforma, con un solo accesso istituzionale."
+  "titolo": "Due siti, un pannello, tutti i servizi.",
+  "testo": "IN SINTESI\nDue siti, un pannello, tutti i servizi.\nPer la prima volta l'Accademia e la sua Pinacoteca si raccontano e si organizzano da un'unica piattaforma, con un solo accesso istituzionale."
  },
  {
   "titolo": "Una sola porta, quella istituzionale.",
@@ -33,7 +33,7 @@
  },
  {
   "titolo": "Ogni ruolo ha il suo pannello.",
-  "testo": "02 / 15\nPANNELLO\nOgni ruolo ha il suo pannello.\nSegreteria, docenti, coordinatori, biblioteca e uffici vedono solo ciò che gestiscono. Il pannello funziona da telefono come un'app, in tema chiaro o scuro.\n8\nruoli con permessi propri\n44 px\naree tattili minime\n2\ntemi, chiaro e scuro\nATTIVO\npannello di gestione\nVETRINA · ALBERTINA.ACADEMY\n09"
+  "testo": "02 / 15\nPANNELLO\nOgni ruolo ha il suo pannello.\nSegreteria, docenti, coordinatori, biblioteca, Pinacoteca e uffici vedono solo ciò che gestiscono. Il pannello funziona da telefono come un'app, in tema chiaro o scuro.\n9\nruoli con permessi propri\n44 px\naree tattili minime\n2\ntemi, chiaro e scuro\nATTIVO\npannello di gestione\nVETRINA · ALBERTINA.ACADEMY\n09"
  },
  {
   "titolo": "Gli appuntamenti in segreteria si prenotano da soli.",
@@ -53,7 +53,7 @@
  },
  {
   "titolo": "I PDF si leggono senza scaricarli.",
-  "testo": "07 / 15\nDOCUMENTI\nI PDF si leggono senza scaricarli.\nOgni PDF e ogni immagine si aprono in un visualizzatore dentro la pagina, anche da telefono, con zoom e pagine. Chi vuole il file lo scarica con un clic.\n3.492\nfile consultabili\n0\napp da installare\n1\nclic per scaricare\nATTIVO\nalbertina.academy/didattica/manifesto-degli-studi\nVETRINA · ALBERTINA.ACADEMY\n14"
+  "testo": "07 / 15\nDOCUMENTI\nI PDF si leggono senza scaricarli.\nOgni PDF e ogni immagine si aprono in un visualizzatore dentro la pagina, anche da telefono, con zoom e pagine. Chi vuole il file lo scarica con un clic.\n3.508\nfile consultabili\n0\napp da installare\n1\nclic per scaricare\nATTIVO\nalbertina.academy/didattica/manifesto-degli-studi\nVETRINA · ALBERTINA.ACADEMY\n14"
  },
  {
   "titolo": "Orari e calendari compilati come una tabella.",
@@ -93,7 +93,7 @@
  },
  {
   "titolo": "Il sito racconta come cresce.",
-  "testo": "15 / 15\nNOVITÀ\nIl sito racconta come cresce.\nOgni aggiornamento ha un numero di versione e una nota in italiano semplice: cosa cambia e per chi. Dalla 0.1 a oggi, ogni passo è documentato.\n99\nversioni in nove settimane\n1\nregistro delle novità\n0\ncambi non annunciati\nATTIVO\nVersioni pubblicate, settimana per settimana\n4\n20/10\n1\n27/10\n29\n3/11\n12\n10/11\n12\n17/11\n24/11\n1/12\n8/12\n2\n15/12\n39\n22/12\nSettimane dal 20 ottobre al 23 dicembre 2026.\nVETRINA · ALBERTINA.ACADEMY\n24"
+  "testo": "15 / 15\nNOVITÀ\nIl sito racconta come cresce.\nOgni aggiornamento ha un numero di versione e una nota in italiano semplice: cosa cambia e per chi. Dalla 0.1 a oggi, ogni passo è documentato.\n109\nversioni in nove settimane\n1\nregistro delle novità\n0\ncambi non annunciati\nATTIVO\nVersioni pubblicate, settimana per settimana\n4\n20/10\n1\n27/10\n29\n3/11\n12\n10/11\n12\n17/11\n24/11\n1/12\n8/12\n2\n15/12\n49\n22/12\nSettimane dal 20 ottobre al 23 dicembre 2026.\nVETRINA · ALBERTINA.ACADEMY\n24"
  },
  {
   "titolo": "Per chi è fatta",
@@ -124,24 +124,28 @@
   "testo": "BIBLIOTECA E ALBERTINA PRESS\nIl catalogo, finalmente in vetrina.\n“Vogliamo far conoscere i nostri volumi.”\nCOSA TROVA\nCatalogo di 99 volumi con copertine\nSchede con autori, collana e anno\nRuolo Biblioteca nel pannello\nalbertina.academy/accademia/albertina-press\nPER CHI È FATTA · ALBERTINA.ACADEMY\n31"
  },
  {
+  "titolo": "Il museo, sempre aggiornato.",
+  "testo": "PERSONALE DELLA PINACOTECA\nIl museo, sempre aggiornato.\n“Devo pubblicare una mostra e cambiare un orario, senza chiamare nessuno.”\nCOSA TROVA\nMostre ed eventi con date e foto\nSchede delle opere e degli autori\nOrari e prezzi in un punto solo\npannello di gestione\nPER CHI È FATTA · ALBERTINA.ACADEMY\n32"
+ },
+ {
   "titolo": "Pubblicità legale senza attriti.",
-  "testo": "UFFICI AMMINISTRATIVI\nPubblicità legale senza attriti.\n“Gli atti devono uscire in tempo e restare consultabili.”\nCOSA TROVA\nAlbo online con 427 atti\nAmministrazione trasparente con 95 voci\nAllegati aperti nel visualizzatore\nalbertina.academy/albo\nPER CHI È FATTA · ALBERTINA.ACADEMY\n32"
+  "testo": "UFFICI AMMINISTRATIVI\nPubblicità legale senza attriti.\n“Gli atti devono uscire in tempo e restare consultabili.”\nCOSA TROVA\nAlbo online con 427 atti\nAmministrazione trasparente con 95 voci\nAllegati aperti nel visualizzatore\nalbertina.academy/albo\nPER CHI È FATTA · ALBERTINA.ACADEMY\n33"
  },
  {
   "titolo": "Una visione d'insieme.",
-  "testo": "DIREZIONE\nUna visione d'insieme.\n“Voglio un sito che rappresenti l'Accademia al suo livello.”\nCOSA TROVA\nIdentità coerente in ogni pagina\nRegistro attività su tutto il pannello\nContenuti modificabili senza fornitori\nalbertina.academy/\nPER CHI È FATTA · ALBERTINA.ACADEMY\n33"
+  "testo": "DIREZIONE\nUna visione d'insieme.\n“Voglio un sito che rappresenti l'Accademia al suo livello.”\nCOSA TROVA\nIdentità coerente in ogni pagina\nRegistro attività su tutto il pannello\nContenuti modificabili senza fornitori\nalbertina.academy/\nPER CHI È FATTA · ALBERTINA.ACADEMY\n34"
  },
  {
   "titolo": "L'Accademia si presenta.",
-  "testo": "VISITATORI ED ENTI\nL'Accademia si presenta.\n“Voglio conoscere la storia e le sedi, e sapere a chi scrivere.”\nCOSA TROVA\nStoria, sedi e virtual tour in 3D\nOrganigramma e saluto del Direttore\nContatti con sedi e mappa\nalbertina.academy/contatti\nPER CHI È FATTA · ALBERTINA.ACADEMY\n34"
+  "testo": "VISITATORI ED ENTI\nL'Accademia si presenta.\n“Voglio conoscere la storia e le sedi, e sapere a chi scrivere.”\nCOSA TROVA\nStoria, sedi e virtual tour in 3D\nOrganigramma e saluto del Direttore\nContatti con sedi e mappa\nalbertina.academy/contatti\nPER CHI È FATTA · ALBERTINA.ACADEMY\n35"
  },
  {
   "titolo": "L'Accademia oltre la laurea.",
-  "testo": "DOTTORANDI ED ERASMUS+\nL'Accademia oltre la laurea.\n“Cerco bandi, mobilità e percorsi di ricerca.”\nCOSA TROVA\nDottorati dell'Accademia e convenzionati\nSchede dei dottorandi\nBandi e mobilità Erasmus+\nalbertina.academy/dottorati/albertina\nPER CHI È FATTA · ALBERTINA.ACADEMY\n35"
+  "testo": "DOTTORANDI ED ERASMUS+\nL'Accademia oltre la laurea.\n“Cerco bandi, mobilità e percorsi di ricerca.”\nCOSA TROVA\nDottorati dell'Accademia e convenzionati\nSchede dei dottorandi\nBandi e mobilità Erasmus+\nalbertina.academy/dottorati/albertina\nPER CHI È FATTA · ALBERTINA.ACADEMY\n36"
  },
  {
   "titolo": "Cosa chiedevano gli studenti nel 2022, cosa trovano oggi.",
-  "testo": "DALLA RICERCA ALLE RISPOSTE\nCosa chiedevano gli studenti nel 2022, cosa trovano oggi.\nQuestionario del maggio 2022: 139 risposte.\nPROBLEMA EMERSO NEL 2022 RISPOSTA DELLA PIATTAFORMA STATO\nInformazioni difficili da trovare Ricerca in tutto il sito e menu per sezione ATTIVO\nTroppe divisioni nell'area didattica Didattica riorganizzata: scuole, corsi, docenti, calendari ATTIVO\nDocenti non ordinati per disciplina Elenco docenti con scuola e insegnamenti ATTIVO\nIscrizioni ai corsi macchinose Iscrizione dalla pagina del corso, con conferma ATTIVO\nAvvisi dispersi Avvisi per categoria e ruolo, in evidenza in home ATTIVO\nContatti difficili da reperire Pagina Contatti con mappa e modulo di segnalazione ATTIVO\nPER CHI È FATTA · ALBERTINA.ACADEMY\n36"
+  "testo": "DALLA RICERCA ALLE RISPOSTE\nCosa chiedevano gli studenti nel 2022, cosa trovano oggi.\nQuestionario del maggio 2022: 139 risposte.\nPROBLEMA EMERSO NEL 2022 RISPOSTA DELLA PIATTAFORMA STATO\nInformazioni difficili da trovare Ricerca in tutto il sito e menu per sezione ATTIVO\nTroppe divisioni nell'area didattica Didattica riorganizzata: scuole, corsi, docenti, calendari ATTIVO\nDocenti non ordinati per disciplina Elenco docenti con scuola e insegnamenti ATTIVO\nIscrizioni ai corsi macchinose Iscrizione dalla pagina del corso, con conferma ATTIVO\nAvvisi dispersi Avvisi per categoria e ruolo, in evidenza in home ATTIVO\nContatti difficili da reperire Pagina Contatti con mappa e modulo di segnalazione ATTIVO\nPER CHI È FATTA · ALBERTINA.ACADEMY\n37"
  },
  {
   "titolo": "Le funzioni nel dettaglio",
@@ -149,259 +153,303 @@
  },
  {
   "titolo": "Avvisi",
-  "testo": "CONTENUTI\nAvvisi\nIl canale principale tra Accademia, studenti e docenti.\nCategorie per ruolo e filtri\nCategorie, scuole e ultimi avvisi a lato\n1.289 avvisi, dal 2024 a oggi\nATTIVO\nalbertina.academy/avvisi/nuova-convenzione-adobe\nLE FUNZIONI · ALBERTINA.ACADEMY\n38"
+  "testo": "CONTENUTI\nAvvisi\nIl canale principale tra Accademia, studenti e docenti.\nCategorie per ruolo e filtri\nCategorie, scuole e ultimi avvisi a lato\n1.289 avvisi, dal 2024 a oggi\nATTIVO\nalbertina.academy/avvisi/nuova-convenzione-adobe\nLE FUNZIONI · ALBERTINA.ACADEMY\n39"
  },
  {
   "titolo": "Scuole",
-  "testo": "CONTENUTI\nScuole\nOgni scuola ha la sua pagina, la sua icona e il suo dipartimento.\nCorsi e docenti della scuola\nPresentazione e immagini di repertorio\nCollegamento agli avvisi della scuola\nATTIVO\nalbertina.academy/didattica/scuole/pittura\nLE FUNZIONI · ALBERTINA.ACADEMY\n39"
+  "testo": "CONTENUTI\nScuole\nOgni scuola ha la sua pagina, la sua icona e il suo dipartimento.\nCorsi e docenti della scuola\nPresentazione e immagini di repertorio\nCollegamento agli avvisi della scuola\nATTIVO\nalbertina.academy/didattica/scuole/pittura\nLE FUNZIONI · ALBERTINA.ACADEMY\n40"
  },
  {
   "titolo": "Corsi",
-  "testo": "CONTENUTI\nCorsi\nAllineati all'offerta formativa 2026/27 fornita dalla vicedirezione.\n259 corsi con docente, livello e scuola\nProgrammi e bibliografie completi\nArchivio dei corsi per anno accademico\nATTIVO\nalbertina.academy/didattica/corsi/art-direction\nLE FUNZIONI · ALBERTINA.ACADEMY\n40"
+  "testo": "CONTENUTI\nCorsi\nAllineati all'offerta formativa 2026/27 fornita dalla vicedirezione.\n259 corsi con docente, livello e scuola\nProgrammi e bibliografie completi\nArchivio dei corsi per anno accademico\nATTIVO\nalbertina.academy/didattica/corsi/art-direction\nLE FUNZIONI · ALBERTINA.ACADEMY\n41"
  },
  {
   "titolo": "Docenti",
-  "testo": "CONTENUTI\nDocenti\nProfili pubblici, ordinati e collegati ai corsi.\n109 docenti con foto e biografia\nInsegnamenti e ricevimento\nAggiornabili dal docente\nATTIVO\nalbertina.academy/didattica/docenti/gerardo-de-pasquale\nLE FUNZIONI · ALBERTINA.ACADEMY\n41"
+  "testo": "CONTENUTI\nDocenti\nProfili pubblici, ordinati e collegati ai corsi.\n109 docenti con foto e biografia\nInsegnamenti e ricevimento\nAggiornabili dal docente\nATTIVO\nalbertina.academy/didattica/docenti/gerardo-de-pasquale\nLE FUNZIONI · ALBERTINA.ACADEMY\n42"
  },
  {
   "titolo": "Pagine istituzionali",
-  "testo": "CONTENUTI\nPagine istituzionali\nStoria, ordinamento, organigramma, studente: modificabili dall'Accademia.\nPagine composte a blocchi\nHome con sezioni modificabili\nDocumenti in HTML e anche in PDF\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n42"
+  "testo": "CONTENUTI\nPagine istituzionali\nStoria, ordinamento, organigramma, studente: modificabili dall'Accademia.\nPagine composte a blocchi\nHome con sezioni modificabili\nDocumenti in HTML e anche in PDF\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n43"
  },
  {
   "titolo": "Albo online e Amministrazione trasparente",
-  "testo": "CONTENUTI\nAlbo online e Amministrazione trasparente\nPubblicità legale e trasparenza, aggiornate dagli uffici.\n427 atti e 95 voci\nAllegati nel visualizzatore\nRicercabili e filtrabili\nATTIVO\nalbertina.academy/amministrazione-trasparente\nLE FUNZIONI · ALBERTINA.ACADEMY\n43"
+  "testo": "CONTENUTI\nAlbo online e Amministrazione trasparente\nPubblicità legale e trasparenza, aggiornate dagli uffici.\n427 atti e 95 voci\nAllegati nel visualizzatore\nRicercabili e filtrabili\nATTIVO\nalbertina.academy/amministrazione-trasparente\nLE FUNZIONI · ALBERTINA.ACADEMY\n44"
  },
  {
   "titolo": "Albertina Press e Biblioteca",
-  "testo": "CONTENUTI\nAlbertina Press e Biblioteca\nIl catalogo della casa editrice e i servizi della biblioteca.\n99 volumi con copertina\nRegolamento e richieste di accesso\nRuolo dedicato nel pannello\nATTIVO\nalbertina.academy/accademia/albertina-press\nLE FUNZIONI · ALBERTINA.ACADEMY\n44"
+  "testo": "CONTENUTI\nAlbertina Press e Biblioteca\nIl catalogo della casa editrice e i servizi della biblioteca.\n99 volumi con copertina\nRegolamento e richieste di accesso\nRuolo dedicato nel pannello\nATTIVO\nalbertina.academy/accademia/albertina-press\nLE FUNZIONI · ALBERTINA.ACADEMY\n45"
  },
  {
   "titolo": "Guide e pagine per lo studente",
-  "testo": "CONTENUTI\nGuide e pagine per lo studente\nLe risposte alle domande di ogni anno, in un posto solo.\nIndice \"In questa pagina\" nelle pagine lunghe\nGuide per matricole e iscritti\nModulistica, tasse e borse di studio\nATTIVO\nalbertina.academy/guide\nLE FUNZIONI · ALBERTINA.ACADEMY\n45"
+  "testo": "CONTENUTI\nGuide e pagine per lo studente\nLe risposte alle domande di ogni anno, in un posto solo.\nIndice \"In questa pagina\" nelle pagine lunghe\nGuide per matricole e iscritti\nModulistica, tasse e borse di studio\nATTIVO\nalbertina.academy/guide\nLE FUNZIONI · ALBERTINA.ACADEMY\n46"
  },
  {
   "titolo": "Appelli d'esame",
-  "testo": "SERVIZI\nAppelli d'esame\nDate, aule e commissioni, con iscrizione online.\nAppelli per sessione e livello\nIscrizione e annullamento dallo studente\nElenchi per il docente\nATTIVO\nalbertina.academy/didattica/esami\nLE FUNZIONI · ALBERTINA.ACADEMY\n46"
+  "testo": "SERVIZI\nAppelli d'esame\nDate, aule e commissioni, con iscrizione online.\nAppelli per sessione e livello\nIscrizione e annullamento dallo studente\nElenchi per il docente\nATTIVO\nalbertina.academy/didattica/esami\nLE FUNZIONI · ALBERTINA.ACADEMY\n47"
  },
  {
   "titolo": "Prenotazioni in segreteria",
-  "testo": "SERVIZI\nPrenotazioni in segreteria\nAgenda per giorno, settimana e mese.\nTurni, chiusure e aperture straordinarie\nDisdetta dallo studente\nStampa su carta intestata\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n47"
+  "testo": "SERVIZI\nPrenotazioni in segreteria\nAgenda per giorno, settimana e mese.\nTurni, chiusure e aperture straordinarie\nDisdetta dallo studente\nStampa su carta intestata\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n48"
  },
  {
   "titolo": "Email del sito",
-  "testo": "SERVIZI\nEmail del sito\nConferme e notifiche inviate da un servizio professionale.\nModelli coerenti con il marchio\nRegistro degli invii conservato 30 giorni\nUn pulsante che porta alla propria area\nATTIVO\nemail di conferma, con dati di prova\nLE FUNZIONI · ALBERTINA.ACADEMY\n48"
+  "testo": "SERVIZI\nEmail del sito\nConferme e notifiche inviate da un servizio professionale.\nModelli coerenti con il marchio\nRegistro degli invii conservato 30 giorni\nUn pulsante che porta alla propria area\nATTIVO\nemail di conferma, con dati di prova\nLE FUNZIONI · ALBERTINA.ACADEMY\n49"
  },
  {
   "titolo": "Contatti e segnalazioni",
-  "testo": "SERVIZI\nContatti e segnalazioni\nLe sedi, i recapiti, un modulo per scrivere e uno per segnalare problemi.\nLe due sedi con foto, indirizzo e mappa\nModulo per richiedere informazioni\n\"Segnala un problema\" in fondo a ogni pagina\nATTIVO\nalbertina.academy/contatti\nLE FUNZIONI · ALBERTINA.ACADEMY\n49"
+  "testo": "SERVIZI\nContatti e segnalazioni\nLe sedi, i recapiti, un modulo per scrivere e uno per segnalare problemi.\nLe due sedi con foto, indirizzo e mappa\nModulo per richiedere informazioni\n\"Segnala un problema\" in fondo a ogni pagina\nATTIVO\nalbertina.academy/contatti\nLE FUNZIONI · ALBERTINA.ACADEMY\n50"
  },
  {
   "titolo": "Archivio delle tesi",
-  "testo": "SERVIZI\nArchivio delle tesi\nLe tesi depositate, raccolte e ordinate in un unico archivio.\nFiltri per scuola, livello, anno e sessione\nPer ora consultabile solo dai supervisori\nLe nuove consegne entrano da sole, in attesa di verifica\nATTIVO\nalbertina.academy/studente/tesi\nLE FUNZIONI · ALBERTINA.ACADEMY\n50"
+  "testo": "SERVIZI\nArchivio delle tesi\nLe tesi depositate, raccolte e ordinate in un unico archivio.\nFiltri per scuola, livello, anno e sessione\nPer ora consultabile solo dai supervisori\nLe nuove consegne entrano da sole, in attesa di verifica\nATTIVO\nalbertina.academy/studente/tesi\nLE FUNZIONI · ALBERTINA.ACADEMY\n51"
  },
  {
   "titolo": "Notifiche su Telegram",
-  "testo": "SERVIZI\nNotifiche su Telegram\nGli avvisi arrivano anche sul telefono, sul canale ufficiale.\nUn canale per categoria\nInvio automatico alla pubblicazione\nIscrizione libera\nPREVISTO\nLE FUNZIONI · ALBERTINA.ACADEMY\n51"
+  "testo": "SERVIZI\nNotifiche su Telegram\nGli avvisi arrivano anche sul telefono, sul canale ufficiale.\nUn canale per categoria\nInvio automatico alla pubblicazione\nIscrizione libera\nPREVISTO\nLE FUNZIONI · ALBERTINA.ACADEMY\n52"
  },
  {
   "titolo": "Domande frequenti",
-  "testo": "SERVIZI\nDomande frequenti\nLe risposte più cercate, scritte bene e facili da trovare.\nLe prime 42 risposte, divise per argomento\nLa ricerca capisce le domande scritte per intero\nSi aggiornano dal pannello\nATTIVO\nalbertina.academy/domande-frequenti\nLE FUNZIONI · ALBERTINA.ACADEMY\n52"
+  "testo": "SERVIZI\nDomande frequenti\nLe risposte più cercate, scritte bene e facili da trovare.\nLe prime 42 risposte, divise per argomento\nLa ricerca capisce le domande scritte per intero\nSi aggiornano dal pannello\nATTIVO\nalbertina.academy/domande-frequenti\nLE FUNZIONI · ALBERTINA.ACADEMY\n53"
  },
  {
   "titolo": "Guida del pannello",
-  "testo": "GESTIONE\nGuida del pannello\nOgni ruolo ha la sua guida, con le schermate vere.\nPassi numerati sulle schermate\nVersione chiara e scura\nAggiornata a ogni cambio\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n53"
+  "testo": "GESTIONE\nGuida del pannello\nOgni ruolo ha la sua guida, con le schermate vere.\nPassi numerati sulle schermate\nVersione chiara e scura\nAggiornata a ogni cambio\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n54"
  },
  {
   "titolo": "File su Google Drive",
-  "testo": "GESTIONE\nFile su Google Drive\nI file del sito vivono nello spazio dell'Accademia.\nArchivio su Google Workspace\nCopia locale per la velocità\n3.492 file, compresi quelli del sito precedente\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n54"
+  "testo": "GESTIONE\nFile su Google Drive\nI file del sito vivono nello spazio dell'Accademia.\nArchivio su Google Workspace\nCopia locale per la velocità\n3.508 file, compresi quelli del sito precedente\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n55"
  },
  {
   "titolo": "Account e ruoli",
-  "testo": "GESTIONE\nAccount e ruoli\nChi entra, con quale ruolo: lo decide l'amministratore.\nAbilitazione al primo accesso\nRuoli assegnabili dal pannello\nAccount di prova per la formazione\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n55"
+  "testo": "GESTIONE\nAccount e ruoli\nChi entra, con quale ruolo: lo decide l'amministratore.\nAbilitazione al primo accesso\nRuoli assegnabili dal pannello\nAccount di prova per la formazione\nATTIVO\npannello di gestione\nLE FUNZIONI · ALBERTINA.ACADEMY\n56"
  },
  {
   "titolo": "Indirizzi per sezione",
-  "testo": "GESTIONE\nIndirizzi per sezione\nOgni pagina ha un indirizzo che riflette il menu, e i vecchi link continuano a funzionare.\n/didattica/corsi, /accademia/storia…\nReindirizzamenti da tutti gli indirizzi del WordPress\nNessun link rotto al lancio\nATTIVO\nLE FUNZIONI · ALBERTINA.ACADEMY\n56"
+  "testo": "GESTIONE\nIndirizzi per sezione\nOgni pagina ha un indirizzo che riflette il menu, e i vecchi link continuano a funzionare.\n/didattica/corsi, /accademia/storia…\nReindirizzamenti da tutti gli indirizzi del WordPress\nNessun link rotto al lancio\nATTIVO\nLE FUNZIONI · ALBERTINA.ACADEMY\n57"
  },
  {
   "titolo": "Statistiche di visita",
-  "testo": "MISURARE\nStatistiche di visita\nCapire cosa cercano le persone, con il loro consenso.\nStatistiche rispettose della privacy\nPagine più viste e ricerche senza risultato\nAttive solo con il consenso\nPREVISTO\nLE FUNZIONI · ALBERTINA.ACADEMY\n57"
+  "testo": "MISURARE\nStatistiche di visita\nCapire cosa cercano le persone, con il loro consenso.\nStatistiche rispettose della privacy\nPagine più viste e ricerche senza risultato\nAttive solo con il consenso\nPREVISTO\nLE FUNZIONI · ALBERTINA.ACADEMY\n58"
  },
  {
   "titolo": "Motori di ricerca",
-  "testo": "MISURARE\nMotori di ricerca\nFarsi trovare su Google dal primo giorno.\nMappa del sito e dati strutturati\nAnteprime curate quando si condivide un link\nSearch Console si collega al lancio\nATTIVO\nLE FUNZIONI · ALBERTINA.ACADEMY\n58"
+  "testo": "MISURARE\nMotori di ricerca\nFarsi trovare su Google dal primo giorno.\nMappa del sito e dati strutturati\nAnteprime curate quando si condivide un link\nSearch Console si collega al lancio\nATTIVO\nLE FUNZIONI · ALBERTINA.ACADEMY\n59"
+ },
+ {
+  "titolo": "La Pinacoteca",
+  "testo": "04\nLa Pinacoteca\nIl museo dell'Accademia ha il suo nuovo sito, sulla stessa piattaforma."
+ },
+ {
+  "titolo": "La quadreria ha la sua voce.",
+  "testo": "IL NUOVO SITO\nLa quadreria ha la sua voce.\nUn sito completo per la Pinacoteca Albertina: chi visita trova subito orari, prezzi e biglietti; chi studia trova le opere, con le loro storie.\nVisita, mostre, collezione, scuole e famiglie\nOrari e prezzi già nella prima schermata\nPronto in anteprima: il sito attuale non cambia fino al lancio\nATTIVO\nsito della pinacoteca · home\nLA PINACOTECA · ALBERTINA.ACADEMY\n61"
+ },
+ {
+  "titolo": "Due siti, un pannello.",
+  "testo": "UNA SOLA PIATTAFORMA\nDue siti, un pannello.\nOgnuno parla al suo pubblico e avrà il suo indirizzo. Sotto, tutto è condiviso: ciò che si migliora per uno vale anche per l'altro.\nAccademia\nStudenti, docenti, uffici\nScuole, corsi e docenti\nIscrizioni e segreteria\nAvvisi, Albo e trasparenza\nPinacoteca\nVisitatori, scuole, famiglie\nCollezione e Cartoni Gaudenziani\nMostre ed eventi\nOrari, prezzi e biglietti\nUn solo pannello\naccessi e ruoli\nfile e immagini\ncomponenti accessibili\naggiornamenti e controlli\nLA PINACOTECA · ALBERTINA.ACADEMY\n62"
+ },
+ {
+  "titolo": "Stessa matrice, due caratteri.",
+  "testo": "IDENTITÀ\nStessa matrice, due caratteri.\nAccademia: Albert Sans, il rosso istituzionale, gli avvisi in primo piano\nPinacoteca: EB Garamond per i titoli, un filo d'oro, le opere in primo piano\nLA PINACOTECA · ALBERTINA.ACADEMY\n63"
+ },
+ {
+  "titolo": "Quattordici autori, una scheda per ciascuno.",
+  "testo": "LA COLLEZIONE\nQuattordici autori, una scheda per ciascuno.\nDa Filippo Lippi al Novecento. Le opere si vedono sempre intere, mai ritagliate, con tecnica, misure e racconto.\nSi aprono ingrandite, a tutto schermo\nTesti e dati accanto a ogni dipinto\nConsultabili anche da tastiera e con lettori di schermo\nATTIVO\nsito della pinacoteca · collezione\nLA PINACOTECA · ALBERTINA.ACADEMY\n64"
+ },
+ {
+  "titolo": "Una sala da vedere da vicino.",
+  "testo": "CARTONI GAUDENZIANI\nUna sala da vedere da vicino.\nI disegni di Gaudenzio Ferrari e della sua scuola, donati da Carlo Alberto nel 1832, hanno una pagina tutta loro. Ogni cartone pubblicato si apre ingrandito."
+ },
+ {
+  "titolo": "In tasca, anche davanti ai quadri.",
+  "testo": "DA TELEFONO\nIn tasca, anche davanti ai quadri.\nLA PINACOTECA · ALBERTINA.ACADEMY\n66"
+ },
+ {
+  "titolo": "Chi cura il museo lo aggiorna da sé.",
+  "testo": "IL PANNELLO\nChi cura il museo lo aggiorna da sé.\nIl personale della Pinacoteca ha un ruolo tutto suo: nel pannello trova opere, mostre ed eventi, orari e prezzi, e niente altro da imparare.\nVede solo le sezioni e le immagini del museo\nOgni modifica pubblicata si vede subito sul sito\nBozze e versioni precedenti di opere e mostre\nATTIVO\npannello di gestione\nLA PINACOTECA · ALBERTINA.ACADEMY\n67"
+ },
+ {
+  "titolo": "Una mostra online, in quattro passi.",
+  "testo": "MOSTRE ED EVENTI\nUna mostra online, in quattro passi.\nLe date fanno il resto: “In arrivo”, “In corso” e “Conclusa” si aggiornano da sole.\n1\nAccede\nEntra con il suo account e apre Mostre ed eventi.\n2\nScrive\nTitolo, una frase di sommario, primo e ultimo giorno.\n3\nIllustra\nAggiunge la foto, se ci sono i diritti per pubblicarla, e il testo.\n4\nPubblica\nLa mostra appare in home e nell'elenco; una bozza resta visibile solo nel pannello.\nLA PINACOTECA · ALBERTINA.ACADEMY\n68"
+ },
+ {
+  "titolo": "Si scrivono una volta, cambiano ovunque.",
+  "testo": "ORARI E PREZZI\nSi scrivono una volta, cambiano ovunque.\nOrari, chiusure, biglietti, riduzioni e gratuità stanno in un punto solo. Chi li aggiorna non deve cercare le pagine in cui compaiono.\nOrari, biglietti, gruppi e scuole, contatti\nChi paga il ridotto e chi entra gratis\nMai due prezzi diversi in due pagine\nATTIVO\npannello di gestione\nLA PINACOTECA · ALBERTINA.ACADEMY\n69"
+ },
+ {
+  "titolo": "Le istruzioni sono dentro il pannello.",
+  "testo": "LE GUIDE\nLe istruzioni sono dentro il pannello.\nChi inizia non parte da zero: ogni sezione del museo ha la sua guida, a passi numerati e con le schermate vere, scritta per chi non ha mai usato il pannello.\nMostre, eventi e approfondimenti\nOpere e immagini, con i diritti da rispettare\nOrari e prezzi\nATTIVO\npannello di gestione\nLA PINACOTECA · ALBERTINA.ACADEMY\n70"
  },
  {
   "titolo": "Il design system",
-  "testo": "04\nIl design system\nDalla ricerca del 2022 alla piattaforma: le scelte che tengono insieme ogni pagina."
+  "testo": "05\nIl design system\nDalla ricerca del 2022 alla piattaforma: le scelte che tengono insieme ogni pagina."
  },
  {
   "titolo": "Un sistema nato dall'ascolto.",
-  "testo": "DA DOVE NASCE\nUn sistema nato dall'ascolto.\nRicerca\nQuestionario con 139 risposte, mappa degli attori, 20 personas.\nConfronto\n15 siti di accademie e università, italiane e internazionali, analizzati.\nLinee guida\nLe indicazioni di Designers Italia per i siti della PA.\nMoodboard\nArchitettura dell'Accademia, stemma, materiali delle scuole.\nDesign system\nColori, tipografia, icone, componenti: una regola per ogni cosa.\nOggi\nLo stesso sistema, rivisto per contrasto, densità e telefono.\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n60"
+  "testo": "DA DOVE NASCE\nUn sistema nato dall'ascolto.\nRicerca\nQuestionario con 139 risposte, mappa degli attori, 20 personas.\nConfronto\n15 siti di accademie e università, italiane e internazionali, analizzati.\nLinee guida\nLe indicazioni di Designers Italia per i siti della PA.\nMoodboard\nArchitettura dell'Accademia, stemma, materiali delle scuole.\nDesign system\nColori, tipografia, icone, componenti: una regola per ogni cosa.\nOggi\nLo stesso sistema, rivisto per contrasto, densità e telefono.\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n72"
  },
  {
   "titolo": "Il rosso è un segno, non uno sfondo.",
-  "testo": "COLORI\nIl rosso è un segno, non uno sfondo.\nL'istituzionale resta nella testata e negli occhielli; il resto della pagina vive di bianco, ardesia e azzurri. Ogni coppia di testo supera il contrasto 4,5:1.\nIstituzionale\n#A23130\nBarra superiore\n#5B1B1B\nAccento\n#D14040\nTitoli e pulsanti\n#202F37\nFooter\n#1C3038\nArdesia\n#5F747F\nAzzurro\n#D6E0E6\nSuperficie\n#F9F9F9\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n61"
+  "testo": "COLORI\nIl rosso è un segno, non uno sfondo.\nL'istituzionale resta nella testata e negli occhielli; il resto della pagina vive di bianco, ardesia e azzurri. Ogni coppia di testo supera il contrasto 4,5:1.\nIstituzionale\n#A23130\nBarra superiore\n#5B1B1B\nAccento\n#D14040\nTitoli e pulsanti\n#202F37\nFooter\n#1C3038\nArdesia\n#5F747F\nAzzurro\n#D6E0E6\nSuperficie\n#F9F9F9\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n73"
  },
  {
   "titolo": "Albert Sans, una sola famiglia.",
-  "testo": "TIPOGRAFIA\nAlbert Sans, una sola famiglia.\nDisegnata da Andreas Rasmussen e ispirata ai caratteri degli architetti scandinavi del primo Novecento: moderna, leggibile, con un nome che sembra scelto apposta.\nUSO MISURA\nTitoli di pagina 52 px\nTitoli di sezione 44 px\nTesto 16 px, interlinea 1,6\nEtichette 12 px, maiuscolo spaziato\nAa\nAa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm\nNn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 · € & @ ( ) ? !\nRegular\n400\nMedium\n500\nSemiBold\n600\nBold\n700\nExtraBold\n800\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n62"
+  "testo": "TIPOGRAFIA\nAlbert Sans, una sola famiglia.\nDisegnata da Andreas Rasmussen e ispirata ai caratteri degli architetti scandinavi del primo Novecento: moderna, leggibile, con un nome che sembra scelto apposta.\nUSO MISURA\nTitoli di pagina 52 px\nTitoli di sezione 44 px\nTesto 16 px, interlinea 1,6\nEtichette 12 px, maiuscolo spaziato\nAa\nAa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm\nNn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 · € & @ ( ) ? !\nRegular\n400\nMedium\n500\nSemiBold\n600\nBold\n700\nExtraBold\n800\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n74"
  },
  {
   "titolo": "Poche regole, rispettate ovunque.",
-  "testo": "REGOLE\nPoche regole, rispettate ovunque.\nSquadrato\nNessun angolo arrotondato su box, filtri e pulsanti: la geometria dello stemma.\nMai bottoni rossi\nIl rosso nelle interfacce segnala un pericolo: i pulsanti sono scuri.\nOgni scheda ha un invito\n\"Leggi l'avviso →\", \"Apri →\": niente schede mute.\nDensità al 90%\nMisure calibrate per leggere molto senza affaticare.\nTesto a 70 caratteri\nRighe lunghe al massimo 70 caratteri, come in un buon libro.\nIcone a tratto sottile\nUn solo set, tratto 1,5, dimensioni fisse.\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n63"
+  "testo": "REGOLE\nPoche regole, rispettate ovunque.\nSquadrato\nNessun angolo arrotondato su box, filtri e pulsanti: la geometria dello stemma.\nMai bottoni rossi\nIl rosso nelle interfacce segnala un pericolo: i pulsanti sono scuri.\nOgni scheda ha un invito\n\"Leggi l'avviso →\", \"Apri →\": niente schede mute.\nDensità al 90%\nMisure calibrate per leggere molto senza affaticare.\nTesto a 70 caratteri\nRighe lunghe al massimo 70 caratteri, come in un buon libro.\nIcone a tratto sottile\nUn solo set, tratto 1,5, dimensioni fisse.\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n75"
  },
  {
   "titolo": "Un catalogo di componenti, documentato.",
-  "testo": "COMPONENTI\nUn catalogo di componenti, documentato.\nLa pagina Design System del sito, consultabile da tutti\nGli stessi componenti nelle pagine vere\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n64"
+  "testo": "COMPONENTI\nUn catalogo di componenti, documentato.\nLa pagina Design System del sito, consultabile da tutti\nGli stessi componenti nelle pagine vere\nDESIGN SYSTEM · ALBERTINA.ACADEMY\n76"
  },
  {
   "titolo": "Le icone delle scuole",
-  "testo": "05\nLe icone delle scuole\nDieci segni nati dallo stemma e dall'architettura dell'Accademia."
+  "testo": "06\nLe icone delle scuole\nDieci segni nati dallo stemma e dall'architettura dell'Accademia."
  },
  {
   "titolo": "Tre fonti per ogni segno.",
-  "testo": "L'IDEA\nTre fonti per ogni segno.\nLo stemma\nCerchio, quadranti, corona, aquila: gli elementi del logo dell'Accademia.\nL'architettura\nLa Rotonda, le volte, le finestre, i pavimenti degli interni.\nIl mestiere\nLo strumento o il gesto che distingue ogni scuola.\nLE ICONE · ALBERTINA.ACADEMY\n66"
+  "testo": "L'IDEA\nTre fonti per ogni segno.\nLo stemma\nCerchio, quadranti, corona, aquila: gli elementi del logo dell'Accademia.\nL'architettura\nLa Rotonda, le volte, le finestre, i pavimenti degli interni.\nIl mestiere\nLo strumento o il gesto che distingue ogni scuola.\nLE ICONE · ALBERTINA.ACADEMY\n78"
  },
  {
   "titolo": "Una griglia comune, quattro passaggi.",
-  "testo": "IL METODO\nUna griglia comune, quattro passaggi.\n1 · Struttura\nUn quadrato di base diviso in moduli, uguale per tutte le icone.\n2 · Segno\nIl disegno a tratto, con lo stesso spessore in tutte e dieci.\n3 · In negativo\nLa versione chiara per i fondi scuri, come il footer.\n4 · Piccola\nLeggibile fino a 24 pixel, nei menu e nelle etichette.\nLE ICONE · ALBERTINA.ACADEMY\n67"
+  "testo": "IL METODO\nUna griglia comune, quattro passaggi.\n1 · Struttura\nUn quadrato di base diviso in moduli, uguale per tutte le icone.\n2 · Segno\nIl disegno a tratto, con lo stesso spessore in tutte e dieci.\n3 · In negativo\nLa versione chiara per i fondi scuri, come il footer.\n4 · Piccola\nLeggibile fino a 24 pixel, nei menu e nelle etichette.\nLE ICONE · ALBERTINA.ACADEMY\n79"
  },
  {
   "titolo": "Pittura",
-  "testo": "LE ICONE DELLE SCUOLE\nPittura\nLa corona di elementi dentati che circonda lo stemma diventa un segno compatto, come il disco di colore sulla tavolozza.\nRIFERIMENTI\ndettaglio del logo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n68"
+  "testo": "LE ICONE DELLE SCUOLE\nPittura\nLa corona di elementi dentati che circonda lo stemma diventa un segno compatto, come il disco di colore sulla tavolozza.\nRIFERIMENTI\ndettaglio del logo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n80"
  },
  {
   "titolo": "Scultura",
-  "testo": "LE ICONE DELLE SCUOLE\nScultura\nL'occhio dell'aquila dello stemma, ripetuto e ruotato, costruisce una forma che si legge come un volume scolpito.\nRIFERIMENTI\ndettaglio del logo: occhio\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n69"
+  "testo": "LE ICONE DELLE SCUOLE\nScultura\nL'occhio dell'aquila dello stemma, ripetuto e ruotato, costruisce una forma che si legge come un volume scolpito.\nRIFERIMENTI\ndettaglio del logo: occhio\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n81"
  },
  {
   "titolo": "Decorazione",
-  "testo": "LE ICONE DELLE SCUOLE\nDecorazione\nLe finestre a quadrifoglio del cortile e il ritmo delle mattonelle danno il motivo ornamentale.\nRIFERIMENTI\nforma delle finestre\n“mattonelle”\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n70"
+  "testo": "LE ICONE DELLE SCUOLE\nDecorazione\nLe finestre a quadrifoglio del cortile e il ritmo delle mattonelle danno il motivo ornamentale.\nRIFERIMENTI\nforma delle finestre\n“mattonelle”\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n82"
  },
  {
   "titolo": "Scenografia",
-  "testo": "LE ICONE DELLE SCUOLE\nScenografia\nLa griglia delle finestre ad arco e i quattro quadranti dello stemma: una pianta di palcoscenico.\nRIFERIMENTI\nfinestre\nquadranti del logo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n71"
+  "testo": "LE ICONE DELLE SCUOLE\nScenografia\nLa griglia delle finestre ad arco e i quattro quadranti dello stemma: una pianta di palcoscenico.\nRIFERIMENTI\nfinestre\nquadranti del logo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n83"
  },
  {
   "titolo": "Grafica d'arte",
-  "testo": "LE ICONE DELLE SCUOLE\nGrafica d'arte\nLa corona dello stemma, ridotta all'essenziale, ripetuta in un motivo come una matrice incisa.\nRIFERIMENTI\ndettaglio logo: corona\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n72"
+  "testo": "LE ICONE DELLE SCUOLE\nGrafica d'arte\nLa corona dello stemma, ridotta all'essenziale, ripetuta in un motivo come una matrice incisa.\nRIFERIMENTI\ndettaglio logo: corona\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n84"
  },
  {
   "titolo": "Cinema, fotografia e audiovisivo",
-  "testo": "LE ICONE DELLE SCUOLE\nCinema, fotografia e audiovisivo\nI cassettoni della volta e le alette di una luce da set si sovrappongono in un unico segno.\nRIFERIMENTI\ndettagli della volta\nluce da set\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n73"
+  "testo": "LE ICONE DELLE SCUOLE\nCinema, fotografia e audiovisivo\nI cassettoni della volta e le alette di una luce da set si sovrappongono in un unico segno.\nRIFERIMENTI\ndettagli della volta\nluce da set\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n85"
  },
  {
   "titolo": "Nuove tecnologie dell'arte",
-  "testo": "LE ICONE DELLE SCUOLE\nNuove tecnologie dell'arte\nIl cerchio dello stemma e le lenti concentriche di un obiettivo: lo sguardo che passa dall'immagine al digitale.\nRIFERIMENTI\nforma del logo\nobiettivo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n74"
+  "testo": "LE ICONE DELLE SCUOLE\nNuove tecnologie dell'arte\nIl cerchio dello stemma e le lenti concentriche di un obiettivo: lo sguardo che passa dall'immagine al digitale.\nRIFERIMENTI\nforma del logo\nobiettivo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n86"
  },
  {
   "titolo": "Didattica dell'arte",
-  "testo": "LE ICONE DELLE SCUOLE\nDidattica dell'arte\nLa Rotonda del Talucchi e un cerchio di persone intorno a chi insegna.\nRIFERIMENTI\nla Rotonda\nchi si rivolge a un gruppo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n75"
+  "testo": "LE ICONE DELLE SCUOLE\nDidattica dell'arte\nLa Rotonda del Talucchi e un cerchio di persone intorno a chi insegna.\nRIFERIMENTI\nla Rotonda\nchi si rivolge a un gruppo\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n87"
  },
  {
   "titolo": "Progettazione artistica per l'impresa",
-  "testo": "LE ICONE DELLE SCUOLE\nProgettazione artistica per l'impresa\nLe balaustre dei balconi e il pennino del progettista, incrociati.\nRIFERIMENTI\ndettaglio dei balconi\nstrumento penna\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n76"
+  "testo": "LE ICONE DELLE SCUOLE\nProgettazione artistica per l'impresa\nLe balaustre dei balconi e il pennino del progettista, incrociati.\nRIFERIMENTI\ndettaglio dei balconi\nstrumento penna\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n88"
  },
  {
   "titolo": "Comunicazione e valorizzazione del patrimonio",
-  "testo": "LE ICONE DELLE SCUOLE\nComunicazione e valorizzazione del patrimonio\nL'ottagono del pavimento del Salone d'onore, letto come un segno che irradia.\nRIFERIMENTI\npavimento del Salone d'onore\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n77"
+  "testo": "LE ICONE DELLE SCUOLE\nComunicazione e valorizzazione del patrimonio\nL'ottagono del pavimento del Salone d'onore, letto come un segno che irradia.\nRIFERIMENTI\npavimento del Salone d'onore\nSTRUTTURA\nSEGNO\nIN NEGATIVO\n24 PX\nLE ICONE · ALBERTINA.ACADEMY\n89"
  },
  {
   "titolo": "Dieci scuole, una famiglia.",
-  "testo": "IL SISTEMA\nDieci scuole, una famiglia.\nNel 2023 ogni icona aveva un colore. Oggi diventano monocrome, nel colore del testo: più sobrie, sempre leggibili, coerenti con lo stemma.\nPittura\nScultura\nDecorazione\nScenografia\nGrafica d'arte\nCinema, fotografia e audiovisivo\nNuove tecnologie dell'arte\nDidattica dell'arte\nProgettazione artistica per l'impresa\nComunicazione e valorizzazione del patrimonio\nLE ICONE · ALBERTINA.ACADEMY\n78"
+  "testo": "IL SISTEMA\nDieci scuole, una famiglia.\nNel 2023 ogni icona aveva un colore. Oggi diventano monocrome, nel colore del testo: più sobrie, sempre leggibili, coerenti con lo stemma.\nPittura\nScultura\nDecorazione\nScenografia\nGrafica d'arte\nCinema, fotografia e audiovisivo\nNuove tecnologie dell'arte\nDidattica dell'arte\nProgettazione artistica per l'impresa\nComunicazione e valorizzazione del patrimonio\nLE ICONE · ALBERTINA.ACADEMY\n90"
  },
  {
   "titolo": "Rilettura visiva",
-  "testo": "06\nRilettura visiva\nL'identità di sempre, letta con occhi nuovi."
+  "testo": "07\nRilettura visiva\nL'identità di sempre, letta con occhi nuovi."
  },
  {
   "titolo": "La fotografia istituzionale.",
-  "testo": "FOTOGRAFIA\nLa fotografia istituzionale.\nUna serie di repertorio dedicata: sedi, laboratori e una foto per ogni scuola. Le immagini aprono le pagine e raccontano l'Accademia meglio di ogni testo.\nUna foto per ciascuna delle dieci scuole\nSedi, Rotonda del Talucchi, laboratori\nOttimizzate per caricare in fretta\nATTIVO\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n80"
+  "testo": "FOTOGRAFIA\nLa fotografia istituzionale.\nUna serie di repertorio dedicata: sedi, laboratori e una foto per ogni scuola. Le immagini aprono le pagine e raccontano l'Accademia meglio di ogni testo.\nUna foto per ciascuna delle dieci scuole\nSedi, Rotonda del Talucchi, laboratori\nOttimizzate per caricare in fretta\nATTIVO\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n92"
  },
  {
   "titolo": "\"Da dove vuoi iniziare?\"",
-  "testo": "LA HOME\n\"Da dove vuoi iniziare?\"\nSlider degli avvisi e accessi rapidi\nPiù sotto: avvisi, scuole, motto, virtual tour\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n81"
+  "testo": "LA HOME\n\"Da dove vuoi iniziare?\"\nSlider degli avvisi e accessi rapidi\nPiù sotto: avvisi, scuole, motto, virtual tour\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n93"
  },
  {
   "titolo": "Testata, occhiello, indice.",
-  "testo": "LE PAGINE INTERNE\nTestata, occhiello, indice.\nStoria e sedi\nLe scuole\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n82"
+  "testo": "LE PAGINE INTERNE\nTestata, occhiello, indice.\nStoria e sedi\nLe scuole\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n94"
  },
  {
   "titolo": "Pensata prima di tutto per il telefono.",
-  "testo": "TELEFONO PRIMA DI TUTTO\nPensata prima di tutto per il telefono.\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n83"
+  "testo": "TELEFONO PRIMA DI TUTTO\nPensata prima di tutto per il telefono.\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n95"
  },
  {
   "titolo": "Ogni stampa è su carta intestata.",
-  "testo": "STAMPA\nOgni stampa è su carta intestata.\nOrari, calendari e agenda escono dalla stampante con stemma, indirizzo e contatti, sempre in tema chiaro per risparmiare inchiostro.\nIntestazione automatica in ogni stampa\nMai in tema scuro\nFormato A4 pronto\nATTIVO\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n84"
+  "testo": "STAMPA\nOgni stampa è su carta intestata.\nOrari, calendari e agenda escono dalla stampante con stemma, indirizzo e contatti, sempre in tema chiaro per risparmiare inchiostro.\nIntestazione automatica in ogni stampa\nMai in tema scuro\nFormato A4 pronto\nATTIVO\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n96"
  },
  {
   "titolo": "Chiaro o scuro, a scelta.",
-  "testo": "IL PANNELLO\nChiaro o scuro, a scelta.\nTema chiaro\nTema scuro\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n85"
+  "testo": "IL PANNELLO\nChiaro o scuro, a scelta.\nTema chiaro\nTema scuro\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n97"
  },
  {
   "titolo": "Una pagina 404 che aiuta.",
-  "testo": "ANCHE GLI ERRORI\nUna pagina 404 che aiuta.\nLa faccina del sito precedente resta, per continuità. Ma ora sotto ci sono la ricerca e i collegamenti alle pagine più cercate.\nRicerca subito disponibile\nCollegamenti rapidi\nNessun vicolo cieco\nATTIVO\nalbertina.academy/pagina-che-non-esiste\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n86"
+  "testo": "ANCHE GLI ERRORI\nUna pagina 404 che aiuta.\nLa faccina del sito precedente resta, per continuità. Ma ora sotto ci sono la ricerca e i collegamenti alle pagine più cercate.\nRicerca subito disponibile\nCollegamenti rapidi\nNessun vicolo cieco\nATTIVO\nalbertina.academy/pagina-che-non-esiste\nRILETTURA VISIVA · ALBERTINA.ACADEMY\n98"
  },
  {
   "titolo": "Rilettura tecnologica",
-  "testo": "07\nRilettura tecnologica\nCome è costruita, e perché così."
+  "testo": "08\nRilettura tecnologica\nCome è costruita, e perché così."
  },
  {
   "titolo": "Dal sito a plugin al sistema su misura.",
-  "testo": "PERCHÉ UNA PIATTAFORMA\nDal sito a plugin al sistema su misura.\nPrima\nUn WordPress con decine di plugin, ognuno con i suoi aggiornamenti e i suoi rischi.\n→\nUn solo sistema\nOra\nOgni funzione è scritta per i processi dell'Accademia: meno parti, meno costi di licenza, più controllo su dati e sicurezza.\nTECNOLOGIA · ALBERTINA.ACADEMY\n88"
+  "testo": "PERCHÉ UNA PIATTAFORMA\nDal sito a plugin al sistema su misura.\nPrima\nUn WordPress con decine di plugin, ognuno con i suoi aggiornamenti e i suoi rischi.\n→\nUn solo sistema\nOra\nOgni funzione è scritta per i processi dell'Accademia: meno parti, meno costi di licenza, più controllo su dati e sicurezza.\nTECNOLOGIA · ALBERTINA.ACADEMY\n100"
  },
  {
   "titolo": "Chi la usa, cosa vede, su cosa poggia.",
-  "testo": "ARCHITETTURA\nChi la usa, cosa vede, su cosa poggia.\nUn solo sistema al centro: il sito e il pannello leggono e scrivono gli stessi dati.\nStudenti\nDocenti\nUffici\nVisitatori\nSito pubblico\npagine e servizi\nPannello\nruoli e permessi\nPiattaforma\nNext.js e Payload\nDatabase\nPostgreSQL\nFile\nGoogle Drive\nEmail\nservizio SMTP\nAccesso\nGoogle Workspace\nTECNOLOGIA · ALBERTINA.ACADEMY\n89"
+  "testo": "ARCHITETTURA\nChi la usa, cosa vede, su cosa poggia.\nUn solo sistema al centro: il sito e il pannello leggono e scrivono gli stessi dati.\nStudenti\nDocenti\nUffici\nVisitatori\nSito pubblico\npagine e servizi\nPannello\nruoli e permessi\nPiattaforma\nNext.js e Payload\nDatabase\nPostgreSQL\nFile\nGoogle Drive\nEmail\nservizio SMTP\nAccesso\nGoogle Workspace\nTECNOLOGIA · ALBERTINA.ACADEMY\n101"
  },
  {
   "titolo": "Standard diffusi, nessun vincolo.",
-  "testo": "TECNOLOGIE APERTE\nStandard diffusi, nessun vincolo.\nNext.js\nIl framework web più usato al mondo per siti veloci.\nPayload CMS\nGestione dei contenuti open source, integrata nel sito.\nPostgreSQL\nIl database open source più affidabile.\nReact Aria\nComponenti accessibili per costruzione.\nStorybook\nCatalogo dei componenti, provato e documentato.\nEUPL 1.2\nLa licenza aperta dell'Unione europea.\nTECNOLOGIA · ALBERTINA.ACADEMY\n90"
+  "testo": "TECNOLOGIE APERTE\nStandard diffusi, nessun vincolo.\nNext.js\nIl framework web più usato al mondo per siti veloci.\nPayload CMS\nGestione dei contenuti open source, integrata nel sito.\nPostgreSQL\nIl database open source più affidabile.\nReact Aria\nComponenti accessibili per costruzione.\nStorybook\nCatalogo dei componenti, provato e documentato.\nEUPL 1.2\nLa licenza aperta dell'Unione europea.\nTECNOLOGIA · ALBERTINA.ACADEMY\n102"
  },
  {
   "titolo": "Ogni modifica passa dei controlli.",
-  "testo": "QUALITÀ\nOgni modifica passa dei controlli.\nTest automatici\nPermessi, iscrizioni e accessibilità verificati a ogni modifica.\nAccessibilità\nOgni componente nuovo ha un test automatico di accessibilità.\nRevisione\nOgni modifica è proposta, controllata e poi unita.\nVersioni\nOgni aggiornamento ha un numero e una nota.\nAnteprima\nLe novità si provano in un ambiente separato prima del sito vero.\nAggiornamenti\nLe librerie si aggiornano con regolarità.\nTECNOLOGIA · ALBERTINA.ACADEMY\n91"
+  "testo": "QUALITÀ\nOgni modifica passa dei controlli.\nTest automatici\nPermessi, iscrizioni e accessibilità verificati a ogni modifica.\nAccessibilità\nOgni componente nuovo ha un test automatico di accessibilità.\nRevisione\nOgni modifica è proposta, controllata e poi unita.\nVersioni\nOgni aggiornamento ha un numero e una nota.\nAnteprima\nLe novità si provano in un ambiente separato prima del sito vero.\nAggiornamenti\nLe librerie si aggiornano con regolarità.\nTECNOLOGIA · ALBERTINA.ACADEMY\n103"
  },
  {
   "titolo": "Protetta per costruzione.",
-  "testo": "SICUREZZA E AFFIDABILITÀ\nProtetta per costruzione.\nAccesso istituzionale\nSi entra solo con un account @albertina.academy.\nRuoli e permessi\nOgnuno vede e modifica solo ciò che gli compete.\nRegistro attività\nOgni modifica ha un autore e un orario.\nModuli protetti\nLimiti contro gli invii automatici in moduli e sportello.\nMonitoraggio\nControllo esterno continuo.\nCodice verificabile\nPubblico, quindi controllabile da chiunque.\nTECNOLOGIA · ALBERTINA.ACADEMY\n92"
+  "testo": "SICUREZZA E AFFIDABILITÀ\nProtetta per costruzione.\nAccesso istituzionale\nSi entra solo con un account @albertina.academy.\nRuoli e permessi\nOgnuno vede e modifica solo ciò che gli compete.\nRegistro attività\nOgni modifica ha un autore e un orario.\nModuli protetti\nLimiti contro gli invii automatici in moduli e sportello.\nMonitoraggio\nControllo esterno continuo.\nCodice verificabile\nPubblico, quindi controllabile da chiunque.\nTECNOLOGIA · ALBERTINA.ACADEMY\n104"
  },
  {
   "titolo": "Sviluppata con l'intelligenza artificiale, guidata da persone.",
-  "testo": "METODO\nSviluppata con l'intelligenza artificiale, guidata da persone.\nLa piattaforma è stata progettata dal team e scritta con l'assistenza di Claude, un'intelligenza artificiale di Anthropic. Ogni scelta di design e ogni modifica è stata decisa, verificata e approvata da una persona.\nProgettazione e decisioni: il team\nScrittura e verifica del codice: con Claude\nApprovazione: sempre umana\nATTIVO\nTECNOLOGIA · ALBERTINA.ACADEMY\n93"
+  "testo": "METODO\nSviluppata con l'intelligenza artificiale, guidata da persone.\nLa piattaforma è stata progettata dal team e scritta con l'assistenza di Claude, un'intelligenza artificiale di Anthropic. Ogni scelta di design e ogni modifica è stata decisa, verificata e approvata da una persona.\nProgettazione e decisioni: il team\nScrittura e verifica del codice: con Claude\nApprovazione: sempre umana\nATTIVO\nTECNOLOGIA · ALBERTINA.ACADEMY\n105"
  },
  {
   "titolo": "Conformità",
-  "testo": "08\nConformità\nLe regole della pubblica amministrazione, come punto di partenza."
+  "testo": "09\nConformità\nLe regole della pubblica amministrazione, come punto di partenza."
  },
  {
   "titolo": "A che punto siamo.",
-  "testo": "NORME E LINEE GUIDA\nA che punto siamo.\nAMBITO COSA PREVEDE STATO\nDesigners Italia Linee guida di design per i siti della PA ATTIVO\nCodice aperto (art. 69 CAD) Software pubblico riusabile da altre amministrazioni ATTIVO\nAlbo e Trasparenza Pubblicità legale e obblighi di trasparenza ATTIVO\nAccessibilità (AgID) Verifica svolta e dichiarazione pubblicata; ultime prove prima del lancio ATTIVO\nPrivacy e cookie Informative e preferenze, senza fornitori esterni ATTIVO\nDati personali Minimizzazione e tempi di conservazione ATTIVO\nCONFORMITÀ · ALBERTINA.ACADEMY\n95"
+  "testo": "NORME E LINEE GUIDA\nA che punto siamo.\nAMBITO COSA PREVEDE STATO\nDesigners Italia Linee guida di design per i siti della PA ATTIVO\nCodice aperto (art. 69 CAD) Software pubblico riusabile da altre amministrazioni ATTIVO\nAlbo e Trasparenza Pubblicità legale e obblighi di trasparenza ATTIVO\nAccessibilità (AgID) Verifica svolta e dichiarazione pubblicata; ultime prove prima del lancio ATTIVO\nPrivacy e cookie Informative e preferenze, senza fornitori esterni ATTIVO\nDati personali Minimizzazione e tempi di conservazione ATTIVO\nCONFORMITÀ · ALBERTINA.ACADEMY\n107"
  },
  {
   "titolo": "Un sito che si usa in ogni modo.",
-  "testo": "ACCESSIBILITÀ\nUn sito che si usa in ogni modo.\nContrasti, tastiera, ingrandimento e testi alternativi verificati su un campione di circa 200 pagine. La dichiarazione dice con chiarezza cosa va ancora migliorato.\nDichiarazione sul modello AgID\nModulo per segnalare una difficoltà\nControlli automatici a ogni modifica\nATTIVO\nalbertina.academy/dichiarazione-accessibilita\nCONFORMITÀ · ALBERTINA.ACADEMY\n96"
+  "testo": "ACCESSIBILITÀ\nUn sito che si usa in ogni modo.\nContrasti, tastiera, ingrandimento e testi alternativi verificati su un campione di circa 200 pagine. La dichiarazione dice con chiarezza cosa va ancora migliorato.\nDichiarazione sul modello AgID\nModulo per segnalare una difficoltà\nControlli automatici a ogni modifica\nATTIVO\nalbertina.academy/dichiarazione-accessibilita\nCONFORMITÀ · ALBERTINA.ACADEMY\n108"
  },
  {
   "titolo": "Le preferenze le decide chi visita.",
-  "testo": "PRIVACY\nLe preferenze le decide chi visita.\nMappe, video e statistiche restano spenti finché non si accettano. La scelta si cambia in ogni momento dal footer.\nNessun fornitore esterno per il consenso\nRifiuta e Accetta con lo stesso peso\nInformative scritte in italiano semplice\nATTIVO\nalbertina.academy/\nCONFORMITÀ · ALBERTINA.ACADEMY\n97"
+  "testo": "PRIVACY\nLe preferenze le decide chi visita.\nMappe e video restano spenti finché non si accettano, e così sarà per le statistiche. La scelta si cambia in ogni momento dal footer.\nNessun fornitore esterno per il consenso\nRifiuta e Accetta con lo stesso peso\nInformative scritte in italiano semplice\nATTIVO\nalbertina.academy/\nCONFORMITÀ · ALBERTINA.ACADEMY\n109"
  },
  {
   "titolo": "Il percorso e il futuro",
-  "testo": "09\nIl percorso e il futuro\nFatto, in arrivo, previsto."
+  "testo": "10\nIl percorso e il futuro\nFatto, in arrivo, previsto."
  },
  {
   "titolo": "Dal workshop alla piattaforma.",
-  "testo": "CRONOLOGIA\nDal workshop alla piattaforma.\nMARZO 2022\nParte il workshop\nStudenti e docenti insieme.\nMAGGIO 2022\nIl questionario\n139 risposte.\n2022 – 2023\nRicerca e design system\nPersonas, competitor, icone.\nINIZIO 2025\nIl sito WordPress\nWordPress online.\nOTTOBRE 2026\nNasce la piattaforma\nLa piattaforma su misura.\nPERCORSO E FUTURO · ALBERTINA.ACADEMY\n99"
+  "testo": "CRONOLOGIA\nDal workshop alla piattaforma.\nMARZO 2022\nParte il workshop\nStudenti e docenti insieme.\nMAGGIO 2022\nIl questionario\n139 risposte.\n2022 – 2023\nRicerca e design system\nPersonas, competitor, icone.\nINIZIO 2025\nIl sito WordPress\nWordPress online.\nOTTOBRE 2026\nNasce la piattaforma\nLa piattaforma su misura.\nPERCORSO E FUTURO · ALBERTINA.ACADEMY\n111"
  },
  {
   "titolo": "Il più è fatto.",
-  "testo": "ROADMAP\nIl più è fatto.\n12\nAttivo\n1\nIn arrivo\n5\nPrevisto\nATTIVO\nAccesso istituzionale e ruoli\nIscrizioni secondo il piano di studi\nPrenotazioni in segreteria\nConsegna e archivio delle tesi\nRicerca, visualizzatore, calendari\nVirtual tour e modello 3D\nContatti e segnalazioni\nIndirizzi per sezione\nAccessibilità, privacy e cookie\nRegistro attività e monitoraggio\nDomande frequenti\nMotori di ricerca\nIN ARRIVO\nProva reale delle iscrizioni\nPREVISTO\nStatistiche di visita\nNotifiche su Telegram\nProduzione e backup\nUltimo allineamento dal WordPress\nLancio su albertina.academy\nPERCORSO E FUTURO · ALBERTINA.ACADEMY\n100"
+  "testo": "ROADMAP\nIl più è fatto.\n14\nAttivo\n1\nIn arrivo\n6\nPrevisto\nATTIVO\nAccesso istituzionale e ruoli\nIscrizioni secondo il piano di studi\nPrenotazioni in segreteria\nConsegna e archivio delle tesi\nRicerca, visualizzatore, calendari\nVirtual tour e modello 3D\nContatti e segnalazioni\nIndirizzi per sezione\nAccessibilità, privacy e cookie\nRegistro attività e monitoraggio\nDomande frequenti\nMotori di ricerca\nSito della Pinacoteca\nPannello e ruolo della Pinacoteca\nIN ARRIVO\nProva reale delle iscrizioni\nPREVISTO\nStatistiche di visita\nNotifiche su Telegram\nProduzione e backup\nUltimo allineamento dal WordPress\nLancio su albertina.academy\nPassaggio del sito della Pinacoteca\nPERCORSO E FUTURO · ALBERTINA.ACADEMY\n112"
  },
  {
   "titolo": "Il giorno in cui la piattaforma diventa il sito.",
-  "testo": "IL LANCIO\nIl giorno in cui la piattaforma diventa il sito.\nDominio\nalbertina.academy torna a essere l'indirizzo principale.\nReindirizzamenti\nOgni indirizzo del vecchio sito porta alla pagina nuova.\nSearch Console\nGoogle viene informato del cambio di indirizzo.\nFormazione\nUffici e segreteria imparano il pannello con gli account di prova.\nSettimana di prova\nIl vecchio sito resta pronto, in sola lettura.\nAvviso pubblico\nStudenti e docenti sanno cosa cambia.\nPERCORSO E FUTURO · ALBERTINA.ACADEMY\n101"
+  "testo": "IL LANCIO\nIl giorno in cui la piattaforma diventa il sito.\nDominio\nalbertina.academy torna a essere l'indirizzo principale.\nReindirizzamenti\nOgni indirizzo del vecchio sito porta alla pagina nuova.\nSearch Console\nGoogle viene informato del cambio di indirizzo.\nFormazione\nUffici e segreteria imparano il pannello con gli account di prova.\nSettimana di prova\nIl vecchio sito resta pronto, in sola lettura.\nAvviso pubblico\nStudenti e docenti sanno cosa cambia.\nPERCORSO E FUTURO · ALBERTINA.ACADEMY\n113"
  },
  {
   "titolo": "L'Albertina come riferimento per le accademie italiane.",
@@ -409,19 +457,19 @@
  },
  {
   "titolo": "Storia e crediti",
-  "testo": "10\nStoria e crediti\nChi ha fatto cosa, dal 2019."
+  "testo": "11\nStoria e crediti\nChi ha fatto cosa, dal 2019."
  },
  {
   "titolo": "Ascoltare prima di progettare.",
-  "testo": "LA RICERCA DEL 2022\nAscoltare prima di progettare.\n139\nrisposte al questionario\n20\npersonas, con storie e bisogni\n15\nsiti di accademie analizzati\nSTORIA E CREDITI · ALBERTINA.ACADEMY\n104"
+  "testo": "LA RICERCA DEL 2022\nAscoltare prima di progettare.\n139\nrisposte al questionario\n20\npersonas, con storie e bisogni\n15\nsiti di accademie analizzati\nSTORIA E CREDITI · ALBERTINA.ACADEMY\n116"
  },
  {
   "titolo": "Il Workshop | Tirocinio www.albertina.academy.",
-  "testo": "COLOPHON DEL WORKSHOP\nIl Workshop | Tirocinio www.albertina.academy.\nNOME RUOLO\nProf. Gerardo De Pasquale Coordinamento\nAngelo Cicchiello Sviluppo back-end e front-end\nProf. Federico Rosa Direzione artistica, ricerca UX, design e sviluppo front-end\nTeam del workshop Alessandra Ragona, Salma Hilmi, Dragana Ilievska, Elena Cecilia Aragno, Michela D'Urso, Sara Obialero, Gabriele Perlo, Andrea Lovera\nHanno contribuito Giorgia Alloisio, Federica Scalzi, Fabio Carraro\nSTORIA E CREDITI · ALBERTINA.ACADEMY\n105"
+  "testo": "COLOPHON DEL WORKSHOP\nIl Workshop | Tirocinio www.albertina.academy.\nNOME RUOLO\nProf. Gerardo De Pasquale Coordinamento\nAngelo Cicchiello Sviluppo back-end e front-end\nProf. Federico Rosa Direzione artistica, ricerca UX, design e sviluppo front-end\nTeam del workshop Alessandra Ragona, Salma Hilmi, Dragana Ilievska, Elena Cecilia Aragno, Michela D'Urso, Sara Obialero, Gabriele Perlo, Andrea Lovera\nHanno contribuito Giorgia Alloisio, Federica Scalzi, Fabio Carraro\nSTORIA E CREDITI · ALBERTINA.ACADEMY\n117"
  },
  {
   "titolo": "Chi ha realizzato la piattaforma.",
-  "testo": "COLOPHON DI OGGI\nChi ha realizzato la piattaforma.\nCOORDINAMENTO\nProf. Gerardo De Pasquale\nDocente di Web Design, Metodologia della Progettazione e Applicazioni Digitali per le Arti Visive. Coordinatore del Dipartimento di Arti della Progettazione.\nPROGETTAZIONE, DESIGN E SVILUPPO\nProf. Federico Rosa\nDocente di Web Design. Direzione artistica, ricerca UX, interfaccia e sviluppo della piattaforma.\nASSISTENTE DI SVILUPPO\nClaude (Anthropic)\nIntelligenza artificiale usata per scrivere e verificare il codice, sotto la guida del team.\nSTORIA E CREDITI · ALBERTINA.ACADEMY\n106"
+  "testo": "COLOPHON DI OGGI\nChi ha realizzato la piattaforma.\nCOORDINAMENTO\nProf. Gerardo De Pasquale\nDocente di Web Design, Metodologia della Progettazione e Applicazioni Digitali per le Arti Visive. Coordinatore del Dipartimento di Arti della Progettazione.\nPROGETTAZIONE, DESIGN E SVILUPPO\nProf. Federico Rosa\nDocente di Web Design. Direzione artistica, ricerca UX, interfaccia e sviluppo della piattaforma.\nASSISTENTE DI SVILUPPO\nClaude (Anthropic)\nIntelligenza artificiale usata per scrivere e verificare il codice, sotto la guida del team.\nSTORIA E CREDITI · ALBERTINA.ACADEMY\n118"
  },
  {
   "titolo": "Grazie.",
