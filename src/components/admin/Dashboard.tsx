@@ -66,6 +66,7 @@ const SEZIONI: Sezione[] = [
   { slug: 'trasparenza', tipo: 'collezione', serve: 'update' },
   { slug: 'navigazione', tipo: 'globale', serve: 'update' },
   { slug: 'users', tipo: 'collezione', serve: 'create' },
+  { slug: 'account-studenti', tipo: 'globale', serve: 'update' },
   // Strumenti degli admin: qui e non tra i link in alto, così su telefono restano ordinati
   { slug: 'registro-attivita', tipo: 'collezione', serve: 'read' },
   { slug: 'segnalazioni', tipo: 'collezione', serve: 'update' },

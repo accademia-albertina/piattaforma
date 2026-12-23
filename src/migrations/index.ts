@@ -41,6 +41,7 @@ import * as migration_20261222_210840_archivio_supervisori from './20261222_2108
 import * as migration_20261222_211000_maiuscolo_tesi from './20261222_211000_maiuscolo_tesi';
 import * as migration_20261222_213149_consegna_tesi from './20261222_213149_consegna_tesi';
 import * as migration_20261223_012451_contatti_sedi_recapiti from './20261223_012451_contatti_sedi_recapiti';
+import * as migration_20261223_082119_account_studenti from './20261223_082119_account_studenti';
 
 export const migrations = [
   {
@@ -256,6 +257,11 @@ export const migrations = [
   {
     up: migration_20261223_012451_contatti_sedi_recapiti.up,
     down: migration_20261223_012451_contatti_sedi_recapiti.down,
-    name: '20261223_012451_contatti_sedi_recapiti'
+    name: '20261223_012451_contatti_sedi_recapiti',
+  },
+  {
+    up: migration_20261223_082119_account_studenti.up,
+    down: migration_20261223_082119_account_studenti.down,
+    name: '20261223_082119_account_studenti'
   },
 ];
