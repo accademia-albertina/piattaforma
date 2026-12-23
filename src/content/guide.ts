@@ -343,6 +343,23 @@ export const GUIDE: Guida[] = [
     ],
   },
   {
+    id: 'domande',
+    titolo: 'Domande frequenti',
+    sezione: 'domande',
+    intro:
+      'Le domande e risposte di /domande-frequenti. La ricerca del sito le usa per rispondere a chi scrive una domanda per esteso.',
+    passi: [
+      'Premi “Crea nuovo” e scrivi la domanda come la farebbe uno studente.',
+      'Scrivi una risposta breve, con il link alla pagina completa.',
+      'In “Altri modi di chiederlo” aggiungi le parole che userebbe chi non conosce i termini giusti (es. “retta, bollettino”): non si vedono sul sito, ma la ricerca le usa.',
+      'Scegli l’argomento e la posizione, poi premi “Pubblica modifiche”.',
+    ],
+    consigli: [
+      'All’inizio dell’anno accademico ricontrolla le risposte con date e importi.',
+      'Se una domanda arriva spesso per email, aggiungila qui.',
+    ],
+  },
+  {
     id: 'press',
     titolo: 'Albertina Press',
     sezione: 'pubblicazioni',

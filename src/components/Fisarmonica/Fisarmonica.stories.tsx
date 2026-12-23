@@ -31,3 +31,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Base: Story = {}
+
+/** Ogni voce ha un indirizzo: con “#portfolio” in fondo all’indirizzo si apre da sola. */
+export const ConAncore: Story = { args: { ancore: true } }

@@ -43,6 +43,7 @@ const SEZIONI: Sezione[] = [
   { slug: 'sportello-segreteria', tipo: 'globale', serve: 'update' },
   { slug: 'avvisi', tipo: 'collezione', serve: 'update', nuovo: 'Nuovo avviso' },
   { slug: 'pagine', tipo: 'collezione', serve: 'update', nuovo: 'Nuova pagina' },
+  { slug: 'domande', tipo: 'collezione', serve: 'update', nuovo: 'Nuova domanda' },
   { slug: 'pubblicazioni', tipo: 'collezione', serve: 'update', nuovo: 'Nuovo volume' },
   { slug: 'corsi', tipo: 'collezione', serve: 'update' },
   { slug: 'docenti', tipo: 'collezione', serve: 'update' },

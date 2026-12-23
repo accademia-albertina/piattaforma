@@ -49,7 +49,13 @@ describe('Sitemap', () => {
   })
 
   it('contiene pagine fisse e contenuti pubblicati, con la data di modifica', () => {
-    for (const p of ['/', '/didattica/corsi', '/contatti', '/didattica/docenti/ada-presente'])
+    for (const p of [
+      '/',
+      '/didattica/corsi',
+      '/domande-frequenti',
+      '/contatti',
+      '/didattica/docenti/ada-presente',
+    ])
       expect(indirizzi).toContain(urlAssoluto(p))
     const avviso = voci.find((v) => v.url === urlAssoluto('/avvisi/sitemap-published'))
     expect(avviso?.lastModified).toBeTruthy()

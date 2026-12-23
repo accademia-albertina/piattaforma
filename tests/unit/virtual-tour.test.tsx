@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
 import { VirtualTour } from '@/components'
@@ -34,7 +34,8 @@ describe('Virtual tour incorporato', () => {
     fireEvent.click(await screen.findByRole('button', { name: /^Aula A01/ }))
     const tour = await screen.findByTitle(/Virtual tour.*Aula A01/)
     expect(tour.getAttribute('src')).toBe(`${URL_TOUR}#media-name=A01_(3)`)
-    expect(document.activeElement).toBe(tour)
+    // Il focus si sposta in un effetto, subito dopo che l'iframe è comparso
+    await waitFor(() => expect(document.activeElement).toBe(tour))
 
     fireEvent.click(screen.getByRole('button', { name: /^Torna/ }))
     expect(container.querySelector('iframe')).toBeNull()

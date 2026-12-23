@@ -26,6 +26,7 @@ export const PERCORSI = {
   albertinaPress: '/accademia/albertina-press',
   /** Il tour a 360° di tour.albertina-academy.it, incorporato nel sito. */
   virtualTour: '/accademia/virtual-tour',
+  domande: '/domande-frequenti',
   contatti: '/contatti',
   segnalaProblema: '/contatti/segnala-un-problema',
   /** Fuori dal menu: link in fondo al footer, come il Design System. */
@@ -46,6 +47,9 @@ export const percorsoTesi = (slug: string | null | undefined) =>
   `${PERCORSI.archivioTesi}/${slug ?? ''}`
 export const percorsoAvviso = (slug: string | null | undefined) =>
   `${PERCORSI.avvisi}/${slug ?? ''}`
+
+export const percorsoDomanda = (slug: string | null | undefined) =>
+  `${PERCORSI.domande}#${slug ?? ''}`
 
 /** “Segnala un problema” con la pagina di provenienza (e il tipo) già compilati. */
 export const percorsoSegnala = (da?: string | null, tipo?: string) => {
@@ -76,6 +80,7 @@ export const REDIRECT_PERMANENTI: Record<string, string> = {
   '/calendario': PERCORSI.calendari,
   // Pagine del sito attuale spostate o con un indirizzo vecchio ancora linkato
   '/troubleshooting': '/assistenza',
+  '/faq': PERCORSI.domande,
   '/outgoing': '/erasmus/mobilita-studenti',
   '/incoming': '/erasmus/incoming-students',
   '/docenti-e-staff': '/erasmus/mobilita-docenti-staff',

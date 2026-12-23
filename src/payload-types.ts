@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     pagine: Pagina;
     avvisi: Avviso;
+    domande: Domanda;
     pubblicazioni: Pubblicazione;
     corsi: Corso;
     docenti: Docente;
@@ -107,6 +108,7 @@ export interface Config {
   collectionsSelect: {
     pagine: PagineSelect<false> | PagineSelect<true>;
     avvisi: AvvisiSelect<false> | AvvisiSelect<true>;
+    domande: DomandeSelect<false> | DomandeSelect<true>;
     pubblicazioni: PubblicazioniSelect<false> | PubblicazioniSelect<true>;
     corsi: CorsiSelect<false> | CorsiSelect<true>;
     docenti: DocentiSelect<false> | DocentiSelect<true>;
@@ -924,6 +926,53 @@ export interface Docente {
   slug?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Domande e risposte della pagina /domande-frequenti. Compaiono anche nella ricerca del sito, con la risposta già pronta.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "domande".
+ */
+export interface Domanda {
+  id: number;
+  /**
+   * Come la farebbe uno studente, es. “Quando scadono le tasse?”.
+   */
+  domanda: string;
+  /**
+   * Breve, con la risposta nella prima frase e il link alla pagina completa. Se una data vale per un solo anno accademico, scrivi quale.
+   */
+  risposta: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Non si vede sul sito: aiuta la ricerca. Parole che uno studente userebbe al posto delle tue, es. “retta, bollettino, scadenza rate”.
+   */
+  altreParole?: string | null;
+  argomento: 'ammissioni' | 'tasse' | 'lezioni-esami' | 'tesi' | 'segreteria' | 'servizi' | 'sito';
+  /**
+   * Nel suo argomento: i numeri più bassi vengono prima.
+   */
+  ordine?: number | null;
+  /**
+   * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Il catalogo della casa editrice Albertina Press, in /accademia/albertina-press.
@@ -1762,6 +1811,10 @@ export interface PayloadLockedDocument {
         value: number | Avviso;
       } | null)
     | ({
+        relationTo: 'domande';
+        value: number | Domanda;
+      } | null)
+    | ({
         relationTo: 'pubblicazioni';
         value: number | Pubblicazione;
       } | null)
@@ -2158,6 +2211,21 @@ export interface AvvisiSelect<T extends boolean = true> {
   wpModificato?: T;
   wpImpronta?: T;
   modificatoNelPannello?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "domande_select".
+ */
+export interface DomandeSelect<T extends boolean = true> {
+  domanda?: T;
+  risposta?: T;
+  altreParole?: T;
+  argomento?: T;
+  ordine?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

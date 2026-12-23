@@ -57,6 +57,7 @@ describe('Pannello: cosa vede ogni ruolo', () => {
     expect(visibili(['segreteria'])).toEqual([
       'pagine',
       'avvisi',
+      'domande',
       'media',
       'calendari',
       'finestre-iscrizione',
