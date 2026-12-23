@@ -34,15 +34,26 @@
     grid-area: contatti;
   }
 
+  /* L'indice occupa tutta la colonna (non c'è il riquadro dei contatti sopra) */
+  .corpo[data-con-lato] .indice {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
   .corpo[data-con-lato] .sezione {
     grid-area: sezione;
+  }
+
+  .corpo[data-con-lato] .sezione,
+  .corpo[data-con-lato] .indice {
     position: sticky;
     top: var(--sticky-top);
   }
 }
 
 @media (max-width: 63.99rem) {
-  .contatti {
+  .contatti,
+  .indice {
     order: -1;
   }
 }
@@ -102,6 +113,15 @@
   margin-top: var(--section-pad);
 }
 
+/* Pagina indice senza testo: le schede partono subito sotto la testata */
+.corpo:empty {
+  display: none;
+}
+
+.corpo:empty + .figlie {
+  margin-top: 0;
+}
+
 .figlieTesta {
   display: flex;
   flex-wrap: wrap;
@@ -131,6 +151,34 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Sezioni con al massimo quattro pagine (es. Dottorati, Erasmus): schede larghe a due colonne */
+.figlie ul[data-poche] a {
+  min-height: 14rem;
+}
+
+@media (min-width: 48rem) {
+  .figlie ul[data-poche] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* L'ultima scheda di un numero dispari prende tutta la riga */
+  .figlie ul[data-poche] > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .figlie ul[data-poche] a {
+    padding: var(--space-6);
+  }
+
+  .figlie ul[data-poche] .figliaTitolo {
+    font-size: var(--font-size-2xl);
+  }
+
+  .figlie ul[data-poche] .figliaSommario {
+    max-width: 52ch;
+  }
 }
 
 /* Pannelli pieni, senza bordi, come quelli della Vetrina tesi */
