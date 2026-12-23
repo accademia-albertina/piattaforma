@@ -42,7 +42,7 @@ export const CHANGELOG: Versione[] = [
           'L’invito in fondo alla home, il footer e i link nelle pagine portano alla nuova pagina invece di aprire una nuova scheda.',
       },
     ],
-    pr: [],
+    pr: [140],
   },
   {
     versione: '0.60.0',
