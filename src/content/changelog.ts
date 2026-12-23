@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.59.2',
+    versione: '0.59.4',
     data: '2026-12-23',
     titolo: 'Programmi dei corsi completi, come sul sito attuale',
     voci: [
@@ -38,6 +38,32 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [133],
+  },
+  {
+    versione: '0.59.3',
+    data: '2026-12-23',
+    titolo: 'Presentazione del progetto aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF in Crediti rifiniti: immagini allineate e a tutta altezza, schermate da telefono più pulite, pagine dei colori e della tipografia più incisive, foto della sede sulle slide generiche, Contatti e indirizzi per sezione segnati come attivi.',
+      },
+    ],
+    pr: [131],
+  },
+  {
+    versione: '0.59.2',
+    data: '2026-12-23',
+    titolo: 'Informativa privacy: archivio delle tesi',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'L’informativa privacy dice che l’archivio delle tesi, per ora, lo consultano solo i supervisori nominati dall’Accademia, non più tutti gli account.',
+      },
+    ],
+    pr: [129],
   },
   {
     versione: '0.59.1',
