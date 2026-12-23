@@ -39,7 +39,7 @@ export const CREDITI: Credito[] = [
   {
     ruolo: 'Coordinamento',
     nome: 'Prof. Gerardo De Pasquale',
-    nota: 'Docente di Web Design e Metodologia della Progettazione, coordinatore del Dipartimento di Arti della Progettazione.',
+    nota: 'Docente di Web Design, Metodologia della Progettazione e Applicazioni Digitali per le Arti Visive. Coordinatore del Dipartimento di Arti della Progettazione.',
   },
   {
     ruolo: 'Progettazione, design e sviluppo',
