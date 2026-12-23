@@ -7,6 +7,8 @@ export function lexicalToText(value: unknown, max = 200): string {
   const parts: string[] = []
   const walk = (node: LexicalNode) => {
     if (node.text) parts.push(node.text)
+    // A capo dentro un paragrafo: senza spazio le due parole si attaccano
+    if (node.type === 'linebreak') parts.push(' ')
     node.children?.forEach(walk)
     if (node.type === 'paragraph' || node.type === 'heading' || node.type === 'listitem')
       parts.push(' ')

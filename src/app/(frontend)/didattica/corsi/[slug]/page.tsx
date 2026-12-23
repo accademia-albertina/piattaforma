@@ -19,6 +19,9 @@ import { docentiDi, etichettaLivelli, orariPerPeriodo, trovaCorso } from '@/lib/
 import type { Scuola } from '@/payload-types'
 import { lexicalToText } from '@/utilities/lexicalText'
 
+import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
+import { ACCADEMIA } from '@/lib/dati-strutturati'
+import { descrizioneUtile, metadati } from '@/lib/seo'
 import styles from './corso.module.css'
 import { PERCORSI, percorsoCorso, percorsoDocente } from '@/lib/percorsi'
 
@@ -30,14 +33,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const corso = await trovaCorso((await params).slug)
   if (!corso) return { title: 'Corso non trovato' }
   const docenti = docentiDi(corso).map((d) => d.nomeCompleto)
-  const description =
-    lexicalToText(corso.descrizione, 200) ||
-    `${corso.titolo}, ${etichettaLivelli(corso.livelli)}, A.A. ${corso.annoAccademico}${docenti.length ? `, ${docenti.join(', ')}` : ''}.`
-  return {
-    title: `${corso.titolo} (${etichettaLivelli(corso.livelli)}, ${corso.annoAccademico})`,
-    description,
-    alternates: { canonical: percorsoCorso(corso.slug) },
-  }
+  const livelli = (corso.livelli ?? [])
+    .map((l) => (l === 'triennio' ? 'Triennio' : 'Biennio'))
+    .join(' e ')
+  const descrizione = descrizioneUtile(
+    lexicalToText(corso.descrizione, 200),
+    `${corso.titolo}, ${etichettaLivelli(corso.livelli)}, A.A. ${corso.annoAccademico}${docenti.length ? `, ${docenti.join(', ')}` : ''}. Programma, crediti e orari all’Accademia Albertina.`,
+  )
+  return metadati({
+    // Col docente: molti corsi hanno lo stesso nome (es. cinque "Storia dell’arte contemporanea")
+    titolo: `${corso.titolo}${docenti.length ? ` – ${docenti.join(', ')}` : ''} (${livelli}, ${corso.annoAccademico})`,
+    descrizione,
+    percorso: percorsoCorso(corso.slug),
+  })
 }
 
 export default async function CorsoPage({ params }: Props) {
@@ -80,14 +88,10 @@ export default async function CorsoPage({ params }: Props) {
       : null
 
   const jsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'Course',
     name: corso.titolo,
     description: lexicalToText(corso.descrizione, 300) || undefined,
-    provider: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Accademia Albertina di Belle Arti di Torino',
-    },
+    provider: ACCADEMIA,
     ...(corso.crediti
       ? { numberOfCredits: { '@type': 'StructuredValue', value: corso.crediti } }
       : {}),
@@ -300,10 +304,7 @@ export default async function CorsoPage({ params }: Props) {
         </div>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <DatiStrutturati dati={jsonLd} />
     </article>
   )
 }

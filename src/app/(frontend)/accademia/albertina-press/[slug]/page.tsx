@@ -7,8 +7,9 @@ import { Breadcrumbs, TestataPagina } from '@/components'
 import { nomeCollana, PERCORSO_PRESS } from '@/collections/Pubblicazioni'
 import { hrefCatalogo, prezzoEuro, trovaPubblicazione } from '@/lib/pubblicazioni'
 import type { Media } from '@/payload-types'
-import { tronca } from '@/utilities/lexicalText'
 
+import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
+import { immagineSocial, metadati } from '@/lib/seo'
 import styles from './pubblicazione.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -18,13 +19,14 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await trovaPubblicazione((await params).slug)
   if (!p) return { title: 'Pubblicazione non trovata' }
-  return {
-    title: `${p.titolo} – Albertina Press`,
-    description: p.descrizione
-      ? tronca(p.descrizione, 200)
-      : `Volume del catalogo Albertina Press, la casa editrice dell’Accademia Albertina.`,
-    alternates: { canonical: `${PERCORSO_PRESS}/${p.slug}` },
-  }
+  return metadati({
+    titolo: `${p.titolo} – Albertina Press`,
+    descrizione:
+      p.descrizione ||
+      'Volume del catalogo Albertina Press, la casa editrice dell’Accademia Albertina.',
+    percorso: `${PERCORSO_PRESS}/${p.slug}`,
+    immagine: immagineSocial(p.copertina),
+  })
 }
 
 export default async function PubblicazionePage({ params }: Props) {
@@ -44,7 +46,6 @@ export default async function PubblicazionePage({ params }: Props) {
   ].filter((d): d is [string, string] => Boolean(d[1]))
 
   const jsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'Book',
     name: p.titolo,
     ...(p.isbn ? { isbn: p.isbn } : {}),
@@ -139,10 +140,7 @@ export default async function PubblicazionePage({ params }: Props) {
         </p>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <DatiStrutturati dati={jsonLd} />
     </article>
   )
 }
