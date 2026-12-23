@@ -27,6 +27,138 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.64.1',
+    data: '2026-12-23',
+    titolo: 'Presentazione più nitida e aggiornata',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Le slide della presentazione in Crediti sono ad alta definizione: nel visualizzatore del sito non risultano più sgranate, nemmeno a schermo intero.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF aggiornati con le ultime funzioni (modello 3D, consegna della tesi, contatti, accessibilità), infografiche nuove e testi che non escono più dalle pagine.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Pagina Crediti: ruoli aggiornati del Prof. Gerardo De Pasquale, coordinatore del Dipartimento di Arti della Progettazione, e del Prof. Federico Rosa.',
+      },
+    ],
+    pr: [0],
+  },
+  {
+    versione: '0.63.3',
+    data: '2026-12-23',
+    titolo: 'Mappa dei contatti',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Quando la mappa è aperta resta solo il pulsante di Google per aprirla in Maps: il nostro si vede solo prima, quando la mappa non è ancora caricata.',
+      },
+    ],
+    pr: [144],
+  },
+  {
+    versione: '0.63.2',
+    data: '2026-12-23',
+    titolo: 'Verifica di sicurezza',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Regole di accesso più precise: l’email di un account la cambia solo un amministratore, bozze e versioni precedenti si leggono solo dal pannello.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'I moduli del sito e lo sportello della segreteria hanno limiti più solidi contro gli invii automatici.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
+      },
+    ],
+    pr: [141],
+  },
+  {
+    versione: '0.63.1',
+    data: '2026-12-23',
+    titolo: 'Accessibilità: seconda verifica',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'La Dichiarazione di accessibilità descrive le verifiche fatte davvero: un campione di circa 200 pagine, e la prova con un lettore di schermo ancora da fare.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Etichette del riquadro “Persone” nelle pagine delle scuole più leggibili; alcune pagine di corsi, avvisi, Albo e trasparenza e il virtual tour non scorrono più di lato da telefono.',
+      },
+      {
+        tipo: 'corretto',
+        testo: 'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Amministrazione trasparente: le note dei documenti non mostrano più i codici HTML arrivati da WordPress.',
+      },
+    ],
+    pr: [138],
+  },
+  {
+    versione: '0.63.0',
+    data: '2026-12-23',
+    titolo: 'Il virtual tour dentro il sito, con il modello 3D della sede',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il virtual tour ha una pagina sua, Accademia → Virtual tour. Si parte da un modello 3D del palazzo e dell’isolato, che si gira e si apre piano per piano: scegliendo un ambiente con le foto a 360 gradi si entra nel tour già in quel punto, senza uscire dal sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Sotto il modello c’è l’elenco degli ambienti con le miniature, utile da telefono, da tastiera e con i lettori di schermo. I file del tour restano su tour.albertina-academy.it e si caricano solo entrando.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'L’invito in fondo alla home, il footer e i link nelle pagine portano alla nuova pagina invece di aprire una nuova scheda.',
+      },
+    ],
+    pr: [140],
+  },
+  {
+    versione: '0.62.0',
+    data: '2026-12-23',
+    titolo: 'Pagina Contatti rinnovata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'La pagina Contatti si apre con la foto della facciata e gli indirizzi delle due sedi. Sotto, in una riga, telefono, PEO, PEC ed elenco docenti; poi il modulo “Richiedi informazioni” con accanto una foto e come arrivare, gli uffici e la mappa.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          '“Apri in Google Maps” è un pulsante sopra la mappa: non resta più la fascia bianca prima di “Segnala un problema”.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel pannello il blocco “Sedi” (foto e indirizzi) e, nel modulo di contatto, recapiti, foto e testo a fianco, modificabili come gli altri blocchi.',
+      },
+    ],
+    pr: [134],
+  },
+  {
     versione: '0.61.2',
     data: '2026-12-23',
     titolo: 'Link ai Crediti nel footer',

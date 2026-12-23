@@ -325,14 +325,80 @@
   border: 0;
 }
 
-.mappa p {
-  margin-block: var(--space-3) 0;
-  max-width: none;
-  font-size: var(--font-size-sm);
+.mappa {
+  position: relative;
 }
 
-.mappa a {
+/* “Apri in Google Maps” sul riquadro del consenso, in alto a destra. A mappa aperta sparisce:
+   lì c'è già il pulsante di Google. Bianco con testo scuro: 13,79. */
+.apriMappa {
+  position: absolute;
+  top: var(--space-3);
+  /* Sul bordo destro del contenuto, anche sugli schermi larghi */
+  right: max(var(--container-pad), calc((100% - var(--container-max)) / 2));
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+  color: var(--color-heading);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.apriMappa:hover {
+  background: var(--color-ink);
+  color: var(--color-on-brand);
+}
+
+/* Da telefono il riquadro del consenso è largo quanto lo schermo: sta sotto il pulsante */
+@media (max-width: 47.99rem) {
+  .mappa .mappaSegnaposto {
+    padding-top: calc(44px + var(--space-3) * 2);
+  }
+}
+
+/* Pagina Contatti: recapiti in riga, poi modulo e colonna con foto e testo. Senza riquadri:
+   i campi arrivano ai bordi delle due metà, come la foto. */
+.contattaci {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.moduloEFianco {
+  display: grid;
+  gap: var(--space-6) var(--gap);
+}
+
+.moduloEFianco > :first-child {
+  max-width: none;
+  padding: 0;
+  background: none;
+}
+
+.fianco {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.fianco .figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.fianco :where(h2, h3) {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xl);
+}
+
+@media (min-width: 64rem) {
+  .moduloEFianco {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

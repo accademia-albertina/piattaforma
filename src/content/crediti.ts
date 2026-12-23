@@ -39,12 +39,12 @@ export const CREDITI: Credito[] = [
   {
     ruolo: 'Coordinamento',
     nome: 'Prof. Gerardo De Pasquale',
-    nota: 'Docente di Web Design e Metodologia della Progettazione, coordinatore della Scuola di Progettazione Artistica per l’Impresa.',
+    nota: 'Docente di Web Design e Metodologia della Progettazione, coordinatore del Dipartimento di Arti della Progettazione.',
   },
   {
     ruolo: 'Progettazione, design e sviluppo',
-    nome: 'Federico Rosa',
-    nota: 'Direzione artistica, ricerca UX, interfaccia e sviluppo della piattaforma.',
+    nome: 'Prof. Federico Rosa',
+    nota: 'Docente di Web Design. Direzione artistica, ricerca UX, interfaccia e sviluppo della piattaforma.',
   },
   {
     ruolo: 'Assistente di sviluppo',
@@ -133,7 +133,7 @@ export type VoceColophon = { nome: string; ruolo: string }
 export const COLOPHON_WORKSHOP: VoceColophon[] = [
   { nome: 'Prof. Gerardo De Pasquale', ruolo: 'Coordinamento' },
   { nome: 'Angelo Cicchiello', ruolo: 'Sviluppo back-end e front-end, Team Manager Sviluppo' },
-  { nome: 'Federico Rosa', ruolo: 'Design e sviluppo front-end, Team Manager Design & Ricerca' },
+  { nome: 'Prof. Federico Rosa', ruolo: 'Design e sviluppo front-end, Team Manager Design & Ricerca' },
   { nome: 'Alessandra Ragona', ruolo: 'Ricerca & Analisi, Design' },
   { nome: 'Salma Hilmi', ruolo: 'Ricerca & Analisi, Design, Sviluppo (supporto)' },
   { nome: 'Dragana Ilievska', ruolo: 'Ricerca & Analisi, Design, Sviluppo (supporto)' },

@@ -339,6 +339,104 @@ export const BloccoModuloContatti: Block = {
           'Il modulo “Richiedi informazioni”: chi scrive sceglie l’ufficio e il messaggio arriva alla sua email. Gli uffici si cambiano in Impostazioni → Moduli di contatto.',
       },
     },
+    {
+      name: 'recapiti',
+      label: 'Recapiti sopra il modulo',
+      labels: { singular: 'Recapito', plural: 'Recapiti' },
+      type: 'array',
+      maxRows: 8,
+      admin: {
+        description: 'Telefono, PEO, PEC e simili, in una riga di quattro.',
+        initCollapsed: true,
+        ...rowLabel('etichetta', 'Recapito'),
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'etichetta',
+              label: 'Etichetta',
+              type: 'text',
+              required: true,
+              maxLength: 40,
+              admin: { description: 'Es. Telefono, PEC.' },
+            },
+            { name: 'testo', label: 'Testo', type: 'text', required: true, maxLength: 120 },
+          ],
+        },
+        {
+          name: 'link',
+          label: 'Link (facoltativo)',
+          type: 'text',
+          maxLength: 300,
+          admin: {
+            description:
+              'tel:+39011…, mailto:indirizzo, una pagina del sito (/didattica/docenti) o un sito esterno (https://…).',
+          },
+        },
+      ],
+    },
+    {
+      name: 'foto',
+      label: 'Foto accanto al modulo',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image' } },
+      admin: { description: 'Facoltativa. Da telefono va sotto il modulo.' },
+    },
+    { name: 'didascalia', label: 'Didascalia della foto', type: 'text', maxLength: 160 },
+    {
+      name: 'testo',
+      label: 'Testo accanto al modulo',
+      type: 'richText',
+      admin: {
+        description: 'Come arrivare, mezzi pubblici e simili. Sotto la foto, se c’è.',
+      },
+    },
+  ],
+}
+
+export const BloccoSedi: Block = {
+  slug: 'sedi',
+  labels: { singular: 'Sedi', plural: 'Sedi' },
+  admin: etichettaBlocco('Sedi'),
+  interfaceName: 'BloccoSedi',
+  fields: [
+    { name: 'titolo', label: 'Titolo', type: 'text', maxLength: 120, defaultValue: 'Le sedi' },
+    {
+      name: 'foto',
+      label: 'Foto larga',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image' } },
+      admin: { description: 'Dietro al riquadro con gli indirizzi: meglio una foto orizzontale.' },
+    },
+    {
+      name: 'voci',
+      label: 'Sedi',
+      labels: { singular: 'Sede', plural: 'Sedi' },
+      type: 'array',
+      minRows: 1,
+      maxRows: 4,
+      required: true,
+      admin: rowLabel('nome', 'Sede'),
+      fields: [
+        { name: 'nome', label: 'Nome', type: 'text', required: true, maxLength: 80 },
+        {
+          name: 'indirizzo',
+          label: 'Indirizzo',
+          type: 'textarea',
+          required: true,
+          maxLength: 200,
+          admin: {
+            description:
+              'Una riga per a capo. Il link “Apri in Google Maps” cerca questo indirizzo.',
+          },
+        },
+        { name: 'nota', label: 'Nota (facoltativa)', type: 'text', maxLength: 160 },
+      ],
+    },
   ],
 }
 
@@ -375,5 +473,6 @@ export const BLOCCHI: Block[] = [
   BloccoMappa,
   BloccoAvvisiAmmissioni,
   BloccoModuloContatti,
+  BloccoSedi,
   BloccoTabellaCookie,
 ]

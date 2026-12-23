@@ -10,7 +10,13 @@ import type { Payload } from 'payload'
 import { PERCORSI } from '@/lib/percorsi'
 import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 
-import { DICHIARAZIONE, PERCORSO_DICHIARAZIONE, PERCORSO_SEGNALAZIONI, SEGNALAZIONI } from './testo'
+import {
+  CORREZIONI_DICHIARAZIONE,
+  DICHIARAZIONE,
+  PERCORSO_DICHIARAZIONE,
+  PERCORSO_SEGNALAZIONI,
+  SEGNALAZIONI,
+} from './testo'
 
 const CONTESTO = { importazione: true, disableRevalidate: true }
 
@@ -27,7 +33,8 @@ async function pagina(payload: Payload, percorso: string) {
 }
 
 export async function aggiornaAccessibilita(payload: Payload) {
-  if (!(await pagina(payload, PERCORSO_DICHIARAZIONE))) {
+  const dichiarazione = await pagina(payload, PERCORSO_DICHIARAZIONE)
+  if (!dichiarazione) {
     await payload.create({
       collection: 'pagine',
       data: {
@@ -42,6 +49,22 @@ export async function aggiornaAccessibilita(payload: Payload) {
       context: CONTESTO,
     })
     payload.logger.info('Pagina “Dichiarazione di accessibilità” creata.')
+  } else {
+    const prima = JSON.stringify(dichiarazione.blocchi ?? [])
+    const dopo = CORREZIONI_DICHIARAZIONE.reduce((t, [a, b]) => t.replace(a, b), prima)
+    if (dopo !== prima) {
+      await payload.update({
+        collection: 'pagine',
+        id: dichiarazione.id,
+        data: { blocchi: JSON.parse(dopo), _status: dichiarazione._status },
+        depth: 0,
+        overrideAccess: true,
+        context: CONTESTO,
+      })
+      payload.logger.info(
+        'Dichiarazione di accessibilità: corretta la descrizione delle verifiche.',
+      )
+    }
   }
 
   const segnalazioni = await pagina(payload, PERCORSO_SEGNALAZIONI)

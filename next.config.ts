@@ -43,8 +43,8 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}${extra([...ga.script, ...clarity.script])}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob:${extra([...ga.img, ...clarity.img])}`,
-  // Video (YouTube senza cookie) e mappe di Google: si caricano solo al clic o col consenso
-  'frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com',
+  // Virtual tour (nostro, su un hosting a parte), video (YouTube senza cookie) e mappe di Google: si caricano solo al clic o col consenso
+  'frame-src https://tour.albertina-academy.it https://www.youtube-nocookie.com https://www.google.com https://maps.google.com',
   "font-src 'self'",
   `connect-src 'self'${extra([...ga.connect, ...clarity.connect])}`,
   "object-src 'none'",
@@ -53,6 +53,11 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   ...(isDev ? [] : ['upgrade-insecure-requests']),
 ].join('; ')
+
+// File caricati (immagini, SVG, PDF): mai script. Va scritta qui perché queste intestazioni
+// sostituiscono quelle, più strette, messe da Payload e dall'adattatore di Drive.
+const cspFile =
+  "script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: contentSecurityPolicy },
@@ -129,7 +134,14 @@ const nextConfig: NextConfig = {
     ]
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Dopo la regola generale: a parità di intestazione vale l'ultima
+      {
+        source: '/api/:collezione/file/:nome*',
+        headers: [{ key: 'Content-Security-Policy', value: cspFile }],
+      },
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

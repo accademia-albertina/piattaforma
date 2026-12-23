@@ -41,6 +41,7 @@ export const MENU_PRINCIPALE: GruppoMenu[][] = [
       titolo: 'Accademia',
       voci: [
         { label: 'Storia e sedi', href: '/accademia/storia-e-sedi' },
+        { label: 'Virtual tour', href: PERCORSI.virtualTour },
         { label: 'Ordinamento', href: '/accademia/ordinamento' },
         { label: 'Organigramma', href: '/accademia/organigramma' },
         { label: 'Il saluto del Direttore', href: '/accademia/il-saluto-del-direttore' },
@@ -137,7 +138,7 @@ export const MENU_FOOTER: VoceMenu[] = [
     href: 'https://servizi13.isidata.net/SSDidatticheAC/MainGeneraleRes.aspx',
     esterno: true,
   },
-  { label: 'Virtual tour', href: 'https://tour.albertina-academy.it/', esterno: true },
+  { label: 'Virtual tour', href: PERCORSI.virtualTour },
   { label: 'Assistenza', href: '/assistenza' },
   { label: 'Amministrazione trasparente', href: '/amministrazione-trasparente' },
   { label: 'Albo online', href: '/albo' },

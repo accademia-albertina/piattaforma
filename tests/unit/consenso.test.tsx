@@ -175,6 +175,24 @@ describe('ContenutoEsterno', () => {
     expect(leggiConsenso()).toBeNull()
   })
 
+  it('l’alternativa (link al servizio) c’è solo finché il contenuto non è aperto', async () => {
+    const { container } = render(
+      <ContenutoEsterno
+        servizio="Google Maps"
+        cosa="la mappa"
+        azione="Mostra la mappa"
+        alternativa={<a href="https://www.google.com/maps">Apri in Google Maps</a>}
+      >
+        <iframe title="Mappa di prova" src="about:blank" />
+      </ContenutoEsterno>,
+    )
+    expect(screen.getByRole('link', { name: 'Apri in Google Maps' })).toBeTruthy()
+    expect(await axeViolations(container)).toEqual([])
+    fireEvent.click(screen.getByRole('button', { name: 'Mostra la mappa' }))
+    expect(screen.getByTitle('Mappa di prova')).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'Apri in Google Maps' })).toBeNull()
+  })
+
   it('“Mostra sempre” salva il consenso e mostra subito le altre mappe', () => {
     render(mappa())
     fireEvent.click(screen.getByRole('button', { name: 'Mostra sempre mappe e video' }))

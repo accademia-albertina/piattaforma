@@ -8,6 +8,7 @@ import { avvisaAnnullamento, avvisaConferma, messaggioCodice } from '@/lib/email
 import { spedisci } from '@/lib/email'
 import { puliziaSportelloSeServe } from '@/lib/pulizia-sportello'
 import { erroreUtente } from '@/lib/errori'
+import { consentiInvio, ipDi } from '@/lib/moduli'
 import {
   CODICI_PER_ORA,
   EMAIL_VALIDA,
@@ -43,6 +44,14 @@ const errore = (e: unknown) => {
     { errors: [{ message: err.message ?? 'Operazione non riuscita.' }] },
     err.status ?? 500,
   )
+}
+
+/** Richieste all'ora dallo stesso indirizzo per chi prenota senza account. */
+const CODICI_PER_IP = 10
+const PRENOTAZIONI_PER_IP = 30
+const limitaIp = (req: PayloadRequest, modulo: string, massimo: number) => {
+  if (!consentiInvio(modulo, ipDi(req.headers), Date.now(), massimo))
+    rifiuta('Troppe richieste da questa connessione: riprova tra un’ora.', 429)
 }
 
 const ISTITUZIONALE = /@albertina\.academy$/i
@@ -148,6 +157,7 @@ export const PrenotazioniSegreteria: CollectionConfig = {
           if (!EMAIL_VALIDA.test(email)) rifiuta('Scrivi un indirizzo email valido.')
           if (ISTITUZIONALE.test(email))
             rifiuta('Con l’email @albertina.academy accedi con Google: non serve il codice.')
+          limitaIp(req, 'sportello-codice', CODICI_PER_IP)
           const unOraFa = new Date(Date.now() - 60 * 60 * 1000).toISOString()
           const recenti = await req.payload.count({
             collection: 'codici-email',
@@ -231,6 +241,7 @@ export const PrenotazioniSegreteria: CollectionConfig = {
             if (ISTITUZIONALE.test(email))
               rifiuta('Con l’email @albertina.academy accedi con Google per prenotare.')
             if (telefono.replace(/\D/g, '').length < 6) rifiuta('Scrivi un numero di telefono.')
+            limitaIp(req, 'sportello-prenota', PRENOTAZIONI_PER_IP)
             const esito = await verificaCodiceEmail(
               req.payload,
               email,

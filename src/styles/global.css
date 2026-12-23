@@ -21,6 +21,8 @@ body {
   line-height: var(--line-height-body);
   color: var(--color-text);
   background: var(--color-bg);
+  /* Indirizzi e nomi di file lunghi nei testi vanno a capo (WCAG 1.4.10, 320 px) */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 

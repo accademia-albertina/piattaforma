@@ -49,6 +49,7 @@ import { LIMITE_ASSOLUTO_BYTE } from './lib/limiti-upload'
 import { puliziaRegistroEmail } from './lib/registro-email'
 import { puliziaSportello } from './lib/pulizia-sportello'
 import { registroAttivita } from './lib/registro'
+import { chiudiBlocchiDocumenti, difeseApi } from './lib/difese-api'
 import { seedCorsi } from './seed/corsi'
 import { importaAvvisiWp } from './seed/avvisi-wp'
 import { rimuoviDocenti } from './seed/docenti-rimossi'
@@ -90,7 +91,7 @@ if (process.env.NODE_ENV === 'production' && !process.env.PAYLOAD_SECRET) {
   throw new Error('PAYLOAD_SECRET mancante')
 }
 
-export default buildConfig({
+const config = buildConfig({
   admin: {
     user: Users.slug,
     importMap: {
@@ -295,6 +296,8 @@ export default buildConfig({
       )
   },
   plugins: [
+    // Tetto alle letture dalle API e bozze precedenti solo per il pannello
+    difeseApi(),
     // Chi ha creato, modificato o eliminato cosa nel pannello (src/lib/registro)
     registroAttivita(),
     // File caricati su Google Drive (vedi src/lib/drive/). Senza le variabili di Drive il plugin
@@ -307,3 +310,5 @@ export default buildConfig({
     }),
   ],
 })
+
+export default config.then(chiudiBlocchiDocumenti)

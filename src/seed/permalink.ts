@@ -10,7 +10,7 @@
  */
 import type { CollectionSlug, GlobalSlug, Payload } from 'payload'
 
-import { percorsoAggiornato } from '@/lib/percorsi'
+import { isTourEsterno, PERCORSI, percorsoAggiornato } from '@/lib/percorsi'
 import { SENZA_REGISTRO } from '@/lib/registro/costanti'
 
 const CAMPI_LINK = new Set(['url', 'href'])
@@ -42,6 +42,12 @@ export function aggiornaLink(valore: unknown): { valore: unknown; cambiati: numb
     }
     if (Array.isArray(v)) return v.map((x) => visita(x))
     if (v && typeof v === 'object') {
+      // Il tour ora è una pagina del sito: il link diventa interno, non più in una nuova scheda
+      const l = v as { tipo?: unknown; url?: unknown }
+      if (l.tipo === 'esterno' && typeof l.url === 'string' && isTourEsterno(l.url)) {
+        cambiati++
+        return { ...v, tipo: 'percorso', url: PERCORSI.virtualTour }
+      }
       return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, visita(x, k)]))
     }
     return v

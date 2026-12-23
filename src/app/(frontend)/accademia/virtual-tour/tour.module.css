@@ -1,0 +1,8 @@
+.pagina {
+  padding-block: var(--space-4) var(--section-pad);
+}
+
+.sedi {
+  max-width: var(--measure);
+  margin-block: var(--space-4) 0;
+}

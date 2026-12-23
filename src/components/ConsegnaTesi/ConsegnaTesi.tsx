@@ -105,7 +105,12 @@ export function ConsegnaTesi({
     setErrori(e)
     if (Object.values(e).some(Boolean)) {
       requestAnimationFrame(() =>
-        document.querySelector<HTMLElement>(`.${styles.modulo} [aria-invalid="true"]`)?.focus(),
+        // La tendina e il PDF sono pulsanti, che non hanno aria-invalid
+        document
+          .querySelector<HTMLElement>(
+            `.${styles.modulo} :is([aria-invalid="true"], [data-invalid] > button, [data-errore])`,
+          )
+          ?.focus(),
       )
       return
     }
@@ -305,7 +310,8 @@ export function ConsegnaTesi({
                 <Button
                   variant="secondary"
                   isDisabled={inCorso}
-                  aria-describedby="consegna-file consegna-file-nota"
+                  data-errore={errori.file ? '' : undefined}
+                  aria-describedby={`consegna-file consegna-file-nota${errori.file ? ' consegna-file-errore' : ''}`}
                 >
                   {file ? 'Cambia PDF' : 'Scegli il PDF'}
                 </Button>
@@ -320,7 +326,7 @@ export function ConsegnaTesi({
               Un solo file PDF, al massimo {mb(MAX_PDF)}.
             </p>
             {errori.file ? (
-              <p className={styles.errore} role="alert">
+              <p id="consegna-file-errore" className={styles.errore} role="alert">
                 {errori.file}
               </p>
             ) : null}

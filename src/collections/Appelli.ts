@@ -12,6 +12,7 @@ import {
 import {
   SESSIONI_ESAMI,
   creaAppello,
+  eliminaAppello,
   gestisceIscrizioni,
   modificaAppello,
 } from '@/access/iscrizioni'
@@ -53,7 +54,7 @@ export const Appelli: CollectionConfig = {
     read: () => true,
     create: creaAppello,
     update: modificaAppello,
-    delete: modificaAppello,
+    delete: eliminaAppello,
   },
   hooks: {
     beforeChange: [
