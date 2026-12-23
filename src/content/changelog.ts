@@ -45,6 +45,68 @@ export const CHANGELOG: Versione[] = [
     pr: [135],
   },
   {
+    versione: '0.59.4',
+    data: '2026-12-23',
+    titolo: 'Programmi dei corsi completi, come sul sito attuale',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'I programmi dei corsi (obiettivi e contenuti, bibliografia, altre informazioni, esoneri e revisioni) sono di nuovo uguali a quelli del sito attuale: con la prima importazione molti si fermavano al primo paragrafo. Si aggiornano da soli all’avvio; quello che un docente ha già cambiato nel pannello resta com’è.',
+      },
+    ],
+    pr: [133],
+  },
+  {
+    versione: '0.59.3',
+    data: '2026-12-23',
+    titolo: 'Presentazione del progetto aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF in Crediti rifiniti: immagini allineate e a tutta altezza, schermate da telefono più pulite, pagine dei colori e della tipografia più incisive, foto della sede sulle slide generiche, Contatti e indirizzi per sezione segnati come attivi.',
+      },
+    ],
+    pr: [131],
+  },
+  {
+    versione: '0.59.2',
+    data: '2026-12-23',
+    titolo: 'Informativa privacy: archivio delle tesi',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'L’informativa privacy dice che l’archivio delle tesi, per ora, lo consultano solo i supervisori nominati dall’Accademia, non più tutti gli account.',
+      },
+    ],
+    pr: [129],
+  },
+  {
+    versione: '0.59.1',
+    data: '2026-12-23',
+    titolo: 'Elenco dei corsi: scuole più chiare',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Nell’elenco dei corsi ogni scuola ha sempre l’icona con il nome accanto, una per riga (prima, con tre o più scuole, si vedevano solo le icone in fila). Dove lo spazio è poco Progettazione Artistica per l’Impresa diventa PAI e Nuove Tecnologie dell’Arte NTA.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Da telefono, se un corso è in più scuole, si vedono le icone con una freccia: toccandola si apre l’elenco con i nomi interi.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Da computer la riga con Corso, Scuola, Livello, Docente e CFA resta in alto mentre si scorre l’elenco.',
+      },
+    ],
+    pr: [128],
+  },
+  {
     versione: '0.59.0',
     data: '2026-12-22',
     titolo: 'Loghi Erasmus e Consulta, link esterni, dottorandi e categorie degli avvisi',

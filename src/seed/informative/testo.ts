@@ -15,6 +15,16 @@ export const EMAIL_RPD = 'dpo@albertina.academy'
 
 const INFORMATIVE_UFFICIALI = `${PERCORSI.trasparenza}/privacy-policy`
 
+/**
+ * Chi consulta l’archivio delle tesi. Fede 2026-12-22 (sera): per ora solo lui e Gerardo, come
+ * supervisori; prima era aperto a tutti gli account. Il testo vecchio resta qui perché la
+ * correzione una tantum (aggiornaInformative) lo sostituisce nelle pagine già salvate.
+ */
+export const ARCHIVIO_TESI_VECCHIO =
+  'Non è pubblico: lo consulta solo chi accede con l’account dell’Accademia (studenti, docenti e personale), per studio e ricerca; non compare nei motori di ricerca né nella ricerca del sito. Lo curano segreteria, biblioteca e vicedirezione.'
+export const ARCHIVIO_TESI =
+  'Non è pubblico: per ora lo consultano solo i supervisori nominati dall’Accademia; non compare nei motori di ricerca né nella ricerca del sito.'
+
 export const PRIVACY = {
   titolo: 'Informativa privacy',
   sommario: 'Quali dati personali tratta il sito, perché, per quanto tempo e come esercitare i tuoi diritti.',
@@ -40,7 +50,7 @@ export const PRIVACY = {
 <p>Se ti iscrivi a un corso o a un appello, il sito registra corso o appello, data dell’iscrizione e i tuoi dati di accesso (nome, cognome, email, matricola ricavata dall’email). Li vedono il docente del corso e gli uffici della didattica, che li esportano per i propri adempimenti. Le iscrizioni di un anno accademico concluso vengono cancellate dagli uffici dopo l’esportazione; la carriera ufficiale resta negli archivi della segreteria.</p>
 
 <h3>Archivio delle tesi</h3>
-<p>L’archivio raccoglie le tesi discusse in Accademia: autore, titolo, relatore, scuola, livello, anno, abstract, parole chiave e, se presente, il file della tesi. Non è pubblico: lo consulta solo chi accede con l’account dell’Accademia (studenti, docenti e personale), per studio e ricerca; non compare nei motori di ricerca né nella ricerca del sito. Lo curano segreteria, biblioteca e vicedirezione. Le tesi restano nell’archivio come documentazione dell’attività didattica; se sei l’autore puoi chiedere in ogni momento di toglierla o di nasconderne il file scrivendo a <a href="mailto:${EMAIL_PRIVACY}">${EMAIL_PRIVACY}</a>.</p>
+<p>L’archivio raccoglie le tesi discusse in Accademia: autore, titolo, relatore, scuola, livello, anno, abstract, parole chiave e, se presente, il file della tesi. ${ARCHIVIO_TESI} Le tesi restano nell’archivio come documentazione dell’attività didattica; se sei l’autore puoi chiedere in ogni momento di toglierla o di nasconderne il file scrivendo a <a href="mailto:${EMAIL_PRIVACY}">${EMAIL_PRIVACY}</a>.</p>
 
 <h3>Prenotazioni allo sportello della segreteria</h3>
 <p>Per prenotare un appuntamento chiediamo nome, cognome, email, un telefono per avvisarti se l’appuntamento cambia e il documento o servizio richiesto; per gli studenti che accedono con l’account dell’Accademia anche la matricola. Chi non ha l’account dell’Accademia conferma l’indirizzo con un codice di 6 cifre inviato via email: conserviamo solo un’impronta cifrata del codice, che scade dopo 15 minuti e si cancella il giorno dopo. Le prenotazioni le vede solo la segreteria e si cancellano da sole 12 mesi dopo la data dell’appuntamento.</p>
