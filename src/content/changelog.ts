@@ -37,7 +37,7 @@ export const CHANGELOG: Versione[] = [
           'Nel PDF della presentazione aperto su iPhone le ombre delle schermate diventavano rettangoli grigi: ora c’è un bordo sottile. Il file è anche più leggero.',
       },
     ],
-    pr: [0],
+    pr: [152],
   },
   {
     versione: '0.67.1',
