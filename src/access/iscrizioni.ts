@@ -107,6 +107,14 @@ export const modificaAppello: Access = ({ req }) => {
   return docenteDelCorso(req.user.id)
 }
 
+/** Il docente elimina solo i turni aggiunti da lui, non gli appelli fissati dagli uffici. */
+export const eliminaAppello: Access = ({ req }) => {
+  if (!req.user) return false
+  if (gestisceIscrizioni(req.user)) return true
+  if (!hasRole(req.user, 'docente')) return false
+  return { and: [docenteDelCorso(req.user.id), { creatoDa: { equals: req.user.id } }] }
+}
+
 export const creaAppello: Access = ({ req }) =>
   gestisceIscrizioni(req.user) || hasRole(req.user, 'docente')
 

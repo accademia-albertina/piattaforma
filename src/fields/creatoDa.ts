@@ -10,7 +10,7 @@ export const creatoDaField = (): Field => ({
   type: 'relationship',
   relationTo: 'users',
   index: true,
-  access: { update: () => false },
+  access: { create: () => false, update: () => false },
   admin: { readOnly: true, position: 'sidebar', condition: (_, __, { user }) => Boolean(user) },
   hooks: {
     beforeChange: [

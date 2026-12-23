@@ -139,14 +139,20 @@ export const Segnalazioni: CollectionConfig = {
       path: '/invia',
       method: 'post',
       handler: async (req) => {
-        const corpo = await leggiModulo(req)
-        if (sembraSpam(corpo)) return json({ ok: true })
         if (!consentiInvio('segnalazioni', ipDi(req.headers))) {
           return errore(
             'Hai già inviato diverse segnalazioni nell’ultima ora. Riprova più tardi.',
             429,
           )
         }
+        // Prima di leggere il corpo: il file finisce in memoria
+        const multipart = req.headers.get('content-type')?.includes('multipart/form-data')
+        const peso = req.headers.get('content-length')
+        if (multipart && (!peso || Number(peso) > (SCREENSHOT.maxMb + 1) * 1024 * 1024)) {
+          return errore(`Lo screenshot pesa troppo: il massimo è ${SCREENSHOT.maxMb} MB.`, 413)
+        }
+        const corpo = await leggiModulo(req)
+        if (sembraSpam(corpo)) return json({ ok: true })
         const tipo = TIPI_SEGNALAZIONE.find((t) => t.value === corpo.tipo)?.value
         if (!tipo) return errore('Scegli che tipo di problema hai trovato.')
         const descrizione = pulisci(corpo.descrizione, MAX.messaggio)

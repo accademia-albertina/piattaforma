@@ -6,6 +6,13 @@ import { canAccessBackend } from '@/access/roles'
 import { controllaDimensione, LIMITE_MB } from '@/lib/limiti-upload'
 import { altDaNomeFile } from '@/utilities/testoAlternativo'
 
+/**
+ * I file si aprono da chiunque con il loro indirizzo; l'elenco completo dalle API (che comprende
+ * gli allegati delle bozze) solo da chi lavora nel pannello.
+ */
+const leggiFile: Access = ({ req, isReadingStaticFile }) =>
+  isReadingStaticFile === true || req.payloadAPI !== 'REST' || canAccessBackend(req.user)
+
 const backendUser: Access = ({ req }) => canAccessBackend(req.user)
 
 /** Il docente modifica ed elimina solo i file che ha caricato lui; gli altri ruoli tutti. */
@@ -22,7 +29,7 @@ export const Media: CollectionConfig = {
     description: `Immagini e documenti usati in avvisi e pagine. Massimo ${LIMITE_MB.immagine} MB per le immagini e ${LIMITE_MB.pdf} MB per i PDF.`,
   },
   access: {
-    read: () => true,
+    read: leggiFile,
     create: backendUser,
     update: modificaFile,
     delete: modificaFile,
