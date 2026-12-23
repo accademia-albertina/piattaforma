@@ -50,6 +50,29 @@ export const CHANGELOG: Versione[] = [
     pr: [140],
   },
   {
+    versione: '0.62.0',
+    data: '2026-12-23',
+    titolo: 'Pagina Contatti rinnovata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'La pagina Contatti si apre con la foto della facciata e gli indirizzi delle due sedi. Sotto, in una riga, telefono, PEO, PEC ed elenco docenti; poi il modulo “Richiedi informazioni” con accanto una foto e come arrivare, gli uffici e la mappa.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          '“Apri in Google Maps” è un pulsante sopra la mappa: non resta più la fascia bianca prima di “Segnala un problema”.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel pannello il blocco “Sedi” (foto e indirizzi) e, nel modulo di contatto, recapiti, foto e testo a fianco, modificabili come gli altri blocchi.',
+      },
+    ],
+    pr: [134],
+  },
+  {
     versione: '0.61.2',
     data: '2026-12-23',
     titolo: 'Link ai Crediti nel footer',

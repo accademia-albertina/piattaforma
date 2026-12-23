@@ -214,6 +214,7 @@ export interface Pagina {
         | BloccoMappa
         | BloccoAvvisiAmmissioni
         | BloccoModuloContatti
+        | BloccoSedi
         | BloccoTabellaCookie
       )[]
     | null;
@@ -575,9 +576,72 @@ export interface BloccoModuloContatti {
    * Il modulo “Richiedi informazioni”: chi scrive sceglie l’ufficio e il messaggio arriva alla sua email. Gli uffici si cambiano in Impostazioni → Moduli di contatto.
    */
   titolo?: string | null;
+  /**
+   * Telefono, PEO, PEC e simili, in una riga di quattro.
+   */
+  recapiti?:
+    | {
+        /**
+         * Es. Telefono, PEC.
+         */
+        etichetta: string;
+        testo: string;
+        /**
+         * tel:+39011…, mailto:indirizzo, una pagina del sito (/didattica/docenti) o un sito esterno (https://…).
+         */
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Facoltativa. Da telefono va sotto il modulo.
+   */
+  foto?: (number | null) | Media;
+  didascalia?: string | null;
+  /**
+   * Come arrivare, mezzi pubblici e simili. Sotto la foto, se c’è.
+   */
+  testo?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'moduloContatti';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloccoSedi".
+ */
+export interface BloccoSedi {
+  titolo?: string | null;
+  /**
+   * Dietro al riquadro con gli indirizzi: meglio una foto orizzontale.
+   */
+  foto?: (number | null) | Media;
+  voci: {
+    nome: string;
+    /**
+     * Una riga per a capo. Il link “Apri in Google Maps” cerca questo indirizzo.
+     */
+    indirizzo: string;
+    nota?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sedi';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1841,6 +1905,7 @@ export interface PagineSelect<T extends boolean = true> {
         mappa?: T | BloccoMappaSelect<T>;
         avvisiAmmissioni?: T | BloccoAvvisiAmmissioniSelect<T>;
         moduloContatti?: T | BloccoModuloContattiSelect<T>;
+        sedi?: T | BloccoSediSelect<T>;
         tabellaCookie?: T | BloccoTabellaCookieSelect<T>;
       };
   slug?: T;
@@ -2017,6 +2082,35 @@ export interface BloccoAvvisiAmmissioniSelect<T extends boolean = true> {
  */
 export interface BloccoModuloContattiSelect<T extends boolean = true> {
   titolo?: T;
+  recapiti?:
+    | T
+    | {
+        etichetta?: T;
+        testo?: T;
+        link?: T;
+        id?: T;
+      };
+  foto?: T;
+  didascalia?: T;
+  testo?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloccoSedi_select".
+ */
+export interface BloccoSediSelect<T extends boolean = true> {
+  titolo?: T;
+  foto?: T;
+  voci?:
+    | T
+    | {
+        nome?: T;
+        indirizzo?: T;
+        nota?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
