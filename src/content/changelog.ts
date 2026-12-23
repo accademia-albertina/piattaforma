@@ -46,7 +46,7 @@ export const CHANGELOG: Versione[] = [
         testo: 'La ricerca legge il testo intero delle pagine, non solo il titolo.',
       },
     ],
-    pr: [143],
+    pr: [147],
   },
   {
     versione: '0.63.2',
