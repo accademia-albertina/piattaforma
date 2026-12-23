@@ -35,6 +35,30 @@ export function linkPinacoteca(domini = dominiPinacoteca(), anteprima = inAntepr
   return anteprima ? RADICE_PINACOTECA : undefined
 }
 
+/** Indirizzi del sito WordPress della Pinacoteca → pagine nuove. */
+const VECCHI: Record<string, string> = {
+  '/home': '/',
+  '/prezzi': '/visita',
+  '/organizzazione': '/la-pinacoteca',
+  '/la-nostra-storia': '/la-pinacoteca',
+  '/collezione-permanente': '/collezione',
+  '/i-cartoni-gaudenziani': '/cartoni-gaudenziani',
+  '/visite-guidate-e-attivita-didattiche': '/scuole-e-famiglie',
+  '/rivelazioni-e-confronti-tra-i-tesori-dellalbertina': '/mostre/rivelazioni-e-confronti',
+  '/oscar-piattella-il-respiro-della-luce': '/mostre/oscar-piattella-il-respiro-della-luce',
+  '/world-press-photo': '/mostre/world-press-photo',
+  '/la_musica_della_luce': '/mostre/la-musica-della-luce',
+  '/i-workshop-di-disegno-e-di-pittura': '/mostre/workshop-di-pittura-per-adulti',
+  '/la-presentazione-di-un-nuovo-restauro': '/approfondimenti/esau-e-giacobbe-un-restauro',
+  '/incisione': '/approfondimenti/le-tecniche-dell-incisione',
+  '/portfolio-item/giovan-pietro-rizzoli-detto-giampietrino': '/collezione/giampietrino',
+  '/portfolio-item/gregorio-preti-mattia-preti': '/collezione/gregorio-e-mattia-preti',
+}
+
+const daVecchioIndirizzo = (percorso: string) =>
+  VECCHI[percorso] ??
+  percorso.match(/^\/portfolio-item\/([\w-]+)$/)?.[1].replace(/^/, '/collezione/')
+
 export type Esito = { tipo: 'avanti' } | { tipo: 'redirect' | 'riscrivi'; verso: string }
 
 export function smista({
@@ -55,10 +79,12 @@ export function smista({
 
   if (eDominioPinacoteca(host, domini)) {
     if (COMUNI.test(percorso)) return { tipo: 'avanti' }
-    const pulito = dentro ? resto : percorso
+    const senzaBarra = percorso.replace(/(.)\/+$/, '$1')
+    const nuovo = daVecchioIndirizzo(senzaBarra)
+    const pulito = nuovo ?? (dentro ? resto : percorso)
     if (senzaPorta(host) !== domini[0])
       return { tipo: 'redirect', verso: `https://${domini[0]}${pulito}` }
-    if (dentro) return { tipo: 'redirect', verso: resto }
+    if (nuovo || dentro) return { tipo: 'redirect', verso: pulito }
     return {
       tipo: 'riscrivi',
       verso: percorso === '/' ? RADICE_PINACOTECA : `${RADICE_PINACOTECA}${percorso}`,

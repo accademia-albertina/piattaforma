@@ -1,14 +1,7 @@
-import type { StaticImageData } from 'next/image'
-
-import cavarozzi from '@/assets/pinacoteca/cavarozzi.webp'
-import codazzi from '@/assets/pinacoteca/codazzi.webp'
-import defendente from '@/assets/pinacoteca/defendente.webp'
-import lippi from '@/assets/pinacoteca/lippi.webp'
-import type { Mostra } from '@/lib/mostre'
-
 /**
- * Contenuti della home della Pinacoteca, ripresi dal suo sito attuale (letto il 2026-12-23).
- * Passeranno nel pannello con le collezioni Opere e Mostre: qui sono i valori di partenza.
+ * Orari, prezzi e contatti della Pinacoteca, ripresi dal suo sito attuale (letto il 2026-12-23).
+ * Passeranno nel pannello: qui sono i valori di partenza. Opere, mostre e storia sono in
+ * src/content/pinacoteca/.
  */
 
 export const NOME_PINACOTECA = 'Pinacoteca dell’Accademia Albertina di Belle Arti di Torino'
@@ -35,64 +28,44 @@ export const VISITA = {
     'https://www.google.com/maps/search/?api=1&query=Pinacoteca+Albertina+Via+Accademia+Albertina+8+Torino',
 }
 
-export const MOSTRE: Mostra[] = [
-  {
-    titolo: 'Rivelazioni e confronti',
-    testo:
-      'Un dipinto seicentesco del Sassoferrato, ospite d’onore, a confronto con una tela dello stesso autore di proprietà dell’Albertina.',
-    fine: '2026-12-08',
-  },
-  {
-    titolo: 'Oscar Piattella. Il respiro della luce',
-    testo: 'Le opere del maestro della vetrata del Santuario di Nostra Signora della Salute.',
-    luogo: 'Sale 11 e 12',
-    inizio: '2026-10-29',
-    fine: '2026-12-08',
-  },
-  {
-    titolo: 'World Press Photo',
-    testo: 'I risultati del 69° concorso internazionale di fotogiornalismo.',
-    luogo: 'Rotonda dell’Accademia Albertina',
-    fine: '2026-12-13',
-    href: 'https://www.worldpressphototorino.it/',
-  },
+/** Riduzioni e gratuità, dalla pagina Prezzi del sito attuale. */
+export const RIDUZIONI = [
+  'Dai 6 ai 18 anni, e studenti universitari fino ai 26 anni',
+  'Gruppi, con prenotazione',
+  'Biglietto del Museo Borgogna di Vercelli o della Fondazione Accorsi-Ometto',
+  'Tessere AIACE, FAI, Touring Club, Slow Food, Torino CronacaQui, OpenSourceCard by OfficineBrand',
+  'Carte Plus e Smart del Circolo dei Lettori',
 ]
 
-export type Opera = {
-  autore: string
-  titolo: string
-  tecnica: string
-  immagine: StaticImageData
-  alt: string
-}
+export const GRATUITA = [
+  'Bambini fino ai 5 anni',
+  'Studenti dell’Accademia Albertina di Belle Arti di Torino',
+  'Insegnanti',
+  'Persone con disabilità e un accompagnatore',
+  'Abbonamento Musei Torino Piemonte e Torino+Piemonte Card',
+  'Neonati con Passaporto Culturale e due accompagnatori',
+  'Tessere ICOM e AICA',
+  'Giornalisti accreditati e guide turistiche abilitate',
+  'Dipendenti del Ministero della Cultura, forze dell’ordine e militari',
+]
 
-export const CAPOLAVORI: Opera[] = [
+/** Visite e laboratori per gruppi, fino a 25 partecipanti. */
+export const PROPOSTE_GRUPPI = [
+  { nome: 'Visita per gruppi di adulti', durata: '1 ora e 30', prezzo: '110 €' },
+  { nome: 'Visita a porte chiuse', durata: '1 ora e 30', prezzo: '130 €' },
+  { nome: 'Visita per le scuole', durata: '1 ora', prezzo: '90 €' },
+  { nome: 'Laboratorio per le scuole', durata: '1 ora e 30', prezzo: '110 €' },
+  { nome: 'Laboratorio lungo per le scuole', durata: '2 ore e 30', prezzo: '150 €' },
+]
+
+export const ORGANIZZAZIONE = [
+  { ruolo: 'Presidente', nome: 'Giovanni Quaglia', email: 'presidente@albertina.academy' },
+  { ruolo: 'Direttore', nome: 'Salvo Bitonti', email: 'direzione@albertina.academy' },
   {
-    autore: 'Filippo Lippi',
-    titolo: 'Sant’Agostino e Sant’Ambrogio',
-    tecnica: 'Tempera su tavola, cm 128 × 65',
-    immagine: lippi,
-    alt: 'I due santi vescovi in piedi, con mitria, pastorale e ricchi manti verdi e rossi',
+    ruolo: 'Conservatore e referente per la comunicazione, staff CoopCulture',
+    nome: 'Enrico Zanellati',
+    email: 'comunicazione@albertina.academy',
   },
-  {
-    autore: 'Defendente Ferrari',
-    titolo: 'Adorazione del Bambino',
-    tecnica: 'Olio su tavola',
-    immagine: defendente,
-    alt: 'Maria inginocchiata davanti al Bambino, tra santi e architetture in rovina, in una cornice dorata',
-  },
-  {
-    autore: 'Bartolomeo Cavarozzi',
-    titolo: 'Sacra Famiglia',
-    tecnica: 'Olio su tela, cm 174 × 130',
-    immagine: cavarozzi,
-    alt: 'Maria in manto blu con il Bambino in braccio e Giuseppe alle spalle, su fondo scuro',
-  },
-  {
-    autore: 'Viviano Codazzi',
-    titolo: 'Rovine antiche con il riposo nella Fuga in Egitto',
-    tecnica: 'Olio su tela, cm 95 × 162',
-    immagine: codazzi,
-    alt: 'Grandi archi romani in rovina con la piccola scena della Sacra Famiglia in basso',
-  },
+  { ruolo: 'Servizi al pubblico, staff CoopCulture', nome: 'Sara Vigliocco' },
+  { ruolo: 'Responsabile servizi, coordinamento', nome: 'Stefania Davico' },
 ]

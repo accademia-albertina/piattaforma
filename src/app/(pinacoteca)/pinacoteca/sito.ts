@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 
 import { URL_SITO } from '@/lib/seo'
@@ -9,7 +10,22 @@ export function urlPinacoteca() {
   return dominio ? `https://${dominio}` : `${URL_SITO}${RADICE_PINACOTECA}`
 }
 
-/** Home della Pinacoteca per i link interni: dipende dal dominio da cui si guarda. */
+/** Prefisso dei link interni: vuoto sul dominio della Pinacoteca, /pinacoteca in anteprima. */
+export async function radicePinacoteca() {
+  return basePinacoteca((await headers()).get('host'))
+}
+
 export async function homePinacoteca() {
-  return basePinacoteca((await headers()).get('host')) || '/'
+  return (await radicePinacoteca()) || '/'
+}
+
+/** Titolo, descrizione e indirizzo canonico di una pagina interna. */
+export function metadatiPagina(percorso: string, title: string, description: string): Metadata {
+  const url = `${urlPinacoteca()}${percorso}`
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url },
+  }
 }

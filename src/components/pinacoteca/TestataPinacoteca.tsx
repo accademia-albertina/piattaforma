@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Button, Disclosure, DisclosurePanel } from 'react-aria-components'
 
@@ -28,12 +29,17 @@ export type TestataPinacotecaProps = {
 export function TestataPinacoteca({ home, accademia, voci, servizi }: TestataPinacotecaProps) {
   const [aperto, setAperto] = useState(false)
   const compatto = useCompatto()
+  const percorso = usePathname() ?? ''
 
   const elenco = (
     <ul>
       {voci.map((v) => (
         <li key={v.href}>
-          <MenuLink voce={v} />
+          <MenuLink
+            voce={v}
+            // Anche nelle pagine sotto la sezione, es. la scheda di un’opera
+            current={percorso === v.href || percorso.startsWith(`${v.href}/`) ? 'page' : undefined}
+          />
         </li>
       ))}
     </ul>

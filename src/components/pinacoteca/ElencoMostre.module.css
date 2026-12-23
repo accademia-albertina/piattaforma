@@ -25,6 +25,13 @@
   font-size: clamp(1.65rem, 1.4rem + 0.9vw, 2.1rem);
 }
 
+.elenco h3 a {
+  color: inherit;
+  text-decoration-color: var(--color-oro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 .quando {
   color: var(--color-oro-testo);
   font-size: var(--font-size-xs);

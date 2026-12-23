@@ -22,6 +22,14 @@
   text-underline-offset: 0.35em;
 }
 
+.menu a[aria-current],
+.pannello a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-oro);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
 /* L'altezza non cambia mai: la prima fascia di ogni pagina sale sotto la testata della stessa misura */
 .testata {
   position: sticky;
@@ -126,18 +134,25 @@
 
   .menu ul {
     display: flex;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
 
   .menu a {
     display: inline-flex;
     align-items: center;
     min-height: var(--target-min);
+    white-space: nowrap;
   }
 
   .pulsanteMenu,
   .pannello {
     display: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  .menu ul {
+    gap: var(--space-5);
   }
 }
 

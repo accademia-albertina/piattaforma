@@ -7,7 +7,10 @@ export type Mostra = {
   /** AAAA-MM-GG, giorni compresi. Senza inizio la mostra è già aperta. */
   inizio?: string
   fine: string
+  /** Sito esterno della mostra. */
   href?: string
+  /** Pagina della mostra: /mostre/<slug>. */
+  slug?: string
 }
 
 export type StatoMostra = 'in-corso' | 'in-arrivo' | 'conclusa'

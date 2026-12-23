@@ -27,6 +27,23 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.70.0',
+    data: '2026-12-23',
+    titolo: 'Le pagine della Pinacoteca',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il sito della Pinacoteca in anteprima ha tutte le sue pagine: visita e prezzi, mostre ed eventi, collezione con una scheda per ogni autore, Cartoni Gaudenziani, scuole e famiglie, storia e contatti.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Le opere e i cartoni si aprono ingranditi, a tutto schermo.',
+      },
+    ],
+    pr: [154],
+  },
+  {
     versione: '0.69.0',
     data: '2026-12-23',
     titolo: 'Prime fondamenta del sito della Pinacoteca',
