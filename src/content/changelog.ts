@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.71.1',
+    data: '2026-12-23',
+    titolo: 'Sito stabile anche con molte immagini',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Aprendo una dopo l’altra molte pagine con quadri il server poteva riavviarsi e il sito restava irraggiungibile per qualche minuto: ora usa molta meno memoria.',
+      },
+    ],
+    pr: [156],
+  },
+  {
     versione: '0.71.0',
     data: '2026-12-23',
     titolo: 'La Pinacoteca si aggiorna dal pannello',

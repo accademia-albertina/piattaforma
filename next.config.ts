@@ -81,6 +81,10 @@ const nextConfig: NextConfig = {
     // finivano in errore. Il tetto vero è in Payload (src/lib/limiti-upload.ts, 50 MB per gli
     // admin): qui un po' di margine per l'intestazione multipart.
     proxyClientMaxBodySize: '52mb',
+    // Server piccolo (512 MB): le immagini si preparano con un solo filo ciascuna e senza tenere
+    // in memoria le operazioni già fatte. Vedi anche MALLOC_ARENA_MAX in render.yaml.
+    imgOptConcurrency: 1,
+    imgOptOperationCache: false,
   },
   images: {
     localPatterns: [
