@@ -59,7 +59,7 @@ export function salvaStatoImportTesi(esito: EsitoImportTesi | null, errore?: str
 const descrivi = (r: RigaTesiWp) => `${r.nome || 'Senza nome'} – ${r.titolo || 'senza titolo'}`
 
 /** Nome di file unico nella collezione (l'indice su filename è unico). */
-async function nomeFileLibero(payload: Payload, nome: string) {
+export async function nomeFileLibero(payload: Payload, nome: string) {
   const pulito = nome.replace(/[/\\]/g, '-').trim() || 'tesi.pdf'
   const [base, est] = /^(.*?)(\.pdf)?$/i.exec(pulito)!.slice(1)
   for (let n = 1; n < 100; n++) {
