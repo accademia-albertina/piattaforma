@@ -45,6 +45,37 @@ export const CHANGELOG: Versione[] = [
     pr: [145],
   },
   {
+    versione: '0.65.0',
+    data: '2026-12-23',
+    titolo: 'Virtual tour: modello più fedele e tutto navigabile',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Anche “Tutto il complesso” si naviga: passando sul palazzo si illumina il piano, con un clic si apre. Le etichette scure (Ingresso, Rotonda, Cortile, Salone d’onore, Terrazza) portano subito nelle foto a 360 gradi.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Dentro il tour c’è il pulsante “Schermo intero”, che funziona anche su iPhone.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Da telefono il tour non apre più una nuova scheda su tour.albertina-academy.it: si resta nel sito.',
+      },
+      {
+        tipo: 'corretto',
+        testo: 'Mentre si è nel tour, i pulsanti dei piani riportano al modello sul piano scelto.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il modello 3D non ha più buchi: facciate sul cortile, terrazza, tetti, Rotonda, giardino e campanile vicino somigliano di più al vero.',
+      },
+    ],
+    pr: [146],
+  },
+  {
     versione: '0.64.1',
     data: '2026-12-23',
     titolo: 'Relatori delle tesi scritti in un modo solo',
