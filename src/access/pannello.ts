@@ -17,6 +17,9 @@ export const SEZIONI_PANNELLO = [
   'avvisi',
   'domande',
   'pubblicazioni',
+  'opere',
+  'mostre',
+  'orari-pinacoteca',
   'media',
   'corsi',
   'docenti',
@@ -56,7 +59,11 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
   avvisi: ['vicedirezione', 'redazione', ...UFFICI, 'docente'],
   domande: ['vicedirezione', 'redazione', 'segreteria'],
   pubblicazioni: ['redazione', 'biblioteca'],
-  media: ['vicedirezione', 'redazione', ...UFFICI, 'docente'],
+  // Sito della Pinacoteca (2026-12-23): chi ha il ruolo Pinacoteca vede solo queste e i suoi file
+  opere: ['redazione', 'pinacoteca'],
+  mostre: ['redazione', 'pinacoteca'],
+  'orari-pinacoteca': ['redazione', 'pinacoteca'],
+  media: ['vicedirezione', 'redazione', ...UFFICI, 'pinacoteca', 'docente'],
   corsi: ['vicedirezione', 'docente'],
   docenti: ['vicedirezione', 'docente'],
   dottorandi: ['vicedirezione'],
@@ -84,7 +91,7 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
   'email-inviate': [],
   segnalazioni: [],
   'moduli-contatto': [],
-  changelog: ['vicedirezione', 'redazione', ...UFFICI, 'docente'],
+  changelog: ['vicedirezione', 'redazione', ...UFFICI, 'pinacoteca', 'docente'],
 }
 
 export const vedeSezione = (user: MaybeUser, sezione: SezionePannello) =>

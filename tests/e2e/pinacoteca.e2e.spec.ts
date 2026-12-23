@@ -1,10 +1,19 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { getPayload } from 'payload'
+
+import config from '@/payload.config'
+import { importaPinacoteca } from '@/seed/pinacoteca/importa'
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 const SITO = 'http://pinacoteca.localhost:3000'
 
 test.describe('Pinacoteca', () => {
+  // Opere e mostre vengono dal pannello: si parte dai contenuti iniziali
+  test.beforeAll(async () => {
+    await importaPinacoteca(await getPayload({ config: await config }))
+  })
+
   test('home sul suo dominio, senza violazioni WCAG 2.1 AA', async ({ page }) => {
     await page.goto(SITO)
     await expect(page).toHaveTitle(/Pinacoteca/)
@@ -32,7 +41,11 @@ test.describe('Pinacoteca', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Filippo Lippi' })).toBeVisible()
     const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
     expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
-    await page.locator('[data-anteprima="immagine"]').first().click()
+    const quadro = page.locator('[data-anteprima="immagine"]').first()
+    await expect
+      .poll(() => quadro.locator('img').evaluate((i: HTMLImageElement) => i.naturalWidth))
+      .toBeGreaterThan(0)
+    await quadro.click()
     await expect(page.getByRole('dialog')).toContainText('1 di 2')
   })
 

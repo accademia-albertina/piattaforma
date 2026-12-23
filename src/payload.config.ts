@@ -28,6 +28,8 @@ import { Docenti } from './collections/Docenti'
 import { Dottorandi } from './collections/Dottorandi'
 import { Tesi } from './collections/Tesi'
 import { Pubblicazioni } from './collections/Pubblicazioni'
+import { Opere } from './collections/Opere'
+import { Mostre } from './collections/Mostre'
 import { RegistroAttivita } from './collections/RegistroAttivita'
 import { puliziaSegnalazioni, Segnalazioni } from './collections/Segnalazioni'
 import { AllegatiSegnalazioni } from './collections/AllegatiSegnalazioni'
@@ -36,6 +38,7 @@ import { SportelloSegreteria } from './globals/SportelloSegreteria'
 import { AccountStudenti } from './globals/AccountStudenti'
 import { ArchivioTesi } from './globals/ArchivioTesi'
 import { RegoleIscrizioni } from './globals/RegoleIscrizioni'
+import { OrariPinacoteca } from './globals/OrariPinacoteca'
 import { Navigazione } from './globals/Navigazione'
 import { DriveConnessione } from './globals/DriveConnessione'
 import { EsitiImportazione } from './globals/EsitiImportazione'
@@ -86,6 +89,7 @@ import { importaContenutiScuole } from './seed/scuole-contenuti'
 import { affidaBiblioteca } from './seed/biblioteca'
 import { completaSommariPagine } from './seed/sommari-pagine'
 import { correggiTitoliMaiuscoli } from './seed/titoli-maiuscoli'
+import { importaPinacoteca } from './seed/pinacoteca/importa'
 import { importaCalendari } from './seed/calendari'
 import { correggiFacciata, seedDemo } from './seed/demo'
 
@@ -167,6 +171,8 @@ const config = buildConfig({
     Avvisi,
     Domande,
     Pubblicazioni,
+    Mostre,
+    Opere,
     Corsi,
     Docenti,
     Dottorandi,
@@ -192,6 +198,7 @@ const config = buildConfig({
   globals: [
     Navigazione,
     Home,
+    OrariPinacoteca,
     SportelloSegreteria,
     RegoleIscrizioni,
     ArchivioTesi,
@@ -290,6 +297,9 @@ const config = buildConfig({
       .catch((e) =>
         payload.logger.error(`Importazione pagine non riuscita: ${(e as Error).message}`),
       )
+    void importaPinacoteca(payload).catch((e) =>
+      payload.logger.error(`Importazione Pinacoteca non riuscita: ${(e as Error).message}`),
+    )
     // Gli avvisi del sito attuale sono più di mille: si importano in background,
     // senza ritardare l'avvio (l'hosting controlla /salute dopo pochi secondi).
     void importaAvvisiWp(payload).catch((e) =>

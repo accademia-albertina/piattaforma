@@ -7,10 +7,9 @@ import salaRossa from '@/assets/pinacoteca/sala-rossa.webp'
 import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
 import { ElencoMostre } from '@/components/pinacoteca/ElencoMostre'
 import { SchedaOpera } from '@/components/pinacoteca/SchedaOpera'
-import { DESCRIZIONE_PINACOTECA, NOME_PINACOTECA, VISITA } from '@/content/pinacoteca'
-import { EVENTI } from '@/content/pinacoteca/articoli'
-import { COLLEZIONE } from '@/content/pinacoteca/collezione'
+import { DESCRIZIONE_PINACOTECA, NOME_PINACOTECA } from '@/content/pinacoteca'
 import { oggiATorino, ordinaMostre } from '@/lib/mostre'
+import { euro, leggiCollezione, leggiEventi, leggiVisita, type Visita } from '@/lib/pinacoteca'
 import { URL_SITO } from '@/lib/seo'
 
 import styles from './home.module.css'
@@ -23,29 +22,25 @@ export function generateMetadata(): Metadata {
   return { alternates: { canonical: urlPinacoteca() } }
 }
 
-/** Le quattro schede in home, dalla collezione. */
-const IN_HOME = ['filippo-lippi', 'defendente-ferrari', 'bartolomeo-cavarozzi', 'viviano-codazzi']
-const CAPOLAVORI = COLLEZIONE.filter((s) => IN_HOME.includes(s.slug))
-
-const INFO = [
+const info = (visita: Visita) => [
   {
     nome: 'Orari',
-    valore: `${VISITA.apertura} – ${VISITA.chiusura}`,
-    nota: `Ultimo ingresso ${VISITA.ultimoIngresso}`,
+    valore: `${visita.apertura} – ${visita.chiusura}`,
+    nota: `Ultimo ingresso ${visita.ultimoIngresso}`,
   },
-  { nome: 'Chiusura', valore: VISITA.giornoChiuso, nota: 'Aperta tutti gli altri giorni' },
+  { nome: 'Chiusura', valore: visita.giornoChiuso, nota: 'Aperta tutti gli altri giorni' },
   {
     nome: 'Biglietti',
-    valore: `${VISITA.intero} € · ridotto ${VISITA.ridotto} €`,
-    nota: `Scuole ${VISITA.scuole} €`,
+    valore: `${euro(visita.intero)} · ridotto ${euro(visita.ridotto)}`,
+    nota: `Scuole ${euro(visita.scuole)}`,
   },
-  { nome: 'Dove siamo', valore: VISITA.via, nota: `${VISITA.cap} ${VISITA.citta}` },
+  { nome: 'Dove siamo', valore: visita.via, nota: `${visita.cap} ${visita.citta}` },
 ]
 
-const pubblici = (radice: string) => [
+const pubblici = (radice: string, visita: Visita) => [
   {
     titolo: 'Scuole e gruppi',
-    testo: 'Visite e laboratori da concordare, tutti i giorni tranne il mercoledì.',
+    testo: `Visite e laboratori da concordare, tutti i giorni tranne ${visita.tranne}.`,
     link: { label: 'Scopri le proposte', href: `${radice}/scuole-e-famiglie` },
   },
   {
@@ -63,7 +58,13 @@ const pubblici = (radice: string) => [
 export default async function HomePinacoteca() {
   const radice = await radicePinacoteca()
   const oggi = oggiATorino()
-  const ordinate = ordinaMostre(EVENTI, oggi)
+  const [visita, eventi, collezione] = await Promise.all([
+    leggiVisita(),
+    leggiEventi(),
+    leggiCollezione(),
+  ])
+  const capolavori = collezione.filter((s) => s.inHome).slice(0, 4)
+  const ordinate = ordinaMostre(eventi, oggi)
   const aperte = ordinate.filter((m) => m.stato !== 'conclusa')
   return (
     <>
@@ -73,20 +74,20 @@ export default async function HomePinacoteca() {
           name: NOME_PINACOTECA,
           description: DESCRIZIONE_PINACOTECA,
           url: urlPinacoteca(),
-          telephone: VISITA.telefono.label,
-          email: VISITA.email,
+          telephone: visita.telefono.label,
+          email: visita.email,
           address: {
             '@type': 'PostalAddress',
-            streetAddress: VISITA.via,
-            postalCode: VISITA.cap,
-            addressLocality: VISITA.citta,
+            streetAddress: visita.via,
+            postalCode: visita.cap,
+            addressLocality: visita.citta,
             addressCountry: 'IT',
           },
           openingHoursSpecification: {
             '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-            opens: VISITA.apertura,
-            closes: VISITA.chiusura,
+            dayOfWeek: visita.giorniAperti,
+            opens: visita.apertura,
+            closes: visita.chiusura,
           },
           parentOrganization: {
             '@type': 'CollegeOrUniversity',
@@ -114,7 +115,7 @@ export default async function HomePinacoteca() {
           </p>
           <div className={styles.azioni}>
             <a
-              href={VISITA.biglietti}
+              href={visita.biglietti}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-chiaro"
@@ -133,7 +134,7 @@ export default async function HomePinacoteca() {
 
       <section id="visita" aria-label="Informazioni per la visita" className={styles.info}>
         <dl className="container">
-          {INFO.map((i) => (
+          {info(visita).map((i) => (
             <div key={i.nome}>
               <dt>{i.nome}</dt>
               <dd className={styles.valore}>{i.valore}</dd>
@@ -150,7 +151,7 @@ export default async function HomePinacoteca() {
           {aperte.length === 0 && (
             <p className={styles.avviso}>
               In questo momento non ci sono mostre temporanee: la collezione permanente ti aspetta.
-              Queste sono le ultime che abbiamo ospitato.
+              {ordinate.length > 0 && ' Queste sono le ultime che abbiamo ospitato.'}
             </p>
           )}
           <ElencoMostre
@@ -174,7 +175,7 @@ export default async function HomePinacoteca() {
           <p className="eyebrow">Collezione permanente</p>
           <h2 id="collezione-titolo">I capolavori</h2>
           <div className={styles.opere}>
-            {CAPOLAVORI.map((s) => (
+            {capolavori.map((s) => (
               <SchedaOpera
                 key={s.slug}
                 autore={s.autore}
@@ -220,7 +221,7 @@ export default async function HomePinacoteca() {
           <p className="eyebrow">Visita</p>
           <h2 id="scuole-titolo">Con chi vieni?</h2>
           <ul className={styles.pubblici}>
-            {pubblici(radice).map((p) => (
+            {pubblici(radice, visita).map((p) => (
               <li key={p.titolo}>
                 <h3>{p.titolo}</h3>
                 <p>{p.testo}</p>

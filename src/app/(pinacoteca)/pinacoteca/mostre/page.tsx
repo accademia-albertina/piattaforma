@@ -1,7 +1,7 @@
 import { ElencoMostre } from '@/components/pinacoteca/ElencoMostre'
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
-import { EVENTI } from '@/content/pinacoteca/articoli'
 import { oggiATorino, statoMostra } from '@/lib/mostre'
+import { leggiEventi, leggiVisita } from '@/lib/pinacoteca'
 
 import styles from '../pagine.module.css'
 import { homePinacoteca, metadatiPagina, radicePinacoteca } from '../sito'
@@ -16,8 +16,9 @@ export const generateMetadata = () =>
 export default async function Mostre() {
   const radice = `${await radicePinacoteca()}/mostre`
   const oggi = oggiATorino()
-  const aperte = EVENTI.filter((e) => statoMostra(e, oggi) !== 'conclusa')
-  const concluse = EVENTI.filter((e) => statoMostra(e, oggi) === 'conclusa')
+  const [eventi, visita] = await Promise.all([leggiEventi(), leggiVisita()])
+  const aperte = eventi.filter((e) => statoMostra(e, oggi) !== 'conclusa')
+  const concluse = eventi.filter((e) => statoMostra(e, oggi) === 'conclusa')
   return (
     <>
       <TestataMuseo
@@ -34,7 +35,7 @@ export default async function Mostre() {
           ) : (
             <p className={styles.intro}>
               In questo momento non ci sono mostre temporanee. La collezione permanente è aperta
-              tutti i giorni tranne il mercoledì.
+              tutti i giorni tranne {visita.tranne}.
             </p>
           )}
         </section>

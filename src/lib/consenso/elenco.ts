@@ -85,7 +85,8 @@ export const ESTERNI: Categoria = {
     {
       nome: 'NID, AEC, SOCS e altri',
       fornitore: 'Google (Google Maps)',
-      finalita: 'Funzionamento della mappa, preferenze e sicurezza; Google li usa anche per i propri scopi.',
+      finalita:
+        'Funzionamento della mappa, preferenze e sicurezza; Google li usa anche per i propri scopi.',
       durata: 'fino a 13 mesi',
     },
     {
@@ -109,15 +110,13 @@ export function statistiche(s: ServiziStatistica): Categoria | null {
   const voci: VoceCookie[] = []
   const informative: Categoria['informative'] = []
   if (s.ga) {
-    voci.push(
-      {
-        nome: '_ga, _ga_*',
-        fornitore: 'Google (Google Analytics 4)',
-        finalita:
-          'Conta visite e pagine viste in forma statistica. Niente pubblicità, niente Google Signals.',
-        durata: '6 mesi',
-      },
-    )
+    voci.push({
+      nome: '_ga, _ga_*',
+      fornitore: 'Google (Google Analytics 4)',
+      finalita:
+        'Conta visite e pagine viste in forma statistica. Niente pubblicità, niente Google Signals.',
+      durata: '6 mesi',
+    })
     informative.push({
       nome: 'Google Analytics e privacy',
       url: 'https://support.google.com/analytics/answer/6004245?hl=it',
@@ -134,7 +133,8 @@ export function statistiche(s: ServiziStatistica): Categoria | null {
       {
         nome: '_clsk',
         fornitore: 'Microsoft (Clarity)',
-        finalita: 'Unisce le pagine viste nella stessa visita, per mappe di calore e registrazioni anonime.',
+        finalita:
+          'Unisce le pagine viste nella stessa visita, per mappe di calore e registrazioni anonime.',
         durata: '1 giorno',
       },
     )

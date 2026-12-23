@@ -1,30 +1,14 @@
-import type { StaticImageData } from 'next/image'
-
-import bagetti from '@/assets/pinacoteca/opere/bagetti.webp'
-import cavarozzi from '@/assets/pinacoteca/opere/cavarozzi.webp'
-import codazzi from '@/assets/pinacoteca/opere/codazzi.webp'
-import defendente from '@/assets/pinacoteca/opere/defendente.webp'
-import giampietrino from '@/assets/pinacoteca/opere/giampietrino.webp'
-import grosso from '@/assets/pinacoteca/opere/grosso.webp'
-import heemskerck from '@/assets/pinacoteca/opere/heemskerck.webp'
-import lippi1 from '@/assets/pinacoteca/opere/lippi-1.webp'
-import lippi2 from '@/assets/pinacoteca/opere/lippi-2.webp'
-import mellin from '@/assets/pinacoteca/opere/mellin.webp'
-import piola from '@/assets/pinacoteca/opere/piola.webp'
-import preti from '@/assets/pinacoteca/opere/preti.webp'
-import procaccini from '@/assets/pinacoteca/opere/procaccini.webp'
-import spanzotti from '@/assets/pinacoteca/opere/spanzotti.webp'
-
 /**
  * Le opere della collezione, riprese dal sito attuale della Pinacoteca (2026-12-23) con i soli
- * refusi corretti. Nei testi _così_ è corsivo. Passeranno nel pannello.
+ * refusi corretti. Nei testi _così_ è corsivo. Si importano una
+ * volta sola (src/seed/pinacoteca/importa.ts): poi si modificano dal pannello.
  */
 export type Quadro = {
   titolo: string
   tecnica: string
   inventario?: string
-  /** Assente se la riproduzione non è libera: la scheda resta con il solo testo. */
-  immagine?: StaticImageData
+  /** File in immagini/; assente se la riproduzione non è libera. */
+  immagine?: string
   alt?: string
 }
 
@@ -35,11 +19,13 @@ export type SchedaAutore = {
   provenienza?: string
   opere: Quadro[]
   testo: string[]
+  inHome?: boolean
 }
 
 export const COLLEZIONE: SchedaAutore[] = [
   {
     slug: 'filippo-lippi',
+    inHome: true,
     autore: 'Filippo Lippi',
     vita: 'Firenze, 1406 – Spoleto, 1469',
     provenienza: 'Collezione Mossi di Morano',
@@ -48,14 +34,14 @@ export const COLLEZIONE: SchedaAutore[] = [
         titolo: 'Sant’Agostino e Sant’Ambrogio',
         tecnica: 'Tempera su tavola, cm 128 × 65',
         inventario: '141',
-        immagine: lippi1,
+        immagine: 'lippi-1.webp',
         alt: 'I due santi vescovi in piedi, con mitria, pastorale e ricchi manti verdi e rossi',
       },
       {
         titolo: 'San Gregorio e San Girolamo',
         tecnica: 'Tempera su tavola, cm 130 × 65',
         inventario: '140',
-        immagine: lippi2,
+        immagine: 'lippi-2.webp',
         alt: 'Un papa con la tiara legge un libro rosso accanto a un santo barbuto in saio grigio',
       },
     ],
@@ -74,7 +60,7 @@ export const COLLEZIONE: SchedaAutore[] = [
         titolo: 'San Francesco, Sant’Agata e un donatore',
         tecnica: 'Tecnica mista su tavola, cm 128 × 60',
         inventario: '127',
-        immagine: spanzotti,
+        immagine: 'spanzotti.webp',
         alt: 'Il donatore di profilo in ginocchio, presentato da san Francesco e sant’Agata, con un paesaggio collinare',
       },
     ],
@@ -85,6 +71,7 @@ export const COLLEZIONE: SchedaAutore[] = [
   },
   {
     slug: 'defendente-ferrari',
+    inHome: true,
     autore: 'Defendente Ferrari',
     vita: 'Chivasso, 1480 circa – dopo il 1540',
     provenienza:
@@ -94,7 +81,7 @@ export const COLLEZIONE: SchedaAutore[] = [
         titolo: 'Adorazione del Bambino',
         tecnica: 'Olio su tavola, cm 240 × 130',
         inventario: '218',
-        immagine: defendente,
+        immagine: 'defendente.webp',
         alt: 'Maria inginocchiata davanti al Bambino, tra santi e architetture, in una cornice dorata',
       },
     ],
@@ -112,7 +99,7 @@ export const COLLEZIONE: SchedaAutore[] = [
         titolo: 'Natività',
         tecnica: 'Olio su tela applicata su tavola (trasporto da tavola), cm 202 × 151',
         inventario: '221',
-        immagine: giampietrino,
+        immagine: 'giampietrino.webp',
         alt: 'Maria a mani giunte e Giuseppe in ginocchio davanti al Bambino, con un angelo dalle ali colorate',
       },
     ],
@@ -129,7 +116,7 @@ export const COLLEZIONE: SchedaAutore[] = [
       {
         titolo: 'Deposizione nel sepolcro',
         tecnica: 'Olio su tavola, cm 78 × 79',
-        immagine: heemskerck,
+        immagine: 'heemskerck.webp',
         alt: 'Il corpo di Cristo sorretto da figure dolenti che riempiono tutta la scena',
       },
     ],
@@ -140,6 +127,7 @@ export const COLLEZIONE: SchedaAutore[] = [
   },
   {
     slug: 'bartolomeo-cavarozzi',
+    inHome: true,
     autore: 'Bartolomeo Cavarozzi',
     vita: 'Viterbo, 1587 circa – Roma, 1625',
     opere: [
@@ -147,7 +135,7 @@ export const COLLEZIONE: SchedaAutore[] = [
         titolo: 'Sacra Famiglia',
         tecnica: 'Olio su tela, cm 174 × 130',
         inventario: '107',
-        immagine: cavarozzi,
+        immagine: 'cavarozzi.webp',
         alt: 'Maria in manto blu con il Bambino in braccio e Giuseppe alle spalle, su fondo scuro',
       },
     ],
@@ -165,7 +153,7 @@ export const COLLEZIONE: SchedaAutore[] = [
       {
         titolo: 'Caino e Abele',
         tecnica: 'Olio su tela, cm 122,5 × 99,5',
-        immagine: procaccini,
+        immagine: 'procaccini.webp',
         alt: 'Caino alza il braccio per colpire Abele, a terra e con la mano tesa',
       },
     ],
@@ -184,7 +172,7 @@ export const COLLEZIONE: SchedaAutore[] = [
       {
         titolo: 'Achille riconosciuto alla corte di Licomede',
         tecnica: 'Olio su tela, cm 107 × 162',
-        immagine: mellin,
+        immagine: 'mellin.webp',
         alt: 'Figure femminili in abiti azzurri e viola attorno ai gioielli, davanti a un drappo rosso',
       },
     ],
@@ -201,7 +189,7 @@ export const COLLEZIONE: SchedaAutore[] = [
       {
         titolo: 'Concerto con scena di buona ventura (Allegoria dei cinque sensi)',
         tecnica: 'Olio su tela, cm 195 × 285',
-        immagine: preti,
+        immagine: 'preti.webp',
         alt: 'Musicisti, osti e una zingara che legge la mano attorno a un tavolo coperto da un tappeto',
       },
     ],
@@ -213,6 +201,7 @@ export const COLLEZIONE: SchedaAutore[] = [
   },
   {
     slug: 'viviano-codazzi',
+    inHome: true,
     autore: 'Viviano Codazzi',
     vita: 'Taleggio, Bergamo, 1606 circa – Roma, 1670',
     opere: [
@@ -220,7 +209,7 @@ export const COLLEZIONE: SchedaAutore[] = [
         titolo: 'Rovine antiche con il riposo nella Fuga in Egitto',
         tecnica: 'Olio su tela, cm 95 × 162',
         inventario: '73',
-        immagine: codazzi,
+        immagine: 'codazzi.webp',
         alt: 'Grandi archi romani in rovina con la piccola scena della Sacra Famiglia in basso',
       },
     ],
@@ -239,7 +228,7 @@ export const COLLEZIONE: SchedaAutore[] = [
         titolo: 'Riposo durante la fuga in Egitto',
         tecnica: 'Olio su tela, cm 70 × 55',
         inventario: '224',
-        immagine: piola,
+        immagine: 'piola.webp',
         alt: 'La Sacra Famiglia riposa nell’ombra, con angeli in volo sopra di lei',
       },
     ],
@@ -257,7 +246,7 @@ export const COLLEZIONE: SchedaAutore[] = [
       {
         titolo: 'Plenilunio sul mare',
         tecnica: 'Acquerello su carta incollata su cartoncino, cm 64,3 × 73,5',
-        immagine: bagetti,
+        immagine: 'bagetti.webp',
         alt: 'Mare notturno e costa con rovine sotto un grande cielo di nubi illuminate dalla luna',
       },
     ],
@@ -275,7 +264,7 @@ export const COLLEZIONE: SchedaAutore[] = [
       {
         titolo: 'Nudo di donna (La Nuda)',
         tecnica: 'Olio su tela, cm 200 × 69',
-        immagine: grosso,
+        immagine: 'grosso.webp',
         alt: 'Figura femminile nuda in piedi, con un braccio dietro la testa, davanti a una cornice dorata',
       },
     ],

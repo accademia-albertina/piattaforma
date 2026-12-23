@@ -58,7 +58,9 @@ export async function leggiMonitoraggio(adesso: number = Date.now()): Promise<Da
   if (!chiave) return { stato: 'non-configurato' }
   try {
     // Arrotondato all'ora: la stessa richiesta resta in cache invece di cambiare a ogni visita.
-    const dal = new Date(Math.floor((adesso - (GIORNI_STORICO + 1) * 86_400_000) / 3_600_000) * 3_600_000)
+    const dal = new Date(
+      Math.floor((adesso - (GIORNI_STORICO + 1) * 86_400_000) / 3_600_000) * 3_600_000,
+    )
     const [monitor, incidenti] = await Promise.all([
       leggiTutto<MonitorApi>(`${BASE}/monitors?limit=200`, chiave),
       leggiTutto<IncidenteApi>(

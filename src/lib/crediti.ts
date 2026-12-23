@@ -42,5 +42,8 @@ export async function reportWorkshop(): Promise<ReportWorkshop[]> {
     limit: REPORT_WORKSHOP.length,
     overrideAccess: false,
   })
-  return REPORT_WORKSHOP.map((r) => ({ ...r, media: docs.find((d) => d.filename === r.filename) ?? null }))
+  return REPORT_WORKSHOP.map((r) => ({
+    ...r,
+    media: docs.find((d) => d.filename === r.filename) ?? null,
+  }))
 }

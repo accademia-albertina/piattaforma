@@ -95,7 +95,14 @@ function scartoRoma(ms: number) {
       .filter((p) => p.type !== 'literal')
       .map((p) => [p.type, Number(p.value)]),
   )
-  const comeUtc = Date.UTC(parti.year, parti.month - 1, parti.day, parti.hour, parti.minute, parti.second)
+  const comeUtc = Date.UTC(
+    parti.year,
+    parti.month - 1,
+    parti.day,
+    parti.hour,
+    parti.minute,
+    parti.second,
+  )
   return comeUtc - Math.floor(ms / 1000) * 1000
 }
 
@@ -103,7 +110,11 @@ function scartoRoma(ms: number) {
 export function mezzanotteRoma(ms: number) {
   const scarto = scartoRoma(ms)
   const locale = new Date(ms + scarto)
-  const mezzanotteLocale = Date.UTC(locale.getUTCFullYear(), locale.getUTCMonth(), locale.getUTCDate())
+  const mezzanotteLocale = Date.UTC(
+    locale.getUTCFullYear(),
+    locale.getUTCMonth(),
+    locale.getUTCDate(),
+  )
   // Corregge con lo scarto valido a mezzanotte (diverso nei giorni del cambio d'ora).
   return mezzanotteLocale - scartoRoma(mezzanotteLocale - scarto)
 }
@@ -180,9 +191,7 @@ export function calcolaStatoSito(
     const giorni: Giorno[] = Array.from({ length: GIORNI_STORICO }, (_, i) => {
       const inizio = spostaGiorni(primoGiorno, i)
       const fine = Math.min(spostaGiorni(primoGiorno, i + 1), adesso)
-      const minuti = Math.round(
-        sovrapposizione([Math.max(inizio, creato), fine], suoi) / 60_000,
-      )
+      const minuti = Math.round(sovrapposizione([Math.max(inizio, creato), fine], suoi) / 60_000)
       return {
         data: new Date(inizio).toISOString(),
         disponibilita: disponibilita([inizio, fine], creato, suoi),
@@ -229,8 +238,14 @@ export function durataLeggibile(minuti: number) {
   const o = Math.floor((minuti % 1440) / 60)
   const m = minuti % 60
   const pezzo = (n: number, uno: string, tanti: string) => `${n} ${n === 1 ? uno : tanti}`
-  if (g) return o ? `${pezzo(g, 'giorno', 'giorni')} e ${pezzo(o, 'ora', 'ore')}` : pezzo(g, 'giorno', 'giorni')
-  if (o) return m ? `${pezzo(o, 'ora', 'ore')} e ${pezzo(m, 'minuto', 'minuti')}` : pezzo(o, 'ora', 'ore')
+  if (g)
+    return o
+      ? `${pezzo(g, 'giorno', 'giorni')} e ${pezzo(o, 'ora', 'ore')}`
+      : pezzo(g, 'giorno', 'giorni')
+  if (o)
+    return m
+      ? `${pezzo(o, 'ora', 'ore')} e ${pezzo(m, 'minuto', 'minuti')}`
+      : pezzo(o, 'ora', 'ore')
   return pezzo(Math.max(1, m), 'minuto', 'minuti')
 }
 

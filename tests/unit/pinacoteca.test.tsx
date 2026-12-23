@@ -8,10 +8,13 @@ import { SchedaOpera } from '@/components/pinacoteca/SchedaOpera'
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
 import { TestataPinacoteca } from '@/components/pinacoteca/TestataPinacoteca'
 import { TestoMuseo } from '@/components/pinacoteca/TestoMuseo'
-import { APPROFONDIMENTI, EVENTI } from '@/content/pinacoteca/articoli'
-import { COLLEZIONE } from '@/content/pinacoteca/collezione'
 import { STORIA } from '@/content/pinacoteca/storia'
-import { oggiATorino, ordinaMostre, periodoMostra, statoMostra } from '@/lib/mostre'
+import { idYoutube, oggiATorino, ordinaMostre, periodoMostra, statoMostra } from '@/lib/mostre'
+import { componiArticolo, componiVisita, euro } from '@/lib/pinacoteca-dati'
+import type { MostraPinacoteca } from '@/payload-types'
+import { APPROFONDIMENTI, EVENTI } from '@/seed/pinacoteca/articoli'
+import { COLLEZIONE } from '@/seed/pinacoteca/collezione'
+import { blocchiInHtml } from '@/seed/pinacoteca/importa'
 
 import { axeViolations } from './axe'
 
@@ -82,7 +85,11 @@ describe('componenti della Pinacoteca', () => {
 
   it('il footer non ripete i loghi', async () => {
     const { container } = render(
-      <FooterPinacoteca accademia="https://accademia.test" legale={[]} />,
+      <FooterPinacoteca
+        visita={componiVisita({})}
+        accademia="https://accademia.test"
+        legale={[]}
+      />,
     )
     expect(container.querySelector('img')).toBeNull()
     expect(await axeViolations(container)).toEqual([])
@@ -95,12 +102,11 @@ describe('componenti della Pinacoteca', () => {
         <h2>Sezione</h2>
         <ElencoMostre mostre={EVENTI} oggi="2026-12-10" radice="/mostre" />
         {COLLEZIONE.map((c) => (
-          // In Vitest l'import di un'immagine è solo il suo indirizzo: le misure si aggiungono qui
           <SchedaOpera
             key={c.slug}
             autore={c.autore}
             {...c.opere[0]}
-            immagine={c.opere[0].immagine && FOTO}
+            immagine={c.opere[0].immagine ? FOTO : undefined}
             href={`/collezione/${c.slug}`}
           />
         ))}
@@ -141,6 +147,52 @@ describe('componenti della Pinacoteca', () => {
       screen.getByRole('link', { name: /Ingrandisci: Lippi/ }).getAttribute('data-anteprima'),
     ).toBe('immagine')
     expect(await axeViolations(container)).toEqual([])
+  })
+})
+
+describe('dati dal pannello', () => {
+  it('orari e prezzi: i campi vuoti tornano ai valori iniziali', () => {
+    const v = componiVisita({ intero: 0, giornoChiuso: 'domenica', apertura: '', riduzioni: [] })
+    expect(v.intero).toBe(0)
+    expect(v.ridotto).toBe(8)
+    expect(v.apertura).toBe('10:00')
+    expect(v.tranne).toBe('la domenica')
+    expect(v.giorniAperti).not.toContain('Sunday')
+    expect(v.giorniAperti).toHaveLength(6)
+    expect(v.riduzioni.length).toBeGreaterThan(0)
+    expect(v.telefono.href).toBe('tel:+390110897370')
+    expect(euro(7.5)).toBe('7,50\u00a0€')
+    expect(euro(10)).toBe('10\u00a0€')
+  })
+
+  it('le date del pannello sono giorni di Torino', () => {
+    const a = componiArticolo({
+      id: 1,
+      titolo: 'Prova',
+      sommario: 'Prova',
+      tipo: 'mostra',
+      inizio: '2026-10-28T23:00:00.000Z',
+      fine: '2026-12-08T12:00:00.000Z',
+    } as MostraPinacoteca)
+    expect([a.inizio, a.fine]).toEqual(['2026-10-29', '2026-12-08'])
+  })
+
+  it('riconosce i video di YouTube', () => {
+    for (const u of [
+      'https://youtu.be/sZF_gHVpUcQ',
+      'https://www.youtube.com/watch?v=sZF_gHVpUcQ&t=3',
+      'https://www.youtube.com/watch?app=desktop&v=sZF_gHVpUcQ',
+      'https://youtube.com/shorts/sZF_gHVpUcQ',
+    ])
+      expect(idYoutube(u)).toBe('sZF_gHVpUcQ')
+    for (const u of ['https://vimeo.com/1', 'https://altro.it/youtu.be/sZF_gHVpUcQ', '', null])
+      expect(idYoutube(u)).toBeNull()
+  })
+
+  it('i testi iniziali diventano HTML', () => {
+    expect(blocchiInHtml(['## A & B', '- _uno_', '- due', '[x](/y)'])).toBe(
+      '<h2>A &amp; B</h2><ul><li><em>uno</em></li><li>due</li></ul><p><a href="/y">x</a></p>',
+    )
   })
 })
 

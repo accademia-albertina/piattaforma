@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation'
 import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
 import { ImmagineOpera } from '@/components/pinacoteca/ImmagineOpera'
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
-import { TestoMuseo } from '@/components/pinacoteca/TestoMuseo'
+import { Testo } from '@/components/Testo/Testo'
 import { NOME_PINACOTECA } from '@/content/pinacoteca'
-import { COLLEZIONE } from '@/content/pinacoteca/collezione'
+import { leggiCollezione } from '@/lib/pinacoteca'
 
 import styles from '../../pagine.module.css'
 import { homePinacoteca, metadatiPagina, radicePinacoteca, urlPinacoteca } from '../../sito'
@@ -15,27 +15,25 @@ type Props = { params: Promise<{ slug: string }> }
 
 const cerca = async ({ params }: Props) => {
   const { slug } = await params
-  const i = COLLEZIONE.findIndex((s) => s.slug === slug)
+  const collezione = await leggiCollezione()
+  const i = collezione.findIndex((s) => s.slug === slug)
   if (i < 0) notFound()
-  return i
+  return { s: collezione[i], prima: collezione[i - 1], dopo: collezione[i + 1] }
 }
 
 export async function generateMetadata(props: Props) {
-  const s = COLLEZIONE[await cerca(props)]
+  const { s } = await cerca(props)
   const opere = s.opere.map((o) => o.titolo).join('; ')
   return metadatiPagina(
     `/collezione/${s.slug}`,
     `${s.autore}, ${s.opere[0].titolo}`,
-    `${s.autore} (${s.vita}) alla Pinacoteca Albertina di Torino: ${opere}. ${s.opere[0].tecnica}.`,
+    `${s.autore}${s.vita && ` (${s.vita})`} alla Pinacoteca Albertina di Torino: ${opere}. ${s.opere[0].tecnica}.`,
   )
 }
 
 export default async function PaginaOpera(props: Props) {
-  const i = await cerca(props)
-  const s = COLLEZIONE[i]
+  const { s, prima, dopo } = await cerca(props)
   const radice = await radicePinacoteca()
-  const prima = COLLEZIONE[i - 1]
-  const dopo = COLLEZIONE[i + 1]
   const conFoto = s.opere.some((o) => o.immagine)
   return (
     <>
@@ -85,17 +83,14 @@ export default async function PaginaOpera(props: Props) {
                   <p>{o.tecnica}</p>
                   {o.inventario && <p className={styles.nota}>Inv. {o.inventario}</p>}
                   {!o.immagine && (
-                    <p className={styles.nota}>
-                      La riproduzione non è disponibile: l’opera è ancora protetta dal diritto
-                      d’autore.
-                    </p>
+                    <p className={styles.nota}>La riproduzione di quest’opera non è disponibile.</p>
                   )}
                 </figcaption>
               </figure>
             ))}
           </div>
           <div>
-            <TestoMuseo blocchi={s.testo} />
+            {s.testo && <Testo data={s.testo} className={styles.testo} />}
             {s.provenienza && (
               <p className={`${styles.nota} ${styles.provenienza}`}>
                 <strong>Provenienza:</strong> {s.provenienza}

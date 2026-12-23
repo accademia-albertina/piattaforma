@@ -3,8 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import salaRossa from '@/assets/pinacoteca/sala-rossa.webp'
 import { SchedaOpera } from '@/components/pinacoteca/SchedaOpera'
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
-import { APPROFONDIMENTI } from '@/content/pinacoteca/articoli'
-import { COLLEZIONE } from '@/content/pinacoteca/collezione'
+import { leggiApprofondimenti, leggiCollezione } from '@/lib/pinacoteca'
 
 import styles from '../pagine.module.css'
 import { homePinacoteca, metadatiPagina, radicePinacoteca } from '../sito'
@@ -18,6 +17,10 @@ export const generateMetadata = () =>
 
 export default async function Collezione() {
   const radice = await radicePinacoteca()
+  const [collezione, approfondimenti] = await Promise.all([
+    leggiCollezione(),
+    leggiApprofondimenti(),
+  ])
   return (
     <>
       <TestataMuseo
@@ -31,7 +34,7 @@ export default async function Collezione() {
         <section aria-labelledby="autori" className={styles.sezione}>
           <h2 id="autori">Gli autori</h2>
           <div className={styles.opere}>
-            {COLLEZIONE.map((s) => (
+            {collezione.map((s) => (
               <SchedaOpera
                 key={s.slug}
                 autore={s.autore}
@@ -51,7 +54,7 @@ export default async function Collezione() {
               </h3>
               <p>I disegni preparatori di Gaudenzio Ferrari e della sua scuola.</p>
             </li>
-            {APPROFONDIMENTI.map((a) => (
+            {approfondimenti.map((a) => (
               <li key={a.slug}>
                 <h3>
                   <a href={`${radice}/approfondimenti/${a.slug}`}>{a.titolo}</a>
