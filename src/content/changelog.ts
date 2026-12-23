@@ -50,6 +50,19 @@ export const CHANGELOG: Versione[] = [
     pr: [134],
   },
   {
+    versione: '0.61.1',
+    data: '2026-12-23',
+    titolo: 'Pagina Tesi: istruzioni per la consegna online',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Nella pagina Studente → Tesi non c’è più l’avviso “Form in manutenzione”: al suo posto i quattro passi per consegnare la tesi e il link a Consegna la tesi.',
+      },
+    ],
+    pr: [139],
+  },
+  {
     versione: '0.61.0',
     data: '2026-12-23',
     titolo: 'Pagine più piene: indice di pagina, avvisi, orari e sezioni piccole',
