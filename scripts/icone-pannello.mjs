@@ -28,6 +28,7 @@ const ICONE = {
   'nav-scuole': 'Landmark',
   'nav-pubblicazioni': 'LibraryBig',
   'nav-tesi': 'BookMarked',
+  'nav-global-archivio-tesi': 'BookLock',
   'nav-users': 'Users',
   'nav-email-inviate': 'Mail',
   'nav-segnalazioni': 'MessageSquareWarning',

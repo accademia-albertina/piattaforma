@@ -143,6 +143,7 @@ export interface Config {
     home: Home;
     'sportello-segreteria': SportelloSegreteria;
     'regole-iscrizioni': RegoleIscrizioni;
+    'archivio-tesi': ImpostazioniArchivioTesi;
     'moduli-contatto': ModuliContatto;
     'drive-connessione': DriveConnessione;
     'esiti-importazione': EsitiImportazione;
@@ -152,6 +153,7 @@ export interface Config {
     home: HomeSelect<false> | HomeSelect<true>;
     'sportello-segreteria': SportelloSegreteriaSelect<false> | SportelloSegreteriaSelect<true>;
     'regole-iscrizioni': RegoleIscrizioniSelect<false> | RegoleIscrizioniSelect<true>;
+    'archivio-tesi': ArchivioTesiSelect<false> | ArchivioTesiSelect<true>;
     'moduli-contatto': ModuliContattoSelect<false> | ModuliContattoSelect<true>;
     'drive-connessione': DriveConnessioneSelect<false> | DriveConnessioneSelect<true>;
     'esiti-importazione': EsitiImportazioneSelect<false> | EsitiImportazioneSelect<true>;
@@ -334,6 +336,11 @@ export interface User {
         | 'studente'
       )[]
     | null;
+  /**
+   * Vede e cura l’archivio tesi. Per ora l’archivio è riservato ai supervisori (Fede, 2026-12-22).
+   */
+  supervisoreTesi?: boolean | null;
+  vedeArchivioTesi?: boolean | null;
   /**
    * Entra con email e password invece che con Google, per vedere il sito come uno studente o un docente. Solo per account finti.
    */
@@ -2559,6 +2566,8 @@ export interface UsersSelect<T extends boolean = true> {
   nome?: T;
   cognome?: T;
   roles?: T;
+  supervisoreTesi?: T;
+  vedeArchivioTesi?: T;
   accountDiProva?: T;
   scuoleCoordinate?: T;
   updatedAt?: T;
@@ -2988,6 +2997,18 @@ export interface RegoleIscrizioni {
   createdAt?: string | null;
 }
 /**
+ * Chi può consultare l’archivio tesi. I supervisori si scelgono nella scheda di ogni utente.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "archivio-tesi".
+ */
+export interface ImpostazioniArchivioTesi {
+  id: number;
+  consultazione: 'supervisori' | 'account';
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Gli uffici del modulo “Richiedi informazioni” della pagina Contatti e chi riceve le segnalazioni dei problemi del sito.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3230,6 +3251,16 @@ export interface SportelloSegreteriaSelect<T extends boolean = true> {
  */
 export interface RegoleIscrizioniSelect<T extends boolean = true> {
   controlloPiano?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "archivio-tesi_select".
+ */
+export interface ArchivioTesiSelect<T extends boolean = true> {
+  consultazione?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

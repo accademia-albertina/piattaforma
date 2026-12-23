@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 
-import { Alert, Blocchi, Breadcrumbs, TestataPagina } from '@/components'
+import { Alert, Blocchi, Breadcrumbs, LoghiPagina, TestataPagina } from '@/components'
 import { aTuttaLarghezza } from '@/components/Blocchi/Blocchi'
+import { loghiPagina } from '@/lib/loghi-pagine'
 import { antenati, sottopagine, trovaPagina } from '@/lib/pagine'
 import { indirizzoDaWp } from '@/lib/redirect-wp'
 import { cercaSlug } from '@/lib/redirect-wp/cerca'
@@ -66,6 +67,7 @@ export default async function PaginaIstituzionale({ params }: Props) {
   // Fascia di foto e mappa vanno da bordo a bordo, in fondo alla pagina
   const piene = blocchi.filter(aTuttaLarghezza)
   const corpo = blocchi.filter((b) => !laterale(b) && !aTuttaLarghezza(b))
+  const loghi = loghiPagina(pagina.percorso ?? '')
   const conSezione = vicine.length > 1
   const conLato = contatti.length > 0 || conSezione
 
@@ -178,6 +180,8 @@ export default async function PaginaIstituzionale({ params }: Props) {
             </ul>
           </nav>
         ) : null}
+
+        {loghi ? <LoghiPagina {...loghi} /> : null}
       </article>
       {piene.length > 0 ? <Blocchi blocchi={piene} variante="piena" /> : null}
     </>

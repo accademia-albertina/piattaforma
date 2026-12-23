@@ -6,6 +6,7 @@
 import type { Payload, Where } from 'payload'
 
 import { LIVELLI, type Livello } from '@/access/corsi'
+import { SESSIONI_TESI } from '@/collections/Tesi'
 import type { User } from '@/payload-types'
 
 import { PERCORSI } from './percorsi'
@@ -18,8 +19,12 @@ export type FiltriTesi = {
   livello?: Livello
   /** Anno accademico come nell'URL: 2025-2026 */
   anno?: string
+  sessione?: SessioneTesi
   pagina: number
 }
+
+export type SessioneTesi = (typeof SESSIONI_TESI)[number]['value']
+const SESSIONI = SESSIONI_TESI.map((s) => s.value) as readonly string[]
 
 const primo = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
 
@@ -29,12 +34,14 @@ export function parseFiltriTesi(params: Record<string, string | string[] | undef
   const scuola = primo(params.scuola)?.trim()
   const livello = primo(params.livello)
   const anno = primo(params.anno)?.trim()
+  const sessione = primo(params.sessione)
   const pagina = Number.parseInt(primo(params.pagina) ?? '1', 10)
   return {
     q: q || undefined,
     scuola: scuola && /^[a-z0-9-]{1,80}$/.test(scuola) ? scuola : undefined,
     livello: LIVELLI.includes(livello as Livello) ? (livello as Livello) : undefined,
     anno: anno && /^\d{4}-\d{4}$/.test(anno) ? anno : undefined,
+    sessione: sessione && SESSIONI.includes(sessione) ? (sessione as SessioneTesi) : undefined,
     pagina: Number.isFinite(pagina) && pagina > 0 ? Math.min(pagina, 500) : 1,
   }
 }
@@ -45,6 +52,7 @@ export function hrefArchivio(filtri: Partial<FiltriTesi>): string {
   if (filtri.scuola) p.set('scuola', filtri.scuola)
   if (filtri.livello) p.set('livello', filtri.livello)
   if (filtri.anno) p.set('anno', filtri.anno)
+  if (filtri.sessione) p.set('sessione', filtri.sessione)
   if (filtri.pagina && filtri.pagina > 1) p.set('pagina', String(filtri.pagina))
   const s = p.toString()
   return `${PERCORSI.archivioTesi}${s ? `?${s}` : ''}`
@@ -82,6 +90,7 @@ export async function trovaTesi(
   }
   if (filtri.livello) and.push({ livello: { equals: filtri.livello } })
   if (filtri.anno) and.push({ annoAccademico: { equals: filtri.anno.replace('-', '/') } })
+  if (filtri.sessione) and.push({ sessione: { equals: filtri.sessione } })
   return payload.find({
     collection: 'tesi',
     where: and.length ? { and } : undefined,
@@ -99,6 +108,7 @@ export async function trovaTesi(
       scuola: true,
       livello: true,
       annoAccademico: true,
+      sessione: true,
       relatore: true,
       filename: true,
     },

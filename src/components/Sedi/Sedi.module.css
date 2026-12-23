@@ -88,6 +88,11 @@
 }
 
 @media (min-width: 48rem) {
+  /* Stesso margine interno dei riquadri Recapiti e modulo: i testi stanno in colonna */
+  .dati {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+  }
+
   .elenco[data-numero='2'],
   .elenco[data-numero='4'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -99,9 +104,10 @@
 }
 
 @media (min-width: 64rem) {
+  /* Due metà uguali: il testo parte dove inizia la seconda sede (e il modulo, più sotto) */
   .testa {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: var(--space-7);
-    align-items: baseline;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
   }
 }

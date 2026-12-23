@@ -334,7 +334,8 @@
 .apriMappa {
   position: absolute;
   top: var(--space-3);
-  right: var(--container-pad);
+  /* Sul bordo destro del contenuto, anche sugli schermi larghi */
+  right: max(var(--container-pad), calc((100% - var(--container-max)) / 2));
   z-index: 1;
   display: inline-flex;
   align-items: center;
@@ -364,14 +365,14 @@
 /* Modulo di contatto con i recapiti a fianco (pagina Contatti) */
 .moduloRecapiti[data-con-recapiti] {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--gap);
 }
 
 @media (min-width: 64rem) {
   .moduloRecapiti[data-con-recapiti] {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-7);
-    align-items: start;
+    /* Le stesse due metà delle sedi: riquadri con gli stessi bordi e la stessa altezza */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
   }
 }

@@ -14667,6 +14667,13 @@
           "primaryKey": false,
           "notNull": false
         },
+        "supervisore_tesi": {
+          "name": "supervisore_tesi",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "account_di_prova": {
           "name": "account_di_prova",
           "type": "boolean",
@@ -19072,6 +19079,45 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.archivio_tesi": {
+      "name": "archivio_tesi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "consultazione": {
+          "name": "consultazione",
+          "type": "enum_archivio_tesi_consultazione",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'supervisori'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.moduli_contatto_uffici": {
       "name": "moduli_contatto_uffici",
       "schema": "",
@@ -20063,6 +20109,14 @@
         "blocco",
         "spento"
       ]
+    },
+    "public.enum_archivio_tesi_consultazione": {
+      "name": "enum_archivio_tesi_consultazione",
+      "schema": "public",
+      "values": [
+        "supervisori",
+        "account"
+      ]
     }
   },
   "schemas": {},
@@ -20075,6 +20129,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "33284fc3-87f7-4504-a8b3-21b9486cdbef",
+  "id": "03083e2f-53c4-4763-a613-81ec7163a291",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
