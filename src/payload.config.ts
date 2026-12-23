@@ -32,6 +32,7 @@ import { puliziaSegnalazioni, Segnalazioni } from './collections/Segnalazioni'
 import { AllegatiSegnalazioni } from './collections/AllegatiSegnalazioni'
 import { Home } from './globals/Home'
 import { SportelloSegreteria } from './globals/SportelloSegreteria'
+import { AccountStudenti } from './globals/AccountStudenti'
 import { ArchivioTesi } from './globals/ArchivioTesi'
 import { RegoleIscrizioni } from './globals/RegoleIscrizioni'
 import { Navigazione } from './globals/Navigazione'
@@ -42,6 +43,7 @@ import { adattatoreDrive } from './lib/drive/adattatore'
 import { driveConfigurato } from './lib/drive/api'
 import { endpointsDrive } from './lib/drive/endpoints'
 import { endpointsWp } from './lib/wp-import/endpoints'
+import { endpointsAccountStudenti } from './lib/account-studenti-server'
 import { endpointsConsegnaTesi } from './lib/consegna-tesi-endpoints'
 import { migrations } from './migrations'
 import { adattatoreEmail } from './lib/email'
@@ -190,10 +192,16 @@ const config = buildConfig({
     RegoleIscrizioni,
     ArchivioTesi,
     ModuliContatto,
+    AccountStudenti,
     DriveConnessione,
     EsitiImportazione,
   ],
-  endpoints: [...endpointsDrive, ...endpointsWp, ...endpointsConsegnaTesi],
+  endpoints: [
+    ...endpointsDrive,
+    ...endpointsWp,
+    ...endpointsConsegnaTesi,
+    ...endpointsAccountStudenti,
+  ],
   editor,
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',

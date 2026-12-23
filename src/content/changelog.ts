@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.66.0',
+    data: '2026-12-23',
+    titolo: 'Account degli studenti: scadenza e cancellazione, per ora spente',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Sistema → Account degli studenti (solo amministratori): due interruttori, spenti, per chiudere l’accesso dopo 4 anni accademici (triennio) o 3 (biennio) e per cancellare gli account da 3 mesi dopo la consegna della tesi. Gli account da cancellare si scelgono da un elenco e si confermano: nessuno viene cancellato da solo e non parte nessuna email.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nella scheda di uno studente, “Accesso fino al” gli dà più tempo rispetto alla regola.',
+      },
+    ],
+    pr: [145],
+  },
+  {
     versione: '0.65.0',
     data: '2026-12-23',
     titolo: 'Virtual tour: modello più fedele e tutto navigabile',

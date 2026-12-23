@@ -25,6 +25,7 @@ import {
   Microscope,
   PanelsTopLeft,
   Scale,
+  UserRoundX,
   Users,
 } from 'lucide-react'
 
@@ -53,6 +54,7 @@ export const ICONE_SEZIONI: Record<string, LucideIcon> = {
   scuole: Landmark,
   pubblicazioni: LibraryBig,
   users: Users,
+  'account-studenti': UserRoundX,
   'registro-attivita': History,
   integrazioni: Plug,
   navigazione: PanelsTopLeft,
