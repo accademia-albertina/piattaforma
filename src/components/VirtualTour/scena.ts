@@ -7,13 +7,11 @@ import {
   contornoCasa,
   contornoRotonda,
   creaPalazzo,
-  falde,
   finestreCasa,
   finestreRotonda,
   involucro,
-  scatola,
-  solido,
 } from './palazzo'
+import { falde, scatola, solido } from './pezzi'
 
 /** Poligono: contorno e fori, ciascuno [x, z, x, z…] in centimetri dall'angolo tra le due vie. */
 type Poligono = number[][]
@@ -31,6 +29,8 @@ export type Scena = {
   mostra: (vista: Vista) => void
   evidenzia: (id: string | null) => void
   dallAlto: () => void
+  /** Frontone e portone del civico 6, visti dalla strada. */
+  facciata: () => void
   iniziale: () => void
   avvicina: (id: string) => Promise<void>
   torna: () => void
@@ -109,6 +109,8 @@ export function creaScena(
     insegna: mat('--color-brand'),
     verde: mat('--tour-verde', { flatShading: true }),
     mattone: mat('--tour-mattone'),
+    sasso: mat('--tour-sasso', doppio),
+    marmo: mat('--tour-marmo', doppio),
     tettiIsolato: mat('--tour-tetti-isolato', doppio),
     tettiVicini: mat('--tour-tetti-vicini', doppio),
     base: mat('--color-surface'),
@@ -261,7 +263,9 @@ export function creaScena(
   const { c: rc, r: rr } = dati.rotonda
   const [rx, rz] = [rc[0] / 100, rc[1] / 100]
   const tonda: [number, number, number] = [rx, rz, rr / 100]
-  const { palazzo, tetti, cupola } = creaPalazzo(M, LATO, tonda)
+  const { palazzo, tetti, cupola } = creaPalazzo(M, LATO, tonda, (v) =>
+    stile.getPropertyValue(v).trim(),
+  )
   S.add(palazzo, tetti, cupola)
 
   const blocchi = dati.piani.map((_, k) => {
@@ -330,7 +334,7 @@ export function creaScena(
   // Riferimenti della vista d'insieme
   const luoghi: Record<string, [number, number, number]> = {
     'n-8': [-16.6, 7, -1],
-    'n-6': [-50.2, 5, -1],
+    'n-6': [-50.2, 0.9, -1.5],
     'n-4': [-83.7, 7, -1],
     'l-rotonda': [rx, 21.5, rz],
     'l-cortile': [-46, 1, 27],
@@ -348,7 +352,7 @@ export function creaScena(
   orb.enableDamping = !calmo
   orb.maxPolarAngle = 1.42
   orb.minPolarAngle = 0.03
-  orb.minDistance = 28
+  orb.minDistance = 15
   orb.maxDistance = 420
   orb.maxTargetRadius = 90
   orb.cursor.set(-50, 0, 25)
@@ -636,6 +640,12 @@ export function creaScena(
     evidenzia,
     zoom,
     dallAlto: () => void vai(posa(0, 0.04)),
+    facciata() {
+      const d =
+        Math.max(25, Math.min(38, 38 / cam.aspect)) / (2 * Math.tan((cam.fov * Math.PI) / 360))
+      const c = new THREE.Vector3(-50.2, 11.6, 0)
+      void vai([c.clone().add(new THREE.Vector3(d * 0.12, d * 0.06, -d)), c])
+    },
     iniziale: () => void vai(posa(...angolo())),
     async avvicina(id) {
       const c = cime.get(id)
@@ -673,7 +683,13 @@ export function creaScena(
       ascolta.abort()
       occhio.disconnect()
       orb.dispose()
-      S.traverse((o) => o instanceof THREE.Mesh && o.geometry.dispose())
+      S.traverse((o) => {
+        if (!(o instanceof THREE.Mesh)) return
+        o.geometry.dispose()
+        if (o.name !== 'insegne') return
+        o.material.map?.dispose()
+        o.material.dispose()
+      })
       Object.values(P).forEach((m) => m.map?.dispose())
       velo.dispose()
       Object.values({ ...M, ...P }).forEach((m) => m.dispose())

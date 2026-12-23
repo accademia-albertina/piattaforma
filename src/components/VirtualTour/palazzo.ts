@@ -1,89 +1,25 @@
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { bandiere, frontone, ingresso, insegne, mensola } from './facciata'
+import {
+  arco,
+  falde,
+  lastra,
+  monta,
+  padiglione,
+  scatola,
+  solido,
+  sposta,
+  vuoti,
+  type Geo,
+  type Materiali,
+  type Pezzi,
+} from './pezzi'
 
 /**
  * Esterni del palazzo: facciate, frontone, tetti, scale del cortile e verde.
  * Assi delle finestre e ingombri vengono dalle piante; le altezze sono stimate dalle foto.
  * Metri, con l'origine all'angolo tra via Accademia Albertina e via Principe Amedeo.
  */
-type Geo = THREE.BufferGeometry
-export type Materiali = Record<
-  | 'intonaco'
-  | 'ocra'
-  | 'pietra'
-  | 'coppi'
-  | 'lamiera'
-  | 'vetro'
-  | 'legno'
-  | 'verde'
-  | 'insegna'
-  | 'mattone',
-  THREE.Material
->
-
-/** Unisce più geometrie in una sola mesh: una chiamata di disegno per materiale. */
-export function solido(g: Geo[], m: THREE.Material, ombra = true) {
-  const pronte = g.map((x) => {
-    const n = x.index ? x.toNonIndexed() : x
-    if (n !== x) x.dispose()
-    n.deleteAttribute('uv')
-    return n
-  })
-  const o = new THREE.Mesh(mergeGeometries(pronte), m)
-  pronte.forEach((x) => x.dispose())
-  o.castShadow = ombra
-  o.receiveShadow = true
-  return o
-}
-/** Scatola tra due angoli opposti. */
-export const scatola = (
-  x0: number,
-  y0: number,
-  z0: number,
-  x1: number,
-  y1: number,
-  z1: number,
-): Geo =>
-  new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate(
-    (x0 + x1) / 2,
-    (y0 + y1) / 2,
-    (z0 + z1) / 2,
-  )
-/** Facce da una lista di punti e triangoli, sempre rivolte verso l'alto. */
-export function falde(v: number[][], t: number[]): Geo {
-  const p: number[] = []
-  for (let i = 0; i < t.length; i += 3) {
-    const [a, b, c] = [v[t[i]], v[t[i + 1]], v[t[i + 2]]]
-    const su = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0
-    p.push(...a, ...(su ? b : c), ...(su ? c : b))
-  }
-  const g = new THREE.BufferGeometry()
-  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3))
-  g.computeVertexNormals()
-  return g
-}
-/** Tetto a padiglione su un rettangolo. */
-export function padiglione(
-  x0: number,
-  z0: number,
-  x1: number,
-  z1: number,
-  y: number,
-  h: number,
-): Geo {
-  const lungo = x1 - x0 > z1 - z0
-  const r = Math.min(x1 - x0, z1 - z0) / 2
-  const a = [x0 + r, y + h, z0 + r]
-  const b = lungo ? [x1 - r, y + h, z0 + r] : [x0 + r, y + h, z1 - r]
-  const v = [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], a, b]
-  return falde(
-    v,
-    lungo
-      ? [0, 4, 5, 0, 5, 1, 1, 5, 2, 2, 5, 4, 2, 4, 3, 3, 4, 0]
-      : [0, 4, 1, 1, 4, 5, 1, 5, 2, 2, 5, 3, 3, 5, 4, 3, 4, 0],
-  )
-}
-
 /* ---------- facciate ---------- */
 type Finestra = { y0: number; y1: number; l: number }
 /** Finestre dei quattro ordini, dal piano terra al terzo. */
@@ -102,32 +38,6 @@ const FRONTE = [
 export const PORTONI = [-83.9, -50.2, -16.7]
 /** Corpo centrale con il frontone: nove assi attorno al civico 6. */
 const CENTRO = [-67.6, -32.8]
-
-type Pezzi = Record<keyof Materiali, Geo[]>
-const vuoti = (): Pezzi => ({
-  intonaco: [],
-  ocra: [],
-  pietra: [],
-  coppi: [],
-  lamiera: [],
-  vetro: [],
-  legno: [],
-  verde: [],
-  insegna: [],
-  mattone: [],
-})
-
-const arco = (l: number, y: number, su: number) => {
-  const p = new THREE.Path()
-  p.moveTo(-l / 2, y)
-  p.lineTo(-l / 2, su - l / 2)
-  p.absarc(0, su - l / 2, l / 2, Math.PI, 0, true)
-  p.lineTo(l / 2, y)
-  p.closePath()
-  return p
-}
-const sposta = (p: THREE.Path, u: number) =>
-  new THREE.Path(p.getPoints(10).map((q) => new THREE.Vector2(q.x + u, q.y)))
 
 /**
  * Un tratto di facciata visto di fronte: u verso destra, y in alto, w verso la strada.
@@ -186,11 +96,17 @@ function tratto(
       box('pietra', a - s, f.y0, a, f.y1 + s, 0.1)
       box('pietra', b, f.y0, b + s, f.y1 + s, 0.1)
       box('pietra', a, f.y1, b, f.y1 + s, 0.1)
+      if (ricca) {
+        // Secondo risalto della cornice, verso l'esterno
+        box('pietra', a - s, f.y0, a - s + 0.08, f.y1 + s, 0.16)
+        box('pietra', b + s - 0.08, f.y0, b + s, f.y1 + s, 0.16)
+        box('pietra', a - s, f.y1 + s - 0.08, b + s, f.y1 + s, 0.16)
+      }
       if (k === 2 && ricca) {
         box('pietra', a - s, f.y1 + s, b + s, f.y1 + 0.75, 0.08)
-        box('pietra', a - 0.5, f.y1 + 0.75, b + 0.5, f.y1 + 0.95, 0.6)
-        box('pietra', a - s - 0.12, f.y1 + 0.1, a - s + 0.14, f.y1 + 0.75, 0.38)
-        box('pietra', b + s - 0.14, f.y1 + 0.1, b + s + 0.12, f.y1 + 0.75, 0.38)
+        box('pietra', a - 0.42, f.y1 + 0.75, b + 0.42, f.y1 + 0.84, 0.44)
+        box('pietra', a - 0.54, f.y1 + 0.84, b + 0.54, f.y1 + 0.98, 0.62)
+        for (const m of [a - s - 0.02, b + s + 0.02]) P.pietra.push(mensola(m, f.y1 + 0.75, w))
       }
     })
   for (const u of portoni) alto.holes.push(sposta(arco(2.6, 0.05, 6.1), u))
@@ -204,9 +120,12 @@ function tratto(
   for (let y = 1.86; y < 8.1; y += passo) {
     const tagli = assi
       .flatMap((u) =>
-        ORDINI.slice(0, 2).map((f, k) =>
-          libero(u, k) && f.y0 < y + passo - 0.12 && f.y1 > y + 0.06 ? [u - 0.58, u + 0.58] : [],
-        ),
+        ORDINI.slice(0, 2).map((f, k) => {
+          if (!libero(u, k)) return []
+          // Sopra le finestre del piano terra i filari si fermano contro la piattabanda
+          if (!k && y > 4 && y < 5) return y < 4.3 ? [u - 0.86, u + 0.86] : [u - 1.05, u + 1.05]
+          return f.y0 < y + passo - 0.12 && f.y1 > y + 0.06 ? [u - 0.58, u + 0.58] : []
+        }),
       )
       .concat(portoni.map((u) => (y < 7.6 ? [u - 1.9, u + 1.9] : [])))
       .filter((t) => t.length)
@@ -217,6 +136,22 @@ function tratto(
       da = Math.max(da, b)
     }
   }
+  for (const u of assi.filter((v) => libero(v, 0)))
+    for (let i = 0; i < 5; i++) {
+      const [a, b] = [(i - 2.5) / 2.5, (i - 1.5) / 2.5]
+      P[muro].push(
+        lastra(
+          [
+            [u + a * 0.62 + 0.03, 3.98],
+            [u + b * 0.62 - 0.03, 3.98],
+            [u + b * 1.05 - 0.03, 5.02],
+            [u + a * 1.05 + 0.03, 5.02],
+          ],
+          w - 0.05,
+          i === 2 ? 0.19 : 0.14,
+        ),
+      )
+    }
   // Zoccolo e fasce marcapiano, interrotti dai portoni
   let da = u0
   for (const u of [...portoni, u1 + 1.9]) {
@@ -229,7 +164,7 @@ function tratto(
   box('pietra', u0, 13.3, u1, 13.55, 0.24)
   // Cornicione a dentelli
   box('pietra', u0, 16.2, u1, 16.42, 0.18)
-  for (let u = u0 + 0.2; u < u1; u += 0.6) box('pietra', u, 16.42, u + 0.32, 16.66, 0.36)
+  for (let u = u0 + 0.2; u < u1; u += 0.42) box('pietra', u, 16.42, u + 0.24, 16.66, 0.36)
   box('pietra', u0, 16.66, u1, 16.84, 0.62)
   box('pietra', u0, 16.84, u1, GRONDA + 0.06, 0.86)
 }
@@ -308,12 +243,7 @@ export function involucro(
     if (aperture.length) metti('vetro', scatola(0.1, 0.05, -0.28, lungo - 0.1, h - 0.05, -0.22))
     metti('pietra', scatola(0, h - 0.2, 0, lungo, h, 0.12))
   })
-  const g = new THREE.Group()
-  for (const k in P) {
-    const l = P[k as keyof Materiali]
-    if (l.length) g.add(solido(l, M[k as keyof Materiali], k !== 'vetro'))
-  }
-  return g
+  return monta(P, M)
 }
 
 /** Contorno del palazzo ai primi quattro livelli e all'ultimo, arretrato sotto la falda. */
@@ -427,105 +357,23 @@ export const aPasso =
     return Array.from({ length: n }, (_v, i) => ({ ...f, u: ((i + 0.5) * lungo) / n }))
   }
 
-function portale(P: Pezzi, u: number, w: number, grande: boolean) {
-  const [l, h, s] = grande ? [5.4, 7.5, 0.95] : [3.8, 7, 0.3]
+/** Portone ad arco dei civici 4 e 8. */
+function portale(P: Pezzi, u: number, w: number) {
   const f = new THREE.Shape(
     [
-      [-l / 2, 0],
-      [l / 2, 0],
-      [l / 2, h],
-      [-l / 2, h],
+      [-1.9, 0],
+      [1.9, 0],
+      [1.9, 7],
+      [-1.9, 7],
     ].map(([x, y]) => new THREE.Vector2(x + u, y)),
   )
   f.holes.push(sposta(arco(2.5, 0.02, 6), u))
   P.pietra.push(
-    new THREE.ExtrudeGeometry(f, { depth: s + 0.1, bevelEnabled: false }).translate(0, 0, w - 0.1),
-    scatola(u - l / 2 - 0.2, h, w - 0.1, u + l / 2 + 0.2, h + 0.45, w + s + 0.35),
-    scatola(u - 1.25, 4.4, w - 0.3, u + 1.25, 4.65, w + s * 0.5),
+    new THREE.ExtrudeGeometry(f, { depth: 0.4, bevelEnabled: false }).translate(0, 0, w - 0.1),
+    scatola(u - 2.1, 7, w - 0.1, u + 2.1, 7.45, w + 0.65),
+    scatola(u - 1.25, 4.4, w - 0.3, u + 1.25, 4.65, w + 0.15),
   )
   P.legno.push(scatola(u - 1.25, 0, w - 0.14, u + 1.25, 4.4, w - 0.03))
-  if (!grande) return
-  // Balcone sopra il civico 6
-  const [y, fuori] = [h + 0.45, w + s + 0.2]
-  P.pietra.push(scatola(u - 1.6, y, w, u + 1.6, y + 0.5, fuori))
-  for (let i = 0; i <= 18; i++) {
-    const x = u - 2.7 + i * 0.3
-    P.lamiera.push(scatola(x - 0.02, y, fuori, x + 0.02, y + 1.05, fuori + 0.04))
-  }
-  P.lamiera.push(scatola(u - 2.7, y + 1.02, fuori - 0.02, u + 2.7, y + 1.08, fuori + 0.06))
-}
-
-/** Frontone con lo stemma in rilievo. */
-function frontone(P: Pezzi, u0: number, u1: number, w: number) {
-  const [c, m, h] = [(u0 + u1) / 2, (u1 - u0) / 2, 6.3]
-  const t = new THREE.Shape([
-    new THREE.Vector2(u0, GRONDA),
-    new THREE.Vector2(u1, GRONDA),
-    new THREE.Vector2(c, GRONDA + h),
-  ])
-  P.intonaco.push(
-    new THREE.ExtrudeGeometry(t, { depth: 0.3, bevelEnabled: false }).translate(0, 0, w - 0.3),
-  )
-  const lungo = Math.hypot(m, h)
-  for (const v of [-1, 1])
-    for (const [giu, alto, s] of [
-      [0.55, 0.3, 0.35],
-      [0.05, 0.5, 0.86],
-    ])
-      P.pietra.push(
-        new THREE.BoxGeometry(lungo + 0.7, alto, s + 0.3)
-          .rotateZ(-v * Math.atan2(h, m))
-          .translate(c + (v * m) / 2, GRONDA + h / 2 - giu, w + s / 2 - 0.15),
-      )
-  // Stemma reale: scudo coronato tra due leoni, a sagoma
-  const rilievo = (l: number[][], giro: number, spessore: number) => {
-    const [via, ...resto] = l.map(([x, y]) => new THREE.Vector2(c + giro * x, GRONDA + y))
-    const f = new THREE.Shape().moveTo(via.x, via.y) as THREE.Shape
-    f.splineThru(resto)
-    P.pietra.push(
-      new THREE.ExtrudeGeometry(f, { depth: spessore, bevelEnabled: false }).translate(0, 0, w),
-    )
-  }
-  const scudo = new THREE.Shape()
-  scudo.moveTo(c - 0.9, GRONDA + 3.4)
-  scudo.lineTo(c + 0.9, GRONDA + 3.4)
-  scudo.lineTo(c + 0.9, GRONDA + 2)
-  scudo.quadraticCurveTo(c + 0.8, GRONDA + 1.2, c, GRONDA + 0.8)
-  scudo.quadraticCurveTo(c - 0.8, GRONDA + 1.2, c - 0.9, GRONDA + 2)
-  scudo.closePath()
-  P.pietra.push(
-    new THREE.ExtrudeGeometry(scudo, { depth: 0.4, bevelEnabled: false }).translate(0, 0, w),
-  )
-  const corona = [-0.75, -0.95, -0.5, -0.3, 0, 0.3, 0.5, 0.95, 0.75].map(
-    (x, i) => new THREE.Vector2(c + x, GRONDA + [3.6, 4.5, 4.1, 4.75, 4.2, 4.75, 4.1, 4.5, 3.6][i]),
-  )
-  P.pietra.push(
-    new THREE.ExtrudeGeometry(new THREE.Shape(corona), {
-      depth: 0.35,
-      bevelEnabled: false,
-    }).translate(0, 0, w),
-  )
-  const leone = [
-    [1.1, 0.7],
-    [1.1, 2.2],
-    [1.35, 2.9],
-    [1.3, 3.5],
-    [1.8, 3.8],
-    [2.4, 3.4],
-    [2.5, 2.8],
-    [3, 2],
-    [3.6, 1.7],
-    [4.1, 2.1],
-    [4.4, 1.8],
-    [3.9, 1.2],
-    [4.9, 1.1],
-    [5.8, 0.8],
-    [6.3, 0.45],
-    [4, 0.4],
-    [1.1, 0.7],
-  ]
-  rilievo(leone, 1, 0.28)
-  rilievo(leone, -1, 0.28)
 }
 
 /** Torre-scala metallica sul cortile. */
@@ -546,7 +394,12 @@ function scala(P: Pezzi, x0: number, z0: number, x1: number, z1: number, su: num
 }
 
 /** Tutto ciò che si vede solo da fuori. I tetti sono separati: spariscono aprendo un piano. */
-export function creaPalazzo(M: Materiali, latoAmedeo: number[], rotonda: [number, number, number]) {
+export function creaPalazzo(
+  M: Materiali,
+  latoAmedeo: number[],
+  rotonda: [number, number, number],
+  colore: (variabile: string) => string,
+) {
   const fronte = vuoti()
   const u = (x: number) => -x
   const zona = (a: number, b: number) =>
@@ -561,8 +414,11 @@ export function creaPalazzo(M: Materiali, latoAmedeo: number[], rotonda: [number
     const [assi, porte] = zona(a, b)
     tratto(fronte, u(b), u(a), assi, porte, w, m, true)
   }
-  PORTONI.forEach((x, i) => portale(fronte, u(x), i === 1 ? 0.45 : 0.15, i === 1))
-  frontone(fronte, u(c1), u(c0), 0.45)
+  portale(fronte, u(PORTONI[0]), 0.15)
+  ingresso(fronte, u(PORTONI[1]), 0.45)
+  portale(fronte, u(PORTONI[2]), 0.15)
+  bandiere(fronte, u(PORTONI[1]), 0.45)
+  frontone(fronte, u(c1), u(c0), 0.45, GRONDA)
   // Stendardo della Pinacoteca
   fronte.insegna.push(scatola(31.4, 9.2, 0.5, 31.5, 13, 1.7))
 
@@ -579,16 +435,9 @@ export function creaPalazzo(M: Materiali, latoAmedeo: number[], rotonda: [number
   )
 
   const palazzo = new THREE.Group()
-  const monta = (P: Pezzi, giro: number) => {
-    const g = new THREE.Group()
-    for (const k in P) {
-      const l = P[k as keyof Materiali]
-      if (l.length) g.add(solido(l, M[k as keyof Materiali], k !== 'vetro'))
-    }
-    g.rotation.y = giro
-    return g
-  }
-  palazzo.add(monta(fronte, Math.PI), monta(lato, Math.PI / 2))
+  const scritte = insegne(u(PORTONI[1]), 0.45, colore)
+  scritte.rotation.y = Math.PI
+  palazzo.add(monta(fronte, M, Math.PI), monta(lato, M, Math.PI / 2), scritte)
 
   const cortile = vuoti()
   scala(cortile, -73.3, 15, -70.6, 17.7, 20.6)
@@ -620,7 +469,7 @@ export function creaPalazzo(M: Materiali, latoAmedeo: number[], rotonda: [number
       96,
     ).translate(rx, 0, rz)
   cortile.pietra.push(anello(5.05, 0.3, 0.25), anello(12, 0.3, 0.3), anello(16.2, 0.45, 0.65))
-  palazzo.add(monta(cortile, 0))
+  palazzo.add(monta(cortile, M))
 
   // Tetti: su via Accademia la falda parte sopra il terzo piano, verso il cortile sopra il quarto
   const tetti = new THREE.Group()

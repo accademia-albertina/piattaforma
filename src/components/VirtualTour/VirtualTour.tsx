@@ -280,6 +280,11 @@ export function VirtualTour({ src, immagine }: VirtualTourProps) {
                 <Button variant="light" onPress={() => scena.current?.dallAlto()}>
                   Dall’alto
                 </Button>
+                {vista === 'complesso' && (
+                  <Button variant="light" onPress={() => scena.current?.facciata()}>
+                    Facciata
+                  </Button>
+                )}
                 <Button variant="light" onPress={() => scena.current?.iniziale()}>
                   Vista iniziale
                 </Button>
