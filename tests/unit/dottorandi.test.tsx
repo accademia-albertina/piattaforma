@@ -42,8 +42,9 @@ describe('Dottorandi', () => {
     expect(link.getAttribute('href')).toBe('/dottorati/albertina/dottorandi/paola-pietronave')
     expect(screen.getByRole('heading', { level: 2, name: 'Paola Pietronave' })).toBeTruthy()
     expect(screen.getByText('Lumbung Italia')).toBeTruthy()
-    // Senza foto mostra le iniziali, nascoste ai lettori di schermo
-    expect(screen.getByText('PP').getAttribute('aria-hidden')).toBe('true')
+    // Nell'elenco niente foto né iniziali: la foto sta solo nel profilo (roadmap, voce 30)
+    expect(container.querySelector('img')).toBeNull()
+    expect(screen.queryByText('PP')).toBeNull()
     expect(await axeViolations(container)).toEqual([])
   })
 })

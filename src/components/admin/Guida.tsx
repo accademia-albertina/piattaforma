@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation'
 
 import PassoPannello from './PassoPannello'
 import SchermataGuida, { haSchermata, haSegno } from './SchermataGuida'
+import { TabellaCategorie } from './TabellaCategorie'
 
 import { CATEGORIA_LABELS, categorieConsentite } from '@/access/avvisi'
 import { BACKEND_ROLES, ROLE_LABELS, canAccessBackend, isAdmin, type Role } from '@/access/roles'
@@ -30,7 +31,8 @@ export default function Guida({ initPageResult, params, searchParams }: AdminVie
       : null
   const utente = come ? { roles: [come] } : req.user
   const guide = guideDi(utente)
-  const categorie = categorieConsentite(utente).map((c) => CATEGORIA_LABELS[c])
+  const consentite = categorieConsentite(utente)
+  const categorie = consentite.map((c) => CATEGORIA_LABELS[c])
 
   return (
     <DefaultTemplate
@@ -112,6 +114,9 @@ export default function Guida({ initPageResult, params, searchParams }: AdminVie
                   <p className={styles.nota}>
                     <strong>Le tue categorie:</strong> {categorie.join(', ')}.
                   </p>
+                )}
+                {g.id === 'avvisi' && (
+                  <TabellaCategorie evidenzia={isAdmin(utente) ? [] : consentite} />
                 )}
                 {g.consigli?.map((c) => (
                   <p key={c} className={styles.nota}>

@@ -18,8 +18,5 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const SenzaFoto: Story = {}
-export const ConFoto: Story = {
-  args: { foto: { url: '/brand/stemma-favicon-192.png', width: 192, height: 192 } },
-}
+export const Completa: Story = {}
 export const SoloNome: Story = { args: { dettaglio: null, progetto: null } }

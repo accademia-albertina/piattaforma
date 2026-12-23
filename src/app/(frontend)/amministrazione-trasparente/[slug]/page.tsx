@@ -6,6 +6,7 @@ import { Breadcrumbs, ElencoDocumenti, TestataPagina } from '@/components'
 import { elencoTrasparenza, trovaTrasparenza } from '@/lib/albo-dati'
 import { dividiLink } from '@/utilities/autolink'
 import { formatData } from '@/utilities/format'
+import { ATTRIBUTI_ESTERNO, AVVISO_NUOVA_SCHEDA, linkEsterno } from '@/utilities/linkEsterno'
 
 import styles from '../../albo/albo.module.css'
 
@@ -28,9 +29,16 @@ function Paragrafo({ testo }: { testo: string }) {
     <p>
       {dividiLink(testo).map((p, i) =>
         p.tipo === 'link' ? (
-          <a key={i} href={p.href}>
-            {p.testo}
-          </a>
+          linkEsterno(p.href) ? (
+            <a key={i} href={p.href} {...ATTRIBUTI_ESTERNO}>
+              {p.testo}
+              <span className="visually-hidden">{AVVISO_NUOVA_SCHEDA}</span>
+            </a>
+          ) : (
+            <a key={i} href={p.href}>
+              {p.testo}
+            </a>
+          )
         ) : (
           <span key={i}>{p.testo}</span>
         ),

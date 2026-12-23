@@ -1,0 +1,50 @@
+/* Tabella delle categorie di avvisi nella Guida. Variabili del tema Payload (chiaro e scuro). */
+
+.contenitore {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.contenitore:focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 2px;
+}
+
+.tabella {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.tabella caption {
+  margin-block-end: calc(var(--base) / 2);
+  font-weight: 600;
+  text-align: start;
+}
+
+.tabella th,
+.tabella td {
+  padding: calc(var(--base) / 2) calc(var(--base) / 2) calc(var(--base) / 2) 0;
+  border-block-end: 1px solid var(--theme-elevation-150);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tabella thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-700);
+}
+
+.tabella tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mia {
+  font-weight: 400;
+  color: var(--theme-elevation-700);
+}
