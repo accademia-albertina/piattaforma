@@ -58,6 +58,19 @@ export const CHANGELOG: Versione[] = [
     pr: [146],
   },
   {
+    versione: '0.63.3',
+    data: '2026-12-23',
+    titolo: 'Mappa dei contatti',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Quando la mappa è aperta resta solo il pulsante di Google per aprirla in Maps: il nostro si vede solo prima, quando la mappa non è ancora caricata.',
+      },
+    ],
+    pr: [144],
+  },
+  {
     versione: '0.63.2',
     data: '2026-12-23',
     titolo: 'Verifica di sicurezza',
