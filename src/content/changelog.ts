@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.68.2',
+    data: '2026-12-23',
+    titolo: 'Nuovo indirizzo di Isidata',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'I link a Isidata nel menu, a fondo pagina, nelle guide, nelle pagine e nelle Domande frequenti portano al nuovo indirizzo.',
+      },
+    ],
+    pr: [151],
+  },
+  {
     versione: '0.67.1',
     data: '2026-12-23',
     titolo: 'Presentazione più nitida e aggiornata',
