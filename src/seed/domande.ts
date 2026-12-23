@@ -9,7 +9,7 @@
 import type { Payload } from 'payload'
 
 import type { ArgomentoDomanda } from '@/collections/Domande'
-import { LINK_ISIDATA } from '@/content/guida-studenti'
+import { LINK_ISIDATA } from '@/lib/isidata'
 import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 import { PERCORSI } from '@/lib/percorsi'
 import type { Navigazione } from '@/payload-types'

@@ -5,7 +5,7 @@
  */
 import type { Payload } from 'payload'
 
-import { LINK_ISIDATA } from '@/content/guida-studenti'
+import { LINK_ISIDATA } from '@/lib/isidata'
 import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 import type { BloccoGrezzo } from '@/lib/wp-import/contenuti/pagine-html'
 import { PERCORSI, percorsoScuola } from '@/lib/percorsi'
