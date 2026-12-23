@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.58.1',
+    versione: '0.59.1',
     data: '2026-12-22',
     titolo: 'Informativa privacy: archivio delle tesi',
     voci: [
@@ -38,6 +38,34 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [129],
+  },
+  {
+    versione: '0.59.0',
+    data: '2026-12-22',
+    titolo: 'Loghi Erasmus e Consulta, link esterni, dottorandi e categorie degli avvisi',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Guida del pannello, sezione Avvisi: tabella con ogni categoria, chi può pubblicarla e dove compare. Le tue categorie sono segnate.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Nelle pagine Erasmus compaiono in fondo i loghi “Finanziato dall’Unione europea”, Agenzia Erasmus+ INDIRE e Commissione europea; nella pagina della Consulta il suo logo. Sul sito WordPress c’erano, qui mancavano.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'I link ad altri siti dentro i testi di pagine, avvisi e Amministrazione trasparente si aprono sempre in una nuova scheda, anche senza la spunta nell’editor.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Elenco dei dottorandi più pulito: niente foto né iniziali, solo nome, curriculum e progetto. La foto resta nel profilo.',
+      },
+    ],
+    pr: [132],
   },
   {
     versione: '0.58.0',
