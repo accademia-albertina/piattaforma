@@ -36,6 +36,27 @@ describe('Consegna della tesi', () => {
     )
   })
 
+  it('se mancano scuola o PDF il focus va al pulsante che manca', async () => {
+    const { rerender } = render(
+      <ConsegnaTesi {...props} scuola={null} scuole={[{ id: 1, nome: 'Pittura' }]} />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Controlla e consegna' }))
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: /Scuola/ })),
+    )
+    rerender(<ConsegnaTesi {...props} />)
+    fireEvent.change(screen.getByLabelText(/Titolo della tesi/), {
+      target: { value: 'Il segno e la luce' },
+    })
+    fireEvent.change(screen.getByRole('combobox', { name: /Relatore/ }), {
+      target: { value: 'Mario Rossi' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Controlla e consegna' }))
+    const pdf = screen.getByRole('button', { name: 'Scegli il PDF' })
+    await waitFor(() => expect(document.activeElement).toBe(pdf))
+    expect(pdf.getAttribute('aria-describedby')).toContain('consegna-file-errore')
+  })
+
   it('il ricontrollo chiede la spunta prima di consegnare', async () => {
     const { container } = render(<ConsegnaTesi {...props} />)
     fireEvent.change(screen.getByLabelText(/Titolo della tesi/), {

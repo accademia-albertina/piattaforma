@@ -5,7 +5,11 @@ import config from '@/payload.config'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { aggiornaAccessibilita } from '@/seed/accessibilita'
-import { PERCORSO_DICHIARAZIONE, PERCORSO_SEGNALAZIONI } from '@/seed/accessibilita/testo'
+import {
+  CORREZIONI_DICHIARAZIONE,
+  PERCORSO_DICHIARAZIONE,
+  PERCORSO_SEGNALAZIONI,
+} from '@/seed/accessibilita/testo'
 
 let payload: Payload
 
@@ -78,5 +82,25 @@ describe('Dichiarazione e Segnalazioni di accessibilità', () => {
     })
     expect(dopo.totalDocs).toBe(1)
     expect(dopo.docs[0].sommario).toBe('Modificato da Gerardo')
+  })
+
+  it('nella pagina già creata corregge solo le frasi della prima versione', async () => {
+    const pagina = await leggi(PERCORSO_DICHIARAZIONE)
+    const vecchia = CORREZIONI_DICHIARAZIONE.reduce(
+      (t, [prima, dopo]) => t.replace(dopo, prima),
+      JSON.stringify(pagina!.blocchi),
+    ).replace('Procedura di attuazione', 'Procedura modificata nel pannello')
+    await payload.update({
+      collection: 'pagine',
+      id: pagina!.id,
+      data: { blocchi: JSON.parse(vecchia) },
+    })
+    await aggiornaAccessibilita(payload)
+    const testo = JSON.stringify((await leggi(PERCORSO_DICHIARAZIONE))!.blocchi)
+    for (const [prima, dopo] of CORREZIONI_DICHIARAZIONE) {
+      expect(testo).toContain(dopo)
+      expect(testo).not.toContain(prima)
+    }
+    expect(testo).toContain('Procedura modificata nel pannello')
   })
 })

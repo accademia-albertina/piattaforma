@@ -1,5 +1,7 @@
 .testata {
   display: grid;
+  /* Sigle lunghe nei titoli (es. ABTEC40/AFAM095) vanno a capo a 320 px invece di allargare la pagina */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5) var(--space-7);
   align-items: end;
   margin-bottom: var(--space-6);

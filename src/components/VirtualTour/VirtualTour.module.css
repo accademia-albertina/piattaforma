@@ -6,6 +6,8 @@
 
 /* ---------- scelta del piano ---------- */
 .piani {
+  /* Tiene dentro lo scorrimento i pulsanti di scelta nascosti: senza, a 320 px allargavano la pagina */
+  position: relative;
   display: flex;
   gap: var(--space-1);
   overflow-x: auto;
