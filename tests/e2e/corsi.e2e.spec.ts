@@ -134,7 +134,8 @@ test.describe('Corsi e docenti', () => {
       page.getByText('Il corso introduce alle tecniche della pittura a olio.'),
     ).toBeVisible()
     await expect(page.getByText('Lunedì, 09:00–13:00 · Aula 12')).toBeVisible()
-    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent()
+    // Il primo blocco sono le briciole di pane, l'ultimo il contenuto della pagina
+    const jsonLd = await page.locator('script[type="application/ld+json"]').last().textContent()
     expect(JSON.parse(jsonLd ?? '{}')['@type']).toBe('Course')
     expect(await violazioni(page)).toEqual([])
   })
