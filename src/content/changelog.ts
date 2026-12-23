@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.59.5',
+    versione: '0.62.1',
     data: '2026-12-23',
     titolo: 'Accessibilità: seconda verifica',
     voci: [
@@ -48,6 +48,101 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [138],
+  },
+  {
+    versione: '0.62.0',
+    data: '2026-12-23',
+    titolo: 'Pagina Contatti rinnovata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'La pagina Contatti si apre con la foto della facciata e gli indirizzi delle due sedi. Sotto, in una riga, telefono, PEO, PEC ed elenco docenti; poi il modulo “Richiedi informazioni” con accanto una foto e come arrivare, gli uffici e la mappa.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          '“Apri in Google Maps” è un pulsante sopra la mappa: non resta più la fascia bianca prima di “Segnala un problema”.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel pannello il blocco “Sedi” (foto e indirizzi) e, nel modulo di contatto, recapiti, foto e testo a fianco, modificabili come gli altri blocchi.',
+      },
+    ],
+    pr: [134],
+  },
+  {
+    versione: '0.61.2',
+    data: '2026-12-23',
+    titolo: 'Link ai Crediti nel footer',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Il link alla pagina Crediti compare in fondo al footer, dopo Stato del sito: prima mancava perché il menu salvato nel pannello non lo aveva.',
+      },
+    ],
+    pr: [137],
+  },
+  {
+    versione: '0.61.1',
+    data: '2026-12-23',
+    titolo: 'Pagina Tesi: istruzioni per la consegna online',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Nella pagina Studente → Tesi non c’è più l’avviso “Form in manutenzione”: al suo posto i quattro passi per consegnare la tesi e il link a Consegna la tesi.',
+      },
+    ],
+    pr: [139],
+  },
+  {
+    versione: '0.61.0',
+    data: '2026-12-23',
+    titolo: 'Pagine più piene: indice di pagina, avvisi, orari e sezioni piccole',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Le pagine lunghe senza menu laterale (Open Days, Guide, Assistenza, Privacy…) hanno l’indice “In questa pagina”: da computer resta visibile a destra mentre si scorre, da telefono è una tendina.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Nella pagina di un avviso ci sono a destra categorie e scuole, il pulsante Stampa e gli ultimi avvisi della stessa categoria.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Orari e calendari è una griglia unica a tutta larghezza; la scheda degli appelli d’esame dice quanti sono in programma.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le sezioni con poche pagine (Dottorati, Erasmus) hanno schede larghe su due colonne.',
+      },
+    ],
+    pr: [136],
+  },
+  {
+    versione: '0.60.0',
+    data: '2026-12-23',
+    titolo: 'Gli studenti consegnano la tesi da soli',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'In La mia area → Consegna la tesi lo studente carica il PDF della sua tesi (al massimo 100 MB) con titolo, sottotitolo, relatore e correlatore. Si fa una volta sola: prima dell’invio un controllo automatico (PDF vero, peso, niente titoli in maiuscolo) e una finestra di riepilogo da confermare. Scuola, livello, anno accademico e sessione li calcola il sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'La tesi consegnata entra subito nell’archivio come “Da verificare”: i supervisori controllano dati e PDF e scelgono “Verificata”. Se lo studente ha sbagliato, la spunta “Consenti un nuovo caricamento” gli permette di ricaricarla una volta. Chi consegna vede solo la sua ricevuta, non l’archivio.',
+      },
+    ],
+    pr: [135],
   },
   {
     versione: '0.59.4',

@@ -14,6 +14,8 @@ type Props = {
   formatoMedia?: 'piccolo' | 'copertina'
   /** Contenuto sotto il sommario: dati essenziali, pulsanti. */
   children?: ReactNode
+  /** “compatto”: titolo più piccolo, per i titoli lunghi come frasi (avvisi). */
+  dimensione?: 'grande' | 'compatto'
 }
 
 /** Testata delle pagine interne: occhiello, titolo grande, sommario e filetto a tutta larghezza. */
@@ -24,12 +26,14 @@ export function TestataPagina({
   media,
   formatoMedia = 'piccolo',
   children,
+  dimensione = 'grande',
 }: Props) {
   return (
     <header
       className={styles.testata}
       data-con-media={media ? true : undefined}
       data-media={media ? formatoMedia : undefined}
+      data-dimensione={dimensione === 'compatto' ? dimensione : undefined}
     >
       <div className={styles.testo}>
         {occhiello ? <p className={styles.occhiello}>{occhiello}</p> : null}

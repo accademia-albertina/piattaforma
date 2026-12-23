@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { createLocalReq, getPayload, handleEndpoints, type Payload } from 'payload'
+import { getPayload, handleEndpoints, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import config from '@/payload.config'
@@ -148,7 +148,7 @@ describe('Importazione delle tesi dal sito WordPress', () => {
       data: { ...base, titolo: 'NUDGE', autore: 'Dario Esempio' },
       overrideAccess: true,
     })
-    await maiuscoloTesi({ payload, req: await createLocalReq({}, payload) } as never)
+    await maiuscoloTesi({ db: payload.db.drizzle } as never)
     const dopo = await payload.findByID({
       collection: 'tesi',
       id: gridata.id,

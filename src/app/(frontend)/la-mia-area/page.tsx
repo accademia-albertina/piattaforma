@@ -18,6 +18,7 @@ import {
   TestataPagina,
 } from '@/components'
 import { appelliConStato, giornoAppello } from '@/lib/appelli'
+import { statoConsegna } from '@/lib/consegna-tesi-server'
 import type { Corso } from '@/payload-types'
 import { docentiDi, etichettaLivelli } from '@/lib/corsi'
 import { dataIscrizioni, iscrizioniDelCorso } from '@/lib/iscrizioni'
@@ -106,6 +107,8 @@ export default async function LaMiaArea() {
         overrideAccess: true,
       })
     : { docs: [] }
+
+  const consegna = studente ? await statoConsegna(payload, user) : null
 
   return (
     <div className={`container ${styles.pagina}`}>
@@ -282,6 +285,26 @@ export default async function LaMiaArea() {
               ))}
             </ul>
           )}
+        </section>
+      ) : null}
+
+      {studente && consegna ? (
+        <section id="tesi" aria-labelledby="tesi-titolo" className={styles.sezione}>
+          <h2 id="tesi-titolo">La tesi</h2>
+          <div className={styles.vuoto}>
+            {consegna.tipo === 'consegnata' ? (
+              <p>
+                Hai consegnato la tesi{' '}
+                {consegna.tesi.stato === 'da-verificare' ? '(in verifica)' : '(verificata)'}.{' '}
+                <Link href={PERCORSI.consegnaTesi}>Vedi la ricevuta</Link>
+              </p>
+            ) : (
+              <p>
+                Quando la tesi è pronta, <Link href={PERCORSI.consegnaTesi}>consegnala qui</Link>:
+                si carica il PDF una volta sola.
+              </p>
+            )}
+          </div>
         </section>
       ) : null}
 

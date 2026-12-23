@@ -113,6 +113,9 @@ export function MenuUtente({ classePulsante, classeEtichetta, utente: noto }: Me
               <MenuItem className={styles.voce} href="/la-mia-area">
                 Le mie iscrizioni
               </MenuItem>
+              <MenuItem className={styles.voce} href={PERCORSI.consegnaTesi}>
+                Consegna la tesi
+              </MenuItem>
               <MenuItem className={styles.voce} href="/la-mia-area#guida">
                 Guida per gli studenti
               </MenuItem>

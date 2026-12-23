@@ -367,6 +367,8 @@ export const GUIDE: Guida[] = [
       'Premi “Salva”: la tesi compare subito nell’archivio.',
     ],
     consigli: [
+      'Gli studenti consegnano da soli la tesi da La mia area (una volta sola): arriva con Verifica “Da verificare”. Controlla dati e PDF, correggi se serve e scegli “Verificata”. I PDF consegnati sono nella cartella Tesi consegnate su Drive.',
+      'Se uno studente ha sbagliato la consegna, spunta “Consenti un nuovo caricamento” nella sua tesi: potrà ricaricarla una volta e il PDF vecchio finisce nel cestino di Drive.',
       'Togli la spunta “Visibile nell’archivio” per tenerla solo nel pannello.',
       'Le tesi consegnate col modulo del sito attuale si importano tutte insieme da Integrazioni (amministratore): il PDF resta nella cartella Tesi su Drive.',
       'Per aprire l’archivio a tutti gli account l’amministratore cambia “Consultazione” in Didattica → Consultazione archivio tesi: la voce compare da sola nel menu del sito.',
