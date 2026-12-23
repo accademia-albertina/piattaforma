@@ -12,6 +12,9 @@ import type { Media } from '@/payload-types'
 import { emailSpezzabile } from '@/utilities/email'
 import { lexicalToText } from '@/utilities/lexicalText'
 
+import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
+import { ACCADEMIA } from '@/lib/dati-strutturati'
+import { descrizioneUtile, immagineSocial, metadati } from '@/lib/seo'
 import styles from './dottorando.module.css'
 import { srcImmagine } from '@/utilities/srcImmagine'
 
@@ -24,14 +27,16 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await trovaDottorando((await params).slug)
   if (!d) return { title: 'Dottorando non trovato' }
-  return {
-    title: d.nomeCompleto ?? 'Dottorando',
-    description:
-      d.titoloProgetto ||
-      lexicalToText(d.biografia, 200) ||
+  return metadati({
+    titolo: d.nomeCompleto ?? 'Dottorando',
+    descrizione: descrizioneUtile(
+      d.titoloProgetto,
+      lexicalToText(d.biografia, 200),
       `${d.nomeCompleto}, Dottorato di ricerca dell’Accademia Albertina.`,
-    alternates: { canonical: `${ELENCO}/${d.slug}` },
-  }
+    ),
+    percorso: `${ELENCO}/${d.slug}`,
+    immagine: immagineSocial(d.foto),
+  })
 }
 
 export default async function DottorandoPage({ params }: Props) {
@@ -40,15 +45,11 @@ export default async function DottorandoPage({ params }: Props) {
   const foto = typeof d.foto === 'object' ? (d.foto as Media | null) : null
 
   const jsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'Person',
     name: d.nomeCompleto,
     jobTitle: 'Dottorando di ricerca',
     ...(d.email ? { email: d.email } : {}),
-    affiliation: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Accademia Albertina di Belle Arti di Torino',
-    },
+    affiliation: ACCADEMIA,
   }
 
   return (
@@ -138,10 +139,7 @@ export default async function DottorandoPage({ params }: Props) {
         </p>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <DatiStrutturati dati={jsonLd} />
     </article>
   )
 }

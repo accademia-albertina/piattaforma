@@ -48,6 +48,6 @@ export const config = {
   // Esclusa anche /anteprima-esterna (PDF pubblici di altri siti per il visualizzatore): la
   // legge PDF.js, come i file media; ha le sue difese (src/lib/pdf-esterno.ts).
   matcher: [
-    '/((?!salute$|salute/completa$|_next/static/|_next/image|api/media/file/|anteprima-esterna$|pdfjs/|pannello/|brand/|icon\.png|apple-icon\.png|apple-touch-icon|favicon\.ico|opengraph-image).*)',
+    '/((?!salute$|salute/completa$|_next/static/|_next/image|api/media/file/|anteprima-esterna$|pdfjs/|pannello/|brand/|icon\.png|apple-icon\.png|apple-touch-icon|favicon\.ico).*)',
   ],
 }

@@ -6,6 +6,7 @@ import { Breadcrumbs, Fisarmonica, IndicePagina, TestataPagina } from '@/compone
 import { Testo } from '@/components/Testo/Testo'
 import { payloadClient } from '@/lib/payload'
 import { PERCORSI } from '@/lib/percorsi'
+import { metadati } from '@/lib/seo'
 
 import styles from './domande.module.css'
 
@@ -14,11 +15,11 @@ export const dynamic = 'force-dynamic'
 const SOMMARIO =
   'Le risposte brevi alle domande più comuni su ammissioni, tasse, esami, tesi e servizi, con il link alla pagina completa.'
 
-export const metadata: Metadata = {
-  title: 'Domande frequenti',
-  description: SOMMARIO,
-  alternates: { canonical: PERCORSI.domande },
-}
+export const metadata: Metadata = metadati({
+  titolo: 'Domande frequenti',
+  descrizione: SOMMARIO,
+  percorso: PERCORSI.domande,
+})
 
 export default async function DomandeFrequentiPage() {
   const payload = await payloadClient()

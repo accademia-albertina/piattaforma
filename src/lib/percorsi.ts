@@ -73,6 +73,40 @@ export const SPOSTAMENTI: readonly (readonly [vecchio: string, nuovo: string])[]
   ['/prenotazioni-segreteria', PERCORSI.prenotaSegreteria],
 ]
 
+/** Pagine del sito attuale spostate o con un indirizzo vecchio ancora linkato (next.config.ts). */
+export const REDIRECT_PERMANENTI: Record<string, string> = {
+  '/didattica/orario-lezioni': PERCORSI.calendari,
+  '/orario-lezioni': PERCORSI.calendari,
+  '/calendario': PERCORSI.calendari,
+  // Pagine del sito attuale spostate o con un indirizzo vecchio ancora linkato
+  '/troubleshooting': '/assistenza',
+  '/faq': PERCORSI.domande,
+  '/outgoing': '/erasmus/mobilita-studenti',
+  '/incoming': '/erasmus/incoming-students',
+  '/docenti-e-staff': '/erasmus/mobilita-docenti-staff',
+  '/bandi-erasmus': '/erasmus/bandi',
+  '/erasmus/bandi-erasmus': '/erasmus/bandi',
+  '/studente/trasferimenti': '/didattica/trasferimenti',
+  '/didattica/ammissioni-e-iscrizioni': '/didattica/ammissioni',
+  '/didattica/segreteria': '/studente/segreteria-didattica',
+  '/privacy': '/privacy-policy',
+  '/cookie': '/cookie-policy',
+  '/note-legali': '/termini-e-condizioni',
+  // Sezione dell’Albo con un nome diverso su WordPress
+  '/albo/bandi-di-gara-e-avvisi': '/albo/bandi-di-gara',
+}
+
+/** Piani di studio oscurata (Fede 2026-11-18): i piani sono nelle pagine delle scuole. */
+export const REDIRECT_TEMPORANEI: Record<string, string> = {
+  '/didattica/piani-di-studio': PERCORSI.scuole,
+}
+
+/** Indirizzi che rimandano altrove: non vanno nella sitemap. */
+export const REINDIRIZZATI: ReadonlySet<string> = new Set([
+  ...Object.keys(REDIRECT_PERMANENTI),
+  ...Object.keys(REDIRECT_TEMPORANEI),
+])
+
 /** Indirizzo del tour a 360°, su un hosting a parte: i suoi file non pesano sulla piattaforma. */
 export const URL_TOUR = 'https://tour.albertina-academy.it/'
 

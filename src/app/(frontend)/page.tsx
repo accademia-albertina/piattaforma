@@ -13,6 +13,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
+import type { Metadata } from 'next'
 import type { StaticImageData } from 'next/image'
 
 import aulaPittura from '@/assets/repertorio/aula-pittura.webp'
@@ -45,10 +46,15 @@ import { payloadClient } from '@/lib/payload'
 import { IMMAGINI_SCUOLE } from '@/lib/immagini-scuole'
 import { immagineDiRepertorio } from '@/lib/repertorio'
 
+import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
+import { DATI_HOME } from '@/lib/dati-strutturati'
 import styles from './home.module.css'
 import { hrefTour, PERCORSI, percorsoScuola } from '@/lib/percorsi'
 
 export const dynamic = 'force-dynamic'
+
+// Titolo e descrizione sono quelli generali del layout
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const ICONE: Record<IconaHome, LucideIcon> = {
   ammissioni: DoorOpen,
@@ -169,6 +175,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <DatiStrutturati dati={DATI_HOME} />
       <h1 className="visually-hidden">Accademia Albertina di Belle Arti di Torino</h1>
       <HeroSlider
         slides={evidenza.map((a) => ({
