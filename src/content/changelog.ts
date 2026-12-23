@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.60.1',
+    versione: '0.61.1',
     data: '2026-12-23',
     titolo: 'Link ai Crediti nel footer',
     voci: [
@@ -38,6 +38,34 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [137],
+  },
+  {
+    versione: '0.61.0',
+    data: '2026-12-23',
+    titolo: 'Pagine più piene: indice di pagina, avvisi, orari e sezioni piccole',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Le pagine lunghe senza menu laterale (Open Days, Guide, Assistenza, Privacy…) hanno l’indice “In questa pagina”: da computer resta visibile a destra mentre si scorre, da telefono è una tendina.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Nella pagina di un avviso ci sono a destra categorie e scuole, il pulsante Stampa e gli ultimi avvisi della stessa categoria.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Orari e calendari è una griglia unica a tutta larghezza; la scheda degli appelli d’esame dice quanti sono in programma.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le sezioni con poche pagine (Dottorati, Erasmus) hanno schede larghe su due colonne.',
+      },
+    ],
+    pr: [136],
   },
   {
     versione: '0.60.0',
