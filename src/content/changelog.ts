@@ -61,7 +61,7 @@ export const CHANGELOG: Versione[] = [
         testo: 'Nei riassunti degli avvisi le parole divise da un a capo non si attaccano più.',
       },
     ],
-    pr: [],
+    pr: [142],
   },
   {
     versione: '0.63.2',
