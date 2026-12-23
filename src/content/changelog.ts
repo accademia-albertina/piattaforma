@@ -40,6 +40,19 @@ export const CHANGELOG: Versione[] = [
     pr: [137],
   },
   {
+    versione: '0.59.4',
+    data: '2026-12-23',
+    titolo: 'Programmi dei corsi completi, come sul sito attuale',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'I programmi dei corsi (obiettivi e contenuti, bibliografia, altre informazioni, esoneri e revisioni) sono di nuovo uguali a quelli del sito attuale: con la prima importazione molti si fermavano al primo paragrafo. Si aggiornano da soli all’avvio; quello che un docente ha già cambiato nel pannello resta com’è.',
+      },
+    ],
+    pr: [133],
+  },
+  {
     versione: '0.59.3',
     data: '2026-12-23',
     titolo: 'Presentazione del progetto aggiornata',
