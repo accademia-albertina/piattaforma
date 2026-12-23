@@ -58,6 +58,19 @@ export const CHANGELOG: Versione[] = [
     pr: [146],
   },
   {
+    versione: '0.64.1',
+    data: '2026-12-23',
+    titolo: 'Relatori delle tesi scritti in un modo solo',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Nell’archivio tesi relatori e correlatori compaiono con nome e cognome, senza “Prof.”: “Prof Azzari” diventa “Aldo Azzari”. Vale anche per le tesi che arrivano d’ora in poi.',
+      },
+    ],
+    pr: [143],
+  },
+  {
     versione: '0.64.0',
     data: '2026-12-23',
     titolo: 'Il sito è pronto per Google',

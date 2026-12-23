@@ -7,6 +7,7 @@ import type { VoceDrive } from '@/lib/drive/api'
 import { importaTesiWp } from '@/lib/tesi-import-server'
 import type { Scuola, User } from '@/payload-types'
 import { up as maiuscoloTesi } from '@/migrations/20261222_211000_maiuscolo_tesi'
+import { up as relatoriTesi } from '@/migrations/20261223_082000_relatori_tesi'
 
 let payload: Payload
 const PASSWORD = 'Password-di-prova-1!'
@@ -157,7 +158,7 @@ describe('Importazione delle tesi dal sito WordPress', () => {
     expect(dopo).toMatchObject({
       titolo: 'Forme brevi',
       autore: 'Carla Modello',
-      relatore: 'Prof. Tre',
+      relatore: 'Tre',
     })
     // Tesi caricata a mano, non importata: resta com'è
     const intatta = await payload.findByID({
@@ -166,6 +167,45 @@ describe('Importazione delle tesi dal sito WordPress', () => {
       overrideAccess: true,
     })
     expect(intatta.titolo).toBe('NUDGE')
+  })
+
+  it('relatori con nome e cognome, senza titolo: al salvataggio e nelle tesi già in archivio', async () => {
+    const docente = await payload.create({
+      collection: 'docenti',
+      data: { nome: 'Ugo', cognome: 'Provarelatore', slug: 'ugo-provarelatore' },
+      overrideAccess: true,
+    })
+    try {
+      const scuola = (await payload.find({ collection: 'scuole', limit: 1 })).docs[0]
+      const nuova = await payload.create({
+        collection: 'tesi',
+        data: {
+          titolo: 'Una tesi con relatore',
+          autore: 'Elio Campione',
+          scuola: scuola.id,
+          livello: 'triennio',
+          annoAccademico: '2025/2026',
+          relatore: 'Prof Provarelatore',
+          correlatore: 'Prof.ssa Esterna Prova',
+        },
+        overrideAccess: true,
+      })
+      const pulita = { relatore: 'Ugo Provarelatore', correlatore: 'Esterna Prova' }
+      expect(nuova).toMatchObject(pulita)
+
+      // Com'era una tesi salvata prima della regola
+      await payload.db.updateOne({
+        collection: 'tesi',
+        id: nuova.id,
+        data: { relatore: 'Prof Provarelatore', correlatore: 'Prof.ssa Esterna Prova' },
+      })
+      await relatoriTesi({ db: payload.db.drizzle } as never)
+      expect(
+        await payload.findByID({ collection: 'tesi', id: nuova.id, overrideAccess: true }),
+      ).toMatchObject(pulita)
+    } finally {
+      await payload.delete({ collection: 'docenti', id: docente.id, overrideAccess: true })
+    }
   })
 
   it('l’endpoint è solo per gli amministratori e vuole il file', async () => {
