@@ -6,7 +6,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { CANCELLA_PRENOTAZIONI, puliziaSportello } from '@/lib/pulizia-sportello'
 import { aggiornaInformative } from '@/seed/informative'
-import { EMAIL_PRIVACY } from '@/seed/informative/testo'
+import { ARCHIVIO_TESI, ARCHIVIO_TESI_VECCHIO, EMAIL_PRIVACY } from '@/seed/informative/testo'
+import { blocchiPagina } from '@/lib/wp-import/contenuti/pagine'
 
 let payload: Payload
 
@@ -74,6 +75,23 @@ describe('Informativa privacy e Cookie policy', () => {
     await aggiornaInformative(payload)
     expect((await leggi('privacy-policy')).titolo).toBe('Privacy (rivista dal RPD)')
     expect((await leggi('cookie-policy')).blocchi).toHaveLength(3)
+  })
+
+  it('corregge una volta il paragrafo sull’archivio delle tesi nelle pagine già salvate', async () => {
+    const privacy = await leggi('privacy-policy')
+    expect(JSON.stringify(privacy.blocchi)).toContain(ARCHIVIO_TESI)
+    const html = `<p>Scrivi a ${EMAIL_PRIVACY}.</p><p>L’archivio raccoglie le tesi. ${ARCHIVIO_TESI_VECCHIO}</p>`
+    await payload.update({
+      collection: 'pagine',
+      id: privacy.id,
+      data: { blocchi: await blocchiPagina([{ tipo: 'testo', html }], payload.config) },
+    })
+    await aggiornaInformative(payload)
+    const dopo = await leggi('privacy-policy')
+    const testo = JSON.stringify(dopo.blocchi)
+    expect(testo).not.toContain(ARCHIVIO_TESI_VECCHIO)
+    expect(testo).toContain(ARCHIVIO_TESI)
+    expect(dopo.titolo).toBe('Privacy (rivista dal RPD)')
   })
 })
 
