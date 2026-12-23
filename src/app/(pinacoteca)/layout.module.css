@@ -1,0 +1,31 @@
+.corpo {
+  --altezza-testata-museo: 88px;
+}
+
+@media (min-width: 64rem) {
+  .corpo {
+    --altezza-testata-museo: 112px;
+  }
+}
+
+.corpo :global(main):focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.corpo [id] {
+  scroll-margin-top: var(--altezza-testata-museo);
+}
+
+.stampa {
+  display: none;
+}
+
+@media print {
+  .stampa {
+    display: block;
+    width: auto;
+    height: 56pt;
+    margin-bottom: 14pt;
+  }
+}

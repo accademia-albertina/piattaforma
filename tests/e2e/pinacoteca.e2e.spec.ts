@@ -1,0 +1,37 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
+const SITO = 'http://pinacoteca.localhost:3000'
+
+test.describe('Pinacoteca', () => {
+  test('home sul suo dominio, senza violazioni WCAG 2.1 AA', async ({ page }) => {
+    await page.goto(SITO)
+    await expect(page).toHaveTitle(/Pinacoteca/)
+    await expect(page.locator('h1')).toHaveCount(1)
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+  })
+
+  test('da telefono il menu si apre, porta alla sezione e si chiude', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(SITO)
+    const pulsante = page.getByRole('button', { name: 'Menu' })
+    await pulsante.focus()
+    await page.keyboard.press('Enter')
+    await expect(pulsante).toHaveAttribute('aria-expanded', 'true')
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+    await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Collezione' }).click()
+    await expect(pulsante).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByRole('heading', { name: 'I capolavori' })).toBeInViewport()
+  })
+
+  // Dal browser: Node non sa risolvere *.localhost
+  test('i due siti restano separati', async ({ page }) => {
+    for (const percorso of ['/avvisi', '/admin', '/api/users/me'])
+      expect((await page.goto(`${SITO}${percorso}`))?.status()).toBe(404)
+    const robots = await page.goto(`${SITO}/robots.txt`)
+    expect(await robots?.text()).toContain('https://pinacoteca.localhost/sitemap.xml')
+  })
+})

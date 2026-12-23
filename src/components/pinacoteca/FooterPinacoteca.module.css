@@ -1,0 +1,92 @@
+.footer {
+  --color-focus: #ffffff;
+  --color-focus-contrast: #12191d;
+  background: var(--color-footer);
+  color: var(--color-on-brand);
+  font-size: var(--font-size-xs);
+}
+
+.footer a {
+  color: inherit;
+}
+
+.footer h2 {
+  margin-bottom: var(--space-2);
+  color: var(--color-oro);
+  font-size: var(--font-size-lg);
+}
+
+.footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.griglia {
+  display: grid;
+  gap: var(--space-5) var(--gap);
+  padding-block: var(--space-7);
+}
+
+.nome p {
+  max-width: 34ch;
+  margin: 0;
+}
+
+.nome p:first-child {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-family-museo);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.griglia address {
+  display: grid;
+  justify-items: start;
+  font-style: normal;
+}
+
+.griglia :is(address, ul) a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 2rem;
+  text-decoration: none;
+}
+
+.griglia :is(address, ul) a:hover {
+  text-decoration: underline;
+}
+
+.firma {
+  background: var(--color-footer-dark);
+}
+
+.firmaRiga {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.firmaRiga p {
+  margin: 0;
+}
+
+.firmaRiga ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .griglia {
+    grid-template-columns: 1.4fr 1.3fr 0.8fr 0.8fr;
+  }
+
+  .firmaRiga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+}

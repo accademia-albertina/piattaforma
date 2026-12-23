@@ -14,6 +14,7 @@ import { Visualizzatore } from '@/components/Visualizzatore/Visualizzatore'
 import { serviziStatistica } from '@/lib/consenso/regole'
 import { menuSito } from '@/lib/menu'
 import { DESCRIZIONE_SITO, NOME_SITO, OPEN_GRAPH_BASE, URL_SITO } from '@/lib/seo'
+import { linkPinacoteca } from '@/lib/siti'
 import '@/styles/global.css'
 
 export const metadata: Metadata = {
@@ -50,7 +51,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SkipLink />
         {/* Banner dei cookie subito dopo il salto al contenuto: con la tastiera si trova presto */}
         <GestoreConsenso servizi={serviziStatistica()} />
-        <SiteHeader servizi={menu.servizi} inEvidenza={menu.inEvidenza} colonne={menu.colonne} />
+        <SiteHeader
+          servizi={menu.servizi}
+          inEvidenza={menu.inEvidenza}
+          colonne={menu.colonne}
+          pinacoteca={linkPinacoteca()}
+        />
         <main id="contenuto" tabIndex={-1}>
           <IntestazioneStampa />
           {children}
