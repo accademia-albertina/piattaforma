@@ -5,6 +5,8 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 
 import { VirtualTour } from '@/components'
 import { AMBIENTI } from '@/components/VirtualTour/ambienti'
+import { bandiere, frontone, ingresso } from '@/components/VirtualTour/facciata'
+import { vuoti } from '@/components/VirtualTour/pezzi'
 import { hrefTour, PERCORSI, percorsoAggiornato, URL_TOUR } from '@/lib/percorsi'
 import { conVirtualTour } from '@/seed/link-pagine'
 import { aggiornaLink } from '@/seed/permalink'
@@ -128,5 +130,22 @@ describe('Link al virtual tour', () => {
       'Biblioteca',
     ])
     expect(conVirtualTour(nuove)).toBeNull()
+  })
+})
+
+describe('Facciata del modello 3D', () => {
+  it('ha geometrie valide e resta leggera per i telefoni', () => {
+    const P = vuoti()
+    ingresso(P, 0, 0)
+    bandiere(P, 0, 0)
+    frontone(P, -17, 17, 0, 17)
+    let triangoli = 0
+    for (const g of Object.values(P).flat()) {
+      const { position } = g.attributes
+      expect(Array.from(position.array).every(Number.isFinite)).toBe(true)
+      triangoli += (g.index ?? position).count / 3
+    }
+    expect(triangoli).toBeGreaterThan(5000)
+    expect(triangoli).toBeLessThan(30000)
   })
 })

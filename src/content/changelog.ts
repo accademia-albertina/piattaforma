@@ -27,6 +27,23 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.68.0',
+    data: '2026-12-23',
+    titolo: 'Virtual tour: la facciata nei dettagli',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'La facciata su via Accademia Albertina è molto più ricca nel modello 3D: stemma coronato tra le fronde nel frontone, cornici a dentelli, finestre con le mensole, portone del civico 6 con l’arco, l’iscrizione latina, le targhe e le tre bandiere.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'Il pulsante “Facciata” porta davanti all’ingresso, vista dalla strada.',
+      },
+    ],
+    pr: [150],
+  },
+  {
     versione: '0.67.0',
     data: '2026-12-23',
     titolo: 'Domande frequenti e ricerca potenziata',

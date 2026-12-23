@@ -170,10 +170,6 @@
     display: none;
   }
 
-  .comandi {
-    flex-wrap: nowrap;
-  }
-
   .comandi button {
     padding-inline: var(--space-3);
     font-size: var(--font-size-xs);
