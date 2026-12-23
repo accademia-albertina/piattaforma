@@ -12,6 +12,9 @@ import type { Media, Scuola } from '@/payload-types'
 import { lexicalToText } from '@/utilities/lexicalText'
 import { attributiFile } from '@/utilities/pdf'
 
+import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
+import { ACCADEMIA } from '@/lib/dati-strutturati'
+import { descrizioneUtile, immagineSocial, metadati } from '@/lib/seo'
 import styles from './docente.module.css'
 import { srcImmagine } from '@/utilities/srcImmagine'
 import { PERCORSI, percorsoCorso, percorsoDocente } from '@/lib/percorsi'
@@ -23,13 +26,15 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const docente = await trovaDocente((await params).slug)
   if (!docente) return { title: 'Docente non trovato' }
-  return {
-    title: docente.nomeCompleto ?? 'Docente',
-    description:
-      lexicalToText(docente.biografia, 200) ||
+  return metadati({
+    titolo: docente.nomeCompleto ?? 'Docente',
+    descrizione: descrizioneUtile(
+      lexicalToText(docente.biografia, 200),
       `${docente.nomeCompleto}, docente dell’Accademia Albertina: corsi, ricevimento e contatti.`,
-    alternates: { canonical: percorsoDocente(docente.slug) },
-  }
+    ),
+    percorso: percorsoDocente(docente.slug),
+    immagine: immagineSocial(docente.foto),
+  })
 }
 
 export default async function DocentePage({ params }: Props) {
@@ -71,15 +76,11 @@ export default async function DocentePage({ params }: Props) {
   )
 
   const jsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'Person',
     name: docente.nomeCompleto,
     jobTitle: docente.ruolo ? RUOLO_DOCENTE_LABELS[docente.ruolo] : 'Docente',
     ...(docente.email ? { email: docente.email } : {}),
-    worksFor: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Accademia Albertina di Belle Arti di Torino',
-    },
+    worksFor: ACCADEMIA,
   }
 
   return (
@@ -202,10 +203,7 @@ export default async function DocentePage({ params }: Props) {
         ) : null}
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <DatiStrutturati dati={jsonLd} />
     </article>
   )
 }

@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.65.0',
+    versione: '0.66.0',
     data: '2026-12-23',
     titolo: 'Account degli studenti: scadenza e cancellazione, per ora spente',
     voci: [
@@ -43,6 +43,69 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [145],
+  },
+  {
+    versione: '0.64.1',
+    data: '2026-12-23',
+    titolo: 'Relatori delle tesi scritti in un modo solo',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Nell’archivio tesi relatori e correlatori compaiono con nome e cognome, senza “Prof.”: “Prof Azzari” diventa “Aldo Azzari”. Vale anche per le tesi che arrivano d’ora in poi.',
+      },
+    ],
+    pr: [143],
+  },
+  {
+    versione: '0.64.0',
+    data: '2026-12-23',
+    titolo: 'Il sito è pronto per Google',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Mappa del sito per i motori di ricerca, sempre aggiornata: ogni pagina, avviso, corso o docente pubblicato entra da solo. Restano fuori bozze, archivio tesi, docenti non più in servizio e pannello.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Google riceve la scheda dell’Accademia (sede, logo, profili social) e il percorso di ogni pagina, da mostrare nei risultati.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Condividendo un link su WhatsApp o sui social compare la foto giusta: quella dell’avviso, della scuola, del docente o la copertina del volume; senza foto, quella dell’Accademia. Prima avvisi e pagine istituzionali non ne avevano nessuna.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Descrizioni per Google della lunghezza giusta. Le pagine senza sommario usano l’inizio del testo: scrivere il sommario resta la scelta migliore.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'I corsi con lo stesso nome si distinguono anche su Google: il titolo della pagina ora ha il nome del docente.',
+      },
+      {
+        tipo: 'corretto',
+        testo: 'Nei riassunti degli avvisi le parole divise da un a capo non si attaccano più.',
+      },
+    ],
+    pr: [142],
+  },
+  {
+    versione: '0.63.3',
+    data: '2026-12-23',
+    titolo: 'Mappa dei contatti',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Quando la mappa è aperta resta solo il pulsante di Google per aprirla in Maps: il nostro si vede solo prima, quando la mappa non è ancora caricata.',
+      },
+    ],
+    pr: [144],
   },
   {
     versione: '0.63.2',

@@ -80,6 +80,13 @@ Configurazione su [UptimeRobot](https://uptimerobot.com) (piano Free, ammesso an
 
 Durante un aggiornamento da `main` il sito resta offline qualche secondo: un singolo avviso subito rientrato non richiede interventi.
 
+## Motori di ricerca
+
+- `/sitemap.xml` (`src/lib/sitemap.ts`) elenca le pagine pubbliche leggendo il database: una nuova collezione con pagine proprie va aggiunta lì. `/robots.txt` è in `src/app/robots.ts`.
+- Titolo, descrizione, indirizzo canonico e anteprima social di una scheda si fanno con `metadati()` di `src/lib/seo.ts`, non scrivendo `openGraph` a mano: Next non lo unisce a quello del layout e l'immagine si perde.
+- Dati strutturati: `src/lib/dati-strutturati.ts`; le briciole di pane li generano da sole.
+- Gli indirizzi completi usano `NEXT_PUBLIC_SERVER_URL`, letto durante la build: al cambio di dominio serve un nuovo deploy.
+
 ## Accesso con Google
 
 Si entra solo con un account Google Workspace `@albertina.academy` (flusso OAuth 2.0 / OpenID Connect con PKCE, codice in `src/auth/`). L’account viene creato al primo accesso:

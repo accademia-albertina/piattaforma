@@ -1,5 +1,8 @@
 import Link from 'next/link'
 
+import { datiBriciole } from '@/lib/dati-strutturati'
+
+import { DatiStrutturati } from '../DatiStrutturati/DatiStrutturati'
 import styles from './Breadcrumbs.module.css'
 
 export type Crumb = { label: string; href?: string }
@@ -22,6 +25,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           )
         })}
       </ol>
+      <DatiStrutturati dati={datiBriciole(items)} />
     </nav>
   )
 }

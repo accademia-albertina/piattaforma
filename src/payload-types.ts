@@ -1222,6 +1222,9 @@ export interface Tesi {
   livello: 'triennio' | 'biennio';
   annoAccademico: string;
   sessione?: ('estiva' | 'autunnale' | 'invernale' | 'straordinaria') | null;
+  /**
+   * Nome e cognome, senza “Prof.”: al salvataggio il sito lo toglie da solo.
+   */
   relatore?: string | null;
   /**
    * Se più di uno, separali con una virgola.
