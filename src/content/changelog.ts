@@ -27,6 +27,28 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.63.2',
+    data: '2026-12-23',
+    titolo: 'Verifica di sicurezza',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Regole di accesso più precise: l’email di un account la cambia solo un amministratore, bozze e versioni precedenti si leggono solo dal pannello.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'I moduli del sito e lo sportello della segreteria hanno limiti più solidi contro gli invii automatici.',
+      },
+      {
+        tipo: 'migliorato',
+        testo: 'Il docente elimina solo gli appelli che ha aggiunto lui, non quelli della segreteria.',
+      },
+    ],
+    pr: [141],
+  },
+  {
     versione: '0.63.1',
     data: '2026-12-23',
     titolo: 'Accessibilità: seconda verifica',

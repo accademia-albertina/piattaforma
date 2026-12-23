@@ -54,6 +54,11 @@ const contentSecurityPolicy = [
   ...(isDev ? [] : ['upgrade-insecure-requests']),
 ].join('; ')
 
+// File caricati (immagini, SVG, PDF): mai script. Va scritta qui perché queste intestazioni
+// sostituiscono quelle, più strette, messe da Payload e dall'adattatore di Drive.
+const cspFile =
+  "script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: contentSecurityPolicy },
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
@@ -129,7 +134,14 @@ const nextConfig: NextConfig = {
     ]
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Dopo la regola generale: a parità di intestazione vale l'ultima
+      {
+        source: '/api/:collezione/file/:nome*',
+        headers: [{ key: 'Content-Security-Policy', value: cspFile }],
+      },
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

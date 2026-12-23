@@ -27,6 +27,9 @@ const adminOrSelf: Access = ({ req }) => {
 
 const adminOnlyField: FieldAccess = ({ req }) => isAdmin(req.user)
 
+/** Nome e cognome finiscono negli elenchi dei docenti: lo studente non li cambia da solo. */
+const campoPersonale: FieldAccess = ({ req }) => canAccessBackend(req.user)
+
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Utente', plural: 'Utenti' },
@@ -42,6 +45,8 @@ export const Users: CollectionConfig = {
   auth: {
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
+    // Una richiesta di nuova password ogni 5 minuti per account
+    forgotPassword: { minRequestInterval: 5 * 60 * 1000 },
     tokenExpiration: 8 * 60 * 60,
     cookies: { sameSite: 'Lax', secure: process.env.NODE_ENV === 'production' },
   },
@@ -52,8 +57,26 @@ export const Users: CollectionConfig = {
     read: adminOrSelf,
     update: adminOrSelf,
     delete: adminOnly,
+    unlock: adminOnly,
   },
   hooks: {
+    // Chi entra solo con Google non riceve l'email per la password: non gli servirebbe. La
+    // risposta resta uguale, per non dire quali account esistono.
+    beforeOperation: [
+      async ({ args, operation, req }) => {
+        if (operation !== 'forgotPassword' || !ssoAttivo()) return args
+        const email = (args as { data?: { email?: unknown } }).data?.email
+        const { docs } = await req.payload.find({
+          collection: 'users',
+          where: { email: { equals: String(email ?? '').trim().toLowerCase() } },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+          req,
+        })
+        return puoUsareLaPassword(docs[0]) ? args : { ...args, disableEmail: true }
+      },
+    ],
     // Con Google configurato, la password vale solo per gli admin (accesso di emergenza) e per
     // gli account di prova. L'accesso con Google non passa da qui: apre la sessione direttamente
     // (src/auth/sessione.ts).
@@ -121,8 +144,17 @@ export const Users: CollectionConfig = {
         },
       },
     },
-    { name: 'nome', type: 'text' },
-    { name: 'cognome', type: 'text' },
+    {
+      // Dall'email dipendono matricola, livello e collegamento con Google: la cambia solo un admin.
+      // Il resto del campo (obbligatorio, unico) lo mette Payload.
+      name: 'email',
+      type: 'email',
+      required: true,
+      unique: true,
+      access: { update: adminOnlyField },
+    },
+    { name: 'nome', type: 'text', access: { update: campoPersonale } },
+    { name: 'cognome', type: 'text', access: { update: campoPersonale } },
     {
       name: 'roles',
       label: 'Ruoli',
