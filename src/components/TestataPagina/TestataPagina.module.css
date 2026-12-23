@@ -48,6 +48,13 @@
   hyphens: auto;
 }
 
+/* Titoli lunghi come frasi (avvisi): a misura “display” occupavano mezzo schermo */
+.testata[data-dimensione='compatto'] .titolo {
+  font-size: var(--font-size-3xl);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
 .sommario {
   max-width: 44rem;
   margin: var(--space-4) 0 0;

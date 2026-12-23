@@ -71,6 +71,7 @@ import { correggiLinkMortiWp } from './seed/link-morti-wp'
 import { correzioniRevisione } from './seed/correzioni-revisione'
 import { aggiornaInformative } from './seed/informative'
 import { aggiornaAccessibilita } from './seed/accessibilita'
+import { aggiornaPaginaTesi } from './seed/pagina-tesi'
 import { aggiornaPermalink } from './seed/permalink'
 import { allineaVoceArchivioTesi, supervisoriTesiIniziali } from './seed/archivio-tesi'
 import { importaAlbertinaPress } from './seed/albertina-press'
@@ -262,6 +263,8 @@ export default buildConfig({
       .then(() => aggiornaInformative(payload))
       // Dichiarazione e Segnalazioni di accessibilità (2026-12-22)
       .then(() => aggiornaAccessibilita(payload))
+      // Pagina Tesi: consegna online al posto del vecchio form (2026-12-23)
+      .then(() => aggiornaPaginaTesi(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
       // Voce Archivio tesi sotto Studente solo se l'archivio è aperto; supervisori iniziali

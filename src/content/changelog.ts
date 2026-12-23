@@ -27,14 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.61.0',
+    versione: '0.63.0',
     data: '2026-12-23',
-    titolo: 'Il virtual tour dentro il sito',
+    titolo: 'Il virtual tour dentro il sito, con il modello 3D della sede',
     voci: [
       {
         tipo: 'nuovo',
         testo:
-          'Il virtual tour ha una pagina sua, Accademia → Virtual tour, e si visita senza uscire dal sito. Si carica solo quando si preme “Entra nel tour”. I suoi file restano dove sono, su tour.albertina-academy.it, quindi non pesano sulla piattaforma.',
+          'Il virtual tour ha una pagina sua, Accademia → Virtual tour. Si parte da un modello 3D del palazzo e dell’isolato, che si gira e si apre piano per piano: scegliendo un ambiente con le foto a 360 gradi si entra nel tour già in quel punto, senza uscire dal sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Sotto il modello c’è l’elenco degli ambienti con le miniature, utile da telefono, da tastiera e con i lettori di schermo. I file del tour restano su tour.albertina-academy.it e si caricano solo entrando.',
       },
       {
         tipo: 'migliorato',
@@ -43,6 +48,60 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [140],
+  },
+  {
+    versione: '0.61.2',
+    data: '2026-12-23',
+    titolo: 'Link ai Crediti nel footer',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Il link alla pagina Crediti compare in fondo al footer, dopo Stato del sito: prima mancava perché il menu salvato nel pannello non lo aveva.',
+      },
+    ],
+    pr: [137],
+  },
+  {
+    versione: '0.61.1',
+    data: '2026-12-23',
+    titolo: 'Pagina Tesi: istruzioni per la consegna online',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Nella pagina Studente → Tesi non c’è più l’avviso “Form in manutenzione”: al suo posto i quattro passi per consegnare la tesi e il link a Consegna la tesi.',
+      },
+    ],
+    pr: [139],
+  },
+  {
+    versione: '0.61.0',
+    data: '2026-12-23',
+    titolo: 'Pagine più piene: indice di pagina, avvisi, orari e sezioni piccole',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Le pagine lunghe senza menu laterale (Open Days, Guide, Assistenza, Privacy…) hanno l’indice “In questa pagina”: da computer resta visibile a destra mentre si scorre, da telefono è una tendina.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Nella pagina di un avviso ci sono a destra categorie e scuole, il pulsante Stampa e gli ultimi avvisi della stessa categoria.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Orari e calendari è una griglia unica a tutta larghezza; la scheda degli appelli d’esame dice quanti sono in programma.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le sezioni con poche pagine (Dottorati, Erasmus) hanno schede larghe su due colonne.',
+      },
+    ],
+    pr: [136],
   },
   {
     versione: '0.60.0',

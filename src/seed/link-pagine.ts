@@ -116,6 +116,15 @@ export async function aggiornaLinkPagine(payload: Payload) {
     data.colonne = colonneTour
     cambiato = true
   }
+  // I Crediti chiudono il footer (Fede, 2026-12-23)
+  const conStato = data.footerLegale as Voce[]
+  if (!conStato.some((v) => v.url === PERCORSI.crediti)) {
+    data.footerLegale = [
+      ...conStato,
+      { etichetta: 'Crediti', tipo: 'percorso', url: PERCORSI.crediti },
+    ]
+    cambiato = true
+  }
   if (!cambiato) return
   await payload.updateGlobal({ slug: 'navigazione', data, overrideAccess: true })
   payload.logger.info('Menu: link alle pagine istituzionali aggiornati.')

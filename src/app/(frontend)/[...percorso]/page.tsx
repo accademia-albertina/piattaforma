@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 
-import { Alert, Blocchi, Breadcrumbs, LoghiPagina, TestataPagina } from '@/components'
+import { Alert, Blocchi, Breadcrumbs, IndicePagina, LoghiPagina, TestataPagina } from '@/components'
 import { aTuttaLarghezza } from '@/components/Blocchi/Blocchi'
+import { MINIMO_TITOLI_INDICE, titoliPagina } from '@/lib/indice-pagina'
 import { loghiPagina } from '@/lib/loghi-pagine'
 import { antenati, sottopagine, trovaPagina } from '@/lib/pagine'
 import { indirizzoDaWp } from '@/lib/redirect-wp'
@@ -69,7 +70,11 @@ export default async function PaginaIstituzionale({ params }: Props) {
   const corpo = blocchi.filter((b) => !laterale(b) && !aTuttaLarghezza(b))
   const loghi = loghiPagina(pagina.percorso ?? '')
   const conSezione = vicine.length > 1
-  const conLato = contatti.length > 0 || conSezione
+  // Pagine senza menu della sezione né contatti (es. Open Days, Privacy): la colonna a destra
+  // ospita l'indice dei titoli, se la pagina è abbastanza lunga da averne bisogno
+  const titoli = !conSezione && contatti.length === 0 ? titoliPagina(corpo) : []
+  const conIndice = titoli.length >= MINIMO_TITOLI_INDICE
+  const conLato = contatti.length > 0 || conSezione || conIndice
 
   return (
     <>
@@ -100,6 +105,12 @@ export default async function PaginaIstituzionale({ params }: Props) {
           {contatti.length > 0 ? (
             <div className={styles.contatti}>
               <Blocchi blocchi={contatti} variante="scheda" />
+            </div>
+          ) : null}
+
+          {conIndice ? (
+            <div className={styles.indice}>
+              <IndicePagina titoli={titoli} />
             </div>
           ) : null}
 
@@ -143,7 +154,8 @@ export default async function PaginaIstituzionale({ params }: Props) {
                 {figlie.length} {figlie.length === 1 ? 'pagina' : 'pagine'}
               </p>
             </div>
-            <ul>
+            {/* Con poche pagine le schede si allargano su due colonne, così la fila è piena */}
+            <ul data-poche={figlie.length <= 4 ? true : undefined}>
               {figlie.map((f) => {
                 const contenuto = (
                   <>
