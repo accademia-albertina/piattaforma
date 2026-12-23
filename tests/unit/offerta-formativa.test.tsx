@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { PianiCorso, ScuoleCorso } from '@/components'
@@ -161,6 +161,36 @@ describe('Offerta formativa: componenti', () => {
       'Pittura',
       'Scultura',
     ])
+    expect(await axeViolations(container)).toEqual([])
+    // Ogni icona ha il suo nome; PAI e NTA come sigle, nome intero per i lettori di schermo
+    rerender(
+      <ScuoleCorso
+        scuole={[
+          {
+            id: 1,
+            nome: 'Progettazione Artistica per l’Impresa',
+            slug: 'progettazione-artistica-per-limpresa',
+          },
+          { id: 2, nome: 'Nuove Tecnologie dell’Arte', slug: 'nuove-tecnologie-dellarte' },
+          { id: 3, nome: 'Pittura', slug: 'pittura' },
+          { id: 4, nome: 'Scultura', slug: 'scultura' },
+        ]}
+        totale={10}
+      />,
+    )
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent?.trim())).toEqual([
+      'PAIProgettazione Artistica per l’Impresa',
+      'NTANuove Tecnologie dell’Arte',
+      'Pittura',
+      'Scultura',
+    ])
+    expect(screen.getAllByText('PAI')[0].getAttribute('aria-hidden')).toBe('true')
+    expect(await axeViolations(container)).toEqual([])
+    // Da telefono, con più scuole, l'elenco con i nomi sta in una tendina chiusa
+    const tendina = screen.getByRole('button', { name: '4 scuole' })
+    expect(tendina.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(tendina)
+    expect(tendina.getAttribute('aria-expanded')).toBe('true')
     expect(await axeViolations(container)).toEqual([])
     rerender(<ScuoleCorso scuole={[{ id: 1, nome: 'Pittura', slug: 'pittura' }]} totale={1} />)
     expect(container.textContent).toBe('Tutte le scuole')

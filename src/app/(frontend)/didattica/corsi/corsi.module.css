@@ -99,6 +99,19 @@
   border-bottom: 2px solid var(--color-heading);
 }
 
+/* Da computer l'intestazione resta attaccata sotto l'header mentre si scorre (Fede 2026-12-22).
+   Il filetto è un'ombra: con border-collapse il bordo non segue la cella sticky. */
+@media (min-width: 48rem) {
+  .table thead th {
+    position: sticky;
+    top: var(--altezza-header-compatto);
+    z-index: 1;
+    background: var(--color-bg);
+    border-bottom: 0;
+    box-shadow: inset 0 -2px 0 var(--color-heading);
+  }
+}
+
 .table tbody th {
   font-weight: var(--font-weight-regular);
 }

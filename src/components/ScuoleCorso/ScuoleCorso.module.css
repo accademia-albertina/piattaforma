@@ -1,8 +1,9 @@
+/* Una scuola per riga, sempre icona + nome: stessa lettura con una o con più scuole */
 .elenco {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-start;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -12,6 +13,7 @@
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
+  line-height: var(--line-height-snug);
 }
 
 .icona {
@@ -19,30 +21,13 @@
   color: var(--color-heading);
 }
 
-.piu {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-muted);
-}
-
 .vuoto {
   color: var(--color-text-muted);
 }
 
-/* Da computer: nome corto con poche scuole, altrimenti solo icone (il nome resta per i lettori di
-   schermo); le prime `max` */
+/* Da computer: nome corto (PAI, NTA…); quello intero resta per i lettori di schermo */
 @media (min-width: 48rem) {
-  .elenco.conNome {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-  }
-
   .intero {
-    display: none;
-  }
-
-  .elenco:not(.conNome) .nome {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -50,29 +35,90 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-
-  .elenco li.oltre {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
 
-/* Da telefono: una scuola per riga con il nome, niente “+N” */
+/* Da telefono: nome intero */
 @media (max-width: 47.99rem) {
   .elenco {
-    flex-direction: column;
-    align-items: flex-start;
     margin-top: var(--space-1);
-  }
-
-  .piu {
-    display: none !important;
   }
 
   .breve {
     display: none;
+  }
+}
+
+/* Tendina da telefono: icone + freccia, si apre sull'elenco con i nomi */
+.apri {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--target-min);
+  margin-block: calc(-1 * var(--space-2));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-heading);
+  font: inherit;
+  cursor: pointer;
+}
+
+.apri[data-focus-visible] {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.iconeChiuse {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.freccia {
+  flex: none;
+  transition: transform var(--duration-fast) ease;
+}
+
+.tendina[data-expanded] .freccia {
+  transform: rotate(180deg);
+}
+
+.tendina {
+  display: inline;
+}
+
+/* Aperta: accanto a “Scuola:” resta solo la freccia, sotto l'elenco con i nomi */
+.tendina[data-expanded] .iconeChiuse {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .soloTelefono {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .soloComputer {
+    display: none;
+  }
+}
+
+/* La tendina segue “Scuola:” sulla stessa riga */
+@media (max-width: 47.99rem) {
+  .soloTelefono {
+    display: inline;
+  }
+}
+
+/* Da telefono anche la scuola singola sta sulla riga di “Scuola:”, come la tendina */
+@media (max-width: 47.99rem) {
+  .elenco.una {
+    display: inline-flex;
+    margin-top: 0;
+    vertical-align: middle;
+  }
+
+  .apri {
+    vertical-align: middle;
   }
 }
