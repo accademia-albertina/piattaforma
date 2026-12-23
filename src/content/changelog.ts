@@ -55,7 +55,7 @@ export const CHANGELOG: Versione[] = [
           'Il modello 3D non ha più buchi: facciate sul cortile, terrazza, tetti, Rotonda, giardino e campanile vicino somigliano di più al vero.',
       },
     ],
-    pr: [144],
+    pr: [146],
   },
   {
     versione: '0.63.2',
