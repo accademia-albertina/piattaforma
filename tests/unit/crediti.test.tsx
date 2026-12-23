@@ -15,7 +15,7 @@ afterEach(() => {
 })
 
 const SLIDE = [1, 2, 3].map((n) => ({
-  src: `/crediti/presentazione/00${n}.webp`,
+  src: `/crediti/presentazione/00${n}.avif`,
   titolo: `Slide ${n}`,
   testo: `Testo ${n}`,
 }))

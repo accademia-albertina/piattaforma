@@ -8,7 +8,7 @@ const meta = {
   args: {
     titolo: 'Il nuovo sito dell’Accademia Albertina',
     slides: [1, 2, 3].map((n) => ({
-      src: `/crediti/presentazione/${String(n).padStart(3, '0')}.webp`,
+      src: `/crediti/presentazione/${String(n).padStart(3, '0')}.avif`,
       titolo: `Slide di prova ${n}`,
       testo: `Testo della slide di prova ${n}.\nSeconda riga.`,
     })),

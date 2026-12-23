@@ -9,6 +9,8 @@ import styles from './SfogliaSlide.module.css'
 export type Slide = {
   /** Indirizzo dell'immagine della slide (16:9). */
   src: string
+  /** Altre misure della stessa immagine (srcset), così il browser sceglie quella nitida per lo schermo. */
+  srcSet?: string
   /** Titolo della slide: testo alternativo dell'immagine. */
   titolo: string
   /** Testo completo della slide, per chi non vede l'immagine o vuole copiarlo. */
@@ -20,6 +22,9 @@ type Props = {
   /** Nome della presentazione, per lo screen reader. */
   titolo: string
 }
+
+/** La slide occupa la larghezza dello schermo; a schermo intero può superare il contenitore. */
+const MISURE = '100vw'
 
 /** Numero della slide nell'indirizzo (#12), così si può condividere una slide precisa. */
 const leggiHash = () => window.location.hash
@@ -55,7 +60,13 @@ export function SfogliaSlide({ slides, titolo }: Props) {
   // Carica in anticipo la slide successiva, così il passaggio è immediato
   useEffect(() => {
     const prossima = slides[indice + 1]
-    if (prossima) new window.Image().src = prossima.src
+    if (!prossima) return
+    const immagine = new window.Image()
+    if (prossima.srcSet) {
+      immagine.sizes = MISURE
+      immagine.srcset = prossima.srcSet
+    }
+    immagine.src = prossima.src
   }, [indice, slides])
 
   const vai = useCallback(
@@ -106,9 +117,17 @@ export function SfogliaSlide({ slides, titolo }: Props) {
           aria-roledescription="slide"
           aria-label={`${indice + 1} di ${totale}: ${slide.titolo}`}
         >
-          {/* Immagini statiche già ottimizzate (WebP 1600×900): niente elaborazione sul server */}
+          {/* Immagini statiche già ottimizzate (AVIF): niente elaborazione sul server */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={slide.src} alt={slide.titolo} width={1600} height={900} className={styles.immagine} />
+          <img
+            src={slide.src}
+            srcSet={slide.srcSet}
+            sizes={slide.srcSet ? MISURE : undefined}
+            alt={slide.titolo}
+            width={2880}
+            height={1620}
+            className={styles.immagine}
+          />
         </div>
 
         <div className={styles.comandi}>
