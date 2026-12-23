@@ -10,6 +10,9 @@ import { PERCORSI } from '@/lib/percorsi'
 
 export const DATA_INFORMATIVE = '22 dicembre 2026'
 
+/** L'Informativa privacy è cambiata dopo le altre: durata degli account studente. */
+export const DATA_PRIVACY = '23 dicembre 2026'
+
 export const EMAIL_PRIVACY = 'privacy@albertina.academy'
 export const EMAIL_RPD = 'dpo@albertina.academy'
 
@@ -25,12 +28,22 @@ export const ARCHIVIO_TESI_VECCHIO =
 export const ARCHIVIO_TESI =
   'Non è pubblico: per ora lo consultano solo i supervisori nominati dall’Accademia; non compare nei motori di ricerca né nella ricerca del sito.'
 
+/**
+ * Durata degli account (Fede 2026-12-23, src/lib/account-studenti.ts). Come sopra, il testo
+ * vecchio serve alla correzione una tantum. Se cambiano le regole, cambia anche qui.
+ */
+export const DURATA_ACCOUNT_VECCHIA =
+  'L’accesso dura 8 ore. I dati restano finché hai un rapporto con l’Accademia e un account istituzionale attivo.'
+export const DURATA_ACCOUNT =
+  'L’accesso dura 8 ore. Gli studenti accedono al sito per 4 anni accademici (Laurea) o 3 (Laurea Magistrale) dall’immatricolazione, fino al 31 marzo successivo, dopo l’ultima sessione di tesi; chi ha bisogno di più tempo può chiedere una proroga alla segreteria didattica. A partire da 3 mesi dopo la consegna della tesi, quando è stata verificata, gli amministratori cancellano l’account con il profilo di studio e le iscrizioni a corsi ed esami; la tesi resta nell’archivio. Negli altri casi i dati restano finché hai un rapporto con l’Accademia e un account istituzionale attivo.'
+
 export const PRIVACY = {
   titolo: 'Informativa privacy',
-  sommario: 'Quali dati personali tratta il sito, perché, per quanto tempo e come esercitare i tuoi diritti.',
+  sommario:
+    'Quali dati personali tratta il sito, perché, per quanto tempo e come esercitare i tuoi diritti.',
   html: `
 <p>Questa informativa spiega quali dati personali tratta il sito dell’Accademia Albertina, perché e per quanto tempo, chi li può vedere e come puoi esercitare i tuoi diritti (articoli 13 e 14 del Regolamento UE 2016/679, “GDPR”, e Codice in materia di protezione dei dati personali, D.lgs. 196/2003). Per cookie, mappe, video e statistiche c’è la <a href="/cookie-policy">Cookie policy</a>.</p>
-<p>Ultimo aggiornamento: ${DATA_INFORMATIVE}.</p>
+<p>Ultimo aggiornamento: ${DATA_PRIVACY}.</p>
 
 <h2>Chi tratta i tuoi dati</h2>
 <p><strong>Titolare del trattamento</strong> è l’Accademia Albertina di Belle Arti di Torino, ${CONTATTI.indirizzo.join(', ')}, codice fiscale ${CONTATTI.codiceFiscale}, nella persona del legale rappresentante pro tempore. Scrivi a <a href="mailto:${EMAIL_PRIVACY}">${EMAIL_PRIVACY}</a> oppure via PEC a <a href="mailto:${CONTATTI.pec}">${CONTATTI.pec}</a>.</p>
@@ -43,7 +56,7 @@ export const PRIVACY = {
 <p>Quando apri una pagina, il server registra in automatico l’indirizzo IP, la data e l’ora, la pagina richiesta, l’esito e il tipo di browser. Servono a far funzionare il sito, a proteggerlo da abusi e attacchi e a risolvere i guasti; non li usiamo per riconoscerti. Restano nei registri del fornitore di hosting al massimo 30 giorni, salvo che servano ad accertare un attacco o un reato.</p>
 
 <h3>Accesso con l’account dell’Accademia</h3>
-<p>Al sito si accede solo con l’account Google istituzionale (@albertina.academy): non ci sono password del sito. All’accesso Google ci comunica indirizzo email, nome e cognome; il sito li conserva con il ruolo (studente, docente, personale) e i dati delle sessioni attive. Per gli studenti il livello (Laurea o Laurea Magistrale) si ricava dall’indirizzo email. L’accesso dura 8 ore. I dati restano finché hai un rapporto con l’Accademia e un account istituzionale attivo.</p>
+<p>Al sito si accede solo con l’account Google istituzionale (@albertina.academy): non ci sono password del sito. All’accesso Google ci comunica indirizzo email, nome e cognome; il sito li conserva con il ruolo (studente, docente, personale) e i dati delle sessioni attive. Per gli studenti il livello (Laurea o Laurea Magistrale) si ricava dall’indirizzo email. ${DURATA_ACCOUNT}</p>
 
 <h3>Iscrizioni a corsi ed esami</h3>
 <p>Al primo accesso ogni studente compila il proprio profilo di studio (scuola, indirizzo, anno di immatricolazione, esame a scelta): serve a proporre solo i corsi del suo piano di studi. Lo vedono lo studente e gli uffici della didattica, che possono correggerlo.</p>
@@ -119,7 +132,8 @@ export const COOKIE = {
 
 export const NOTE_LEGALI = {
   titolo: 'Note legali',
-  sommario: 'Chi gestisce il sito, valore dei contenuti, riuso di testi e dati, codice sorgente e link esterni.',
+  sommario:
+    'Chi gestisce il sito, valore dei contenuti, riuso di testi e dati, codice sorgente e link esterni.',
   /** Testo che segna la versione nuova (vedi aggiornaInformative). */
   marcatore: 'EUPL 1.2',
   html: `

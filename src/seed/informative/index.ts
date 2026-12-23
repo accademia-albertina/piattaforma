@@ -15,6 +15,10 @@ import {
   ARCHIVIO_TESI,
   ARCHIVIO_TESI_VECCHIO,
   COOKIE,
+  DATA_INFORMATIVE,
+  DATA_PRIVACY,
+  DURATA_ACCOUNT,
+  DURATA_ACCOUNT_VECCHIA,
   EMAIL_PRIVACY,
   NOTE_LEGALI,
   PRIVACY,
@@ -23,6 +27,16 @@ import {
 export const PERCORSO_PRIVACY = 'privacy-policy'
 export const PERCORSO_COOKIE = 'cookie-policy'
 export const PERCORSO_NOTE_LEGALI = 'termini-e-condizioni'
+
+/**
+ * Frasi della privacy già pubblicata da aggiornare una volta sola: chi può vedere l’archivio tesi
+ * (2026-12-22) e la durata degli account studente (2026-12-23). Se qualcuno le ha riscritte nel
+ * pannello non si toccano.
+ */
+const CORREZIONI_PRIVACY = [
+  [ARCHIVIO_TESI_VECCHIO, ARCHIVIO_TESI],
+  [DURATA_ACCOUNT_VECCHIA, DURATA_ACCOUNT],
+] as const
 
 const CONTESTO = { importazione: true, disableRevalidate: true }
 
@@ -56,21 +70,27 @@ export async function aggiornaInformative(payload: Payload) {
     })
     payload.logger.info('Informativa privacy aggiornata per la nuova piattaforma.')
   } else if (privacy) {
-    // Correzione una tantum: l’archivio tesi non è più aperto a tutti gli account (2026-12-22)
     const json = JSON.stringify(privacy.blocchi ?? [])
-    if (json.includes(ARCHIVIO_TESI_VECCHIO)) {
+    const daCorreggere = CORREZIONI_PRIVACY.filter(([vecchio]) => json.includes(vecchio))
+    if (daCorreggere.length) {
+      const nuovo = daCorreggere.reduce(
+        (testo, [vecchio, corretto]) => testo.split(vecchio).join(corretto),
+        json.split(`aggiornamento: ${DATA_INFORMATIVE}`).join(`aggiornamento: ${DATA_PRIVACY}`),
+      )
       await payload.update({
         collection: 'pagine',
         id: privacy.id,
         data: {
-          blocchi: JSON.parse(json.split(ARCHIVIO_TESI_VECCHIO).join(ARCHIVIO_TESI)),
+          blocchi: JSON.parse(nuovo),
           _status: 'published',
         },
         depth: 0,
         overrideAccess: true,
         context: CONTESTO,
       })
-      payload.logger.info('Informativa privacy: corretto il paragrafo sull’archivio delle tesi.')
+      payload.logger.info(
+        'Informativa privacy: aggiornati archivio delle tesi o durata degli account.',
+      )
     }
   }
 

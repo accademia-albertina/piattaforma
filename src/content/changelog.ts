@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.67.2',
+    data: '2026-12-23',
+    titolo: 'Informativa privacy: durata degli account degli studenti',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'L’Informativa privacy dice fino a quando gli studenti accedono al sito e quando si cancellano gli account dopo la tesi. Il testo segue le regole di Sistema → Account degli studenti, da accendere prima del lancio.',
+      },
+    ],
+    pr: [149],
+  },
+  {
     versione: '0.67.1',
     data: '2026-12-23',
     titolo: 'Presentazione più nitida e aggiornata',
