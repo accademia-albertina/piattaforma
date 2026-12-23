@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.60.1',
+    data: '2026-12-23',
+    titolo: 'Link ai Crediti nel footer',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Il link alla pagina Crediti compare in fondo al footer, dopo Stato del sito: prima mancava perché il menu salvato nel pannello non lo aveva.',
+      },
+    ],
+    pr: [0],
+  },
+  {
     versione: '0.59.3',
     data: '2026-12-23',
     titolo: 'Presentazione del progetto aggiornata',
