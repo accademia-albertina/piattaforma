@@ -17,6 +17,11 @@ export const SESSIONI_TESI = [
   { value: 'straordinaria', label: 'Straordinaria' },
 ] as const
 
+export const STATI_TESI = [
+  { value: 'approvata', label: 'Verificata' },
+  { value: 'da-verificare', label: 'Da verificare' },
+] as const
+
 export const nomeSessione = (valore?: string | null) =>
   SESSIONI_TESI.find((s) => s.value === valore)?.label ?? null
 
@@ -57,7 +62,7 @@ export const Tesi: CollectionConfig = {
     group: 'Didattica',
     description:
       'Tesi discusse in Accademia, con il PDF. Le vede solo chi ha un account sulla piattaforma (studenti, docenti, personale), in /studente/tesi/archivio: non sono pubbliche.',
-    defaultColumns: ['titolo', 'autore', 'scuola', 'annoAccademico', 'visibile'],
+    defaultColumns: ['titolo', 'autore', 'scuola', 'annoAccademico', 'stato', 'visibile'],
     listSearchableFields: ['titolo', 'autore', 'relatore', 'paroleChiave'],
   },
   defaultSort: '-annoAccademico',
@@ -198,6 +203,67 @@ export const Tesi: CollectionConfig = {
         description:
           'Togli la spunta per nasconderla (es. in attesa del consenso): resta solo nel pannello.',
       },
+    },
+    {
+      name: 'stato',
+      label: 'Verifica',
+      type: 'select',
+      defaultValue: 'approvata',
+      index: true,
+      options: STATI_TESI.map((s) => ({ ...s })),
+      admin: {
+        position: 'sidebar',
+        description:
+          'Le tesi consegnate dagli studenti arrivano “Da verificare”: controlla dati e PDF, poi scegli “Verificata”.',
+      },
+    },
+    {
+      // Consegna dello studente da “La mia area” (src/lib/consegna-tesi-server.ts)
+      type: 'collapsible',
+      label: 'Consegnata dallo studente',
+      admin: {
+        position: 'sidebar',
+        condition: (data) => Boolean(data?.consegna?.studente),
+      },
+      fields: [
+        {
+          name: 'consegna',
+          type: 'group',
+          label: false,
+          fields: [
+            {
+              name: 'studente',
+              label: 'Account dello studente',
+              type: 'relationship',
+              relationTo: 'users',
+              unique: true,
+              index: true,
+              access: { update: () => false },
+              admin: { readOnly: true, disableBulkEdit: true },
+            },
+            {
+              name: 'consegnataIl',
+              label: 'Consegnata il',
+              type: 'date',
+              access: { update: () => false },
+              admin: {
+                readOnly: true,
+                disableBulkEdit: true,
+                date: { pickerAppearance: 'dayAndTime', displayFormat: 'd MMMM yyyy, HH:mm' },
+              },
+            },
+            {
+              name: 'ricaricaConsentita',
+              label: 'Consenti un nuovo caricamento',
+              type: 'checkbox',
+              admin: {
+                description:
+                  'Lo studente potrà caricare di nuovo la tesi una volta: il nuovo PDF sostituisce questo, che finisce nel cestino di Drive.',
+              },
+            },
+          ],
+        },
+      ],
     },
     slugField('titolo'),
     {

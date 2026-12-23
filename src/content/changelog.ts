@@ -27,6 +27,78 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.61.0',
+    data: '2026-12-23',
+    titolo: 'Pagine più piene: indice di pagina, avvisi, orari e sezioni piccole',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Le pagine lunghe senza menu laterale (Open Days, Guide, Assistenza, Privacy…) hanno l’indice “In questa pagina”: da computer resta visibile a destra mentre si scorre, da telefono è una tendina.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Nella pagina di un avviso ci sono a destra categorie e scuole, il pulsante Stampa e gli ultimi avvisi della stessa categoria.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Orari e calendari è una griglia unica a tutta larghezza; la scheda degli appelli d’esame dice quanti sono in programma.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Le sezioni con poche pagine (Dottorati, Erasmus) hanno schede larghe su due colonne.',
+      },
+    ],
+    pr: [136],
+  },
+  {
+    versione: '0.60.0',
+    data: '2026-12-23',
+    titolo: 'Gli studenti consegnano la tesi da soli',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'In La mia area → Consegna la tesi lo studente carica il PDF della sua tesi (al massimo 100 MB) con titolo, sottotitolo, relatore e correlatore. Si fa una volta sola: prima dell’invio un controllo automatico (PDF vero, peso, niente titoli in maiuscolo) e una finestra di riepilogo da confermare. Scuola, livello, anno accademico e sessione li calcola il sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'La tesi consegnata entra subito nell’archivio come “Da verificare”: i supervisori controllano dati e PDF e scelgono “Verificata”. Se lo studente ha sbagliato, la spunta “Consenti un nuovo caricamento” gli permette di ricaricarla una volta. Chi consegna vede solo la sua ricevuta, non l’archivio.',
+      },
+    ],
+    pr: [135],
+  },
+  {
+    versione: '0.59.4',
+    data: '2026-12-23',
+    titolo: 'Programmi dei corsi completi, come sul sito attuale',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'I programmi dei corsi (obiettivi e contenuti, bibliografia, altre informazioni, esoneri e revisioni) sono di nuovo uguali a quelli del sito attuale: con la prima importazione molti si fermavano al primo paragrafo. Si aggiornano da soli all’avvio; quello che un docente ha già cambiato nel pannello resta com’è.',
+      },
+    ],
+    pr: [133],
+  },
+  {
+    versione: '0.59.3',
+    data: '2026-12-23',
+    titolo: 'Presentazione del progetto aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF in Crediti rifiniti: immagini allineate e a tutta altezza, schermate da telefono più pulite, pagine dei colori e della tipografia più incisive, foto della sede sulle slide generiche, Contatti e indirizzi per sezione segnati come attivi.',
+      },
+    ],
+    pr: [131],
+  },
+  {
     versione: '0.59.2',
     data: '2026-12-23',
     titolo: 'Informativa privacy: archivio delle tesi',

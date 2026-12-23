@@ -39,6 +39,7 @@ import * as migration_20261222_155239_informative_cookie from './20261222_155239
 import * as migration_20261222_160819_import_tesi from './20261222_160819_import_tesi'
 import * as migration_20261222_210840_archivio_supervisori from './20261222_210840_archivio_supervisori'
 import * as migration_20261222_211000_maiuscolo_tesi from './20261222_211000_maiuscolo_tesi'
+import * as migration_20261222_213149_consegna_tesi from './20261222_213149_consegna_tesi'
 
 export const migrations = [
   {
@@ -245,5 +246,10 @@ export const migrations = [
     up: migration_20261222_211000_maiuscolo_tesi.up,
     down: migration_20261222_211000_maiuscolo_tesi.down,
     name: '20261222_211000_maiuscolo_tesi',
+  },
+  {
+    up: migration_20261222_213149_consegna_tesi.up,
+    down: migration_20261222_213149_consegna_tesi.down,
+    name: '20261222_213149_consegna_tesi',
   },
 ]

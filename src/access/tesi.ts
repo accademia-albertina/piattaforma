@@ -1,4 +1,4 @@
-import type { Access, Payload, PayloadRequest } from 'payload'
+import type { Access, Payload, PayloadRequest, Where } from 'payload'
 
 /**
  * Archivio tesi, mai pubblico. Decisione di Fede del 2026-12-22: per ora lo vedono e lo curano
@@ -34,7 +34,13 @@ export async function puoConsultareArchivio(payload: Payload, user: MaybeUser | 
 export const leggiTesi: Access = async ({ req }: { req: PayloadRequest }) => {
   if (!req.user) return false
   if (supervisoreTesi(req.user)) return true
-  if (await archivioTesiAperto(req.payload)) return { visibile: { equals: true } }
+  // Le consegne ancora da verificare restano ai supervisori
+  if (await archivioTesiAperto(req.payload)) {
+    const verificate: Where = {
+      and: [{ visibile: { equals: true } }, { stato: { not_equals: 'da-verificare' } }],
+    }
+    return verificate
+  }
   return false
 }
 
