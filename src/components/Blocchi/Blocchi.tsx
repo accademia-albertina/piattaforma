@@ -408,6 +408,19 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
             cosa="la mappa"
             azione="Mostra la mappa"
             className={styles.mappaSegnaposto}
+            // Solo prima di aprire la mappa: dentro la mappa c'è già “Apri in Maps” di Google
+            alternativa={
+              <a
+                className={styles.apriMappa}
+                href={`https://www.google.com/maps/search/?api=1&query=${q}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apri in Google Maps
+                <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
+                <span className="visually-hidden"> (si apre in una nuova scheda)</span>
+              </a>
+            }
           >
             <iframe
               title={`Mappa di Google: ${nome}, ${b.indirizzo}`}
@@ -416,17 +429,6 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </ContenutoEsterno>
-          {/* Pulsante sopra la mappa, in alto a destra: lì Google non mette controlli */}
-          <a
-            className={styles.apriMappa}
-            href={`https://www.google.com/maps/search/?api=1&query=${q}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Apri in Google Maps
-            <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
-            <span className="visually-hidden"> (si apre in una nuova scheda)</span>
-          </a>
         </section>
       )
     }
