@@ -1,18 +1,15 @@
-import type { StaticImageData } from 'next/image'
-
-import acquerello from '@/assets/pinacoteca/articoli/acquerello.webp'
-import restauro from '@/assets/pinacoteca/articoli/restauro.webp'
 import type { Mostra } from '@/lib/mostre'
 
 /**
- * Mostre, eventi e approfondimenti, ripresi dagli articoli del sito attuale (2026-12-23).
+ * Mostre, eventi e approfondimenti, ripresi dagli articoli del sito attuale  (2026-12-23), da importare una volta sola nel pannello.
  * Nel corpo: «## » apre un titolo, «- » una voce di elenco, _corsivo_ e [link](indirizzo).
  */
 export type Evento = Mostra & {
   slug: string
   tipo: 'mostra' | 'evento'
   corpo: string[]
-  immagine?: StaticImageData
+  /** File in immagini/. */
+  immagine?: string
   alt?: string
 }
 
@@ -21,7 +18,8 @@ export type Approfondimento = {
   titolo: string
   testo: string
   corpo: string[]
-  immagine?: StaticImageData
+  /** File in immagini/. */
+  immagine?: string
   alt?: string
   /** Video YouTube, caricati solo al clic. */
   video?: string[]
@@ -140,7 +138,7 @@ export const EVENTI: Evento[] = [
       'Materiali a carico dei partecipanti, da acquistare presso colorifici o negozi di belle arti solo al momento della conferma dell’attivazione del workshop.',
       'Informazioni e prenotazioni: [pinacoteca.albertina@coopculture.it](mailto:pinacoteca.albertina@coopculture.it), [011 0897370](tel:+390110897370), tutti i giorni dalle 10 alle 18 tranne il mercoledì.',
     ],
-    immagine: acquerello,
+    immagine: 'acquerello.webp',
     alt: 'Una mano dipinge ad acquerello una figura in abiti rossi, accanto a una tavolozza',
   },
 ]
@@ -150,7 +148,7 @@ export const APPROFONDIMENTI: Approfondimento[] = [
     slug: 'esau-e-giacobbe-un-restauro',
     titolo: 'Esaù e Giacobbe: le fasi di un restauro',
     testo: 'Come il restauro ha portato ad attribuire a Francesco Bassano una tela dei depositi.',
-    immagine: restauro,
+    immagine: 'restauro.webp',
     alt: 'Una restauratrice in guanti e camice lavora sulla superficie del dipinto',
     corpo: [
       '## Il soggetto',

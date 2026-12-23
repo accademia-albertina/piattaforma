@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.71.0',
+    data: '2026-12-23',
+    titolo: 'La Pinacoteca si aggiorna dal pannello',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nel menu del pannello c’è il gruppo Pinacoteca: opere della collezione, mostre ed eventi, orari e prezzi. Ogni modifica si vede subito sul sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nuovo ruolo Pinacoteca, per chi cura il museo: vede solo queste sezioni e i file che carica.',
+      },
+    ],
+    pr: [155],
+  },
+  {
     versione: '0.70.0',
     data: '2026-12-23',
     titolo: 'Le pagine della Pinacoteca',

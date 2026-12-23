@@ -4,7 +4,7 @@ import Image from 'next/image'
 import ingresso from '@/assets/pinacoteca/storia/ingresso.webp'
 import salaRossa from '@/assets/pinacoteca/sala-rossa.webp'
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
-import { GRATUITA, RIDUZIONI, VISITA } from '@/content/pinacoteca'
+import { euro, leggiVisita } from '@/lib/pinacoteca'
 
 import styles from '../pagine.module.css'
 import { homePinacoteca, metadatiPagina, radicePinacoteca } from '../sito'
@@ -18,12 +18,13 @@ export const generateMetadata = () =>
 
 export default async function Visita() {
   const radice = await radicePinacoteca()
+  const visita = await leggiVisita()
   return (
     <>
       <TestataMuseo
         occhiello="Visita"
         titolo="Vieni in Pinacoteca"
-        sommario={`Aperta dalle ${VISITA.apertura} alle ${VISITA.chiusura}, tutti i giorni tranne il ${VISITA.giornoChiuso.toLowerCase()}.`}
+        sommario={`Aperta dalle ${visita.apertura} alle ${visita.chiusura}, tutti i giorni tranne ${visita.tranne}.`}
         sfondo={salaRossa}
         briciole={[{ label: 'Home', href: await homePinacoteca() }, { label: 'Visita' }]}
       />
@@ -35,25 +36,25 @@ export default async function Visita() {
               <div>
                 <dt>Orari</dt>
                 <dd>
-                  {VISITA.apertura} – {VISITA.chiusura}, anche nei festivi. Ultimo ingresso alle{' '}
-                  {VISITA.ultimoIngresso}.
+                  {visita.apertura} – {visita.chiusura}, anche nei festivi. Ultimo ingresso alle{' '}
+                  {visita.ultimoIngresso}.
                 </dd>
               </div>
               <div>
                 <dt>Chiusura</dt>
-                <dd>{VISITA.giornoChiuso}</dd>
+                <dd>{visita.giornoChiuso}</dd>
               </div>
               <div>
                 <dt>Intero</dt>
-                <dd>{VISITA.intero}&nbsp;€</dd>
+                <dd>{euro(visita.intero)}</dd>
               </div>
               <div>
                 <dt>Ridotto</dt>
-                <dd>{VISITA.ridotto}&nbsp;€</dd>
+                <dd>{euro(visita.ridotto)}</dd>
               </div>
               <div>
                 <dt>Scuole</dt>
-                <dd>{VISITA.scuole}&nbsp;€ a studente</dd>
+                <dd>{euro(visita.scuole)} a studente</dd>
               </div>
             </dl>
             <p className={styles.nota}>
@@ -61,7 +62,7 @@ export default async function Visita() {
             </p>
             <div className={styles.azioni}>
               <a
-                href={VISITA.biglietti}
+                href={visita.biglietti}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primario"
@@ -84,7 +85,7 @@ export default async function Visita() {
           <section aria-labelledby="ridotto">
             <h2 id="ridotto">Chi paga il ridotto</h2>
             <ul className={styles.voci}>
-              {RIDUZIONI.map((v) => (
+              {visita.riduzioni.map((v) => (
                 <li key={v}>{v}</li>
               ))}
             </ul>
@@ -92,7 +93,7 @@ export default async function Visita() {
           <section aria-labelledby="gratis">
             <h2 id="gratis">Chi entra gratis</h2>
             <ul className={styles.voci}>
-              {GRATUITA.map((v) => (
+              {visita.gratuita.map((v) => (
                 <li key={v}>{v}</li>
               ))}
             </ul>
@@ -103,11 +104,11 @@ export default async function Visita() {
           <section aria-labelledby="dove">
             <h2 id="dove">Dove siamo</h2>
             <p>
-              {VISITA.via}, {VISITA.cap} {VISITA.citta}
+              {visita.via}, {visita.cap} {visita.citta}
             </p>
             <div className={styles.azioni}>
               <a
-                href={VISITA.mappa}
+                href={visita.mappa}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-secondario"
@@ -122,8 +123,8 @@ export default async function Visita() {
             <h2 id="aiuto">Informazioni e accessibilità</h2>
             <p>
               Se hai bisogno di assistenza durante la visita, scrivici o chiamaci prima di venire:{' '}
-              <a href={`mailto:${VISITA.email}`}>{VISITA.email}</a>,{' '}
-              <a href={VISITA.telefono.href}>{VISITA.telefono.label}</a>.
+              <a href={`mailto:${visita.email}`}>{visita.email}</a>,{' '}
+              <a href={visita.telefono.href}>{visita.telefono.label}</a>.
             </p>
             <p>
               Vieni con una classe, un gruppo o dei bambini? Vai a{' '}

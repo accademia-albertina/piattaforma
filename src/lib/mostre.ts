@@ -55,6 +55,16 @@ const giorno = (data: string, anno: boolean) =>
 /** “29 ottobre – 8 dicembre 2026”, oppure “Fino al 13 dicembre 2026”. */
 export function periodoMostra({ inizio, fine }: Pick<Mostra, 'inizio' | 'fine'>) {
   if (inizio === fine) return giorno(fine, true)
-  if (inizio) return `${giorno(inizio, inizio.slice(0, 4) !== fine.slice(0, 4))} – ${giorno(fine, true)}`
+  if (inizio)
+    return `${giorno(inizio, inizio.slice(0, 4) !== fine.slice(0, 4))} – ${giorno(fine, true)}`
   return `Fino ${/-(?:08|11)$/.test(fine) ? 'all’' : 'al '}${giorno(fine, true)}`
+}
+
+/** Codice di un video da un indirizzo di YouTube (watch, youtu.be, embed, shorts). */
+export function idYoutube(indirizzo?: string | null): string | null {
+  const m =
+    /^https:\/\/(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:\S*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})(?:[?&#]\S*)?$/.exec(
+      indirizzo?.trim() ?? '',
+    )
+  return m?.[1] ?? null
 }

@@ -93,7 +93,8 @@ Il sito della Pinacoteca Albertina è servito dalla stessa applicazione, su un d
 
 - `PINACOTECA_DOMINI` elenca i domini separati da virgola (es. `pinacotecalbertina.it,www.pinacotecalbertina.it`): il primo è il principale, gli altri rimandano lì. Su questi domini rispondono solo le pagine della Pinacoteca: niente pannello, API o pagine dell’Accademia.
 - Senza dominio il sito si vede su `/pinacoteca`, solo in anteprima (`ANTEPRIMA_PASSWORD`) e in sviluppo; in produzione quell’indirizzo dà 404.
-- Pagine in `src/app/(pinacoteca)`, componenti in `src/components/pinacoteca`, testi e orari in `src/content/pinacoteca.ts`. Stile: gli stessi token, con le differenze in `src/styles/pinacoteca.css`.
+- Pagine in `src/app/(pinacoteca)`, componenti in `src/components/pinacoteca`, testi fissi in `src/content/pinacoteca`. Stile: gli stessi token, con le differenze in `src/styles/pinacoteca.css`.
+- Opere, mostre ed eventi, orari e prezzi si modificano dal pannello (ruoli Amministratore, Redazione e Pinacoteca) e si leggono da `src/lib/pinacoteca.ts`. Con `SEED_DEMO` i contenuti iniziali di `src/seed/pinacoteca` entrano solo se le raccolte sono vuote.
 - I redirect di `next.config.ts` valgono prima del proxy, quindi su entrambi i domini: un indirizzo della Pinacoteca non può coincidere con uno di quelli.
 
 ## Accesso con Google

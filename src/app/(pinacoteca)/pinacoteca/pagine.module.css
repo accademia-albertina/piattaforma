@@ -25,6 +25,27 @@
   font-size: var(--font-size-xs);
 }
 
+/* Testi scritti nel pannello */
+.testo {
+  max-width: var(--measure);
+}
+
+.testo > :first-child {
+  margin-top: 0;
+}
+
+.testo > :last-child {
+  margin-bottom: 0;
+}
+
+.testo h2 {
+  margin-block: var(--space-6) var(--space-3);
+}
+
+.testo li::marker {
+  color: var(--color-oro);
+}
+
 /* Il testo che segue una tabella o un elenco non sta appoggiato all'ultimo filetto */
 :is(.dati, .tabella, .voci, .opere) + p,
 .provenienza {

@@ -30,7 +30,8 @@
   z-index: 2;
 }
 
-.interno :global(.eyebrow) {
+/* “p” rende la regola più forte di quella del sito, qualunque sia l’ordine dei fogli di stile */
+.interno p:global(.eyebrow) {
   color: inherit;
 }
 

@@ -3,9 +3,9 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
-import { TestoMuseo } from '@/components/pinacoteca/TestoMuseo'
+import { Testo } from '@/components/Testo/Testo'
 import { VideoYoutube } from '@/components/VideoYoutube/VideoYoutube'
-import { APPROFONDIMENTI } from '@/content/pinacoteca/articoli'
+import { leggiApprofondimenti } from '@/lib/pinacoteca'
 
 import styles from '../../pagine.module.css'
 import { homePinacoteca, metadatiPagina, radicePinacoteca } from '../../sito'
@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 const cerca = async ({ params }: Props) => {
   const { slug } = await params
-  return APPROFONDIMENTI.find((a) => a.slug === slug) ?? notFound()
+  return (await leggiApprofondimenti()).find((a) => a.slug === slug) ?? notFound()
 }
 
 export async function generateMetadata(props: Props) {
@@ -46,8 +46,8 @@ export default async function PaginaApprofondimento(props: Props) {
             className={`${styles.foto} ${styles.fotoArticolo}`}
           />
         )}
-        <TestoMuseo blocchi={a.corpo} />
-        {a.video && (
+        {a.corpo && <Testo data={a.corpo} className={styles.testo} />}
+        {a.video.length > 0 && (
           <div className={styles.video}>
             {a.video.map((id, i) => (
               <VideoYoutube key={id} id={id} titolo={`${a.titolo}, video ${i + 1}`} />

@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
-import { EVENTI } from '@/content/pinacoteca/articoli'
-import { COLLEZIONE } from '@/content/pinacoteca/collezione'
+import cartone from '@/assets/pinacoteca/cartoni/323.webp'
+import { componiVisita } from '@/lib/pinacoteca-dati'
+import { EVENTI } from '@/seed/pinacoteca/articoli'
+import { COLLEZIONE } from '@/seed/pinacoteca/collezione'
 import '@/styles/pinacoteca.css'
 
 import { ElencoMostre } from './ElencoMostre'
@@ -47,6 +49,7 @@ export const Testata: Story = {
 export const Footer: Story = {
   render: () => (
     <FooterPinacoteca
+      visita={componiVisita({})}
       accademia="https://albertina.academy"
       legale={[{ label: 'Privacy', href: '/privacy-policy' }]}
     />
@@ -56,7 +59,12 @@ export const Footer: Story = {
 export const Opera: Story = {
   render: () => (
     <div style={{ maxWidth: '20rem', padding: 'var(--space-4)', background: 'var(--color-carta)' }}>
-      <SchedaOpera autore={COLLEZIONE[0].autore} {...COLLEZIONE[0].opere[0]} href="#" />
+      <SchedaOpera
+        autore={COLLEZIONE[0].autore}
+        {...COLLEZIONE[0].opere[0]}
+        immagine={cartone}
+        href="#"
+      />
     </div>
   ),
 }
@@ -92,7 +100,7 @@ export const OperaIngrandibile: Story = {
   render: () => (
     <div style={{ maxWidth: '30rem', padding: 'var(--space-4)' }}>
       <ImmagineOpera
-        immagine={COLLEZIONE[0].opere[0].immagine!}
+        immagine={cartone}
         alt="I due santi vescovi in piedi"
         titolo="Filippo Lippi, Sant’Agostino e Sant’Ambrogio"
         sizes="30rem"

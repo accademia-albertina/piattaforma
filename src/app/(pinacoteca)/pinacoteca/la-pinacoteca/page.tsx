@@ -2,8 +2,9 @@ import Image from 'next/image'
 
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
 import { TestoMuseo } from '@/components/pinacoteca/TestoMuseo'
-import { ORGANIZZAZIONE, VISITA } from '@/content/pinacoteca'
+import { ORGANIZZAZIONE } from '@/content/pinacoteca'
 import { FONTE_STORIA, STORIA } from '@/content/pinacoteca/storia'
+import { leggiVisita } from '@/lib/pinacoteca'
 
 import styles from '../pagine.module.css'
 import { homePinacoteca, metadatiPagina } from '../sito'
@@ -16,6 +17,7 @@ export const generateMetadata = () =>
   )
 
 export default async function LaPinacoteca() {
+  const visita = await leggiVisita()
   return (
     <>
       <TestataMuseo
@@ -72,19 +74,19 @@ export default async function LaPinacoteca() {
               <div>
                 <dt>Indirizzo</dt>
                 <dd>
-                  {VISITA.via}, {VISITA.cap} {VISITA.citta}
+                  {visita.via}, {visita.cap} {visita.citta}
                 </dd>
               </div>
               <div>
                 <dt>Telefono</dt>
                 <dd>
-                  <a href={VISITA.telefono.href}>{VISITA.telefono.label}</a>
+                  <a href={visita.telefono.href}>{visita.telefono.label}</a>
                 </dd>
               </div>
               <div>
                 <dt>Email</dt>
                 <dd>
-                  <a href={`mailto:${VISITA.email}`}>{VISITA.email}</a>
+                  <a href={`mailto:${visita.email}`}>{visita.email}</a>
                 </dd>
               </div>
             </dl>

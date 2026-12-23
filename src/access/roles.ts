@@ -11,6 +11,7 @@ export const ROLES = [
   'amministrativo',
   'erasmus',
   'biblioteca',
+  'pinacoteca',
   'docente',
   'dottorando',
   'studente',
@@ -26,6 +27,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   amministrativo: 'Ufficio amministrativo',
   erasmus: 'Ufficio Erasmus',
   biblioteca: 'Biblioteca',
+  pinacoteca: 'Pinacoteca',
   docente: 'Docente',
   dottorando: 'Dottorando',
   studente: 'Studente',
@@ -100,6 +102,7 @@ export const BACKEND_ROLES: Role[] = [
   'amministrativo',
   'erasmus',
   'biblioteca',
+  'pinacoteca',
   'docente',
 ]
 

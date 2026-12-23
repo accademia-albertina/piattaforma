@@ -389,7 +389,9 @@ export async function pianoPerLaMiaArea(
       .map((d) => (typeof d === 'object' ? d.nomeCompleto : null))
       .filter(Boolean)
       .join(', ')
-    return [{ id, titolo: c.titolo, href: percorsoCorso(c.slug), docenti, iscritto: iscritto.has(id) }]
+    return [
+      { id, titolo: c.titolo, href: percorsoCorso(c.slug), docenti, iscritto: iscritto.has(id) },
+    ]
   }
 
   const gruppi = (['1', '2', '3', 'scelta'] as AnnoVoce[])

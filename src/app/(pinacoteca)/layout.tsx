@@ -5,7 +5,8 @@ import { SkipLink, TornaSu } from '@/components'
 import { FooterPinacoteca } from '@/components/pinacoteca/FooterPinacoteca'
 import { TestataPinacoteca } from '@/components/pinacoteca/TestataPinacoteca'
 import { Visualizzatore } from '@/components/Visualizzatore/Visualizzatore'
-import { DESCRIZIONE_PINACOTECA, NOME_PINACOTECA, VISITA } from '@/content/pinacoteca'
+import { DESCRIZIONE_PINACOTECA, NOME_PINACOTECA } from '@/content/pinacoteca'
+import { leggiVisita } from '@/lib/pinacoteca'
 import { URL_SITO } from '@/lib/seo'
 import '@/styles/global.css'
 import '@/styles/pinacoteca.css'
@@ -48,6 +49,7 @@ export const viewport: Viewport = { themeColor: '#5b1b1b' }
 export default async function LayoutPinacoteca({ children }: { children: React.ReactNode }) {
   const home = await homePinacoteca()
   const radice = await radicePinacoteca()
+  const visita = await leggiVisita()
   const voci = [
     { label: 'Visita', href: `${radice}/visita` },
     { label: 'Mostre ed eventi', href: `${radice}/mostre` },
@@ -73,7 +75,7 @@ export default async function LayoutPinacoteca({ children }: { children: React.R
           home={home}
           accademia={URL_SITO}
           voci={voci}
-          servizi={[{ label: 'Biglietti', href: VISITA.biglietti, esterno: true }]}
+          servizi={[{ label: 'Biglietti', href: visita.biglietti, esterno: true }]}
         />
         <main id="contenuto" tabIndex={-1}>
           {/* Solo in stampa: carta intestata, come sul sito dell'Accademia */}
@@ -88,6 +90,7 @@ export default async function LayoutPinacoteca({ children }: { children: React.R
           {children}
         </main>
         <FooterPinacoteca
+          visita={visita}
           accademia={URL_SITO}
           legale={[
             { label: 'Privacy', href: `${URL_SITO}/privacy-policy` },

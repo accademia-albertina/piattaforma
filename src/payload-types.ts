@@ -71,6 +71,8 @@ export interface Config {
     avvisi: Avviso;
     domande: Domanda;
     pubblicazioni: Pubblicazione;
+    mostre: MostraPinacoteca;
+    opere: Opera;
     corsi: Corso;
     docenti: Docente;
     dottorandi: Dottorando;
@@ -110,6 +112,8 @@ export interface Config {
     avvisi: AvvisiSelect<false> | AvvisiSelect<true>;
     domande: DomandeSelect<false> | DomandeSelect<true>;
     pubblicazioni: PubblicazioniSelect<false> | PubblicazioniSelect<true>;
+    mostre: MostreSelect<false> | MostreSelect<true>;
+    opere: OpereSelect<false> | OpereSelect<true>;
     corsi: CorsiSelect<false> | CorsiSelect<true>;
     docenti: DocentiSelect<false> | DocentiSelect<true>;
     dottorandi: DottorandiSelect<false> | DottorandiSelect<true>;
@@ -143,6 +147,7 @@ export interface Config {
   globals: {
     navigazione: Navigazione;
     home: Home;
+    'orari-pinacoteca': OrariPinacoteca;
     'sportello-segreteria': SportelloSegreteria;
     'regole-iscrizioni': RegoleIscrizioni;
     'archivio-tesi': ImpostazioniArchivioTesi;
@@ -154,6 +159,7 @@ export interface Config {
   globalsSelect: {
     navigazione: NavigazioneSelect<false> | NavigazioneSelect<true>;
     home: HomeSelect<false> | HomeSelect<true>;
+    'orari-pinacoteca': OrariPinacotecaSelect<false> | OrariPinacotecaSelect<true>;
     'sportello-segreteria': SportelloSegreteriaSelect<false> | SportelloSegreteriaSelect<true>;
     'regole-iscrizioni': RegoleIscrizioniSelect<false> | RegoleIscrizioniSelect<true>;
     'archivio-tesi': ArchivioTesiSelect<false> | ArchivioTesiSelect<true>;
@@ -335,6 +341,7 @@ export interface User {
         | 'amministrativo'
         | 'erasmus'
         | 'biblioteca'
+        | 'pinacoteca'
         | 'docente'
         | 'dottorando'
         | 'studente'
@@ -1021,6 +1028,124 @@ export interface Pubblicazione {
   slug?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Mostre, eventi e approfondimenti del sito della Pinacoteca. “In arrivo”, “In corso” e “Conclusa” si aggiornano da soli con le date.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mostre".
+ */
+export interface MostraPinacoteca {
+  id: number;
+  titolo: string;
+  /**
+   * Una frase: compare negli elenchi, sotto il titolo e su Google.
+   */
+  sommario: string;
+  /**
+   * Facoltativa. Solo se avete i diritti per pubblicarla.
+   */
+  immagine?: (number | null) | Media;
+  testo?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  video?:
+    | {
+        indirizzo: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Gli approfondimenti non hanno date e stanno nella pagina Collezione.
+   */
+  tipo: 'mostra' | 'evento' | 'approfondimento';
+  /**
+   * Vuoto se la mostra è già aperta: si legge “Fino al…”.
+   */
+  inizio?: string | null;
+  fine?: string | null;
+  /**
+   * Solo se non è l’intera Pinacoteca, es. “Sale 11 e 12”.
+   */
+  luogo?: string | null;
+  sito?: string | null;
+  /**
+   * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * La collezione sul sito della Pinacoteca: una scheda per autore.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "opere".
+ */
+export interface Opera {
+  id: number;
+  autore: string;
+  /**
+   * Es. “Firenze, 1406 – Spoleto, 1469”.
+   */
+  vita?: string | null;
+  /**
+   * Il primo è quello mostrato nell’elenco della collezione.
+   */
+  dipinti: {
+    titolo: string;
+    tecnica: string;
+    inventario?: string | null;
+    /**
+     * Il dipinto intero, non ritagliato. Il testo alternativo si scrive nella scheda del file. Se la riproduzione non è libera lascia vuoto: resta la scheda con il testo.
+     */
+    immagine?: (number | null) | Media;
+    id?: string | null;
+  }[];
+  testo?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  provenienza?: string | null;
+  /**
+   * Tra i capolavori: se ne vedono al massimo quattro.
+   */
+  inHome?: boolean | null;
+  /**
+   * I numeri più bassi vengono prima.
+   */
+  ordine?: number | null;
+  /**
+   * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Corsi e programmi per anno accademico. Vicedirezione e admin creano i corsi e assegnano i docenti; il docente aggiorna il programma.
@@ -1819,6 +1944,14 @@ export interface PayloadLockedDocument {
         value: number | Pubblicazione;
       } | null)
     | ({
+        relationTo: 'mostre';
+        value: number | MostraPinacoteca;
+      } | null)
+    | ({
+        relationTo: 'opere';
+        value: number | Opera;
+      } | null)
+    | ({
         relationTo: 'corsi';
         value: number | Corso;
       } | null)
@@ -2259,6 +2392,56 @@ export interface PubblicazioniSelect<T extends boolean = true> {
   slug?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mostre_select".
+ */
+export interface MostreSelect<T extends boolean = true> {
+  titolo?: T;
+  sommario?: T;
+  immagine?: T;
+  testo?: T;
+  video?:
+    | T
+    | {
+        indirizzo?: T;
+        id?: T;
+      };
+  tipo?: T;
+  inizio?: T;
+  fine?: T;
+  luogo?: T;
+  sito?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "opere_select".
+ */
+export interface OpereSelect<T extends boolean = true> {
+  autore?: T;
+  vita?: T;
+  dipinti?:
+    | T
+    | {
+        titolo?: T;
+        tecnica?: T;
+        inventario?: T;
+        immagine?: T;
+        id?: T;
+      };
+  testo?: T;
+  provenienza?: T;
+  inHome?: T;
+  ordine?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3015,6 +3198,59 @@ export interface Home {
   createdAt?: string | null;
 }
 /**
+ * Si scrivono qui una volta sola e cambiano in tutto il sito della Pinacoteca appena salvi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orari-pinacoteca".
+ */
+export interface OrariPinacoteca {
+  id: number;
+  apertura?: string | null;
+  chiusura?: string | null;
+  ultimoIngresso?: string | null;
+  giornoChiuso?: ('lunedi' | 'martedi' | 'mercoledi' | 'giovedi' | 'venerdi' | 'sabato' | 'domenica') | null;
+  intero?: number | null;
+  ridotto?: number | null;
+  scuole?: number | null;
+  riduzioni?:
+    | {
+        voce: string;
+        id?: string | null;
+      }[]
+    | null;
+  gratuita?:
+    | {
+        voce: string;
+        id?: string | null;
+      }[]
+    | null;
+  proposte?:
+    | {
+        nome: string;
+        durata: string;
+        prezzo: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Su ogni visita o laboratorio.
+   */
+  scontoGruppi?: number | null;
+  /**
+   * Prenotazione del gruppo.
+   */
+  guidaAdulti?: number | null;
+  /**
+   * Prenotazione del gruppo.
+   */
+  guidaScuole?: number | null;
+  telefono?: string | null;
+  email?: string | null;
+  biglietti?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Giorni, orari e durata dei turni, documenti che si possono prenotare e giorni di chiusura. Le modifiche valgono subito sul sito; le prenotazioni già fatte restano.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3322,6 +3558,48 @@ export interface HomeSelect<T extends boolean = true> {
   tourTesto?: T;
   tourUrl?: T;
   tourFoto?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orari-pinacoteca_select".
+ */
+export interface OrariPinacotecaSelect<T extends boolean = true> {
+  apertura?: T;
+  chiusura?: T;
+  ultimoIngresso?: T;
+  giornoChiuso?: T;
+  intero?: T;
+  ridotto?: T;
+  scuole?: T;
+  riduzioni?:
+    | T
+    | {
+        voce?: T;
+        id?: T;
+      };
+  gratuita?:
+    | T
+    | {
+        voce?: T;
+        id?: T;
+      };
+  proposte?:
+    | T
+    | {
+        nome?: T;
+        durata?: T;
+        prezzo?: T;
+        id?: T;
+      };
+  scontoGruppi?: T;
+  guidaAdulti?: T;
+  guidaScuole?: T;
+  telefono?: T;
+  email?: T;
+  biglietti?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

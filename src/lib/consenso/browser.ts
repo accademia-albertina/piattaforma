@@ -48,8 +48,7 @@ export function cancellaCookieStatistiche() {
   const host = location.hostname
   const domini = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`]
   for (const n of nomi)
-    for (const d of domini)
-      document.cookie = `${n}=; Path=/; Max-Age=0${d ? `; Domain=${d}` : ''}`
+    for (const d of domini) document.cookie = `${n}=; Path=/; Max-Age=0${d ? `; Domain=${d}` : ''}`
 }
 
 export function salvaConsenso(scelte: Scelte) {

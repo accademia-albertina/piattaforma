@@ -4,10 +4,11 @@ import { notFound } from 'next/navigation'
 
 import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
-import { TestoMuseo } from '@/components/pinacoteca/TestoMuseo'
-import { NOME_PINACOTECA, VISITA } from '@/content/pinacoteca'
-import { EVENTI } from '@/content/pinacoteca/articoli'
+import { Testo } from '@/components/Testo/Testo'
+import { VideoYoutube } from '@/components/VideoYoutube/VideoYoutube'
+import { NOME_PINACOTECA, SEDE } from '@/content/pinacoteca'
 import { ETICHETTE_STATO, oggiATorino, periodoMostra, statoMostra } from '@/lib/mostre'
+import { leggiEventi } from '@/lib/pinacoteca'
 
 import styles from '../../pagine.module.css'
 import { homePinacoteca, metadatiPagina, radicePinacoteca, urlPinacoteca } from '../../sito'
@@ -16,7 +17,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 const cerca = async ({ params }: Props) => {
   const { slug } = await params
-  return EVENTI.find((e) => e.slug === slug) ?? notFound()
+  return (await leggiEventi()).find((e) => e.slug === slug) ?? notFound()
 }
 
 export async function generateMetadata(props: Props) {
@@ -41,7 +42,7 @@ export default async function PaginaMostra(props: Props) {
           location: {
             '@type': 'Place',
             name: e.luogo ?? NOME_PINACOTECA,
-            address: `${VISITA.via}, ${VISITA.cap} ${VISITA.citta}`,
+            address: `${SEDE.via}, ${SEDE.cap} ${SEDE.citta}`,
           },
         }}
       />
@@ -66,7 +67,14 @@ export default async function PaginaMostra(props: Props) {
                 className={`${styles.foto} ${styles.fotoArticolo}`}
               />
             )}
-            <TestoMuseo blocchi={e.corpo} />
+            {e.corpo && <Testo data={e.corpo} className={styles.testo} />}
+            {e.video.length > 0 && (
+              <div className={styles.video}>
+                {e.video.map((id, i) => (
+                  <VideoYoutube key={id} id={id} titolo={`${e.titolo}, video ${i + 1}`} />
+                ))}
+              </div>
+            )}
           </div>
           <aside aria-label="In breve">
             <dl className={styles.dati}>

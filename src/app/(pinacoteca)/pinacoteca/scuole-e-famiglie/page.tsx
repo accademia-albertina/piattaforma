@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 import visitaDisegnata from '@/assets/pinacoteca/articoli/visita-disegnata.webp'
 import { TestataMuseo } from '@/components/pinacoteca/TestataMuseo'
-import { PROPOSTE_GRUPPI, VISITA } from '@/content/pinacoteca'
+import { euro, leggiVisita } from '@/lib/pinacoteca'
 
 import styles from '../pagine.module.css'
 import { homePinacoteca, metadatiPagina, radicePinacoteca } from '../sito'
@@ -17,12 +17,13 @@ export const generateMetadata = () =>
 
 export default async function ScuoleEFamiglie() {
   const radice = await radicePinacoteca()
+  const visita = await leggiVisita()
   return (
     <>
       <TestataMuseo
         occhiello="Visita"
         titolo="Scuole, gruppi e famiglie"
-        sommario="Visite e laboratori tra le opere, tutti i giorni dalle 10 alle 18 tranne il mercoledì."
+        sommario={`Visite e laboratori tra le opere, tutti i giorni dalle ${visita.apertura} alle ${visita.chiusura} tranne ${visita.tranne}.`}
         briciole={[{ label: 'Home', href: await homePinacoteca() }, { label: 'Scuole e famiglie' }]}
       />
       <div className={`container ${styles.pagina}`}>
@@ -38,30 +39,30 @@ export default async function ScuoleEFamiglie() {
               </tr>
             </thead>
             <tbody>
-              {PROPOSTE_GRUPPI.map((p) => (
+              {visita.proposte.map((p) => (
                 <tr key={p.nome}>
                   <th scope="row">{p.nome}</th>
                   <td>{p.durata}</td>
-                  <td>{p.prezzo.replace(' ', '\u00a0')}</td>
+                  <td>{euro(p.prezzo)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <p className={styles.intro}>
-            Il prezzo è per gruppo, fino a 25 partecipanti. Si aggiunge l’ingresso: {VISITA.ridotto}
-            &nbsp;€ a persona per i gruppi di adulti, {VISITA.scuole}&nbsp;€ a studente per le
-            scuole. Insegnanti, persone con disabilità e accompagnatori entrano gratis. Se prenoti
-            due o più gruppi, anche in giorni diversi, c’è uno sconto di 10&nbsp;€ su ogni visita o
-            laboratorio.
+            Il prezzo è per gruppo, fino a 25 partecipanti. Si aggiunge l’ingresso:{' '}
+            {euro(visita.ridotto)} a persona per i gruppi di adulti, {euro(visita.scuole)} a
+            studente per le scuole. Insegnanti, persone con disabilità e accompagnatori entrano
+            gratis. Se prenoti due o più gruppi, anche in giorni diversi, c’è uno sconto di{' '}
+            {euro(visita.scontoGruppi)} su ogni visita o laboratorio.
           </p>
           <div className={styles.azioni}>
-            <a href={`mailto:${VISITA.email}`} className="btn btn-primario">
+            <a href={`mailto:${visita.email}`} className="btn btn-primario">
               <Mail strokeWidth={1.75} aria-hidden />
               Scrivi per prenotare
             </a>
-            <a href={VISITA.telefono.href} className="btn btn-secondario">
+            <a href={visita.telefono.href} className="btn btn-secondario">
               <Phone strokeWidth={1.75} aria-hidden />
-              {VISITA.telefono.label}
+              {visita.telefono.label}
             </a>
           </div>
         </section>
@@ -132,11 +133,11 @@ export default async function ScuoleEFamiglie() {
             <dl className={styles.dati}>
               <div>
                 <dt>Gruppo di adulti</dt>
-                <dd>15&nbsp;€</dd>
+                <dd>{euro(visita.guidaAdulti)}</dd>
               </div>
               <div>
                 <dt>Gruppo scolastico</dt>
-                <dd>10&nbsp;€</dd>
+                <dd>{euro(visita.guidaScuole)}</dd>
               </div>
             </dl>
           </section>
