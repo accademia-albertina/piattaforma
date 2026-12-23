@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.59.3',
+    versione: '0.59.5',
     data: '2026-12-23',
     titolo: 'Accessibilità: seconda verifica',
     voci: [
@@ -48,6 +48,32 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [138],
+  },
+  {
+    versione: '0.59.4',
+    data: '2026-12-23',
+    titolo: 'Programmi dei corsi completi, come sul sito attuale',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'I programmi dei corsi (obiettivi e contenuti, bibliografia, altre informazioni, esoneri e revisioni) sono di nuovo uguali a quelli del sito attuale: con la prima importazione molti si fermavano al primo paragrafo. Si aggiornano da soli all’avvio; quello che un docente ha già cambiato nel pannello resta com’è.',
+      },
+    ],
+    pr: [133],
+  },
+  {
+    versione: '0.59.3',
+    data: '2026-12-23',
+    titolo: 'Presentazione del progetto aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Presentazione e PDF in Crediti rifiniti: immagini allineate e a tutta altezza, schermate da telefono più pulite, pagine dei colori e della tipografia più incisive, foto della sede sulle slide generiche, Contatti e indirizzi per sezione segnati come attivi.',
+      },
+    ],
+    pr: [131],
   },
   {
     versione: '0.59.2',
