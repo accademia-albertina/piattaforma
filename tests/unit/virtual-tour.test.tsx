@@ -1,0 +1,109 @@
+import { existsSync, readFileSync } from 'node:fs'
+
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+
+import { VirtualTour } from '@/components'
+import { AMBIENTI } from '@/components/VirtualTour/ambienti'
+import { hrefTour, PERCORSI, percorsoAggiornato, URL_TOUR } from '@/lib/percorsi'
+import { conVirtualTour } from '@/seed/link-pagine'
+import { aggiornaLink } from '@/seed/permalink'
+
+import { axeViolations } from './axe'
+
+afterEach(cleanup)
+
+const foto = { src: '/scalone.webp', width: 1600, height: 900 }
+
+type Ring = number[]
+const modello = JSON.parse(readFileSync('public/virtual-tour/modello.json', 'utf8')) as {
+  ambienti: Record<string, { piano: number; p: Ring[][] }>
+}
+
+// In jsdom non c'è WebGL: si prova il percorso alternativo, con la foto e l'elenco
+describe('Virtual tour incorporato', () => {
+  beforeAll(() => {
+    Element.prototype.scrollIntoView = () => {}
+  })
+
+  it('carica il tour solo scegliendo un ambiente, già nel punto giusto, senza violazioni axe', async () => {
+    const { container } = render(<VirtualTour src={URL_TOUR} immagine={foto} />)
+    expect(container.querySelector('iframe')).toBeNull()
+    expect(await axeViolations(container)).toEqual([])
+
+    fireEvent.click(await screen.findByRole('button', { name: /^Aula A01/ }))
+    const tour = await screen.findByTitle(/Virtual tour.*Aula A01/)
+    expect(tour.getAttribute('src')).toBe(`${URL_TOUR}#media-name=A01_(3)`)
+    expect(document.activeElement).toBe(tour)
+
+    fireEvent.click(screen.getByRole('button', { name: /^Torna/ }))
+    expect(container.querySelector('iframe')).toBeNull()
+  })
+
+  it('scegliendo un piano l’elenco mostra solo i suoi ambienti', async () => {
+    render(<VirtualTour src={URL_TOUR} immagine={foto} />)
+    fireEvent.click(await screen.findByRole('radio', { name: 'Terzo piano' }))
+    expect(screen.getByRole('button', { name: /^Aula A31/ })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /^Aula A01/ })).toBeNull()
+  })
+
+  it('ha un link dichiarato per aprirlo a tutta pagina', () => {
+    render(<VirtualTour src={URL_TOUR} immagine={foto} />)
+    const link = screen.getByRole('link', { name: /tutta pagina.*nuova scheda/ })
+    expect(link.getAttribute('href')).toBe(URL_TOUR)
+  })
+
+  it('ogni ambiente ha la sua forma nel modello, allo stesso piano, e la miniatura se si visita', () => {
+    for (const a of AMBIENTI) {
+      expect(modello.ambienti[a.id]?.piano, a.id).toBe(a.piano)
+      if (a.foto) expect(existsSync(`public/virtual-tour/foto/${a.id}.webp`), a.id).toBe(true)
+    }
+  })
+})
+
+describe('Link al virtual tour', () => {
+  it('la home porta alla pagina del sito, ma rispetta un indirizzo diverso', () => {
+    expect(hrefTour(URL_TOUR)).toBe(PERCORSI.virtualTour)
+    expect(hrefTour('https://esempio.it/tour')).toBe('https://esempio.it/tour')
+  })
+
+  it('i link salvati al tour diventano interni; quelli a un punto preciso restano', () => {
+    const voce = {
+      etichetta: 'Virtual tour',
+      tipo: 'esterno',
+      url: 'https://tour.albertina-academy.it',
+    }
+    expect(aggiornaLink([voce])).toEqual({
+      valore: [{ etichetta: 'Virtual tour', tipo: 'percorso', url: PERCORSI.virtualTour }],
+      cambiati: 1,
+    })
+    expect(percorsoAggiornato(`${URL_TOUR}#media-name=A01_(1)`)).toBeNull()
+  })
+
+  it('entra nel menu Accademia dopo Storia e sedi, una volta sola', () => {
+    const colonne = [
+      {
+        gruppi: [
+          {
+            titolo: 'Accademia',
+            voci: [
+              {
+                etichetta: 'Storia e sedi',
+                tipo: 'percorso' as const,
+                url: '/accademia/storia-e-sedi',
+              },
+              { etichetta: 'Biblioteca', tipo: 'percorso' as const, url: '/accademia/biblioteca' },
+            ],
+          },
+        ],
+      },
+    ]
+    const nuove = conVirtualTour(colonne)
+    expect(nuove?.[0].gruppi?.[0].voci?.map((v) => v.etichetta)).toEqual([
+      'Storia e sedi',
+      'Virtual tour',
+      'Biblioteca',
+    ])
+    expect(conVirtualTour(nuove)).toBeNull()
+  })
+})

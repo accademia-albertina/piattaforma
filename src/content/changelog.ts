@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.62.1',
+    versione: '0.63.1',
     data: '2026-12-23',
     titolo: 'Accessibilità: seconda verifica',
     voci: [
@@ -39,7 +39,12 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'corretto',
         testo:
-          'Etichette del riquadro “Persone” nelle pagine delle scuole più leggibili; alcune pagine di corsi, avvisi, Albo e trasparenza non scorrono più di lato da telefono.',
+          'Etichette del riquadro “Persone” nelle pagine delle scuole più leggibili; alcune pagine di corsi, avvisi, Albo e trasparenza e il virtual tour non scorrono più di lato da telefono.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Consegna della tesi: se manca la scuola o il PDF, il cursore va subito lì.',
       },
       {
         tipo: 'corretto',
@@ -48,6 +53,29 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [138],
+  },
+  {
+    versione: '0.63.0',
+    data: '2026-12-23',
+    titolo: 'Il virtual tour dentro il sito, con il modello 3D della sede',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Il virtual tour ha una pagina sua, Accademia → Virtual tour. Si parte da un modello 3D del palazzo e dell’isolato, che si gira e si apre piano per piano: scegliendo un ambiente con le foto a 360 gradi si entra nel tour già in quel punto, senza uscire dal sito.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Sotto il modello c’è l’elenco degli ambienti con le miniature, utile da telefono, da tastiera e con i lettori di schermo. I file del tour restano su tour.albertina-academy.it e si caricano solo entrando.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'L’invito in fondo alla home, il footer e i link nelle pagine portano alla nuova pagina invece di aprire una nuova scheda.',
+      },
+    ],
+    pr: [140],
   },
   {
     versione: '0.62.0',

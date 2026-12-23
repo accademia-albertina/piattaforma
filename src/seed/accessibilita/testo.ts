@@ -10,6 +10,7 @@ import { EMAIL_ACCESSIBILITA_PREDEFINITA } from '@/lib/moduli'
 import { PERCORSI, percorsoSegnala } from '@/lib/percorsi'
 
 export const DATA_DICHIARAZIONE = '22 dicembre 2026'
+export const DATA_RIESAME = '23 dicembre 2026'
 
 export const PERCORSO_DICHIARAZIONE = 'dichiarazione-accessibilita'
 export const PERCORSO_SEGNALAZIONI = 'segnalazioni-di-accessibilita'
@@ -35,7 +36,7 @@ export const DICHIARAZIONE = {
 <h3>Casi di non conformità</h3>
 <ul>
 <li><strong>Documenti PDF.</strong> Molti documenti pubblicati negli anni (bandi, verbali, moduli, atti dell’Albo e dell’Amministrazione trasparente) sono scansioni o file senza struttura: un lettore di schermo può non leggerli, o leggerli senza titoli e tabelle. I documenti nuovi vengono pubblicati, quando possibile, anche come testo nella pagina, oltre che in PDF. Se ti serve un documento in formato accessibile puoi chiederlo con il <a href="${LINK_SEGNALA_ACCESSIBILITA}">modulo di segnalazione</a>.</li>
-<li><strong>Video.</strong> I video incorporati da YouTube non sono ancora stati controllati uno per uno: alcuni possono avere solo i sottotitoli generati automaticamente, o non avere l’audiodescrizione.</li>
+<li><strong>Video e virtual tour.</strong> I video incorporati da YouTube non sono ancora stati controllati uno per uno: alcuni possono avere solo i sottotitoli generati automaticamente, o non avere l’audiodescrizione. Nel virtual tour le foto a 360 gradi non hanno una descrizione e i pulsanti dentro il tour, fatto con 3DVista, non si raggiungono da tastiera: si può però entrare in ogni ambiente dall’elenco della pagina, girare la vista con le frecce e uscire con la tastiera.</li>
 <li><strong>Immagini nei contenuti importati.</strong> Una parte delle immagini arrivate dal vecchio sito ha un testo alternativo poco utile, per esempio il nome del file.</li>
 <li><strong>Pannello di gestione.</strong> Alcuni controlli del pannello (i menu a tendina con più scelte e le schede in cima alle schede di modifica) vengono dal sistema di gestione dei contenuti usato, Payload CMS, e non sono ancora pienamente utilizzabili con un lettore di schermo. Il sito corregge in automatico le etichette che mancano; il resto si correggerà con gli aggiornamenti del sistema.</li>
 </ul>
@@ -46,8 +47,8 @@ export const DICHIARAZIONE = {
 </ul>
 
 <h2>Redazione della dichiarazione</h2>
-<p>La dichiarazione è stata redatta il ${DATA_DICHIARAZIONE} sulla base di un’<strong>autovalutazione</strong> effettuata direttamente dall’Accademia: verifica con lo strumento axe-core (criteri WCAG 2.1 e 2.2, livelli A e AA) e con lo schermo largo 320 pixel (ingrandimento al 400%) di un campione di circa 200 pagine pubbliche di ogni tipo; verifica con axe-core delle pagine principali dell’area studenti e del pannello; prova da tastiera di menu, ricerca e collegamento al contenuto; controllo dei messaggi di errore dei moduli di contatto. Non è ancora stata fatta una prova completa con un lettore di schermo. I controlli automatici di accessibilità fanno parte delle verifiche eseguite a ogni modifica del codice del sito.</p>
-<p>La dichiarazione è stata riesaminata l’ultima volta il ${DATA_DICHIARAZIONE}. Viene riesaminata almeno una volta l’anno e a ogni cambiamento importante del sito.</p>
+<p>La dichiarazione è stata redatta il ${DATA_DICHIARAZIONE} sulla base di un’<strong>autovalutazione</strong> effettuata direttamente dall’Accademia: verifica con lo strumento axe-core (criteri WCAG 2.1 e 2.2, livelli A e AA) e con lo schermo largo 320 pixel (ingrandimento al 400%) di un campione di circa 200 pagine pubbliche di ogni tipo; verifica con axe-core delle pagine principali dell’area studenti e del pannello; prova da tastiera di menu, ricerca, collegamento al contenuto e virtual tour; controllo dei messaggi di errore dei moduli di contatto e di consegna della tesi. Non è ancora stata fatta una prova completa con un lettore di schermo. I controlli automatici di accessibilità fanno parte delle verifiche eseguite a ogni modifica del codice del sito.</p>
+<p>La dichiarazione è stata riesaminata l’ultima volta il ${DATA_RIESAME}. Viene riesaminata almeno una volta l’anno e a ogni cambiamento importante del sito.</p>
 
 <h2>Feedback e recapiti</h2>
 <p>Se trovi un contenuto che non riesci a usare, o vuoi ricevere un’informazione o un documento in un formato accessibile, scrivici con il <a href="${LINK_SEGNALA_ACCESSIBILITA}">modulo “Segnala un problema di accessibilità”</a>: indica la pagina, cosa non funziona e lo strumento che usi (per esempio il lettore di schermo o il browser). Le segnalazioni arrivano al Responsabile per la transizione al digitale, che risponde entro 30 giorni.</p>
@@ -76,6 +77,11 @@ export const SEGNALAZIONI = {
  * si correggono nella pagina già creata senza toccare il resto del testo.
  */
 export const CORREZIONI_DICHIARAZIONE: readonly (readonly [prima: string, dopo: string])[] = [
+  ['"Video."', '"Video e virtual tour."'],
+  [
+    'riesaminata l’ultima volta il 22 dicembre 2026',
+    `riesaminata l’ultima volta il ${DATA_RIESAME}`,
+  ],
   [
     'dall’allegato A alla norma UNI EN 301549:2018 (WCAG 2.1, livello AA)',
     'dall’allegato A alla norma UNI CEI EN 301549:2021 (WCAG 2.1, livello AA)',
@@ -86,7 +92,7 @@ export const CORREZIONI_DICHIARAZIONE: readonly (readonly [prima: string, dopo: 
   ],
   [
     'Alcuni video incorporati da YouTube hanno solo i sottotitoli generati automaticamente, che possono contenere errori, e non hanno l’audiodescrizione.',
-    'I video incorporati da YouTube non sono ancora stati controllati uno per uno: alcuni possono avere solo i sottotitoli generati automaticamente, o non avere l’audiodescrizione.',
+    'I video incorporati da YouTube non sono ancora stati controllati uno per uno: alcuni possono avere solo i sottotitoli generati automaticamente, o non avere l’audiodescrizione. Nel virtual tour le foto a 360 gradi non hanno una descrizione e i pulsanti dentro il tour, fatto con 3DVista, non si raggiungono da tastiera: si può però entrare in ogni ambiente dall’elenco della pagina, girare la vista con le frecce e uscire con la tastiera.',
   ],
   [
     'Una parte delle immagini delle pagine e degli avvisi pubblicati prima della nuova piattaforma non ha ancora un testo alternativo che ne descriva il contenuto.',
@@ -94,6 +100,6 @@ export const CORREZIONI_DICHIARAZIONE: readonly (readonly [prima: string, dopo: 
   ],
   [
     'effettuata direttamente dall’Accademia: verifica automatica di tutte le pagine pubbliche e dell’area riservata con lo strumento axe-core (criteri WCAG 2.1 e 2.2, livelli A e AA) e verifica manuale di navigazione da tastiera, ordine e visibilità del focus, ingrandimento fino al 400% (schermo largo 320 pixel), contrasto dei colori, struttura dei titoli, moduli e messaggi di errore.',
-    'effettuata direttamente dall’Accademia: verifica con lo strumento axe-core (criteri WCAG 2.1 e 2.2, livelli A e AA) e con lo schermo largo 320 pixel (ingrandimento al 400%) di un campione di circa 200 pagine pubbliche di ogni tipo; verifica con axe-core delle pagine principali dell’area studenti e del pannello; prova da tastiera di menu, ricerca e collegamento al contenuto; controllo dei messaggi di errore dei moduli di contatto. Non è ancora stata fatta una prova completa con un lettore di schermo.',
+    'effettuata direttamente dall’Accademia: verifica con lo strumento axe-core (criteri WCAG 2.1 e 2.2, livelli A e AA) e con lo schermo largo 320 pixel (ingrandimento al 400%) di un campione di circa 200 pagine pubbliche di ogni tipo; verifica con axe-core delle pagine principali dell’area studenti e del pannello; prova da tastiera di menu, ricerca, collegamento al contenuto e virtual tour; controllo dei messaggi di errore dei moduli di contatto e di consegna della tesi. Non è ancora stata fatta una prova completa con un lettore di schermo.',
   ],
 ]

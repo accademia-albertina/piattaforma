@@ -24,6 +24,8 @@ export const PERCORSI = {
   trasparenza: '/amministrazione-trasparente',
   dottorandi: '/dottorati/albertina/dottorandi',
   albertinaPress: '/accademia/albertina-press',
+  /** Il tour a 360° di tour.albertina-academy.it, incorporato nel sito. */
+  virtualTour: '/accademia/virtual-tour',
   contatti: '/contatti',
   segnalaProblema: '/contatti/segnala-un-problema',
   /** Fuori dal menu: link in fondo al footer, come il Design System. */
@@ -67,12 +69,23 @@ export const SPOSTAMENTI: readonly (readonly [vecchio: string, nuovo: string])[]
   ['/prenotazioni-segreteria', PERCORSI.prenotaSegreteria],
 ]
 
+/** Indirizzo del tour a 360°, su un hosting a parte: i suoi file non pesano sulla piattaforma. */
+export const URL_TOUR = 'https://tour.albertina-academy.it/'
+
+/** Vero per la pagina iniziale del tour esterno (non per i link a un punto preciso del tour). */
+export const isTourEsterno = (url: string) =>
+  /^https?:\/\/tour\.albertina-academy\.it\/?$/.test(url.trim())
+
+/** Dove porta l’invito al tour: alla pagina del sito, o all’indirizzo scelto nel pannello se diverso. */
+export const hrefTour = (url: string) => (isTourEsterno(url) ? PERCORSI.virtualTour : url)
+
 /**
  * Indirizzo aggiornato di un link interno relativo (con eventuali ?query e #ancora), o null se
  * non è un vecchio indirizzo. I link assoluti a albertina-academy.it sono indirizzi di
- * WordPress: li traduce src/lib/redirect-wp.
+ * WordPress: li traduce src/lib/redirect-wp. Fa eccezione il tour, che ora ha una pagina sul sito.
  */
 export function percorsoAggiornato(url: string): string | null {
+  if (isTourEsterno(url)) return PERCORSI.virtualTour
   const m = /^(\/[^?#]*)([?#].*)?$/.exec(url.trim())
   if (!m) return null
   const [, percorso, resto = ''] = m

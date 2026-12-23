@@ -53,4 +53,10 @@ describe('Homepage: invito al virtual tour', () => {
     expect(container.querySelector('img')?.getAttribute('alt')).toBe('')
     expect(await axeViolations(container)).toEqual([])
   })
+  it('verso la pagina del sito resta nella stessa scheda', () => {
+    render(<InvitoTour href="/accademia/virtual-tour" immagine={foto} />)
+    const link = screen.getByRole('link', { name: 'Inizia il tour' })
+    expect(link.getAttribute('href')).toBe('/accademia/virtual-tour')
+    expect(link.getAttribute('target')).toBeNull()
+  })
 })

@@ -47,6 +47,21 @@
   --color-error-bg: #fbe5e5;
   --color-error-text: #a23130; /* 5,78 */
 
+  /* Modello 3D del virtual tour: materiali del palazzo, senza testo sopra (il contrasto non si applica) */
+  --tour-cielo: #eef3f6;
+  --tour-suolo: #cfd3d3;
+  --tour-cortile: #dedbd2;
+  --tour-intonaco: #f3ecd6;
+  --tour-ocra: #ecd9b0;
+  --tour-pietra: #d6cbb2;
+  --tour-coppi: #b0705a;
+  --tour-lamiera: #66737a;
+  --tour-vetro: #45565f;
+  --tour-legno: #5b3b2a;
+  --tour-verde: #7f976b;
+  --tour-vicini: #e6e4de;
+  --tour-tetti-vicini: #d3beb4;
+
   /* Velo dietro il mega menu (nessun testo sopra: il contrasto non si applica) */
   --color-overlay: rgb(18 25 29 / 0.55);
 

@@ -8,7 +8,7 @@ const meta = {
   title: 'Componenti/InvitoTour',
   component: InvitoTour,
   parameters: { layout: 'fullscreen' },
-  args: { href: 'https://tour.albertina-academy.it/', immagine: facciata },
+  args: { href: '/accademia/virtual-tour', immagine: facciata },
 } satisfies Meta<typeof InvitoTour>
 
 export default meta

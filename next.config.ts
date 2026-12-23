@@ -43,8 +43,8 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}${extra([...ga.script, ...clarity.script])}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob:${extra([...ga.img, ...clarity.img])}`,
-  // Video (YouTube senza cookie) e mappe di Google: si caricano solo al clic o col consenso
-  'frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com',
+  // Virtual tour (nostro, su un hosting a parte), video (YouTube senza cookie) e mappe di Google: si caricano solo al clic o col consenso
+  'frame-src https://tour.albertina-academy.it https://www.youtube-nocookie.com https://www.google.com https://maps.google.com',
   "font-src 'self'",
   `connect-src 'self'${extra([...ga.connect, ...clarity.connect])}`,
   "object-src 'none'",

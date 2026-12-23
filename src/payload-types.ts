@@ -2925,6 +2925,9 @@ export interface Home {
   avvisoTesto?: string | null;
   tourTitolo?: string | null;
   tourTesto?: string | null;
+  /**
+   * Il tour di tour.albertina-academy.it si apre nella pagina Virtual tour del sito; un altro indirizzo si apre in una nuova scheda.
+   */
   tourUrl?: string | null;
   /**
    * Se vuota: la facciata. Orizzontale, almeno 2000 px.

@@ -19,6 +19,7 @@ const SOMMARI: Record<string, string> = {
   [PERCORSI.corsi]: 'Programmi dei corsi: docenti, crediti, orari e bibliografia.',
   [PERCORSI.docenti]: 'Docenti dell’Accademia: corsi, ricevimento e contatti.',
   [PERCORSI.calendari]: 'Orario delle lezioni, calendari degli esami e delle sessioni di tesi.',
+  [PERCORSI.virtualTour]: 'Aule, laboratori e spazi storici della sede a 360 gradi.',
   '/dottorati/albertina/dottorandi': 'I dottorandi e i loro progetti di ricerca.',
 }
 

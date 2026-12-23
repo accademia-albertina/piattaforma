@@ -181,7 +181,7 @@ const OPEN_DAYS: PaginaNuova = {
       voci: [
         { etichetta: 'Ammissioni: requisiti e domanda', url: '/didattica/ammissioni' },
         { etichetta: 'Scuole e piani di studio', url: PERCORSI.scuole },
-        { etichetta: 'Visita virtuale dell’Accademia', url: 'https://tour.albertina-academy.it/' },
+        { etichetta: 'Visita virtuale dell’Accademia', url: PERCORSI.virtualTour },
         { etichetta: 'Storia e sedi, con la planimetria', url: '/accademia/storia-e-sedi' },
       ],
     },
