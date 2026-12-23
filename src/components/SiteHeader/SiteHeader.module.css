@@ -40,58 +40,15 @@
   }
 }
 
-/* Sulle barre scure il focus è bianco */
-.topBar,
+/* Sulla barra rossa il focus è bianco */
 .mainInner {
   --color-focus: #ffffff;
   --color-focus-contrast: #12191d;
 }
 
-.topBar a,
 .mainInner a,
-.topBar a:hover,
 .mainInner a:hover {
   color: inherit;
-}
-
-/* Barra dei servizi: separata dall'header, scorre via con la pagina */
-.topBar {
-  position: relative;
-  z-index: 21;
-  background: var(--color-brand-dark);
-  color: var(--color-on-brand);
-  font-size: var(--font-size-xs);
-}
-
-.topBarInner {
-  display: flex;
-  justify-content: space-between;
-  gap: 0 var(--space-4);
-}
-
-.utilityList {
-  display: flex;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Su mobile resta una sola riga: il link al Ministero è anche nel footer */
-.utilitySinistra {
-  display: none;
-}
-
-.utilityList a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-  min-height: 36px;
-  text-decoration-color: rgb(255 255 255 / 0.5);
-}
-
-.utilityList a:hover {
-  text-decoration-color: currentColor;
 }
 
 .main {
@@ -399,9 +356,6 @@
 }
 
 @media (min-width: 48rem) {
-  .utilitySinistra {
-    display: flex;
-  }
 }
 
 @media (min-width: 64rem) {

@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.69.0',
+    data: '2026-12-23',
+    titolo: 'Prime fondamenta del sito della Pinacoteca',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nell’anteprima, all’indirizzo /pinacoteca, c’è la prima home del nuovo sito della Pinacoteca. Il sito attuale della Pinacoteca e quello dell’Accademia non cambiano.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Nella barra in alto si passa dall’Accademia alla Pinacoteca e viceversa. La barra resta una sola: il link al Ministero si sposta a destra, accanto a Isidata.',
+      },
+    ],
+    pr: [153],
+  },
+  {
     versione: '0.68.1',
     data: '2026-12-23',
     titolo: 'Presentazione leggibile anche su iPhone',

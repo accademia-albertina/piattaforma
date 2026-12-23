@@ -1,6 +1,8 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 
+import { inAnteprima, smista } from './lib/siti'
+
 /**
  * Anteprima online: se ANTEPRIMA_PASSWORD è impostata, tutto il sito (pannello compreso)
  * chiede utente e password del browser e non viene indicizzato. In produzione la variabile non c'è.
@@ -22,8 +24,26 @@ function autorizzato(req: NextRequest) {
   return i > 0 && uguali(testo.slice(0, i), UTENTE) && uguali(testo.slice(i + 1), PASSWORD!)
 }
 
+/** Due siti, una sola applicazione: il dominio richiesto decide quale mostrare (src/lib/siti.ts). */
+function instrada(req: NextRequest) {
+  const esito = smista({
+    host: req.headers.get('host'),
+    percorso: req.nextUrl.pathname,
+    anteprima: inAnteprima(),
+  })
+  if (esito.tipo === 'avanti') return NextResponse.next()
+  if (esito.tipo === 'redirect') {
+    const url = new URL(esito.verso, req.nextUrl)
+    url.search = req.nextUrl.search
+    return NextResponse.redirect(url, 308)
+  }
+  const url = req.nextUrl.clone()
+  url.pathname = esito.verso
+  return NextResponse.rewrite(url)
+}
+
 export function proxy(req: NextRequest) {
-  if (!PASSWORD) return NextResponse.next()
+  if (!PASSWORD) return instrada(req)
   if (!autorizzato(req)) {
     return new NextResponse('Anteprima riservata', {
       status: 401,
@@ -33,7 +53,7 @@ export function proxy(req: NextRequest) {
       },
     })
   }
-  const res = NextResponse.next()
+  const res = instrada(req)
   res.headers.set('X-Robots-Tag', 'noindex, nofollow')
   return res
 }

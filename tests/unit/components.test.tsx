@@ -116,6 +116,21 @@ describe('componenti accessibili', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
   })
 
+  it('SiteHeader: una sola barra in alto, con o senza il passaggio alla Pinacoteca', async () => {
+    const { container, rerender } = render(<SiteHeader currentHref="/" utente={null} />)
+    expect(screen.queryByRole('link', { name: 'Pinacoteca' })).toBeNull()
+    rerender(<SiteHeader currentHref="/" utente={null} pinacoteca="https://museo.test" />)
+    expect(container.querySelectorAll('[class*="barra"]')).toHaveLength(1)
+    expect(screen.getByRole('link', { name: 'Accademia' }).getAttribute('aria-current')).toBe(
+      'true',
+    )
+    expect(screen.getByRole('link', { name: 'Pinacoteca' }).getAttribute('href')).toBe(
+      'https://museo.test',
+    )
+    expect(screen.getByRole('link', { name: 'Amministrazione trasparente' })).toBeTruthy()
+    expect(await axeViolations(container)).toEqual([])
+  })
+
   it('Breadcrumbs: l’ultima voce è la pagina corrente', async () => {
     const { container } = render(
       <Breadcrumbs

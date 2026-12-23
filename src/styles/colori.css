@@ -72,6 +72,19 @@
   --tour-tetti-isolato: #c08d79;
   --tour-tetti-vicini: #d3beb4;
 
+  /* Pinacoteca: oro del suo sito, carta dietro le opere e bruno della sala dei cartoni */
+  --color-oro: #c9ab81; /* filetti e testi su scuro: 6,29 su footer, 8,58 su sala; 2,18 su bianco → mai testo su chiaro */
+  --color-oro-testo: #80622f; /* testi su chiaro: 5,67 su bianco, 5,12 su carta */
+  --color-carta: #f7f3ec;
+  --color-sala: #17110d; /* bianco sopra 18,7 */
+  --ombra-quadro: 0 18px 30px -14px rgb(42 28 12 / 0.44);
+  --velo-quadreria: linear-gradient(
+    rgb(18 8 8 / 0.72),
+    rgb(18 8 8 / 0.2) 30%,
+    rgb(18 8 8 / 0.3) 45%,
+    rgb(18 8 8 / 0.88)
+  );
+
   /* Velo dietro il mega menu (nessun testo sopra: il contrasto non si applica) */
   --color-overlay: rgb(18 25 29 / 0.55);
 

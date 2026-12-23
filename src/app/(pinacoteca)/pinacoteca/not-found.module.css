@@ -1,0 +1,15 @@
+.pagina {
+  --color-focus: #ffffff;
+  --color-focus-contrast: #12191d;
+  padding-block: calc(var(--altezza-testata-museo) + var(--space-8)) var(--space-8);
+  background: var(--color-sala);
+  color: var(--color-on-brand);
+}
+
+.pagina h1 {
+  color: inherit;
+}
+
+.pagina p:first-child {
+  color: var(--color-oro);
+}
