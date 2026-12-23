@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.72.1',
+    versione: '0.73.0',
     data: '2026-12-23',
     titolo: 'La Pinacoteca nella presentazione',
     voci: [
