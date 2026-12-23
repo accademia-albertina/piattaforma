@@ -10,8 +10,6 @@ export type VoceGuidaStudenti = {
   schermata?: string
 }
 
-export const LINK_ISIDATA = 'https://servizi13.isidata.net/SSDidatticheAC/MainGeneraleRes.aspx'
-
 export const GUIDA_STUDENTI: VoceGuidaStudenti[] = [
   {
     id: 'accesso',

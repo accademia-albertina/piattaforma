@@ -72,6 +72,7 @@ import { creaDomande } from './seed/domande'
 import { creaPagineNuove } from './seed/pagine-nuove'
 import { convertiAvvisiAmmissioni } from './seed/avvisi-ammissioni'
 import { aggiornaBandoDottorati } from './seed/dottorati-bando'
+import { aggiornaLinkIsidata } from './seed/link-isidata'
 import { correggiLinkMortiWp } from './seed/link-morti-wp'
 import { correzioniRevisione } from './seed/correzioni-revisione'
 import { aggiornaInformative } from './seed/informative'
@@ -281,6 +282,8 @@ const config = buildConfig({
       .then(() => aggiornaPaginaTesi(payload))
       // Per ultimo: i link salvati con i vecchi indirizzi passano a quelli per sezione
       .then(() => aggiornaPermalink(payload))
+      // Isidata: i link salvati con i vecchi server (servizi2, servizi13) passano a servizi1
+      .then(() => aggiornaLinkIsidata(payload))
       // Voce Archivio tesi sotto Studente solo se l'archivio è aperto; supervisori iniziali
       .then(() => allineaVoceArchivioTesi(payload))
       .then(() => supervisoriTesiIniziali(payload))

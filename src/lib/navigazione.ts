@@ -3,6 +3,7 @@
  * Sono i valori predefiniti: il menu vero si modifica dal pannello (global Navigazione, vedi src/lib/menu.ts).
  */
 
+import { LINK_ISIDATA } from '@/lib/isidata'
 import { PERCORSI } from '@/lib/percorsi'
 
 export type VoceMenu = { label: string; href: string; esterno?: boolean }
@@ -19,7 +20,7 @@ export const MENU_SERVIZI: { sinistra: VoceMenu[]; destra: VoceMenu[] } = {
   destra: [
     {
       label: 'Isidata',
-      href: 'https://servizi13.isidata.net/SSDidatticheAC/MainGeneraleRes.aspx',
+      href: LINK_ISIDATA,
       esterno: true,
     },
     { label: 'Amministrazione trasparente', href: '/amministrazione-trasparente' },
@@ -136,7 +137,7 @@ export const MENU_FOOTER: VoceMenu[] = [
   { label: 'Orari e calendari', href: PERCORSI.calendari },
   {
     label: 'Isidata',
-    href: 'https://servizi13.isidata.net/SSDidatticheAC/MainGeneraleRes.aspx',
+    href: LINK_ISIDATA,
     esterno: true,
   },
   { label: 'Virtual tour', href: PERCORSI.virtualTour },

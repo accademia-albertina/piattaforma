@@ -7,6 +7,8 @@ import path from 'path'
 import type { Payload } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { LINK_ISIDATA } from '@/lib/isidata'
+
 import {
   MENU_FOOTER,
   MENU_IN_EVIDENZA,
@@ -166,7 +168,7 @@ export async function seedDemo(payload: Payload) {
           {
             etichetta: 'Domanda di ammissione su Isidata',
             tipo: 'esterno',
-            url: 'https://servizi1.isidata.net/SSDidatticheAC/MainGeneraleRes.aspx',
+            url: LINK_ISIDATA,
             descrizione: 'Scegli “Accademie” e poi Accademia Albertina di Torino.',
           },
           {
