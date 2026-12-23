@@ -1,43 +1,58 @@
-/* Sedi dell'Accademia nella pagina Contatti: titolo e schede con foto. */
+/* Sedi dell'Accademia nella pagina Contatti: foto larga e riquadro bianco, come i Crediti. */
 .sedi {
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr); /* niente scorrimento orizzontale a 320 px */
+}
+
+.sedi[data-con-foto] {
+  position: relative;
+  min-height: 30rem;
+  align-items: center;
+  /* Da telefono la foto resta visibile sopra il riquadro */
+  padding: 14rem var(--space-3) var(--space-3);
+  isolation: isolate;
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 67%; /* bandiere e portone, anche in larghezza */
+}
+
+.riquadro {
+  background: var(--color-bg);
+}
+
+.sedi[data-con-foto] .riquadro {
+  max-width: 36rem;
+  padding: var(--space-4);
 }
 
 .titolo {
-  margin: 0;
-  font-size: var(--font-size-2xl);
-  letter-spacing: var(--letter-spacing-tight);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
 }
 
 .elenco {
   display: grid;
-  gap: var(--gap);
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sede {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  background: var(--color-azzurro-50);
-}
-
-.foto {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: center 75%;
-}
-
-.dati {
+.elenco li {
   display: grid;
   align-content: start;
   gap: var(--space-2);
-  padding: var(--space-4);
 }
 
 .nome {
@@ -48,14 +63,11 @@
 .indirizzo {
   display: grid;
   font-style: normal;
-  font-size: var(--font-size-md);
 }
 
 .nota {
   margin: 0;
-  max-width: none;
-  /* Grigio scuro: #5f747f su azzurro-50 farebbe 4,46 */
-  color: var(--color-ardesia-dark);
+  color: var(--color-text-muted);
   font-size: var(--font-size-xs);
 }
 
@@ -64,23 +76,20 @@
   align-items: center;
   gap: var(--space-1);
   justify-self: start;
-  margin-top: var(--space-2);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
 }
 
 @media (min-width: 48rem) {
-  /* Stesso margine interno dei riquadri Recapiti e modulo: i testi stanno in colonna */
-  .dati {
-    padding: var(--space-4) var(--space-5) var(--space-5);
+  .sedi[data-con-foto] {
+    padding: var(--space-7);
   }
 
-  .elenco[data-numero='2'],
-  .elenco[data-numero='4'] {
+  .sedi[data-con-foto] .riquadro {
+    padding: var(--space-5);
+  }
+
+  .elenco {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .elenco[data-numero='3'] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

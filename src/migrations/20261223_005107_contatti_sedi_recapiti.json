@@ -2108,6 +2108,18 @@
           "notNull": false,
           "default": "'Richiedi informazioni'"
         },
+        "foto_id": {
+          "name": "foto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "didascalia": {
+          "name": "didascalia",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "testo": {
           "name": "testo",
           "type": "jsonb",
@@ -2166,9 +2178,37 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "pagine_blocks_modulo_contatti_foto_idx": {
+          "name": "pagine_blocks_modulo_contatti_foto_idx",
+          "columns": [
+            {
+              "expression": "foto_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
+        "pagine_blocks_modulo_contatti_foto_id_media_id_fk": {
+          "name": "pagine_blocks_modulo_contatti_foto_id_media_id_fk",
+          "tableFrom": "pagine_blocks_modulo_contatti",
+          "tableTo": "media",
+          "columnsFrom": [
+            "foto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
         "pagine_blocks_modulo_contatti_parent_id_fk": {
           "name": "pagine_blocks_modulo_contatti_parent_id_fk",
           "tableFrom": "pagine_blocks_modulo_contatti",
@@ -2223,12 +2263,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "foto_id": {
-          "name": "foto_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "nota": {
           "name": "nota",
           "type": "varchar",
@@ -2266,37 +2300,9 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "pagine_blocks_sedi_voci_foto_idx": {
-          "name": "pagine_blocks_sedi_voci_foto_idx",
-          "columns": [
-            {
-              "expression": "foto_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
-        "pagine_blocks_sedi_voci_foto_id_media_id_fk": {
-          "name": "pagine_blocks_sedi_voci_foto_id_media_id_fk",
-          "tableFrom": "pagine_blocks_sedi_voci",
-          "tableTo": "media",
-          "columnsFrom": [
-            "foto_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
         "pagine_blocks_sedi_voci_parent_id_fk": {
           "name": "pagine_blocks_sedi_voci_parent_id_fk",
           "tableFrom": "pagine_blocks_sedi_voci",
@@ -2352,6 +2358,12 @@
           "notNull": false,
           "default": "'Le sedi'"
         },
+        "foto_id": {
+          "name": "foto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "block_name": {
           "name": "block_name",
           "type": "varchar",
@@ -2404,9 +2416,37 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "pagine_blocks_sedi_foto_idx": {
+          "name": "pagine_blocks_sedi_foto_idx",
+          "columns": [
+            {
+              "expression": "foto_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
+        "pagine_blocks_sedi_foto_id_media_id_fk": {
+          "name": "pagine_blocks_sedi_foto_id_media_id_fk",
+          "tableFrom": "pagine_blocks_sedi",
+          "tableTo": "media",
+          "columnsFrom": [
+            "foto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
         "pagine_blocks_sedi_parent_id_fk": {
           "name": "pagine_blocks_sedi_parent_id_fk",
           "tableFrom": "pagine_blocks_sedi",
@@ -5049,6 +5089,18 @@
           "notNull": false,
           "default": "'Richiedi informazioni'"
         },
+        "foto_id": {
+          "name": "foto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "didascalia": {
+          "name": "didascalia",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "testo": {
           "name": "testo",
           "type": "jsonb",
@@ -5113,9 +5165,37 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "_pagine_v_blocks_modulo_contatti_foto_idx": {
+          "name": "_pagine_v_blocks_modulo_contatti_foto_idx",
+          "columns": [
+            {
+              "expression": "foto_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
+        "_pagine_v_blocks_modulo_contatti_foto_id_media_id_fk": {
+          "name": "_pagine_v_blocks_modulo_contatti_foto_id_media_id_fk",
+          "tableFrom": "_pagine_v_blocks_modulo_contatti",
+          "tableTo": "media",
+          "columnsFrom": [
+            "foto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
         "_pagine_v_blocks_modulo_contatti_parent_id_fk": {
           "name": "_pagine_v_blocks_modulo_contatti_parent_id_fk",
           "tableFrom": "_pagine_v_blocks_modulo_contatti",
@@ -5170,12 +5250,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "foto_id": {
-          "name": "foto_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "nota": {
           "name": "nota",
           "type": "varchar",
@@ -5219,37 +5293,9 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "_pagine_v_blocks_sedi_voci_foto_idx": {
-          "name": "_pagine_v_blocks_sedi_voci_foto_idx",
-          "columns": [
-            {
-              "expression": "foto_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
-        "_pagine_v_blocks_sedi_voci_foto_id_media_id_fk": {
-          "name": "_pagine_v_blocks_sedi_voci_foto_id_media_id_fk",
-          "tableFrom": "_pagine_v_blocks_sedi_voci",
-          "tableTo": "media",
-          "columnsFrom": [
-            "foto_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
         "_pagine_v_blocks_sedi_voci_parent_id_fk": {
           "name": "_pagine_v_blocks_sedi_voci_parent_id_fk",
           "tableFrom": "_pagine_v_blocks_sedi_voci",
@@ -5304,6 +5350,12 @@
           "primaryKey": false,
           "notNull": false,
           "default": "'Le sedi'"
+        },
+        "foto_id": {
+          "name": "foto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
         },
         "_uuid": {
           "name": "_uuid",
@@ -5363,9 +5415,37 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "_pagine_v_blocks_sedi_foto_idx": {
+          "name": "_pagine_v_blocks_sedi_foto_idx",
+          "columns": [
+            {
+              "expression": "foto_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
+        "_pagine_v_blocks_sedi_foto_id_media_id_fk": {
+          "name": "_pagine_v_blocks_sedi_foto_id_media_id_fk",
+          "tableFrom": "_pagine_v_blocks_sedi",
+          "tableTo": "media",
+          "columnsFrom": [
+            "foto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
         "_pagine_v_blocks_sedi_parent_id_fk": {
           "name": "_pagine_v_blocks_sedi_parent_id_fk",
           "tableFrom": "_pagine_v_blocks_sedi",
@@ -20129,6 +20209,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "d1526326-d10d-4136-96ce-fb90e048740c",
+  "id": "01cb270f-20cb-490e-ba85-9cd78feaee6a",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

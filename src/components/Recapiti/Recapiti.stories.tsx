@@ -27,14 +27,3 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Principali: Story = {}
-
-export const ConTesto: Story = {
-  args: {
-    children: (
-      <>
-        <h3>Come arrivare</h3>
-        <p>Nel cuore della vecchia Torino, a due passi dal Museo Egizio.</p>
-      </>
-    ),
-  },
-}

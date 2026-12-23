@@ -1,6 +1,6 @@
 /**
- * Pagina Contatti ridisegnata (Fede, 2026-12-22): le sedi con le foto in apertura, i recapiti
- * accanto al modulo, poi uffici e mappa. Trasforma una volta sola il testo importato dal sito
+ * Pagina Contatti ridisegnata (Fede, 2026-12-22): le sedi con la foto della facciata in
+ * apertura, i recapiti in riga, il modulo con foto e “Come arrivare” a fianco, poi uffici e mappa. Trasforma una volta sola il testo importato dal sito
  * attuale (“Come raggiungere l'Accademia”, “Docenti”) nei blocchi Sedi e Recapiti: se il blocco
  * Sedi c'è già o quel testo non si trova più, l'admin ha già messo mano alla pagina e non si tocca.
  */
@@ -119,7 +119,7 @@ const titoloComeArrivare: Nodo = {
   ],
 }
 
-const FOTO_SEDI: Record<string, [string, string, string]> = {
+const FOTO: Record<'centrale' | 'incet', [string, string, string]> = {
   centrale: [
     'facciata.webp',
     'sede-centrale.webp',
@@ -144,18 +144,12 @@ export async function paginaContatti(payload: Payload) {
   const letto = leggiComeArrivare(r)
   if (letto.sedi.length === 0) return
 
-  const sedi = await Promise.all(
-    letto.sedi.map(async (s) => {
-      const chiave = Object.keys(FOTO_SEDI).find((k) => normale(s.nome).includes(k))
-      const f = chiave
-        ? await foto(payload, ...FOTO_SEDI[chiave]).catch((e) => {
-            payload.logger.error(`Contatti: foto ${chiave} non caricata: ${(e as Error).message}`)
-            return null
-          })
-        : null
-      return { nome: s.nome, indirizzo: s.indirizzo, foto: f }
-    }),
-  )
+  const carica = (chiave: keyof typeof FOTO) =>
+    foto(payload, ...FOTO[chiave]).catch((e) => {
+      payload.logger.error(`Contatti: foto ${chiave} non caricata: ${(e as Error).message}`)
+      return null
+    })
+  const [centrale, incet] = await Promise.all([carica('centrale'), carica('incet')])
 
   // Testo “Docenti” e il link all'elenco che lo segue diventano un recapito
   const iDocenti = p.blocchi.findIndex((b) => conTitolo(b, 'Docenti'))
@@ -180,14 +174,17 @@ export async function paginaContatti(payload: Payload) {
   const bloccoSedi = {
     blockType: 'sedi' as const,
     titolo: 'Le sedi',
-    voci: sedi,
+    foto: centrale,
+    voci: letto.sedi,
   }
 
   const resto = p.blocchi.filter((b) => !via.has(b))
   const modulo = resto.find((b) => b.blockType === 'moduloContatti')
   if (modulo?.blockType === 'moduloContatti' && !modulo.recapiti?.length) {
     modulo.recapiti = recapiti
-    // “Come raggiungere l'Accademia” va sotto i recapiti, con un titolo più breve
+    modulo.foto = incet
+    modulo.didascalia = 'Il cortile coperto della sede Ex-Incet'
+    // “Come raggiungere l'Accademia” va accanto al modulo, con un titolo più breve
     if (letto.intro.length)
       modulo.testo = {
         root: { ...r, children: [titoloComeArrivare, ...letto.intro] },

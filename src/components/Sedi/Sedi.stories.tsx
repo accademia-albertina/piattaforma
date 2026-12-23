@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
-import cortileIncet from '@/assets/repertorio/cortile-incet.webp'
 import facciata from '@/assets/repertorio/facciata.webp'
 
 import { Sedi } from './Sedi'
@@ -9,21 +8,15 @@ const meta = {
   title: 'Componenti/Sedi',
   component: Sedi,
   args: {
+    foto: { src: facciata.src, alt: 'Facciata della sede centrale', width: 1920, height: 2392 },
     sedi: [
       {
         nome: 'Sede Centrale',
         indirizzo: 'Via Accademia Albertina 6\n10123 Torino (TO)',
-        foto: { src: facciata.src, alt: 'Facciata della sede centrale', width: 1920, height: 2392 },
       },
       {
         nome: 'Sede Ex-Incet',
         indirizzo: 'Via Francesco Cigna 96/17\n10155 Torino (TO)',
-        foto: {
-          src: cortileIncet.src,
-          alt: 'Cortile coperto dell’Ex-Incet',
-          width: 1920,
-          height: 1277,
-        },
       },
     ],
   },
@@ -34,8 +27,4 @@ type Story = StoryObj<typeof meta>
 
 export const DueSedi: Story = {}
 
-export const SenzaFoto: Story = {
-  args: {
-    sedi: [{ nome: 'Sede Centrale', indirizzo: 'Via Accademia Albertina 6\n10123 Torino (TO)' }],
-  },
-}
+export const SenzaFoto: Story = { args: { foto: null } }

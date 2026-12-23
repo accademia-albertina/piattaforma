@@ -577,7 +577,7 @@ export interface BloccoModuloContatti {
    */
   titolo?: string | null;
   /**
-   * Telefono, PEO, PEC e simili, in colonna a fianco del modulo. Se non ce ne sono, il modulo occupa da solo la riga.
+   * Telefono, PEO, PEC e simili, in una riga di quattro.
    */
   recapiti?:
     | {
@@ -594,7 +594,12 @@ export interface BloccoModuloContatti {
       }[]
     | null;
   /**
-   * Come arrivare, mezzi pubblici e simili. Si vede solo se ci sono dei recapiti.
+   * Facoltativa. Da telefono va sotto il modulo.
+   */
+  foto?: (number | null) | Media;
+  didascalia?: string | null;
+  /**
+   * Come arrivare, mezzi pubblici e simili. Sotto la foto, se c’è.
    */
   testo?: {
     root: {
@@ -621,13 +626,16 @@ export interface BloccoModuloContatti {
  */
 export interface BloccoSedi {
   titolo?: string | null;
+  /**
+   * Dietro al riquadro con gli indirizzi: meglio una foto orizzontale.
+   */
+  foto?: (number | null) | Media;
   voci: {
     nome: string;
     /**
      * Una riga per a capo. Il link “Apri in Google Maps” cerca questo indirizzo.
      */
     indirizzo: string;
-    foto?: (number | null) | Media;
     nota?: string | null;
     id?: string | null;
   }[];
@@ -2070,6 +2078,8 @@ export interface BloccoModuloContattiSelect<T extends boolean = true> {
         link?: T;
         id?: T;
       };
+  foto?: T;
+  didascalia?: T;
   testo?: T;
   id?: T;
   blockName?: T;
@@ -2080,12 +2090,12 @@ export interface BloccoModuloContattiSelect<T extends boolean = true> {
  */
 export interface BloccoSediSelect<T extends boolean = true> {
   titolo?: T;
+  foto?: T;
   voci?:
     | T
     | {
         nome?: T;
         indirizzo?: T;
-        foto?: T;
         nota?: T;
         id?: T;
       };

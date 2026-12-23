@@ -341,13 +341,12 @@ export const BloccoModuloContatti: Block = {
     },
     {
       name: 'recapiti',
-      label: 'Recapiti accanto al modulo',
+      label: 'Recapiti sopra il modulo',
       labels: { singular: 'Recapito', plural: 'Recapiti' },
       type: 'array',
       maxRows: 8,
       admin: {
-        description:
-          'Telefono, PEO, PEC e simili, in colonna a fianco del modulo. Se non ce ne sono, il modulo occupa da solo la riga.',
+        description: 'Telefono, PEO, PEC e simili, in una riga di quattro.',
         initCollapsed: true,
         ...rowLabel('etichetta', 'Recapito'),
       },
@@ -379,12 +378,20 @@ export const BloccoModuloContatti: Block = {
       ],
     },
     {
+      name: 'foto',
+      label: 'Foto accanto al modulo',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image' } },
+      admin: { description: 'Facoltativa. Da telefono va sotto il modulo.' },
+    },
+    { name: 'didascalia', label: 'Didascalia della foto', type: 'text', maxLength: 160 },
+    {
       name: 'testo',
-      label: 'Testo sotto i recapiti',
+      label: 'Testo accanto al modulo',
       type: 'richText',
       admin: {
-        description:
-          'Come arrivare, mezzi pubblici e simili. Si vede solo se ci sono dei recapiti.',
+        description: 'Come arrivare, mezzi pubblici e simili. Sotto la foto, se c’è.',
       },
     },
   ],
@@ -397,6 +404,14 @@ export const BloccoSedi: Block = {
   interfaceName: 'BloccoSedi',
   fields: [
     { name: 'titolo', label: 'Titolo', type: 'text', maxLength: 120, defaultValue: 'Le sedi' },
+    {
+      name: 'foto',
+      label: 'Foto larga',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image' } },
+      admin: { description: 'Dietro al riquadro con gli indirizzi: meglio una foto orizzontale.' },
+    },
     {
       name: 'voci',
       label: 'Sedi',
@@ -418,13 +433,6 @@ export const BloccoSedi: Block = {
             description:
               'Una riga per a capo. Il link “Apri in Google Maps” cerca questo indirizzo.',
           },
-        },
-        {
-          name: 'foto',
-          label: 'Foto',
-          type: 'upload',
-          relationTo: 'media',
-          filterOptions: { mimeType: { contains: 'image' } },
         },
         { name: 'nota', label: 'Nota (facoltativa)', type: 'text', maxLength: 160 },
       ],

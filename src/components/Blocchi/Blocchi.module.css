@@ -362,17 +362,43 @@
   }
 }
 
-/* Modulo di contatto con i recapiti a fianco (pagina Contatti) */
-.moduloRecapiti[data-con-recapiti] {
+/* Pagina Contatti: recapiti in riga, poi modulo e colonna con foto e testo. Senza riquadri:
+   i campi arrivano ai bordi delle due metà, come la foto. */
+.contattaci {
   display: grid;
-  gap: var(--gap);
+  gap: var(--space-6);
+}
+
+.moduloEFianco {
+  display: grid;
+  gap: var(--space-6) var(--gap);
+}
+
+.moduloEFianco > :first-child {
+  max-width: none;
+  padding: 0;
+  background: none;
+}
+
+.fianco {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.fianco .figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.fianco :where(h2, h3) {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xl);
 }
 
 @media (min-width: 64rem) {
-  .moduloRecapiti[data-con-recapiti] {
-    display: grid;
-    /* Le stesse due metà delle sedi: riquadri con gli stessi bordi e la stessa altezza */
+  .moduloEFianco {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
   }
 }

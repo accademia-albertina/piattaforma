@@ -11,14 +11,18 @@ const SEDI = [
   {
     nome: 'Sede Centrale',
     indirizzo: 'Via Accademia Albertina 6\n10123 Torino (TO)',
-    foto: { src: '/foto.webp', alt: 'Facciata della sede centrale', width: 1920, height: 1280 },
   },
   { nome: 'Sede Ex-Incet', indirizzo: 'Via Francesco Cigna 96/17\n10155 Torino (TO)' },
 ]
 
 describe('Sedi', () => {
   it('mostra indirizzi su più righe e il link a Google Maps in una nuova scheda', async () => {
-    const { container } = render(<Sedi sedi={SEDI} />)
+    const { container } = render(
+      <Sedi
+        sedi={SEDI}
+        foto={{ src: '/foto.webp', alt: 'Facciata della sede centrale', width: 1920, height: 1280 }}
+      />,
+    )
     expect(screen.getByRole('heading', { level: 2, name: 'Le sedi' })).toBeTruthy()
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2)
     expect(screen.getByAltText('Facciata della sede centrale')).toBeTruthy()
@@ -45,9 +49,7 @@ describe('Recapiti', () => {
           { etichetta: 'Docenti', testo: 'Elenco docenti', link: '/didattica/docenti' },
           { etichetta: 'Orari', testo: 'Su appuntamento' },
         ]}
-      >
-        <h3>Come arrivare</h3>
-      </Recapiti>,
+      />,
     )
     expect(screen.getByRole('link', { name: '+39 011 88 90 20' }).getAttribute('href')).toBe(
       'tel:+39011889020',
@@ -55,7 +57,6 @@ describe('Recapiti', () => {
     expect(screen.getByRole('link', { name: 'Elenco docenti' }).getAttribute('href')).toBe(
       '/didattica/docenti',
     )
-    expect(screen.getByRole('heading', { level: 3, name: 'Come arrivare' })).toBeTruthy()
     expect(screen.getByText('Su appuntamento').closest('a')).toBeNull()
     expect(await axeViolations(container)).toEqual([])
   })

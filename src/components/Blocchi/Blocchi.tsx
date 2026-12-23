@@ -342,43 +342,46 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
         testo,
         link,
       }))
+      const m = media(b.foto)
       return (
-        <div
-          className={`${styles.blocco} ${styles.moduloRecapiti}`}
-          data-con-recapiti={recapiti.length ? true : undefined}
-        >
-          {recapiti.length ? (
-            <Recapiti voci={recapiti}>{b.testo ? <Testo data={b.testo} /> : null}</Recapiti>
-          ) : null}
-          <ModuloContattiDalDatabase titolo={b.titolo} />
+        <div className={`${styles.blocco} ${styles.contattaci}`}>
+          {recapiti.length ? <Recapiti voci={recapiti} /> : null}
+          {m || b.testo ? (
+            <div className={styles.moduloEFianco}>
+              <ModuloContattiDalDatabase titolo={b.titolo} />
+              <div className={styles.fianco}>
+                {m ? <Immagine m={m} didascalia={b.didascalia} /> : null}
+                {b.testo ? <Testo data={b.testo} /> : null}
+              </div>
+            </div>
+          ) : (
+            <ModuloContattiDalDatabase titolo={b.titolo} />
+          )}
         </div>
       )
     }
 
-    case 'sedi':
+    case 'sedi': {
+      const m = media(b.foto)
       return (
         <div className={styles.blocco}>
           <Sedi
             titolo={b.titolo || undefined}
-            sedi={b.voci.map((v) => {
-              const m = media(v.foto)
-              return {
-                nome: v.nome,
-                indirizzo: v.indirizzo,
-                nota: v.nota,
-                foto: m
-                  ? {
-                      src: m.url!,
-                      alt: m.alt ?? '',
-                      width: m.width ?? undefined,
-                      height: m.height ?? undefined,
-                    }
-                  : null,
-              }
-            })}
+            foto={
+              m
+                ? {
+                    src: m.url!,
+                    alt: m.alt ?? '',
+                    width: m.width ?? undefined,
+                    height: m.height ?? undefined,
+                  }
+                : null
+            }
+            sedi={b.voci.map(({ nome, indirizzo, nota }) => ({ nome, indirizzo, nota }))}
           />
         </div>
       )
+    }
 
     case 'tabellaCookie':
       return (

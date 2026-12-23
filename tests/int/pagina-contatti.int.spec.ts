@@ -118,13 +118,13 @@ describe('Pagina Contatti con sedi e recapiti', () => {
       ['Sede Ex-Incet', 'Via Francesco Cigna, 96/17\n10155 - Torino (TO)'],
     ])
     // Foto con un nome loro: “facciata.webp” in Media è la panoramica della home
-    const nomi = sedi.voci.map((v) => (typeof v.foto === 'object' && v.foto?.filename) || '')
-    expect(nomi[0]).toMatch(/^sede-centrale/)
-    expect(nomi[1]).toMatch(/^sede-ex-incet/)
+    const nome = (f: unknown) => (f as { filename?: string } | null)?.filename ?? ''
+    expect(nome(sedi.foto)).toMatch(/^sede-centrale/)
 
     const modulo = pagina.blocchi![1]
     if (modulo.blockType !== 'moduloContatti') throw new Error('manca il modulo')
-    // Sotto i recapiti l'introduzione resta testo formattato
+    expect(nome(modulo.foto)).toMatch(/^sede-ex-incet/)
+    // Accanto al modulo l'introduzione resta testo formattato
     const arrivare = (modulo.testo as unknown as { root: { children: { type: string }[] } }).root
     expect(arrivare.children.map((n) => n.type)).toEqual(['heading', 'paragraph', 'paragraph'])
     expect(modulo.recapiti?.map((r) => [r.etichetta, r.testo, r.link])).toEqual([

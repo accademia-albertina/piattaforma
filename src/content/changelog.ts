@@ -34,7 +34,7 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'migliorato',
         testo:
-          'La pagina Contatti si apre con le due sedi, con foto, indirizzo e link a Google Maps. Telefono, PEO, PEC, elenco docenti e come arrivare stanno accanto al modulo “Richiedi informazioni”; sotto, gli uffici e la mappa.',
+          'La pagina Contatti si apre con la foto della facciata e gli indirizzi delle due sedi. Sotto, in una riga, telefono, PEO, PEC ed elenco docenti; poi il modulo “Richiedi informazioni” con accanto una foto e come arrivare, gli uffici e la mappa.',
       },
       {
         tipo: 'migliorato',
@@ -44,7 +44,7 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'nuovo',
         testo:
-          'Nel pannello il blocco “Sedi” (foto, indirizzo, nota) e i recapiti a fianco del modulo di contatto, modificabili come gli altri blocchi.',
+          'Nel pannello il blocco “Sedi” (foto e indirizzi) e, nel modulo di contatto, recapiti, foto e testo a fianco, modificabili come gli altri blocchi.',
       },
     ],
     pr: [134],

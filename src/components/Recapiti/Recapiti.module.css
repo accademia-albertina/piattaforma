@@ -1,43 +1,23 @@
-/* Recapiti principali della pagina Contatti, a fianco del modulo. */
-.recapiti {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-4);
-  background: var(--color-azzurro-50);
-}
-
-@media (min-width: 48rem) {
-  .recapiti {
-    padding: var(--space-6) var(--space-5);
-  }
-}
-
-.titolo {
-  margin: 0;
-  font-size: var(--font-size-2xl);
-  letter-spacing: var(--letter-spacing-tight);
-}
-
+/* Recapiti principali della pagina Contatti: una riga con filetti, come i numeri dei Crediti. */
 .elenco {
   display: grid;
   margin: 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .voce {
   display: grid;
   gap: var(--space-1);
+  align-content: start;
   padding-block: var(--space-3);
-  border-top: 1px solid var(--color-azzurro-200);
 }
 
-.voce:last-child {
-  border-bottom: 1px solid var(--color-azzurro-200);
+.voce + .voce {
+  border-top: 1px solid var(--color-border);
 }
 
 .voce dt {
-  /* #5f747f su azzurro-50 farebbe 4,46 */
-  color: var(--color-ardesia-dark);
+  color: var(--color-text-muted);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-caps);
@@ -46,31 +26,22 @@
 
 .voce dd {
   margin: 0;
-  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
   overflow-wrap: anywhere;
 }
 
-.voce dd a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
+@media (min-width: 64rem) {
+  /* Quattro colonne uguali: la terza inizia dove inizia la colonna accanto al modulo */
+  .elenco {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
 
-.testo {
-  margin-top: var(--space-3);
-}
+  .voce {
+    padding-block: var(--space-4);
+  }
 
-.testo :where(h2, h3) {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-xl);
-}
-
-.testo :where(p) {
-  margin: 0 0 var(--space-2);
-  max-width: none;
-}
-
-.testo :where(p:last-child) {
-  margin-bottom: 0;
+  .voce + .voce {
+    border-top: 0;
+  }
 }
