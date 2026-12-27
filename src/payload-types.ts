@@ -758,7 +758,7 @@ export interface Avviso {
    */
   slug?: string | null;
   /**
-   * Decide la firma sul sito: il docente con il suo nome, gli altri con il nome dell’ufficio. Solo un amministratore può attribuire l’avviso a un’altra persona.
+   * Decide la firma sul sito: il docente con il suo nome, gli altri con il nome dell’ufficio. Puoi attribuire l’avviso a un’altra persona.
    */
   autore?: (number | null) | User;
   wpId?: string | null;

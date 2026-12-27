@@ -343,10 +343,12 @@ export const Avvisi: CollectionConfig = {
       },
       admin: {
         position: 'sidebar',
+        // Gli altri non leggono gli account altrui: vedrebbero solo un numero
+        condition: (_, __, { user }) => isAdmin(user),
         allowCreate: false,
         allowEdit: false,
         description:
-          'Decide la firma sul sito: il docente con il suo nome, gli altri con il nome dell’ufficio. Solo un amministratore può attribuire l’avviso a un’altra persona.',
+          'Decide la firma sul sito: il docente con il suo nome, gli altri con il nome dell’ufficio. Puoi attribuire l’avviso a un’altra persona.',
       },
       access: {
         create: ({ req }) => isAdmin(req.user),
