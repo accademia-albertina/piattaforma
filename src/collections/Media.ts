@@ -2,20 +2,22 @@ import { filtroElenco, filtroPannello, nascostaA } from '@/access/pannello'
 import { creatoDaField } from '@/fields/creatoDa'
 import type { Access, CollectionConfig } from 'payload'
 
-import { canAccessBackend } from '@/access/roles'
+import { canAccessBackend, ePersonale } from '@/access/roles'
 import { controllaDimensione, LIMITE_MB } from '@/lib/limiti-upload'
 import { altDaNomeFile } from '@/utilities/testoAlternativo'
 
 /**
  * I file si aprono da chiunque con il loro indirizzo; l'elenco completo dalle API (che comprende
- * gli allegati delle bozze) solo da chi lavora nel pannello.
+ * gli allegati delle bozze) solo dal personale, la Consulta vede i propri.
  */
-const leggiFile: Access = ({ req, isReadingStaticFile }) =>
-  isReadingStaticFile === true || req.payloadAPI !== 'REST' || canAccessBackend(req.user)
+const leggiFile: Access = ({ req, isReadingStaticFile }) => {
+  if (isReadingStaticFile === true || req.payloadAPI !== 'REST' || ePersonale(req.user)) return true
+  return canAccessBackend(req.user) && (filtroPannello(req.user, 'media') ?? true)
+}
 
 const backendUser: Access = ({ req }) => canAccessBackend(req.user)
 
-/** Il docente modifica solo i file che ha caricato lui, la Pinacoteca quelli del museo; gli altri ruoli tutti. */
+/** Il docente modifica solo i file che ha caricato lui, la Pinacoteca quelli del museo, la Consulta i propri; gli altri ruoli tutti. */
 const modificaFile: Access = ({ req }) =>
   canAccessBackend(req.user) && (filtroPannello(req.user, 'media') ?? true)
 

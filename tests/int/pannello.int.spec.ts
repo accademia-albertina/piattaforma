@@ -85,6 +85,7 @@ describe('Pannello: cosa vede ogni ruolo', () => {
     expect(visibili(['vicedirezione'])).not.toContain('regole-iscrizioni')
     // L'admin vede tutto tranne l'archivio tesi, che è dei supervisori (Fede, 2026-12-22)
     expect(visibili(['admin'])).toEqual(SEZIONI_PANNELLO.filter((s) => s !== 'tesi'))
+    expect(visibili(['consulta'])).toEqual(['pagine', 'avvisi', 'media', 'changelog'])
     expect(visibili(['studente'])).toEqual([])
   })
 

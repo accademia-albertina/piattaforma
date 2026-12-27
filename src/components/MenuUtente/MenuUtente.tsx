@@ -38,6 +38,7 @@ const PANNELLO = [
   'erasmus',
   'biblioteca',
   'pinacoteca',
+  'consulta',
   'docente',
 ]
 

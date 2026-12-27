@@ -5,7 +5,7 @@
  */
 import type { Access, FieldAccess, Where } from 'payload'
 
-import { canAccessBackend, hasRole } from './roles'
+import { ePersonale, hasRole } from './roles'
 
 type MaybeUser = Parameters<typeof hasRole>[0]
 
@@ -13,7 +13,7 @@ export const gestisceDidattica = (user: MaybeUser) => hasRole(user, 'admin', 'vi
 
 /** Il pubblico vede i documenti pubblicati; chi lavora nel pannello anche le bozze. */
 export const leggiPubblicati: Access = ({ req }) => {
-  if (canAccessBackend(req.user)) return true
+  if (ePersonale(req.user)) return true
   return { _status: { equals: 'published' } } satisfies Where
 }
 

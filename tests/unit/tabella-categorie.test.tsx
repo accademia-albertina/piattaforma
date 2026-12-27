@@ -26,6 +26,7 @@ describe('Guida: categorie di avvisi per ruolo (roadmap, voce 31)', () => {
     expect(ruoliDellaCategoria('bandi-e-concorsi')).toEqual([
       'Ufficio amministrativo',
       'Ufficio Erasmus',
+      'Consulta degli Studenti',
       'Amministratore',
     ])
     for (const c of CATEGORIE_AVVISI) expect(ruoliDellaCategoria(c)).toContain('Amministratore')

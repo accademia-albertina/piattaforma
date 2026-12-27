@@ -1,26 +1,37 @@
 import type { Access, Where } from 'payload'
 
-import { canAccessBackend, hasRole, isAdmin, type Role } from './roles'
+import { ePersonale, hasRole, isAdmin, type Role } from './roles'
 
 /** Ruoli che gestiscono tutte le pagine istituzionali. */
 export const REDATTORI_PAGINE: Role[] = ['admin', 'vicedirezione', 'redazione']
 
-/** Uffici a cui si può affidare una singola pagina (es. Iscrizioni alla segreteria). */
+/** Uffici (e Consulta) a cui si può affidare una singola pagina (es. Iscrizioni alla segreteria). */
 export const UFFICI_PAGINE = [
   'segreteria',
   'amministrativo',
   'erasmus',
   'biblioteca',
+  'consulta',
 ] as const satisfies Role[]
 
 type MaybeUser = Parameters<typeof hasRole>[0]
 
 export const isRedattorePagine = (user: MaybeUser) => hasRole(user, ...REDATTORI_PAGINE)
 
-/** Il pubblico vede solo le pagine pubblicate; chi lavora nel pannello anche le bozze. */
+/** Il pubblico vede solo le pagine pubblicate, il personale anche le bozze, la Consulta le proprie. */
 export const leggiPagine: Access = ({ req }) => {
-  if (canAccessBackend(req.user)) return true
-  return { _status: { equals: 'published' } } satisfies Where
+  if (ePersonale(req.user)) return true
+  const pubblicate: Where = { _status: { equals: 'published' } }
+  return hasRole(req.user, 'consulta')
+    ? { or: [pubblicate, { ufficiEditori: { in: ['consulta'] } }] }
+    : pubblicate
+}
+
+/** Versioni precedenti: il personale tutte, la Consulta solo quelle delle sue pagine. */
+export const leggiVersioniPagine: Access = ({ req }) => {
+  if (ePersonale(req.user)) return true
+  if (!hasRole(req.user, 'consulta')) return false
+  return { 'version.ufficiEditori': { in: ['consulta'] } } satisfies Where
 }
 
 /** Redazione e vicedirezione modificano tutto; un ufficio solo le pagine che gli sono affidate. */

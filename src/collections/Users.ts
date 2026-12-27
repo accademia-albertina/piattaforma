@@ -7,6 +7,7 @@ import {
   ROLES,
   ROLE_LABELS,
   canAccessBackend,
+  ePersonale,
   defaultRolesForEmail,
   hasRole,
   isAdmin,
@@ -29,7 +30,7 @@ const adminOrSelf: Access = ({ req }) => {
 const adminOnlyField: FieldAccess = ({ req }) => isAdmin(req.user)
 
 /** Nome e cognome finiscono negli elenchi dei docenti: lo studente non li cambia da solo. */
-const campoPersonale: FieldAccess = ({ req }) => canAccessBackend(req.user)
+const campoPersonale: FieldAccess = ({ req }) => ePersonale(req.user)
 
 export const Users: CollectionConfig = {
   slug: 'users',

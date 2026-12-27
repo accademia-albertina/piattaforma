@@ -27,6 +27,38 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.75.0',
+    data: '2026-12-27',
+    titolo: 'La firma degli avvisi è automatica',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Ruolo “Consulta degli Studenti”: scrive avvisi Generali, Eventi e Bandi e concorsi, firmati Consulta degli Studenti, e modifica la pagina “Consulta studentesca”. Degli altri contenuti vede solo quelli pubblicati.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Un amministratore può attribuire un avviso a un’altra persona dal campo “Autore”, e la firma la segue.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Ognuno modifica solo i propri avvisi, gli uffici quelli del proprio ufficio. Gli avvisi altrui li modifica solo un amministratore.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il campo “Firma” non c’è più: firma il sistema, da chi crea l’avviso e dal suo ruolo. Il docente con Prof. o Prof.ssa e il nome, chi lavora in un ufficio solo con il nome dell’ufficio. La firma non cambia se poi un altro modifica l’avviso.',
+      },
+      {
+        tipo: 'corretto',
+        testo: 'Gli avvisi su Erasmus scritti dalla segreteria sono firmati Segreteria didattica.',
+      },
+    ],
+    pr: [161],
+  },
+  {
     versione: '0.74.0',
     data: '2026-12-27',
     titolo: 'Chi firma gli avvisi',

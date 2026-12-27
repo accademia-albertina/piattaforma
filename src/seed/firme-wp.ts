@@ -19,12 +19,9 @@ export type FirmaWp = { firma: Firma; email?: string }
 export const leggiFirmaWp = (chiave: string): FirmaWp =>
   chiave.includes('@') ? { firma: 'docente', email: chiave } : { firma: chiave as Firma }
 
-/** Firma di un avviso nuovo su WordPress; null se l'utente non è tra quelli conosciuti. */
-export function firmaDaWp(utente: number | undefined, titolo: string): FirmaWp | null {
+/** Firma di un avviso nuovo su WordPress, dal suo autore; null se l'utente non si conosce. */
+export function firmaDaWp(utente: number | undefined): FirmaWp | null {
   const chiave = utente ? UTENTI[utente] : undefined
   if (!chiave) return null
-  // Su WordPress l'Ufficio Erasmus pubblica con l'account della segreteria
-  if ((chiave === 'segreteria' || chiave === 'uffici') && /erasmus/i.test(titolo))
-    return { firma: 'erasmus' }
   return leggiFirmaWp(chiave)
 }

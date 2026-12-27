@@ -4,7 +4,8 @@ import type { Avviso, Docente } from '@/payload-types'
 import { percorsoDocente } from './percorsi'
 
 /**
- * Firma degli avvisi (Fede, 27/12/2026): chi scrive l'avviso, in vista sul sito. Un docente con
+ * Firma degli avvisi (Fede, 27/12/2026): chi scrive l'avviso, in vista sul sito. È automatica,
+ * da autore e ruolo. Un docente con
  * titolo, nome e link al profilo; per tutti gli altri il nome dell'ufficio, mai della persona.
  * È distinta da `autore`, che è l'account del pannello e serve ai permessi.
  */
@@ -26,7 +27,7 @@ export const FIRMA_LABELS: Record<Firma, string> = {
   direzione: 'Direzione',
   vicedirezione: 'Vicedirezione',
   segreteria: 'Segreteria didattica',
-  uffici: 'Uffici amministrativi',
+  uffici: 'Ufficio amministrativo',
   erasmus: 'Ufficio Erasmus',
   biblioteca: 'Biblioteca',
   redazione: 'Redazione',
@@ -35,34 +36,24 @@ export const FIRMA_LABELS: Record<Firma, string> = {
 
 export const TITOLI_DOCENTE = { prof: 'Prof.', profssa: 'Prof.ssa' } as const
 
-/** Ruolo → firma proposta, dal più specifico. L'admin sceglie: scrive spesso per conto di altri. */
-const FIRMA_PER_RUOLO: [Role, Firma][] = [
-  ['docente', 'docente'],
+/** Ruolo di chi scrive → ufficio che firma. L'admin non è un ufficio: il suo avviso resta senza. */
+const UFFICIO_PER_RUOLO: [Role, Firma][] = [
   ['vicedirezione', 'vicedirezione'],
-  ['erasmus', 'erasmus'],
   ['segreteria', 'segreteria'],
+  ['erasmus', 'erasmus'],
   ['amministrativo', 'uffici'],
   ['biblioteca', 'biblioteca'],
   ['redazione', 'redazione'],
+  ['consulta', 'consulta'],
 ]
 
 type MaybeUser = Parameters<typeof hasRole>[0]
 
-export const firmaPerRuolo = (user: MaybeUser): Firma | null =>
-  FIRMA_PER_RUOLO.find(([ruolo]) => hasRole(user, ruolo))?.[1] ?? null
+/** Uffici di cui l'utente fa parte: con più ruoli firma il primo, ma lavora sugli avvisi di tutti. */
+export const uffici = (user: MaybeUser): Firma[] =>
+  UFFICIO_PER_RUOLO.filter(([ruolo]) => hasRole(user, ruolo)).map(([, firma]) => firma)
 
-/** Chi è solo docente firma sempre con il proprio nome; gli altri possono scegliere. */
-export const scegliFirma = (user: MaybeUser) =>
-  hasRole(
-    user,
-    'admin',
-    'vicedirezione',
-    'redazione',
-    'segreteria',
-    'amministrativo',
-    'erasmus',
-    'biblioteca',
-  )
+export const firmaUfficio = (user: MaybeUser): Firma | null => uffici(user)[0] ?? null
 
 export type FirmaMostrata = { nome: string; href?: string; persona: boolean }
 

@@ -188,7 +188,8 @@ describe('Sincronizzazione dei contenuti da WordPress', () => {
       data: {
         email: 'redazione.syncwp@albertina.academy',
         password: 'Prova-sync-WP-2026!',
-        roles: ['redazione'],
+        // L'avviso importato è firmato dalla segreteria: gli altri uffici non lo modificano
+        roles: ['redazione', 'segreteria'],
       },
     })
   }, 60_000)

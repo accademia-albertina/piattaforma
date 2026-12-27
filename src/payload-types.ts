@@ -240,7 +240,7 @@ export interface Pagina {
   /**
    * Oltre a redazione e vicedirezione. Es. la pagina Iscrizioni alla Segreteria didattica.
    */
-  ufficiEditori?: ('segreteria' | 'amministrativo' | 'erasmus' | 'biblioteca')[] | null;
+  ufficiEditori?: ('segreteria' | 'amministrativo' | 'erasmus' | 'biblioteca' | 'consulta')[] | null;
   wpId?: string | null;
   wpModificato?: string | null;
   wpImpronta?: string | null;
@@ -342,6 +342,7 @@ export interface User {
         | 'erasmus'
         | 'biblioteca'
         | 'pinacoteca'
+        | 'consulta'
         | 'docente'
         | 'dottorando'
         | 'studente'
@@ -704,9 +705,6 @@ export interface Avviso {
    * Lascia vuoto se l’avviso riguarda tutta l’Accademia. Per Ammissioni è obbligatoria (per i coordinatori si imposta da sola).
    */
   scuole?: (number | Scuola)[] | null;
-  /**
-   * Chi scrive l’avviso: compare sul sito sotto il titolo. Per i docenti si imposta da sola.
-   */
   firma?:
     | (
         | 'docente'
@@ -759,6 +757,9 @@ export interface Avviso {
    * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
    */
   slug?: string | null;
+  /**
+   * Decide la firma sul sito: il docente con il suo nome, gli altri con il nome dell’ufficio. Puoi attribuire l’avviso a un’altra persona.
+   */
   autore?: (number | null) | User;
   wpId?: string | null;
   wpModificato?: string | null;
