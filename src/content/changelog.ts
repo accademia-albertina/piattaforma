@@ -42,7 +42,7 @@ export const CHANGELOG: Versione[] = [
           'Negli avvisi c’è il campo “Firma”: per i docenti si compila da solo, gli uffici partono dal proprio e possono cambiarlo. Nel profilo dei docenti c’è il campo “Titolo”.',
       },
     ],
-    pr: [159],
+    pr: [160],
   },
   {
     versione: '0.73.0',
