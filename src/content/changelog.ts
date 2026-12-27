@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.74.0',
+    data: '2026-12-27',
+    titolo: 'Chi firma gli avvisi',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Ogni avviso mostra chi l’ha scritto, negli elenchi e nella pagina: il docente con Prof. o Prof.ssa e il link al profilo, oppure l’ufficio (Segreteria didattica, Ufficio Erasmus, Direzione…). Gli avvisi già pubblicati prendono la firma dal sito WordPress.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Negli avvisi c’è il campo “Firma”: per i docenti si compila da solo, gli uffici partono dal proprio e possono cambiarlo. Nel profilo dei docenti c’è il campo “Titolo”.',
+      },
+    ],
+    pr: [159],
+  },
+  {
     versione: '0.73.0',
     data: '2026-12-23',
     titolo: 'La Pinacoteca nella presentazione',

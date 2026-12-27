@@ -48,6 +48,7 @@ import { immagineDiRepertorio } from '@/lib/repertorio'
 
 import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
 import { DATI_HOME } from '@/lib/dati-strutturati'
+import { firmaAvviso } from '@/lib/firma-avviso'
 import styles from './home.module.css'
 import { hrefTour, PERCORSI, percorsoScuola } from '@/lib/percorsi'
 
@@ -141,6 +142,7 @@ function GrigliaAvvisi({
                 href={`/avvisi/${a.slug}`}
                 data={a.pubblicatoIl}
                 sommario={sommarioAvviso(a)}
+                firma={firmaAvviso(a)?.nome}
                 categorie={categorieAvviso(a)}
                 headingLevel={3}
               />

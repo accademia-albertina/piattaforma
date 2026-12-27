@@ -48,6 +48,7 @@ const wp = {
     categories: [4],
     tags: [],
     featured_media: 0,
+    author: 136,
     acf: { nome_allegato: 'Bando di prova', documento: 9102, documento_2: '' },
   },
   voce: {
@@ -222,6 +223,7 @@ describe('Sincronizzazione dei contenuti da WordPress', () => {
       wpId: '99001',
       categorie: ['generali'],
       slug: 'prova-sync-wp-avviso',
+      firma: 'segreteria',
     })
     expect(avviso.allegati?.[0]).toMatchObject({ nome: 'Bando di prova' })
     expect(JSON.stringify(avviso.contenuto)).toContain('Testo dell’avviso.')

@@ -705,6 +705,23 @@ export interface Avviso {
    */
   scuole?: (number | Scuola)[] | null;
   /**
+   * Chi scrive l’avviso: compare sul sito sotto il titolo. Per i docenti si imposta da sola.
+   */
+  firma?:
+    | (
+        | 'docente'
+        | 'direzione'
+        | 'vicedirezione'
+        | 'segreteria'
+        | 'uffici'
+        | 'erasmus'
+        | 'biblioteca'
+        | 'redazione'
+        | 'consulta'
+      )
+    | null;
+  firmaDocente?: (number | null) | Docente;
+  /**
    * Facoltativa. Dopo questo giorno l’avviso sparisce dalla pagina Ammissioni (resta in /avvisi).
    */
   visibileFinoAl?: string | null;
@@ -890,6 +907,10 @@ export interface Docente {
   cognome: string;
   nomeCompleto?: string | null;
   email?: string | null;
+  /**
+   * Davanti al nome nella firma degli avvisi. Vuoto: solo nome e cognome.
+   */
+  titolo?: ('prof' | 'profssa') | null;
   ruolo?: ('tempo-indeterminato' | 'tempo-determinato' | 'contratto') | null;
   /**
    * La prima è la scuola di afferenza principale, le altre sono pro-afferenze. Trascina per cambiare l’ordine.
@@ -2327,6 +2348,8 @@ export interface AvvisiSelect<T extends boolean = true> {
   sommario?: T;
   categorie?: T;
   scuole?: T;
+  firma?: T;
+  firmaDocente?: T;
   visibileFinoAl?: T;
   pubblicatoIl?: T;
   immagine?: T;
@@ -2503,6 +2526,7 @@ export interface DocentiSelect<T extends boolean = true> {
   cognome?: T;
   nomeCompleto?: T;
   email?: T;
+  titolo?: T;
   ruolo?: T;
   scuole?: T;
   foto?: T;

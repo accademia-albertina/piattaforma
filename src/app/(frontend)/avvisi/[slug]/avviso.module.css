@@ -7,6 +7,12 @@
   color: var(--color-text-muted);
 }
 
+.firma {
+  margin: 0 0 var(--space-1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-heading);
+}
+
 /* Testo a sinistra, dettagli e altri avvisi a destra (da computer); da telefono uno sotto l'altro */
 .corpo {
   display: grid;

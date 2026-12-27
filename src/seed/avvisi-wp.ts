@@ -15,6 +15,7 @@ import type { Avviso } from '@/payload-types'
 
 import { slugify } from '@/utilities/slugify'
 
+import { AVVISI_PER_FIRMA, leggiFirmaWp } from './firme-wp'
 import { SCUOLE } from './scuole-wp'
 import { inFrase } from '@/utilities/maiuscole'
 
@@ -63,6 +64,24 @@ export async function importaAvvisiWp(payload: Payload) {
   const scuole = await payload.find({ collection: 'scuole', pagination: false, depth: 0 })
   const idScuola = new Map(scuole.docs.map((s) => [s.nome, s.id]))
 
+  const docenti = await payload.find({
+    collection: 'docenti',
+    pagination: false,
+    depth: 0,
+    overrideAccess: true,
+    select: { email: true },
+  })
+  const idDocente = new Map(docenti.docs.map((d) => [d.email?.toLowerCase(), d.id]))
+  const firme = new Map(
+    Object.entries(AVVISI_PER_FIRMA).flatMap(([chiave, ids]) => {
+      const { firma, email } = leggiFirmaWp(chiave)
+      const firmaDocente = email ? idDocente.get(email) : null
+      return firmaDocente === undefined
+        ? []
+        : ids.map((id) => [id, { firma, firmaDocente }] as const)
+    }),
+  )
+
   payload.logger.info(`Importo ${mancanti.length} avvisi dal sito attuale…`)
   let fatti = 0
   for (const a of mancanti) {
@@ -81,6 +100,7 @@ export async function importaAvvisiWp(payload: Payload) {
             .filter((id): id is number => typeof id === 'number'),
           pubblicatoIl: a.data,
           contenuto: a.contenuto,
+          ...firme.get(a.wpId),
           _status: 'published',
         },
       })

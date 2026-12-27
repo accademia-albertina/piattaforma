@@ -54,6 +54,7 @@ import { chiaveWp, elencoMediaWp, mediaWpPerId, type MediaWp } from '../wordpres
 import { conta, registraOperazione, type Utente } from '@/lib/registro'
 import { OPERAZIONI } from '@/lib/registro/costanti'
 import { attiSeed, datiVoce, vociSeed } from '@/seed/albo-trasparenza-wp'
+import { firmaDaWp } from '@/seed/firme-wp'
 import { slugDocentiWp } from '@/seed/docenti-wp'
 import { blocchiPagineSeed } from '@/seed/pagine-wp'
 import { SOMMARI_PAGINE } from '@/seed/sommari-pagine'
@@ -812,7 +813,10 @@ async function sincronizzaAvvisi(payload: Payload, file: File, f: typeof fetch, 
       }
       const a = completi.get(r.id)
       if (!a || !t) return null
-      const dati = await datiAvvisoCompleti(payload, a, t, file)
+      const dati = {
+        ...(await datiAvvisoCompleti(payload, a, t, file)),
+        ...(await firmaCompleta(payload, a)),
+      }
       const prima = (collegati.get(String(r.id))?.categorie as string[] | undefined) ?? []
       const proprie = prima.filter((c) => !CATEGORIE_WP.has(c))
       if (proprie.length) {
@@ -825,6 +829,22 @@ async function sincronizzaAvvisi(payload: Payload, file: File, f: typeof fetch, 
   // L'ordine di lettura deve seguire quello di `cambiati`
   cambiati.sort((a, b) => b.id - a.id)
   await applica(payload, 'avvisi', elementi, collegati, stato.avvisi, limite)
+}
+
+/** Firma dall'autore WordPress; se non si riconosce, quella già presente non si tocca. */
+async function firmaCompleta(payload: Payload, a: AvvisoRest) {
+  const f = firmaDaWp(a.author, a.title.rendered)
+  if (!f) return {}
+  if (!f.email) return { firma: f.firma, firmaDocente: null }
+  const { docs } = await payload.find({
+    collection: 'docenti',
+    where: { email: { equals: f.email } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+    select: { nomeCompleto: true },
+  })
+  return docs[0] ? { firma: f.firma, firmaDocente: docs[0].id } : {}
 }
 
 async function datiAvvisoCompleti(

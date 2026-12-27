@@ -3,6 +3,7 @@ import type {
   Access,
   CollectionBeforeValidateHook,
   CollectionConfig,
+  PayloadRequest,
   RelationshipFieldSingleValidation,
   Where,
 } from 'payload'
@@ -25,6 +26,7 @@ import { slugField } from '@/fields/slug'
 import { campiProvenienzaWp, segnaModificaNelPannello } from '@/fields/provenienzaWp'
 import { validaTitolo } from '@/fields/titolo'
 import { linkSulSito } from '@/fields/linkSulSito'
+import { FIRMA_LABELS, FIRME, firmaPerRuolo, scegliFirma } from '@/lib/firma-avviso'
 
 /** Il pubblico vede solo gli avvisi pubblicati; chi lavora nel pannello vede anche le bozze. */
 const read: Access = ({ req }) => {
@@ -57,6 +59,48 @@ const regoleAmmissioni: CollectionBeforeValidateHook<Avviso> = ({ data, req }) =
     .filter((id) => mie.includes(id as number))
   // Con una sola scuola coordinata non c'è niente da scegliere
   data.scuole = scelte.length > 0 ? scelte : mie.length === 1 ? [mie[0]] : scelte
+  return data
+}
+
+/**
+ * Firma dell'avviso. Chi è solo docente firma con il proprio profilo e non può cambiarla; gli
+ * altri partono dal proprio ufficio e possono scegliere (es. la segreteria per un docente).
+ */
+const regoleFirma: CollectionBeforeValidateHook<Avviso> = async ({
+  data,
+  originalDoc,
+  operation,
+  req,
+}) => {
+  if (!data || !req.user) return data
+  const libera = scegliFirma(req.user)
+  if (operation === 'update' && !libera) {
+    data.firma = originalDoc?.firma ?? null
+    data.firmaDocente = originalDoc?.firmaDocente ?? null
+    return data
+  }
+  if (operation === 'create' && (!libera || !data.firma)) {
+    data.firma = firmaPerRuolo(req.user)
+    if (!libera) data.firmaDocente = null
+  }
+  if (data.firma !== 'docente') {
+    data.firmaDocente = null
+    return data
+  }
+  if (!data.firmaDocente) {
+    const { docs } = await req.payload.find({
+      collection: 'docenti',
+      where: { account: { equals: req.user.id } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+      select: { nomeCompleto: true },
+      req,
+    })
+    data.firmaDocente = docs[0]?.id ?? null
+    // Senza profilo pubblico non c'è un nome da mostrare: l'avviso si pubblica senza firma
+    if (!docs[0] && operation === 'create' && !libera) data.firma = null
+  }
   return data
 }
 
@@ -96,7 +140,10 @@ export const Avvisi: CollectionConfig = {
     update: updateOrDelete,
     delete: updateOrDelete,
   },
-  hooks: { beforeValidate: [regoleAmmissioni], beforeChange: [segnaModificaNelPannello] },
+  hooks: {
+    beforeValidate: [regoleAmmissioni, regoleFirma],
+    beforeChange: [segnaModificaNelPannello],
+  },
   fields: [
     linkSulSito('/avvisi/'),
     {
@@ -173,6 +220,36 @@ export const Avvisi: CollectionConfig = {
       },
     },
     {
+      name: 'firma',
+      label: 'Firma',
+      type: 'select',
+      options: FIRME.map((value) => ({ value, label: FIRMA_LABELS[value] })),
+      defaultValue: ({ user }) => firmaPerRuolo(user as never) ?? undefined,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Chi scrive l’avviso: compare sul sito sotto il titolo. Per i docenti si imposta da sola.',
+        // Il docente firma sempre con il proprio nome: niente da scegliere
+        condition: (_, __, { user }) => scegliFirma(user as never),
+      },
+    },
+    {
+      name: 'firmaDocente',
+      label: 'Docente che firma',
+      type: 'relationship',
+      relationTo: 'docenti',
+      validate: ((value: unknown, { data, req }: { data: Partial<Avviso>; req: PayloadRequest }) =>
+        !req.user || data?.firma !== 'docente' || value
+          ? true
+          : 'Scegli il docente che firma l’avviso.') as never,
+      admin: {
+        position: 'sidebar',
+        allowCreate: false,
+        allowEdit: false,
+        condition: (data, _, { user }) => data?.firma === 'docente' && scegliFirma(user as never),
+      },
+    },
+    {
       name: 'visibileFinoAl',
       label: 'Visibile fino al',
       type: 'date',
@@ -236,7 +313,7 @@ export const Avvisi: CollectionConfig = {
     slugField('titolo'),
     {
       name: 'autore',
-      label: 'Autore',
+      label: 'Account che l’ha scritto',
       type: 'relationship',
       relationTo: 'users',
       admin: { position: 'sidebar', readOnly: true },

@@ -11,6 +11,7 @@ import {
 import { canAccessBackend } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { linkSulSito } from '@/fields/linkSulSito'
+import { TITOLI_DOCENTE } from '@/lib/firma-avviso'
 import { PERCORSI } from '@/lib/percorsi'
 
 /**
@@ -82,6 +83,16 @@ export const Docenti: CollectionConfig = {
       access: { update: campoSoloDidattica },
       validate: (value: string | null | undefined) =>
         !value || /@albertina\.academy$/i.test(value) || 'Usa l’indirizzo @albertina.academy.',
+    },
+    {
+      name: 'titolo',
+      label: 'Titolo',
+      type: 'select',
+      options: Object.entries(TITOLI_DOCENTE).map(([value, label]) => ({ value, label })),
+      admin: {
+        position: 'sidebar',
+        description: 'Davanti al nome nella firma degli avvisi. Vuoto: solo nome e cognome.',
+      },
     },
     {
       name: 'ruolo',

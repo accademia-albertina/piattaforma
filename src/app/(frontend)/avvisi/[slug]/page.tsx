@@ -13,7 +13,8 @@ import { formatData } from '@/utilities/format'
 
 import { DatiStrutturati } from '@/components/DatiStrutturati/DatiStrutturati'
 import { ACCADEMIA } from '@/lib/dati-strutturati'
-import { immagineSocial, metadati } from '@/lib/seo'
+import { firmaAvviso } from '@/lib/firma-avviso'
+import { immagineSocial, metadati, urlAssoluto } from '@/lib/seo'
 import { percorsoAvviso } from '@/lib/percorsi'
 import styles from './avviso.module.css'
 
@@ -40,6 +41,7 @@ export default async function AvvisoPage({ params }: Props) {
 
   const scuole = (avviso.scuole ?? []).filter((s): s is Scuola => typeof s === 'object')
   const categorie = categorieAvviso(avviso)
+  const firma = firmaAvviso(avviso)
   const altri = await altriAvvisi(avviso)
   const nomeCategoria = altri.categoria ? CATEGORIA_LABELS[altri.categoria] : null
   const allegati = (avviso.allegati ?? []).flatMap((a) => {
@@ -63,6 +65,17 @@ export default async function AvvisoPage({ params }: Props) {
     datePublished: avviso.pubblicatoIl,
     dateModified: avviso.updatedAt,
     publisher: ACCADEMIA,
+    ...(firma
+      ? {
+          author: firma.persona
+            ? {
+                '@type': 'Person',
+                name: firma.nome.replace(/^Prof\.(ssa)? /, ''),
+                ...(firma.href ? { url: urlAssoluto(firma.href) } : {}),
+              }
+            : { '@type': 'Organization', name: firma.nome, parentOrganization: ACCADEMIA },
+        }
+      : {}),
   }
 
   return (
@@ -79,6 +92,11 @@ export default async function AvvisoPage({ params }: Props) {
         titolo={avviso.titolo}
         dimensione="compatto"
       >
+        {firma ? (
+          <p className={styles.firma}>
+            {firma.href ? <Link href={firma.href}>{firma.nome}</Link> : firma.nome}
+          </p>
+        ) : null}
         <p className={styles.meta}>
           Pubblicato il{' '}
           <time dateTime={avviso.pubblicatoIl}>{formatData(avviso.pubblicatoIl)}</time>
