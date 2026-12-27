@@ -49,8 +49,11 @@ const UFFICIO_PER_RUOLO: [Role, Firma][] = [
 
 type MaybeUser = Parameters<typeof hasRole>[0]
 
-export const firmaUfficio = (user: MaybeUser): Firma | null =>
-  UFFICIO_PER_RUOLO.find(([ruolo]) => hasRole(user, ruolo))?.[1] ?? null
+/** Uffici di cui l'utente fa parte: con più ruoli firma il primo, ma lavora sugli avvisi di tutti. */
+export const uffici = (user: MaybeUser): Firma[] =>
+  UFFICIO_PER_RUOLO.filter(([ruolo]) => hasRole(user, ruolo)).map(([, firma]) => firma)
+
+export const firmaUfficio = (user: MaybeUser): Firma | null => uffici(user)[0] ?? null
 
 export type FirmaMostrata = { nome: string; href?: string; persona: boolean }
 

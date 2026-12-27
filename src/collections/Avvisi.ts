@@ -27,7 +27,7 @@ import { slugField } from '@/fields/slug'
 import { campiProvenienzaWp, segnaModificaNelPannello } from '@/fields/provenienzaWp'
 import { validaTitolo } from '@/fields/titolo'
 import { linkSulSito } from '@/fields/linkSulSito'
-import { FIRMA_LABELS, FIRME, firmaUfficio } from '@/lib/firma-avviso'
+import { FIRMA_LABELS, FIRME, firmaUfficio, uffici } from '@/lib/firma-avviso'
 
 /** Il pubblico vede solo gli avvisi pubblicati, il personale anche le bozze, la Consulta le proprie. */
 const read: Access = ({ req }) => {
@@ -48,16 +48,26 @@ const readVersions: Access = ({ req }) => {
   return { or: suoi }
 }
 
-/** Si modifica un avviso solo se tutte le sue categorie rientrano tra quelle del proprio ruolo. */
+/**
+ * Solo l'admin modifica o elimina gli avvisi altrui (Fede, 27/12/2026). Gli altri solo i propri:
+ * il docente quelli che ha scritto, chi lavora in un ufficio anche quelli firmati dall'ufficio.
+ * E solo se tutte le categorie rientrano tra quelle del proprio ruolo.
+ */
 const updateOrDelete: Access = ({ req }) => {
   if (!req.user) return false
   if (isAdmin(req.user)) return true
   if (!puoScrivereAvvisi(req.user)) return false
   const categorie: Where = { categorie: { not_in: categorieNonConsentite(req.user) } }
-  // Il docente modifica solo gli avvisi che ha scritto lui (e il coordinatore anche quelli
-  // di ammissione della sua scuola, scritti dal coordinatore precedente)
-  const suoi = filtroPannello(req.user, 'avvisi')
-  return suoi ? { and: [categorie, suoi] } : categorie
+  const propri: Where[] = [{ autore: { equals: req.user.id } }]
+  const suoiUffici = uffici(req.user)
+  if (suoiUffici.length) propri.push({ firma: { in: suoiUffici } })
+  // Il coordinatore subentra negli avvisi di ammissione della sua scuola
+  const scuole = scuoleCoordinate(req.user)
+  if (scuole.length)
+    propri.push({
+      and: [{ categorie: { contains: CATEGORIA_AMMISSIONI } }, { scuole: { in: scuole } }],
+    })
+  return { and: [categorie, { or: propri }] }
 }
 
 /**

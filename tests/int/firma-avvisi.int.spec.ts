@@ -23,6 +23,8 @@ const EMAIL = [
   'consulta.firma',
   'consulta2.firma',
   'erasmus.firma',
+  'collega.firma',
+  'vice.firma',
 ].map((e) => `${e}@albertina.academy`)
 
 async function pulisci() {
@@ -110,7 +112,7 @@ describe('Firma degli avvisi', () => {
       collection: 'avvisi',
       id: a.id,
       data: { titolo: 'Prova firma corretta', firma: 'segreteria' },
-      user: segreteria,
+      user: admin,
       overrideAccess: false,
     })
     expect(firmaAvviso(b)?.nome).toBe('Prof.ssa Ada Firma-Prova')
@@ -142,6 +144,47 @@ describe('Firma degli avvisi', () => {
       segreteria.id,
     )
     expect(firmaAvviso(e)?.nome).toBe('Segreteria didattica')
+  })
+
+  it('solo l’admin modifica o elimina gli avvisi altrui', async () => {
+    const collega = await utente(EMAIL[7], ['segreteria'])
+    const vice = await utente(EMAIL[8], ['vicedirezione'])
+    const suo = await crea(docenteUtente)
+    const ufficio = await crea(segreteria)
+    const modifica = (user: User, id: number) =>
+      payload.update({
+        collection: 'avvisi',
+        id,
+        data: { sommario: user.email },
+        user,
+        overrideAccess: false,
+      })
+    const elimina = (user: User, id: number) =>
+      payload.delete({ collection: 'avvisi', id, user, overrideAccess: false })
+    // Stessa categoria (Lezioni), autore diverso
+    for (const [chi, id] of [
+      [segreteria, suo.id],
+      [vice, suo.id],
+      [vice, ufficio.id],
+      [docenteUtente, ufficio.id],
+    ] as const) {
+      await expect(modifica(chi, id)).rejects.toThrow()
+      await expect(elimina(chi, id)).rejects.toThrow()
+    }
+    // I propri, quelli del proprio ufficio, e l'admin tutti
+    expect((await modifica(docenteUtente, suo.id)).sommario).toBe(docenteUtente.email)
+    expect((await modifica(collega, ufficio.id)).sommario).toBe(collega.email)
+    expect((await modifica(admin, suo.id)).sommario).toBe(admin.email)
+    // Attribuito a un altro, passa a lui
+    await payload.update({
+      collection: 'avvisi',
+      id: suo.id,
+      data: { autore: segreteria.id },
+      user: admin,
+      overrideAccess: false,
+    })
+    await expect(modifica(docenteUtente, suo.id)).rejects.toThrow()
+    expect((await modifica(segreteria, suo.id)).sommario).toBe(segreteria.email)
   })
 
   it('la Consulta firma con il suo nome e lavora solo sui propri avvisi', async () => {

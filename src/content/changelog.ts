@@ -44,6 +44,11 @@ export const CHANGELOG: Versione[] = [
       {
         tipo: 'migliorato',
         testo:
+          'Ognuno modifica solo i propri avvisi, gli uffici quelli del proprio ufficio. Gli avvisi altrui li modifica solo un amministratore.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
           'Il campo “Firma” non c’è più: firma il sistema, da chi crea l’avviso e dal suo ruolo. Il docente con Prof. o Prof.ssa e il nome, chi lavora in un ufficio solo con il nome dell’ufficio. La firma non cambia se poi un altro modifica l’avviso.',
       },
       {

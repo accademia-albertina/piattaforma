@@ -89,7 +89,7 @@ export const GUIDE: Guida[] = [
     ],
     consigli: [
       'Il titolo va scritto normalmente, non tutto in maiuscolo.',
-      'I docenti vedono e modificano solo gli avvisi che hanno scritto loro.',
+      'Ognuno modifica solo i propri avvisi: il docente quelli che ha scritto, gli uffici quelli del proprio ufficio. Quelli degli altri li modifica solo un amministratore.',
       'La firma sotto il titolo è automatica: per i docenti il loro nome, per tutti gli altri il nome dell’ufficio o della Consulta. Un amministratore può attribuire l’avviso a un’altra persona dal campo “Autore”: la firma la segue.',
       'La Consulta degli Studenti vede e modifica solo i propri avvisi e la pagina “Consulta studentesca”.',
       'Coordinatori di scuola: con la categoria “Ammissioni” l’avviso compare nella pagina Ammissioni, sotto la vostra scuola (si imposta da sola), e in /avvisi, ma non in homepage. Con “Visibile fino al” sparisce dalla pagina Ammissioni dopo quel giorno.',
