@@ -4,6 +4,7 @@ import { cache } from 'react'
 import { DIPARTIMENTI } from '@/collections/Scuole'
 import type { Docente, Scuola } from '@/payload-types'
 
+import { CAMPI_DOCENTE_FIRMA } from './firma-avviso'
 import { payloadClient } from './payload'
 
 /** Una scuola con i coordinatori (profili docenti) già caricati. */
@@ -43,7 +44,8 @@ export async function avvisiDellaScuola(id: number, limit = 6) {
     sort: '-pubblicatoIl',
     limit,
     pagination: false,
-    depth: 0,
+    depth: 1,
+    populate: { docenti: CAMPI_DOCENTE_FIRMA },
     overrideAccess: false,
   })
   return docs

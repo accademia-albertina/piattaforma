@@ -12,6 +12,7 @@ import {
   trovaScuole,
 } from '@/lib/avvisi'
 
+import { firmaAvviso } from '@/lib/firma-avviso'
 import styles from './avvisi.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -95,6 +96,7 @@ export default async function AvvisiPage({ searchParams }: Props) {
                 href={`/avvisi/${a.slug}`}
                 data={a.pubblicatoIl}
                 sommario={sommarioAvviso(a)}
+                firma={firmaAvviso(a)?.nome}
                 categorie={categorieAvviso(a)}
               />
             </li>

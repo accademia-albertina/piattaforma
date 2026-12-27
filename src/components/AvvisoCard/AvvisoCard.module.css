@@ -31,6 +31,13 @@
   line-height: var(--line-height-snug);
 }
 
+.firma {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ardesia-dark);
+}
+
 .summary {
   display: -webkit-box;
   margin: 0;

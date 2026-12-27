@@ -29,4 +29,12 @@ export const InEvidenza: Story = {
     ],
   },
 }
+export const FirmaDocente: Story = {
+  args: {
+    titolo: 'Metodologia della progettazione [B] – Lezione rinviata',
+    categorie: [{ label: 'Lezioni', href: '/avvisi?categoria=lezioni' }],
+    firma: 'Prof. Gerardo De Pasquale',
+  },
+}
+export const FirmaUfficio: Story = { args: { firma: 'Segreteria didattica' } }
 export const SenzaSommario: Story = { args: { sommario: undefined } }

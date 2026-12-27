@@ -10,6 +10,7 @@ import type { Avviso, Scuola } from '@/payload-types'
 import { senzaLink } from '@/utilities/autolink'
 import { lexicalToText, tronca } from '@/utilities/lexicalText'
 
+import { CAMPI_DOCENTE_FIRMA } from './firma-avviso'
 import { payloadClient } from './payload'
 
 export const AVVISI_PER_PAGINA = 12
@@ -66,7 +67,8 @@ export async function trovaAvvisi(filtri: FiltriAvvisi, scuole: Scuola[]) {
     limit: AVVISI_PER_PAGINA,
     page: filtri.pagina,
     overrideAccess: false,
-    depth: 0,
+    depth: 1,
+    populate: { docenti: CAMPI_DOCENTE_FIRMA },
   })
 }
 
@@ -78,6 +80,7 @@ export async function trovaAvviso(slug: string) {
     limit: 1,
     overrideAccess: false,
     depth: 1,
+    populate: { docenti: CAMPI_DOCENTE_FIRMA },
   })
   return res.docs[0] ?? null
 }
@@ -109,7 +112,8 @@ export async function ultimiAvvisi(limit = 3, categorie?: CategoriaAvviso[]) {
     sort: '-pubblicatoIl',
     limit,
     overrideAccess: false,
-    depth: 0,
+    depth: 1,
+    populate: { docenti: CAMPI_DOCENTE_FIRMA },
     pagination: false,
   })
   return res.docs

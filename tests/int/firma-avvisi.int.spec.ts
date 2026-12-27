@@ -1,0 +1,126 @@
+import { getPayload, type Payload } from 'payload'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+import config from '@/payload.config'
+import { up } from '@/migrations/20261227_112500_firma_avvisi_dati'
+import { firmaAvviso } from '@/lib/firma-avviso'
+import type { Docente, User } from '@/payload-types'
+
+let payload: Payload
+let segreteria: User
+let docenteUtente: User
+let docente: Docente
+let altro: Docente
+
+const WP_ID = '46113' // Metodologia della progettazione [B], firmato da De Pasquale su WordPress
+const EMAIL_WP = 'gerardo.depasquale@albertina.academy'
+const EMAIL = ['admin.firma', 'segreteria.firma', 'docente.firma', 'senza-profilo.firma'].map(
+  (e) => `${e}@albertina.academy`,
+)
+
+async function pulisci() {
+  await payload.delete({ collection: 'avvisi', where: { titolo: { like: 'Prova firma' } } })
+  await payload.delete({
+    collection: 'docenti',
+    where: { or: [{ cognome: { equals: 'Firma-Prova' } }, { email: { equals: EMAIL_WP } }] },
+  })
+  await payload.delete({ collection: 'users', where: { email: { in: EMAIL } } })
+}
+
+const utente = (email: string, roles: User['roles']) =>
+  payload.create({
+    collection: 'users',
+    data: { email, password: 'Password-di-prova-1!', roles },
+  })
+
+const crea = (user: User, dati: object = {}) =>
+  payload.create({
+    collection: 'avvisi',
+    data: {
+      titolo: 'Prova firma',
+      pubblicatoIl: new Date().toISOString(),
+      categorie: ['lezioni'],
+      _status: 'published',
+      ...dati,
+    },
+    user,
+    overrideAccess: false,
+    draft: false,
+  })
+
+describe('Firma degli avvisi', () => {
+  beforeAll(async () => {
+    payload = await getPayload({ config: await config })
+    await pulisci()
+    // Il primo utente di un database vuoto diventa admin: non deve essere la segreteria
+    await utente(EMAIL[0], ['admin'])
+    segreteria = await utente(EMAIL[1], ['segreteria'])
+    docenteUtente = await utente(EMAIL[2], ['docente'])
+    docente = await payload.create({
+      collection: 'docenti',
+      data: { nome: 'Ada', cognome: 'Firma-Prova', titolo: 'profssa', account: docenteUtente.id },
+    })
+    altro = await payload.create({
+      collection: 'docenti',
+      data: { nome: 'Ugo', cognome: 'Firma-Prova', titolo: 'prof' },
+    })
+  })
+  afterAll(pulisci)
+
+  it('il docente firma con il suo profilo, anche se prova a indicarne un altro', async () => {
+    const a = await crea(docenteUtente, { firma: 'docente', firmaDocente: altro.id })
+    expect(firmaAvviso(a)).toMatchObject({ nome: 'Prof.ssa Ada Firma-Prova', persona: true })
+    const b = await payload.update({
+      collection: 'avvisi',
+      id: a.id,
+      data: { firma: 'direzione' },
+      user: docenteUtente,
+      overrideAccess: false,
+    })
+    expect(b.firma).toBe('docente')
+    expect((b.firmaDocente as Docente).id).toBe(docente.id)
+  })
+
+  it('il docente senza profilo pubblica senza firma', async () => {
+    const senza = await utente(EMAIL[3], ['docente'])
+    const a = await crea(senza)
+    expect(a.firma ?? null).toBeNull()
+    expect(firmaAvviso(a)).toBeNull()
+  })
+
+  it('l’ufficio firma con il proprio nome e può firmare per un docente', async () => {
+    const a = await crea(segreteria)
+    expect(firmaAvviso(a)).toEqual({ nome: 'Segreteria didattica', persona: false })
+    const b = await crea(segreteria, { firma: 'docente', firmaDocente: altro.id })
+    expect(firmaAvviso(b)?.nome).toBe('Prof. Ugo Firma-Prova')
+    await expect(crea(segreteria, { firma: 'docente' })).rejects.toThrow()
+  })
+
+  it('la migrazione firma gli avvisi importati senza toccare la data di modifica', async () => {
+    const d = await payload.create({
+      collection: 'docenti',
+      data: { nome: 'Gerardo', cognome: 'De Pasquale', email: EMAIL_WP },
+    })
+    const a = await payload.create({
+      collection: 'avvisi',
+      data: {
+        titolo: 'Prova firma importato',
+        pubblicatoIl: new Date().toISOString(),
+        categorie: ['lezioni'],
+        wpId: WP_ID,
+        _status: 'published',
+      },
+      context: { importazione: true },
+    })
+    await up({ db: payload.db.drizzle, payload, req: {} } as never)
+    for (const draft of [false, true]) {
+      const dopo = await payload.findByID({ collection: 'avvisi', id: a.id, draft })
+      expect(firmaAvviso(dopo)).toEqual({
+        nome: 'Prof. Gerardo De Pasquale',
+        href: `/didattica/docenti/${d.slug}`,
+        persona: true,
+      })
+      expect(dopo.updatedAt).toBe(a.updatedAt)
+    }
+  })
+})

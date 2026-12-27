@@ -18,6 +18,7 @@ export type AvvisoRest = {
   categories: number[]
   tags: number[]
   featured_media: number
+  author?: number
   acf?: Record<string, unknown>
 }
 
@@ -96,7 +97,7 @@ export async function elencoLeggero(tipo: 'avviso' | 'amm-trasparente', o: Opzio
 export async function perId<T>(tipo: 'avviso' | 'amm-trasparente', id: number[], o: Opzioni = {}) {
   const campi =
     tipo === 'avviso'
-      ? 'id,date_gmt,modified_gmt,slug,title,content,categories,tags,featured_media,acf'
+      ? 'id,date_gmt,modified_gmt,slug,title,content,categories,tags,featured_media,author,acf'
       : 'id,modified,modified_gmt,slug,title,amministrazione-trasparente,acf'
   const out: T[] = []
   for (let i = 0; i < id.length; i += 50) {

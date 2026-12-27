@@ -46,6 +46,8 @@ import * as migration_20261223_082119_account_studenti from './20261223_082119_a
 import * as migration_20261223_090422_domande_frequenti from './20261223_090422_domande_frequenti'
 import * as migration_20261223_160827_pinacoteca from './20261223_160827_pinacoteca'
 import * as migration_20261227_111523_testo_home from './20261227_111523_testo_home'
+import * as migration_20261227_111831_firma_avvisi from './20261227_111831_firma_avvisi'
+import * as migration_20261227_112500_firma_avvisi_dati from './20261227_112500_firma_avvisi_dati'
 
 export const migrations = [
   {
@@ -287,5 +289,15 @@ export const migrations = [
     up: migration_20261227_111523_testo_home.up,
     down: migration_20261227_111523_testo_home.down,
     name: '20261227_111523_testo_home',
+  },
+  {
+    up: migration_20261227_111831_firma_avvisi.up,
+    down: migration_20261227_111831_firma_avvisi.down,
+    name: '20261227_111831_firma_avvisi',
+  },
+  {
+    up: migration_20261227_112500_firma_avvisi_dati.up,
+    down: migration_20261227_112500_firma_avvisi_dati.down,
+    name: '20261227_112500_firma_avvisi_dati',
   },
 ]
