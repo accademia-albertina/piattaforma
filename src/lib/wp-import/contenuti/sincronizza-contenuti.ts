@@ -833,7 +833,7 @@ async function sincronizzaAvvisi(payload: Payload, file: File, f: typeof fetch, 
 
 /** Firma dall'autore WordPress; se non si riconosce, quella già presente non si tocca. */
 async function firmaCompleta(payload: Payload, a: AvvisoRest) {
-  const f = firmaDaWp(a.author, a.title.rendered)
+  const f = firmaDaWp(a.author)
   if (!f) return {}
   if (!f.email) return { firma: f.firma, firmaDocente: null }
   const { docs } = await payload.find({

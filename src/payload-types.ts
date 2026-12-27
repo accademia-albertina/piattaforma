@@ -704,9 +704,6 @@ export interface Avviso {
    * Lascia vuoto se l’avviso riguarda tutta l’Accademia. Per Ammissioni è obbligatoria (per i coordinatori si imposta da sola).
    */
   scuole?: (number | Scuola)[] | null;
-  /**
-   * Chi scrive l’avviso: compare sul sito sotto il titolo. Per i docenti si imposta da sola.
-   */
   firma?:
     | (
         | 'docente'

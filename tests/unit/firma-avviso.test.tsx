@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { AvvisoCard } from '@/components'
-import { firmaAvviso, firmaPerRuolo } from '@/lib/firma-avviso'
+import { firmaAvviso, firmaUfficio } from '@/lib/firma-avviso'
 import { firmaDaWp } from '@/seed/firme-wp'
 
 import { axeViolations } from './axe'
@@ -23,17 +23,17 @@ describe('Firma degli avvisi', () => {
     expect(firmaAvviso({ firma: null })).toBeNull()
   })
 
-  it('ogni ruolo parte dal proprio ufficio, l’admin sceglie', () => {
-    expect(firmaPerRuolo({ roles: ['segreteria'] })).toBe('segreteria')
-    expect(firmaPerRuolo({ roles: ['amministrativo'] })).toBe('uffici')
-    expect(firmaPerRuolo({ roles: ['admin'] })).toBeNull()
+  it('ogni ruolo firma con il proprio ufficio, l’admin con nessuno', () => {
+    expect(firmaUfficio({ roles: ['segreteria'] })).toBe('segreteria')
+    expect(firmaUfficio({ roles: ['amministrativo'] })).toBe('uffici')
+    expect(firmaUfficio({ roles: ['admin'] })).toBeNull()
   })
 
   it('riconosce gli autori di WordPress', () => {
-    expect(firmaDaWp(108, 'Lezione rinviata')?.email).toBe('gerardo.depasquale@albertina.academy')
-    expect(firmaDaWp(136, 'Terza rata')).toEqual({ firma: 'segreteria' })
-    expect(firmaDaWp(137, 'Bandi Erasmus')).toEqual({ firma: 'erasmus' })
-    expect(firmaDaWp(999999, 'x')).toBeNull()
+    expect(firmaDaWp(108)?.email).toBe('gerardo.depasquale@albertina.academy')
+    expect(firmaDaWp(136)).toEqual({ firma: 'segreteria' })
+    expect(firmaDaWp(137)).toEqual({ firma: 'segreteria' })
+    expect(firmaDaWp(999999)).toBeNull()
   })
 
   it('la scheda mostra la firma ed è accessibile', async () => {

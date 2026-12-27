@@ -48,6 +48,7 @@ import * as migration_20261223_160827_pinacoteca from './20261223_160827_pinacot
 import * as migration_20261227_111523_testo_home from './20261227_111523_testo_home'
 import * as migration_20261227_111831_firma_avvisi from './20261227_111831_firma_avvisi'
 import * as migration_20261227_112500_firma_avvisi_dati from './20261227_112500_firma_avvisi_dati'
+import * as migration_20261227_124500_firma_segreteria from './20261227_124500_firma_segreteria'
 
 export const migrations = [
   {
@@ -299,5 +300,10 @@ export const migrations = [
     up: migration_20261227_112500_firma_avvisi_dati.up,
     down: migration_20261227_112500_firma_avvisi_dati.down,
     name: '20261227_112500_firma_avvisi_dati',
+  },
+  {
+    up: migration_20261227_124500_firma_segreteria.up,
+    down: migration_20261227_124500_firma_segreteria.down,
+    name: '20261227_124500_firma_segreteria',
   },
 ]

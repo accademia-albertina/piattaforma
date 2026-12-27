@@ -3,7 +3,6 @@ import type {
   Access,
   CollectionBeforeValidateHook,
   CollectionConfig,
-  PayloadRequest,
   RelationshipFieldSingleValidation,
   Where,
 } from 'payload'
@@ -20,13 +19,13 @@ import {
   puoScrivereAvvisi,
   scuoleCoordinate,
 } from '@/access/avvisi'
-import { canAccessBackend, isAdmin } from '@/access/roles'
+import { canAccessBackend, hasRole, isAdmin } from '@/access/roles'
 import { rowLabel } from '@/fields/rowLabel'
 import { slugField } from '@/fields/slug'
 import { campiProvenienzaWp, segnaModificaNelPannello } from '@/fields/provenienzaWp'
 import { validaTitolo } from '@/fields/titolo'
 import { linkSulSito } from '@/fields/linkSulSito'
-import { FIRMA_LABELS, FIRME, firmaPerRuolo, scegliFirma } from '@/lib/firma-avviso'
+import { FIRMA_LABELS, FIRME, firmaUfficio } from '@/lib/firma-avviso'
 
 /** Il pubblico vede solo gli avvisi pubblicati; chi lavora nel pannello vede anche le bozze. */
 const read: Access = ({ req }) => {
@@ -63,43 +62,37 @@ const regoleAmmissioni: CollectionBeforeValidateHook<Avviso> = ({ data, req }) =
 }
 
 /**
- * Firma dell'avviso. Chi è solo docente firma con il proprio profilo e non può cambiarla; gli
- * altri partono dal proprio ufficio e possono scegliere (es. la segreteria per un docente).
+ * Firma automatica (Fede, 27/12/2026): si decide alla creazione da chi scrive e dal suo ruolo, poi
+ * non cambia, chiunque modifichi l'avviso. Nel pannello non c'è un campo e un valore inviato alle
+ * API si ignora. L'importazione da WordPress (senza utente) la imposta dall'autore originale.
  */
-const regoleFirma: CollectionBeforeValidateHook<Avviso> = async ({
+const firmaAutomatica: CollectionBeforeValidateHook<Avviso> = async ({
   data,
   originalDoc,
   operation,
   req,
 }) => {
   if (!data || !req.user) return data
-  const libera = scegliFirma(req.user)
-  if (operation === 'update' && !libera) {
+  if (operation === 'update') {
     data.firma = originalDoc?.firma ?? null
     data.firmaDocente = originalDoc?.firmaDocente ?? null
     return data
   }
-  if (operation === 'create' && (!libera || !data.firma)) {
-    data.firma = firmaPerRuolo(req.user)
-    if (!libera) data.firmaDocente = null
-  }
-  if (data.firma !== 'docente') {
-    data.firmaDocente = null
-    return data
-  }
-  if (!data.firmaDocente) {
-    const { docs } = await req.payload.find({
-      collection: 'docenti',
-      where: { account: { equals: req.user.id } },
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-      select: { nomeCompleto: true },
-      req,
-    })
-    data.firmaDocente = docs[0]?.id ?? null
-    // Senza profilo pubblico non c'è un nome da mostrare: l'avviso si pubblica senza firma
-    if (!docs[0] && operation === 'create' && !libera) data.firma = null
+  data.firma = firmaUfficio(req.user)
+  data.firmaDocente = null
+  if (!hasRole(req.user, 'docente')) return data
+  const { docs } = await req.payload.find({
+    collection: 'docenti',
+    where: { account: { equals: req.user.id } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+    select: { nomeCompleto: true },
+    req,
+  })
+  if (docs[0]) {
+    data.firma = 'docente'
+    data.firmaDocente = docs[0].id
   }
   return data
 }
@@ -141,7 +134,7 @@ export const Avvisi: CollectionConfig = {
     delete: updateOrDelete,
   },
   hooks: {
-    beforeValidate: [regoleAmmissioni, regoleFirma],
+    beforeValidate: [regoleAmmissioni, firmaAutomatica],
     beforeChange: [segnaModificaNelPannello],
   },
   fields: [
@@ -220,34 +213,17 @@ export const Avvisi: CollectionConfig = {
       },
     },
     {
+      // Calcolata da firmaAutomatica: nel pannello non si vede e non si sceglie
       name: 'firma',
-      label: 'Firma',
       type: 'select',
       options: FIRME.map((value) => ({ value, label: FIRMA_LABELS[value] })),
-      defaultValue: ({ user }) => firmaPerRuolo(user as never) ?? undefined,
-      admin: {
-        position: 'sidebar',
-        description:
-          'Chi scrive l’avviso: compare sul sito sotto il titolo. Per i docenti si imposta da sola.',
-        // Il docente firma sempre con il proprio nome: niente da scegliere
-        condition: (_, __, { user }) => scegliFirma(user as never),
-      },
+      admin: { hidden: true, disableBulkEdit: true },
     },
     {
       name: 'firmaDocente',
-      label: 'Docente che firma',
       type: 'relationship',
       relationTo: 'docenti',
-      validate: ((value: unknown, { data, req }: { data: Partial<Avviso>; req: PayloadRequest }) =>
-        !req.user || data?.firma !== 'docente' || value
-          ? true
-          : 'Scegli il docente che firma l’avviso.') as never,
-      admin: {
-        position: 'sidebar',
-        allowCreate: false,
-        allowEdit: false,
-        condition: (data, _, { user }) => data?.firma === 'docente' && scegliFirma(user as never),
-      },
+      admin: { hidden: true, disableBulkEdit: true },
     },
     {
       name: 'visibileFinoAl',

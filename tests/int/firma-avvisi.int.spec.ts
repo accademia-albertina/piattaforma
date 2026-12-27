@@ -88,12 +88,25 @@ describe('Firma degli avvisi', () => {
     expect(firmaAvviso(a)).toBeNull()
   })
 
-  it('l’ufficio firma con il proprio nome e può firmare per un docente', async () => {
-    const a = await crea(segreteria)
+  it('chi lavora in un ufficio firma solo con l’ufficio, qualunque cosa invii', async () => {
+    const a = await crea(segreteria, { firma: 'docente', firmaDocente: altro.id })
     expect(firmaAvviso(a)).toEqual({ nome: 'Segreteria didattica', persona: false })
-    const b = await crea(segreteria, { firma: 'docente', firmaDocente: altro.id })
-    expect(firmaAvviso(b)?.nome).toBe('Prof. Ugo Firma-Prova')
-    await expect(crea(segreteria, { firma: 'docente' })).rejects.toThrow()
+    // Il campo non si vede nel pannello
+    const campi = payload.collections.avvisi.config.flattenedFields
+    for (const nome of ['firma', 'firmaDocente'])
+      expect(campi.find((c) => c.name === nome)?.admin?.hidden).toBe(true)
+  })
+
+  it('la firma resta di chi ha creato l’avviso se lo modifica un altro', async () => {
+    const a = await crea(docenteUtente)
+    const b = await payload.update({
+      collection: 'avvisi',
+      id: a.id,
+      data: { titolo: 'Prova firma corretta', firma: 'segreteria' },
+      user: segreteria,
+      overrideAccess: false,
+    })
+    expect(firmaAvviso(b)?.nome).toBe('Prof.ssa Ada Firma-Prova')
   })
 
   it('la migrazione firma gli avvisi importati senza toccare la data di modifica', async () => {
