@@ -45,6 +45,19 @@ export const CHANGELOG: Versione[] = [
     pr: [160],
   },
   {
+    versione: '0.73.1',
+    data: '2026-12-27',
+    titolo: 'Nuovo testo di presentazione in home',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'La frase grande della home presenta l’Accademia con storia, formazione, patrimonio e collaborazioni. Si modifica sempre da Impostazioni → Home → Presentazione.',
+      },
+    ],
+    pr: [159],
+  },
+  {
     versione: '0.73.0',
     data: '2026-12-23',
     titolo: 'La Pinacoteca nella presentazione',

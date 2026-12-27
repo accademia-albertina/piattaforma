@@ -20446,7 +20446,7 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false,
-          "default": "'Dal 1678 Torino ha la sua scuola d’arte. Dieci scuole, dalla pittura al cinema, dalla scultura alle nuove tecnologie. Un palazzo nel centro della città, una pinacoteca, i laboratori. Qui si impara un mestiere antico e si cerca la propria stella.'"
+          "default": "'Fondata nel 1678 nel cuore di Torino, l’Accademia Albertina è un’istituzione di rilievo internazionale nella formazione artistica, dalle arti visive alle nuove tecnologie. Un patrimonio di inestimabile valore e la collaborazione con importanti istituzioni culturali uniscono tradizione e innovazione, per coltivare il talento e l’espressione di ogni studente.'"
         },
         "foto_grande_id": {
           "name": "foto_grande_id",
@@ -22856,6 +22856,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "629c7774-8600-4485-bc55-b7af2337bad8",
+  "id": "d56b4e22-06ca-4277-a25a-e2e99fd4461f",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
