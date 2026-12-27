@@ -11,6 +11,7 @@ import {
   eliminaPagine,
   isRedattorePagine,
   leggiPagine,
+  leggiVersioniPagine,
   modificaPagine,
 } from '@/access/pagine'
 import { ROLE_LABELS } from '@/access/roles'
@@ -116,6 +117,7 @@ export const Pagine: CollectionConfig = {
   versions: { drafts: true, maxPerDoc: 30 },
   access: {
     read: leggiPagine,
+    readVersions: leggiVersioniPagine,
     create: creaPagine,
     update: modificaPagine,
     delete: eliminaPagine,

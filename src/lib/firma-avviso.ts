@@ -27,7 +27,7 @@ export const FIRMA_LABELS: Record<Firma, string> = {
   direzione: 'Direzione',
   vicedirezione: 'Vicedirezione',
   segreteria: 'Segreteria didattica',
-  uffici: 'Uffici amministrativi',
+  uffici: 'Ufficio amministrativo',
   erasmus: 'Ufficio Erasmus',
   biblioteca: 'Biblioteca',
   redazione: 'Redazione',
@@ -44,6 +44,7 @@ const UFFICIO_PER_RUOLO: [Role, Firma][] = [
   ['amministrativo', 'uffici'],
   ['biblioteca', 'biblioteca'],
   ['redazione', 'redazione'],
+  ['consulta', 'consulta'],
 ]
 
 type MaybeUser = Parameters<typeof hasRole>[0]

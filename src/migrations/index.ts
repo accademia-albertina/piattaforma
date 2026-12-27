@@ -49,6 +49,8 @@ import * as migration_20261227_111523_testo_home from './20261227_111523_testo_h
 import * as migration_20261227_111831_firma_avvisi from './20261227_111831_firma_avvisi'
 import * as migration_20261227_112500_firma_avvisi_dati from './20261227_112500_firma_avvisi_dati'
 import * as migration_20261227_124500_firma_segreteria from './20261227_124500_firma_segreteria'
+import * as migration_20261227_125637_ruolo_consulta from './20261227_125637_ruolo_consulta'
+import * as migration_20261227_125700_pagina_consulta from './20261227_125700_pagina_consulta'
 
 export const migrations = [
   {
@@ -305,5 +307,15 @@ export const migrations = [
     up: migration_20261227_124500_firma_segreteria.up,
     down: migration_20261227_124500_firma_segreteria.down,
     name: '20261227_124500_firma_segreteria',
+  },
+  {
+    up: migration_20261227_125637_ruolo_consulta.up,
+    down: migration_20261227_125637_ruolo_consulta.down,
+    name: '20261227_125637_ruolo_consulta',
+  },
+  {
+    up: migration_20261227_125700_pagina_consulta.up,
+    down: migration_20261227_125700_pagina_consulta.down,
+    name: '20261227_125700_pagina_consulta',
   },
 ]

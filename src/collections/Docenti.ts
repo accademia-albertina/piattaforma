@@ -8,7 +8,7 @@ import {
   modificaDocente,
   soloDidattica,
 } from '@/access/corsi'
-import { canAccessBackend } from '@/access/roles'
+import { ePersonale } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { linkSulSito } from '@/fields/linkSulSito'
 import { TITOLI_DOCENTE } from '@/lib/firma-avviso'
@@ -162,7 +162,7 @@ export const Docenti: CollectionConfig = {
       unique: true,
       access: {
         // Visibile solo nel pannello (serve anche ai permessi del docente sui propri corsi).
-        read: ({ req }) => canAccessBackend(req.user),
+        read: ({ req }) => ePersonale(req.user),
         create: campoSoloDidattica,
         update: campoSoloDidattica,
       },

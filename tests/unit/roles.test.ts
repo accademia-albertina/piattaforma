@@ -87,5 +87,10 @@ describe('categorie degli avvisi', () => {
       'biblioteca',
     ])
     expect(categorieConsentite({ roles: ['biblioteca'] })).toEqual(['biblioteca'])
+    expect(categorieConsentite({ roles: ['consulta'] })).toEqual([
+      'generali',
+      'eventi',
+      'bandi-e-concorsi',
+    ])
   })
 })

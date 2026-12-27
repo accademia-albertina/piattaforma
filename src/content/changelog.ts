@@ -27,10 +27,20 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.74.1',
+    versione: '0.75.0',
     data: '2026-12-27',
     titolo: 'La firma degli avvisi è automatica',
     voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Ruolo “Consulta degli Studenti”: scrive avvisi Generali, Eventi e Bandi e concorsi, firmati Consulta degli Studenti, e modifica la pagina “Consulta studentesca”. Degli altri contenuti vede solo quelli pubblicati.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Un amministratore può attribuire un avviso a un’altra persona dal campo “Autore”, e la firma la segue.',
+      },
       {
         tipo: 'migliorato',
         testo:

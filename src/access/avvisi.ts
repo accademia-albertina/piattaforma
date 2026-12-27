@@ -55,6 +55,8 @@ export const CATEGORIE_PER_RUOLO: Partial<Record<Role, CategoriaAvviso[]>> = {
   erasmus: ['bandi-e-concorsi'],
   // Orari, chiusure e novità della biblioteca
   biblioteca: ['biblioteca'],
+  // Rappresentanti degli studenti: solo i propri avvisi (vedi filtroPannello)
+  consulta: ['generali', 'eventi', 'bandi-e-concorsi'],
   // Più avanti: solo per i corsi di cui il docente è titolare.
   docente: ['lezioni', 'esami'],
 }

@@ -1,6 +1,6 @@
 import type { CollectionBeforeOperationHook, Plugin, SanitizedConfig } from 'payload'
 
-import { canAccessBackend } from '@/access/roles'
+import { canAccessBackend, ePersonale } from '@/access/roles'
 
 /** Elementi per richiesta e livelli di relazioni per chi non lavora nel pannello. */
 export const MAX_ELEMENTI = 100
@@ -30,7 +30,7 @@ export const limitaLetture: CollectionBeforeOperationHook = ({ args, operation, 
 
 /**
  * Regole valide per ogni collezione: tetto alle letture e versioni precedenti (bozze comprese)
- * solo a chi lavora nel pannello. Senza `readVersions` Payload le mostra a qualunque account.
+ * solo al personale. Senza `readVersions` Payload le mostra a qualunque account.
  */
 export const difeseApi = (): Plugin => (config) => ({
   ...config,
@@ -39,7 +39,7 @@ export const difeseApi = (): Plugin => (config) => ({
     access: {
       ...c.access,
       ...(c.versions
-        ? { readVersions: c.access?.readVersions ?? (({ req }) => canAccessBackend(req.user)) }
+        ? { readVersions: c.access?.readVersions ?? (({ req }) => ePersonale(req.user)) }
         : {}),
     },
     hooks: { ...c.hooks, beforeOperation: [...(c.hooks?.beforeOperation ?? []), limitaLetture] },

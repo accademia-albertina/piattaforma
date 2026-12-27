@@ -7,6 +7,8 @@ import type {
   Where,
 } from 'payload'
 
+import { relationship } from 'payload/shared'
+
 import type { Avviso } from '@/payload-types'
 
 import {
@@ -19,7 +21,7 @@ import {
   puoScrivereAvvisi,
   scuoleCoordinate,
 } from '@/access/avvisi'
-import { canAccessBackend, hasRole, isAdmin } from '@/access/roles'
+import { BACKEND_ROLES, ePersonale, hasRole, isAdmin } from '@/access/roles'
 import { rowLabel } from '@/fields/rowLabel'
 import { slugField } from '@/fields/slug'
 import { campiProvenienzaWp, segnaModificaNelPannello } from '@/fields/provenienzaWp'
@@ -27,10 +29,23 @@ import { validaTitolo } from '@/fields/titolo'
 import { linkSulSito } from '@/fields/linkSulSito'
 import { FIRMA_LABELS, FIRME, firmaUfficio } from '@/lib/firma-avviso'
 
-/** Il pubblico vede solo gli avvisi pubblicati; chi lavora nel pannello vede anche le bozze. */
+/** Il pubblico vede solo gli avvisi pubblicati, il personale anche le bozze, la Consulta le proprie. */
 const read: Access = ({ req }) => {
-  if (canAccessBackend(req.user)) return true
-  return { _status: { equals: 'published' } } satisfies Where
+  if (ePersonale(req.user)) return true
+  const pubblicati: Where = { _status: { equals: 'published' } }
+  const suoi = hasRole(req.user, 'consulta') ? filtroPannello(req.user, 'avvisi') : null
+  return suoi ? { or: [pubblicati, suoi] } : pubblicati
+}
+
+/** Versioni precedenti: il personale tutte, la Consulta solo quelle dei propri avvisi. */
+const readVersions: Access = ({ req }) => {
+  if (ePersonale(req.user)) return true
+  if (!hasRole(req.user, 'consulta')) return false
+  const suoi: Where[] = [
+    { 'version.autore': { equals: req.user!.id } },
+    { 'version.firma': { equals: 'consulta' } },
+  ]
+  return { or: suoi }
 }
 
 /** Si modifica un avviso solo se tutte le sue categorie rientrano tra quelle del proprio ruolo. */
@@ -61,9 +76,12 @@ const regoleAmmissioni: CollectionBeforeValidateHook<Avviso> = ({ data, req }) =
   return data
 }
 
+const idDi = (v: Avviso['autore'] | undefined) => (typeof v === 'object' && v ? v.id : v)
+
 /**
  * Firma automatica (Fede, 27/12/2026): si decide alla creazione da chi scrive e dal suo ruolo, poi
- * non cambia, chiunque modifichi l'avviso. Nel pannello non c'è un campo e un valore inviato alle
+ * non cambia, chiunque modifichi l'avviso. Solo l'admin può attribuire l'avviso a un'altra persona
+ * (campo `autore`), e allora firma quella. Nel pannello non c'è un campo e un valore inviato alle
  * API si ignora. L'importazione da WordPress (senza utente) la imposta dall'autore originale.
  */
 const firmaAutomatica: CollectionBeforeValidateHook<Avviso> = async ({
@@ -73,17 +91,22 @@ const firmaAutomatica: CollectionBeforeValidateHook<Avviso> = async ({
   req,
 }) => {
   if (!data || !req.user) return data
-  if (operation === 'update') {
+  const scelto = isAdmin(req.user) ? idDi(data.autore) : undefined
+  if (operation === 'update' && (!scelto || scelto === idDi(originalDoc?.autore))) {
     data.firma = originalDoc?.firma ?? null
     data.firmaDocente = originalDoc?.firmaDocente ?? null
     return data
   }
-  data.firma = firmaUfficio(req.user)
+  const autore =
+    scelto && scelto !== req.user.id
+      ? await req.payload.findByID({ collection: 'users', id: scelto, depth: 0, req })
+      : req.user
+  data.firma = firmaUfficio(autore)
   data.firmaDocente = null
-  if (!hasRole(req.user, 'docente')) return data
+  if (!hasRole(autore, 'docente')) return data
   const { docs } = await req.payload.find({
     collection: 'docenti',
-    where: { account: { equals: req.user.id } },
+    where: { account: { equals: autore.id } },
     limit: 1,
     depth: 0,
     overrideAccess: true,
@@ -128,6 +151,7 @@ export const Avvisi: CollectionConfig = {
   defaultSort: '-pubblicatoIl',
   versions: { drafts: true, maxPerDoc: 20 },
   access: {
+    readVersions,
     read,
     create: ({ req }) => puoScrivereAvvisi(req.user),
     update: updateOrDelete,
@@ -289,14 +313,41 @@ export const Avvisi: CollectionConfig = {
     slugField('titolo'),
     {
       name: 'autore',
-      label: 'Account che l’ha scritto',
+      label: 'Autore',
       type: 'relationship',
       relationTo: 'users',
-      admin: { position: 'sidebar', readOnly: true },
-      access: { update: ({ req }) => isAdmin(req.user) },
+      // Gli altri non possono cambiarlo né leggere gli account altrui: per loro non si controlla,
+      // altrimenti non salverebbero più un avviso scritto da un collega
+      validate: ((value: never, opzioni: never) =>
+        isAdmin((opzioni as { req: { user?: never } }).req.user)
+          ? relationship(value, opzioni)
+          : true) as RelationshipFieldSingleValidation,
+      // Solo chi può scrivere avvisi. Il valore già salvato resta valido anche se cambia ruolo
+      filterOptions: ({ data }) => {
+        const ammessi: Where[] = [
+          { roles: { in: BACKEND_ROLES.filter((r) => r !== 'pinacoteca') } },
+        ]
+        const attuale = idDi(data?.autore)
+        if (attuale) ammessi.push({ id: { equals: attuale } })
+        return { or: ammessi }
+      },
+      admin: {
+        position: 'sidebar',
+        allowCreate: false,
+        allowEdit: false,
+        description:
+          'Decide la firma sul sito: il docente con il suo nome, gli altri con il nome dell’ufficio. Solo un amministratore può attribuire l’avviso a un’altra persona.',
+      },
+      access: {
+        create: ({ req }) => isAdmin(req.user),
+        update: ({ req }) => isAdmin(req.user),
+      },
       hooks: {
         beforeChange: [
-          ({ value, operation, req }) => (operation === 'create' && req.user ? req.user.id : value),
+          ({ value, operation, req }) => {
+            if (operation !== 'create' || !req.user) return value
+            return isAdmin(req.user) && value ? value : req.user.id
+          },
         ],
       },
     },

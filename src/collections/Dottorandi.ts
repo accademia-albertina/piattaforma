@@ -2,7 +2,7 @@ import { nascostaA } from '@/access/pannello'
 import type { CollectionConfig } from 'payload'
 
 import { campoSoloDidattica, modificaDottorando, soloDidattica } from '@/access/corsi'
-import { canAccessBackend } from '@/access/roles'
+import { ePersonale } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { linkSulSito } from '@/fields/linkSulSito'
 
@@ -163,7 +163,7 @@ export const Dottorandi: CollectionConfig = {
       relationTo: 'users',
       unique: true,
       access: {
-        read: ({ req }) => canAccessBackend(req.user),
+        read: ({ req }) => ePersonale(req.user),
         create: campoSoloDidattica,
         update: campoSoloDidattica,
       },
