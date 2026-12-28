@@ -42,7 +42,7 @@ export const CHANGELOG: Versione[] = [
           'Da telefono Amministrazione trasparente era raggiungibile solo dal footer: ora è sempre visibile in fondo al menu, insieme all’Albo online.',
       },
     ],
-    pr: [],
+    pr: [162],
   },
   {
     versione: '0.75.0',
