@@ -40,7 +40,7 @@ export const SCENE = [
   {
     id: 'bozze',
     ruolo: 'redazione',
-    url: primo('avvisi'),
+    url: async (contesto) => `/admin/collections/avvisi/${await avvisoDellaRedazione(contesto)}`,
     // Una modifica non salvata, così i pulsanti sono attivi come quando si lavora
     prima: async (page) => {
       await page.fill('#field-sommario', 'Sommario di prova.')
@@ -322,8 +322,7 @@ export const SCENE = [
       { n: 1, sel: scheda('Scuola') },
       {
         n: 2,
-        sel: (page) =>
-          page.locator('.tabs-field__tab-button').filter({ hasText: /^(Triennio|Biennio)/ }),
+        sel: (page) => page.locator('.tabs-field__tab-button').filter({ hasText: /^Laurea/ }),
       },
       { n: 3, sel: scheda('Persone') },
     ],
@@ -351,6 +350,216 @@ export const SCENE = [
     segni: [{ n: 2, sel: ['#field-roles', '#action-save'] }],
   },
   {
+    id: 'esami-docente',
+    ruolo: 'docente',
+    url: async ({ api, docente }) =>
+      `/admin/collections/appelli/${await appelloDelCorso(api, docente.idCorso)}`,
+    altezza: 860,
+    prima: async (page) => {
+      await page.locator('#field-prorogaIscrizioni').scrollIntoViewIfNeeded()
+      await page.mouse.wheel(0, 400)
+    },
+    segni: [
+      { n: 1, sel: '#field-iscritti' },
+      { n: 3, sel: '#field-prorogaIscrizioni' },
+      { n: 4, sel: (page) => page.getByText('Scarica l’elenco') },
+    ],
+  },
+  {
+    id: 'profili-studio',
+    ruolo: 'segreteria',
+    url: async (contesto) => `/admin/collections/profili-studio/${await profiloDiProva(contesto)}`,
+    altezza: 900,
+    segni: [
+      { n: 2, sel: '#field-scuola, #field-indirizzo, #field-immatricolazione' },
+      { n: 3, sel: '#field-deroghe' },
+      { n: 4, sel: '#field-esameAScelta' },
+      { n: 5, sel: '#field-compilatoDallaSegreteria' },
+    ],
+  },
+  {
+    id: 'trasparenza',
+    ruolo: 'amministrativo',
+    url: primo('trasparenza', '&where[titolo][equals]=Bilancio%202026'),
+    segni: [
+      { n: 2, sel: '#field-testo, #field-documenti' },
+      { n: 3, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'domande',
+    ruolo: 'segreteria',
+    url: '/admin/collections/domande/create',
+    altezza: 860,
+    segni: [
+      { n: 1, sel: '#field-domanda' },
+      { n: 2, sel: '.rich-text-lexical' },
+      { n: 3, sel: '#field-altreParole' },
+      { n: 4, sel: ['#field-argomento, #field-ordine', '#action-save'] },
+    ],
+  },
+  {
+    id: 'tesi',
+    ruolo: 'supervisore',
+    url: '/admin/collections/tesi/create',
+    altezza: 900,
+    segni: [
+      { n: 1, sel: '.file-field' },
+      { n: 2, sel: '#field-titolo, #field-autore, #field-scuola, #field-livello' },
+      { n: 3, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'home',
+    ruolo: 'admin',
+    url: '/admin/globals/home',
+    prima: apriScheda('Accessi rapidi'),
+    segni: [
+      { n: 2, sel: '.tabs-field__tabs' },
+      { n: 3, sel: '#field-accessiTitolo, #field-accessiTesto' },
+      { n: 4, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'profilo-dottorando',
+    ruolo: 'dottorando',
+    url: async (contesto) => `/admin/collections/dottorandi/${await dottorandoDiProva(contesto)}`,
+    altezza: 900,
+    segni: [
+      { n: 2, sel: '#field-foto, #field-titoloProgetto, .rich-text-lexical' },
+      { n: 3, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'dottorandi',
+    ruolo: 'vicedirezione',
+    url: async (contesto) => `/admin/collections/dottorandi/${await dottorandoDiProva(contesto)}`,
+    altezza: 900,
+    segni: [
+      {
+        n: 1,
+        sel: ['#field-ciclo, #field-curriculum, #field-supervisor', '#field-titoloProgetto'],
+      },
+      { n: 2, sel: '#field-email' },
+      { n: 3, sel: '#field-attivo' },
+    ],
+  },
+  {
+    id: 'regole-iscrizioni',
+    ruolo: 'admin',
+    url: '/admin/globals/regole-iscrizioni',
+    altezza: 560,
+    segni: [
+      { n: 2, sel: '#field-controlloPiano' },
+      { n: 3, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'account-studenti',
+    ruolo: 'admin',
+    url: '/admin/globals/account-studenti',
+    altezza: 980,
+    prima: async (page) => {
+      await page.locator('#account-scaduti').waitFor()
+    },
+    segni: [
+      { n: 1, sel: '#field-scadenzaAttiva' },
+      { n: 2, sel: '#field-cancellazioneAttiva' },
+      { n: 3, sel: '#action-save' },
+      { n: 4, sel: '.account-studenti' },
+    ],
+  },
+  {
+    id: 'segnalazioni',
+    ruolo: 'admin',
+    url: async (contesto) => {
+      await segnalazioniDiProva(contesto)
+      return '/admin/collections/segnalazioni'
+    },
+    altezza: 620,
+    segni: [{ n: 1, sel: '.table table' }],
+  },
+  {
+    id: 'segnalazioni-2',
+    ruolo: 'admin',
+    url: async (contesto) =>
+      `/admin/collections/segnalazioni/${await segnalazioniDiProva(contesto)}`,
+    altezza: 860,
+    segni: [
+      { n: 2, sel: '#field-descrizione, #field-pagina' },
+      { n: 3, sel: '#field-stato' },
+      { n: 4, sel: ['#field-note', '#action-save'] },
+    ],
+  },
+  {
+    id: 'moduli-contatto',
+    ruolo: 'admin',
+    url: '/admin/globals/moduli-contatto',
+    altezza: 860,
+    segni: [
+      { n: 1, sel: '#field-uffici' },
+      { n: 4, sel: '#action-save' },
+    ],
+  },
+  {
+    id: 'moduli-contatto-2',
+    ruolo: 'admin',
+    url: '/admin/globals/moduli-contatto',
+    altezza: 620,
+    prima: async (page) => {
+      await page.locator('#field-emailAccessibilita').scrollIntoViewIfNeeded()
+      await page.mouse.wheel(0, 600)
+    },
+    segni: [
+      { n: 2, sel: '#field-emailSegnalazioni' },
+      { n: 3, sel: '#field-emailAccessibilita' },
+    ],
+  },
+  {
+    id: 'email-inviate',
+    ruolo: 'admin',
+    url: async (contesto) => {
+      await segnalazioniDiProva(contesto)
+      return '/admin/collections/email-inviate'
+    },
+    altezza: 620,
+    // In locale la posta è spenta: si mostra l'esito che si vede sul sito
+    prima: (page) =>
+      page.locator('.table .cell-esito').evaluateAll((celle) => {
+        for (const c of celle) c.textContent = 'Inviata'
+      }),
+    segni: [
+      { n: 1, sel: '.list-controls' },
+      { n: 2, sel: '.table .cell-esito, .table #heading-esito' },
+    ],
+  },
+  {
+    id: 'registro-attivita',
+    ruolo: 'admin',
+    url: '/admin/collections/registro-attivita?limit=10',
+    larghezza: 1280,
+    altezza: 760,
+    segni: [
+      { n: 1, sel: '.list-controls .search-filter' },
+      { n: 2, sel: '#toggle-list-filters' },
+      { n: 3, sel: '.table table' },
+    ],
+  },
+  {
+    id: 'integrazioni',
+    ruolo: 'admin',
+    url: '/admin/integrazioni',
+    altezza: 980,
+    prima: async (page) => {
+      await page.locator('#wordpress').evaluate((el) => el.scrollIntoView())
+      await page.mouse.wheel(0, -140)
+    },
+    segni: [
+      { n: 2, sel: 'section[aria-labelledby="wordpress"]' },
+      { n: 3, sel: 'section[aria-labelledby="contenuti-wordpress"]' },
+    ],
+  },
+  {
     id: 'menu',
     ruolo: 'admin',
     url: '/admin/globals/navigazione',
@@ -361,6 +570,126 @@ export const SCENE = [
     ],
   },
 ]
+
+/* ---------- Dati di prova (inventati: le immagini finiscono in un repository pubblico) ---------- */
+
+const uno = async (api, percorso) => (await api(`${percorso}&limit=1&depth=0`)).docs[0]
+const utenteDi = (api, email) =>
+  uno(api, `/users?where[email][equals]=${encodeURIComponent(email)}`)
+
+/** Un avviso scritto dalla redazione di prova: quelli degli altri li modifica solo l'admin. */
+async function avvisoDellaRedazione({ api }) {
+  const autore = (await utenteDi(api, 'guida.redazione@albertina.academy')).id
+  const esiste = await uno(api, `/avvisi?where[autore][equals]=${autore}`)
+  if (esiste) return esiste.id
+  const { doc } = await api('/avvisi', {
+    method: 'POST',
+    body: {
+      titolo: 'Chiusura straordinaria della biblioteca',
+      sommario: 'La biblioteca resta chiusa venerdì per l’inventario.',
+      categorie: ['generali'],
+      pubblicatoIl: new Date().toISOString(),
+      autore,
+      _status: 'published',
+    },
+  })
+  return doc.id
+}
+
+/** Un appello del corso del docente di prova. */
+async function appelloDelCorso(api, corso) {
+  const c = await api(`/corsi/${corso}?depth=0`)
+  const esiste = await uno(api, `/appelli?where[corso][equals]=${corso}`)
+  if (esiste) return esiste.id
+  const { doc } = await api('/appelli', {
+    method: 'POST',
+    body: {
+      corso,
+      annoAccademico: c.annoAccademico,
+      sessione: 'invernale',
+      data: new Date(Date.now() + 45 * 86400000).toISOString(),
+      ora: '10:00',
+      aula: 'A12',
+      commissione: 'Docente del corso e due commissari',
+    },
+  })
+  return doc.id
+}
+
+/** Il profilo di studio dello studente di prova (99999t@). */
+async function profiloDiProva({ api, account }) {
+  const email = '99999t@albertina.academy'
+  if (!(await utenteDi(api, email))) await account('studente')
+  const studente = await utenteDi(api, email)
+  const esiste = await uno(api, `/profili-studio?where[studente][equals]=${studente.id}`)
+  if (esiste) return esiste.id
+  const scuola = await uno(api, '/scuole?where[slug][equals]=scultura')
+  const { doc } = await api('/profili-studio', {
+    method: 'POST',
+    body: {
+      studente: studente.id,
+      scuola: scuola.id,
+      immatricolazione: '2025/2026',
+      compilatoDallaSegreteria: true,
+    },
+  })
+  return doc.id
+}
+
+/** Un dottorando inventato, collegato all'account di prova del ruolo Dottorando. */
+async function dottorandoDiProva({ api, account }) {
+  const email = 'guida.dottorando@albertina.academy'
+  if (!(await utenteDi(api, email))) await account('dottorando')
+  const utente = await utenteDi(api, email)
+  const altri = await api(`/dottorandi?where[account][equals]=${utente.id}&depth=0`)
+  for (const d of altri.docs)
+    if (d.email !== email)
+      await api(`/dottorandi/${d.id}`, { method: 'PATCH', body: { account: null } })
+  const dati = {
+    nome: 'Chiara',
+    cognome: 'Bianchi',
+    email,
+    ciclo: 'XLI',
+    curriculum: 'new-media-art',
+    supervisor: 'Prof. Mario Verdi (Accademia Albertina)',
+    titoloProgetto: 'Archivi in movimento: immagine e memoria nelle collezioni digitali',
+    account: utente.id,
+  }
+  const esiste = await uno(api, `/dottorandi?where[email][equals]=${encodeURIComponent(email)}`)
+  if (esiste) return esiste.id
+  return (await api('/dottorandi', { method: 'POST', body: dati })).doc.id
+}
+
+/** Tre segnalazioni dal modulo del sito; restituisce la più vecchia, già in lavorazione. */
+let segnalazioniPronte
+function segnalazioniDiProva({ api }) {
+  segnalazioniPronte ??= (async () => {
+    const { docs } = await api('/segnalazioni?limit=1&depth=0&sort=createdAt')
+    if (docs[0]) return docs[0].id
+    const voci = [
+      ['link', 'Il PDF del modulo per la richiesta di certificati non si apre.', '/studente'],
+      [
+        'contenuto',
+        'L’orario della biblioteca del venerdì non è aggiornato.',
+        '/accademia/biblioteca',
+      ],
+      [
+        'accessibilita',
+        'Con il lettore di schermo non capisco a cosa serve un pulsante.',
+        '/avvisi',
+      ],
+    ]
+    for (const [tipo, descrizione, pagina] of voci)
+      await api('/segnalazioni/invia', {
+        method: 'POST',
+        body: { tipo, descrizione, pagina, nome: 'Anna Neri', email: 'anna.neri@example.com' },
+      })
+    const prima = (await api('/segnalazioni?limit=1&depth=0&sort=createdAt')).docs[0]
+    await api(`/segnalazioni/${prima.id}`, { method: 'PATCH', body: { stato: 'in-lavorazione' } })
+    return prima.id
+  })()
+  return segnalazioniPronte
+}
 
 /* ---------- Sportello della segreteria ---------- */
 

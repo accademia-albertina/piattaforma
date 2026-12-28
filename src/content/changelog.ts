@@ -27,6 +27,29 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.77.0',
+    data: '2026-12-28',
+    titolo: 'Guide complete per tutti i ruoli',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Guida: sette voci nuove per gli amministratori. Regole delle iscrizioni, account degli studenti, segnalazioni, moduli di contatto, email inviate, registro attività e integrazioni.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Ogni guida ha almeno una schermata, e tutte sono state rifatte sul pannello di oggi: alcune erano di novembre.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Docenti e dottorandi: alla vicedirezione non compare più il campo “Account collegato”, dove si leggeva solo un numero.',
+      },
+    ],
+    pr: [165],
+  },
+  {
     versione: '0.76.0',
     data: '2026-12-28',
     titolo: 'I dottorandi aggiornano il proprio profilo',

@@ -1,13 +1,8 @@
 import { filtroElenco, nascostaA } from '@/access/pannello'
 import type { CollectionConfig } from 'payload'
 
-import {
-  campoSoloDidattica,
-  gestisceDidattica,
-  modificaDottorando,
-  soloDidattica,
-} from '@/access/corsi'
-import { ePersonale, hasRole } from '@/access/roles'
+import { campoSoloDidattica, modificaDottorando, soloDidattica } from '@/access/corsi'
+import { ePersonale, hasRole, isAdmin } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { collegaAccountDottorando } from '@/lib/profilo-dottorando'
 import { linkSulSito } from '@/fields/linkSulSito'
@@ -185,8 +180,8 @@ export const Dottorandi: CollectionConfig = {
         position: 'sidebar',
         description:
           'L’utente con ruolo Dottorando che può modificare questo profilo. Si collega da solo se l’email è la stessa.',
-        // Il dottorando non legge gli account: vedrebbe solo un numero
-        condition: (_, __, { user }) => gestisceDidattica(user),
+        // Gli account li legge solo l'admin: gli altri vedrebbero solo un numero
+        condition: (_, __, { user }) => isAdmin(user),
       },
     },
     {

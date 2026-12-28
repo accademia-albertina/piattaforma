@@ -82,7 +82,9 @@ async function account(ruolo) {
     password: PASSWORD,
     nome,
     cognome,
-    roles: ruolo === 'nuovo' ? [] : [ruolo],
+    // Il supervisore dell'archivio tesi è una spunta sull'account, non un ruolo
+    roles: ruolo === 'nuovo' ? [] : [ruolo === 'supervisore' ? 'docente' : ruolo],
+    supervisoreTesi: ruolo === 'supervisore',
   }
   const { docs } = await api(`/users?where[email][equals]=${encodeURIComponent(email)}&depth=0`)
   const utente = docs[0]
