@@ -494,13 +494,31 @@ export const GUIDE: Guida[] = [
     schermate: [{ id: 'scuole', didascalia: 'Una scuola aperta, con le sue schede.' }],
   },
   {
+    id: 'profilo-dottorando',
+    titolo: 'Il tuo profilo da dottorando',
+    ruoli: ['dottorando'],
+    intro:
+      'Il profilo compare in /dottorati/albertina/dottorandi. È l’unica sezione che ti serve nel pannello.',
+    passi: [
+      'Dalla dashboard scegli “Il mio profilo”.',
+      'Aggiorna foto (quadrata o verticale), titolo e abstract del progetto di ricerca, biografia.',
+      'Premi “Salva”: la pagina sul sito si aggiorna subito.',
+    ],
+    consigli: [
+      'Nome, ciclo, curriculum e supervisor li aggiorna la vicedirezione: scrivile se c’è un errore.',
+    ],
+  },
+  {
     id: 'dottorandi',
     titolo: 'Dottorandi',
-    sezione: 'dottorandi',
+    ruoli: ['admin', 'vicedirezione'],
     intro: 'I profili dei dottorandi, in /dottorati/albertina/dottorandi.',
     passi: [
       'Crea o aggiorna il profilo con ciclo, curriculum, supervisor e progetto di ricerca.',
       'Togli “In corso” quando il dottorato è concluso.',
+    ],
+    consigli: [
+      'Con il ruolo Dottorando e la stessa email del profilo, ognuno aggiorna da solo foto, progetto e biografia.',
     ],
   },
   {

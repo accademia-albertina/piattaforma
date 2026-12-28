@@ -25,26 +25,11 @@ export default async function AccessoInAttesa() {
   const abilitato = Boolean(user?.roles?.length)
   const pannello = canAccessBackend(user)
   const studente = hasRole(user, 'studente')
-  // Il profilo dei dottorandi lo aggiorna la vicedirezione: qui il link a quello pubblicato
-  const profilo =
-    user && hasRole(user, 'dottorando')
-      ? (
-          await payload.find({
-            collection: 'dottorandi',
-            where: { account: { equals: user.id } },
-            select: { slug: true },
-            limit: 1,
-            depth: 0,
-          })
-        ).docs[0]
-      : null
   const dove = pannello
     ? { label: 'Vai al pannello', href: '/admin' }
     : studente
       ? { label: 'Vai alla tua area', href: '/la-mia-area' }
-      : profilo?.slug
-        ? { label: 'Vedi il tuo profilo', href: `/dottorati/albertina/dottorandi/${profilo.slug}` }
-        : { label: 'Torna al sito', href: '/' }
+      : { label: 'Torna al sito', href: '/' }
 
   return (
     <div className={`container ${styles.pagina}`}>
@@ -56,9 +41,7 @@ export default async function AccessoInAttesa() {
             ? null
             : pannello
               ? 'Puoi entrare nel pannello con il tuo ruolo.'
-              : studente
-                ? 'Nella tua area trovi corsi, esami, appuntamenti e tesi.'
-                : 'Non devi fare altro: per cambiare il tuo profilo pubblico scrivi alla vicedirezione.'
+              : 'Nella tua area trovi corsi, esami, appuntamenti e tesi.'
         }
       />
       {abilitato ? (

@@ -66,7 +66,8 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
   media: ['vicedirezione', 'redazione', ...UFFICI, 'pinacoteca', 'consulta', 'docente'],
   corsi: ['vicedirezione', 'docente'],
   docenti: ['vicedirezione', 'docente'],
-  dottorandi: ['vicedirezione'],
+  // Il dottorando vede solo il proprio profilo (Fede, 2026-12-28); la foto la carica da lì
+  dottorandi: ['vicedirezione', 'dottorando'],
   // Archivio tesi (2026-12-22): solo i supervisori, a prescindere dal ruolo (vedi vedeSezione)
   tesi: [],
   'archivio-tesi': [],
@@ -112,6 +113,7 @@ const VEDE_TUTTO: Partial<Record<SezionePannello, Role[]>> = {
   media: ['vicedirezione', 'redazione', ...UFFICI],
   corsi: ['vicedirezione'],
   docenti: ['vicedirezione'],
+  dottorandi: ['vicedirezione'],
   'iscrizioni-corsi': ['vicedirezione', 'segreteria'],
   appelli: ['vicedirezione', 'segreteria'],
   'iscrizioni-esami': ['vicedirezione', 'segreteria'],
@@ -169,6 +171,7 @@ export function filtroPannello(user: MaybeUser, sezione: SezionePannello): Where
     case 'iscrizioni-esami':
       return { 'appello.corso.docenti.account': { equals: user.id } }
     case 'docenti':
+    case 'dottorandi':
       return { account: { equals: user.id } }
     default:
       return null

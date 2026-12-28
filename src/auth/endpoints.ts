@@ -9,6 +9,7 @@ import type { Endpoint, Payload, PayloadRequest } from 'payload'
 
 import { canAccessBackend, hasRole } from '@/access/roles'
 import { accessoScaduto } from '@/lib/account-studenti-server'
+import { collegaProfiloDottorando } from '@/lib/profilo-dottorando'
 import type { User } from '@/payload-types'
 
 import {
@@ -93,7 +94,10 @@ export async function trovaOCreaUtente(
   profilo: ProfiloGoogle,
   req?: PayloadRequest,
 ) {
-  return abbinaDocente(payload, await trovaOCreaSemplice(payload, profilo, req), req)
+  const utente = await trovaOCreaSemplice(payload, profilo, req)
+  // Ruolo Dottorando dato prima che il profilo esistesse: si collega al primo accesso utile
+  await collegaProfiloDottorando(payload, utente, req)
+  return abbinaDocente(payload, utente, req)
 }
 
 async function trovaOCreaSemplice(payload: Payload, profilo: ProfiloGoogle, req?: PayloadRequest) {

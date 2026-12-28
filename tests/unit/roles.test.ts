@@ -4,6 +4,7 @@ import {
   canAccessBackend,
   classifyEmail,
   defaultRolesForEmail,
+  ePersonale,
   hasRole,
   studentAccessExpiry,
 } from '@/access/roles'
@@ -65,9 +66,11 @@ describe('permessi', () => {
     expect(hasRole({ roles: ['docente'] }, 'admin', 'docente')).toBe(true)
   })
 
-  it('studenti e dottorandi non entrano nel pannello', () => {
+  it('gli studenti non entrano nel pannello; i dottorandi sì, ma senza le bozze altrui', () => {
     expect(canAccessBackend({ roles: ['studente'] })).toBe(false)
-    expect(canAccessBackend({ roles: ['dottorando'] })).toBe(false)
+    expect(canAccessBackend({ roles: ['dottorando'] })).toBe(true)
+    expect(ePersonale({ roles: ['dottorando'] })).toBe(false)
+    expect(ePersonale({ roles: ['docente'] })).toBe(true)
     expect(canAccessBackend({ roles: [] })).toBe(false)
     expect(canAccessBackend({ roles: ['segreteria'] })).toBe(true)
   })

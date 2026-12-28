@@ -40,6 +40,7 @@ const PANNELLO = [
   'pinacoteca',
   'consulta',
   'docente',
+  'dottorando',
 ]
 
 export function iniziali(u: UtenteCollegato) {

@@ -18,6 +18,11 @@ describe('Guide del pannello per ruolo', () => {
     ])
   })
 
+  it('il dottorando ha solo la guida al proprio profilo', () => {
+    expect(ids(['dottorando'])).toEqual(['primi-passi', 'profilo-dottorando'])
+    expect(ids(['vicedirezione'])).toContain('dottorandi')
+  })
+
   it('la segreteria vede pagine e calendari, non Albo né utenti', () => {
     const s = ids(['segreteria'])
     expect(s).toContain('pagine')
