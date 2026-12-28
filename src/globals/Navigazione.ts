@@ -57,7 +57,12 @@ export const Navigazione: GlobalConfig = {
         {
           label: 'Mega menu',
           fields: [
-            elencoLink('inEvidenza', 'In evidenza', 'Prima colonna del menu, in grande.', 8),
+            elencoLink(
+              'inEvidenza',
+              'In evidenza',
+              'Da computer è la prima colonna del menu, in grande; da telefono sta sotto le sezioni. Albo online e Amministrazione trasparente da telefono sono sempre in fondo al menu.',
+              8,
+            ),
             {
               name: 'colonne',
               label: 'Colonne',

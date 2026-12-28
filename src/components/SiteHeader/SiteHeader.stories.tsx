@@ -16,3 +16,10 @@ export const Mobile: Story = {
   args: { currentHref: '/didattica' },
   globals: { viewport: { value: 'mobile1', isRotated: false } },
 }
+/** Da telefono: sezioni in alto, scorciatoie sotto, voci istituzionali sempre in fondo. */
+export const MobileMenuAperto: Story = {
+  ...Mobile,
+  play: async ({ canvasElement }) => {
+    canvasElement.querySelector<HTMLButtonElement>('button[class*="menuToggle"]')?.click()
+  },
+}
