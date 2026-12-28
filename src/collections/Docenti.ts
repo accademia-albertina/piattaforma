@@ -8,7 +8,7 @@ import {
   modificaDocente,
   soloDidattica,
 } from '@/access/corsi'
-import { ePersonale } from '@/access/roles'
+import { ePersonale, isAdmin } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { linkSulSito } from '@/fields/linkSulSito'
 import { TITOLI_DOCENTE } from '@/lib/firma-avviso'
@@ -169,6 +169,8 @@ export const Docenti: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: 'L’utente che può modificare questo profilo e il programma dei suoi corsi.',
+        // Gli account li legge solo l'admin: gli altri vedrebbero solo un numero
+        condition: (_, __, { user }) => isAdmin(user),
       },
     },
     slugField((d) => [d.nome, d.cognome].filter(Boolean).join(' ') || undefined),
