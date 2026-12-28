@@ -226,12 +226,14 @@ export default async function Dashboard({
   const nome = (user as { nome?: string } | null)?.nome || user?.email
   const ruoli = ((user as { roles?: Role[] } | null)?.roles ?? []).map((r) => ROLE_LABELS[r])
 
-  // Il docente arriva subito al suo profilo e ai suoi corsi
+  // Docente e dottorando arrivano subito al loro profilo, il docente anche ai suoi corsi
   const docente = hasRole(user, 'docente') && !vedeTutteLeModifiche(user)
-  const profilo = docente
+  const dottorando = hasRole(user, 'dottorando') && !vedeSezione(user, 'docenti')
+  const mio = docente ? 'docenti' : dottorando ? 'dottorandi' : null
+  const profilo = mio
     ? (
         await payload.find({
-          collection: 'docenti',
+          collection: mio,
           where: { account: { equals: user?.id } },
           depth: 0,
           limit: 1,
@@ -303,7 +305,13 @@ export default async function Dashboard({
         </section>
       )}
 
-      {(azioni.length > 0 || docente) && (
+      {dottorando && !profilo && (
+        <p className={styles.descrizione}>
+          Il tuo profilo non è ancora collegato a questo account: scrivi alla vicedirezione.
+        </p>
+      )}
+
+      {(azioni.length > 0 || docente || profilo) && (
         <section aria-labelledby="azioni-rapide" className={styles.sezione}>
           <h2 id="azioni-rapide" className={styles.titoloSezione}>
             Azioni rapide
@@ -311,7 +319,7 @@ export default async function Dashboard({
           <ul className={styles.azioni}>
             {profilo && (
               <li>
-                <Link className={styles.azione} href={`${admin}/collections/docenti/${profilo.id}`}>
+                <Link className={styles.azione} href={`${admin}/collections/${mio}/${profilo.id}`}>
                   <UserRound size={18} strokeWidth={1.75} aria-hidden /> Il mio profilo
                 </Link>
               </li>

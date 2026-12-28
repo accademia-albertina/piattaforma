@@ -16,6 +16,7 @@ import {
 import { archivioTesiAperto } from '@/access/tesi'
 import { accessoScaduto } from '@/lib/account-studenti-server'
 import { assicuraProfiloDocente } from '@/lib/profilo-docente'
+import { collegaProfiloDottorando } from '@/lib/profilo-dottorando'
 import type { User } from '@/payload-types'
 
 const adminOnly: Access = ({ req }) => isAdmin(req.user)
@@ -134,13 +135,17 @@ export const Users: CollectionConfig = {
         })
       },
     ],
-    // Ruolo Docente assegnato (o account creato già docente): profilo pubblico garantito
+    // Ruolo Docente assegnato (o account creato già docente): profilo pubblico garantito.
+    // Il dottorando viene collegato al suo profilo, se c'è: a crearlo è la vicedirezione.
     afterChange: [
       async ({ doc, previousDoc, req }) => {
         const era = (previousDoc as User | undefined)?.roles?.includes('docente')
         // Solo quando il ruolo lo assegna una persona (pannello o API): import e script restano fuori
         if (req.user && doc.roles?.includes('docente') && !era) {
           await assicuraProfiloDocente(req.payload, doc as User, req)
+        }
+        if (req.user && doc.roles?.includes('dottorando')) {
+          await collegaProfiloDottorando(req.payload, doc as User, req)
         }
         return doc
       },

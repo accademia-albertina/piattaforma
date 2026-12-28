@@ -335,7 +335,7 @@ export const Avvisi: CollectionConfig = {
       // Solo chi può scrivere avvisi. Il valore già salvato resta valido anche se cambia ruolo
       filterOptions: ({ data }) => {
         const ammessi: Where[] = [
-          { roles: { in: BACKEND_ROLES.filter((r) => r !== 'pinacoteca') } },
+          { roles: { in: BACKEND_ROLES.filter((r) => r !== 'pinacoteca' && r !== 'dottorando') } },
         ]
         const attuale = idDi(data?.autore)
         if (attuale) ammessi.push({ id: { equals: attuale } })

@@ -1,18 +1,36 @@
 import { filtroElenco, filtroPannello, nascostaA } from '@/access/pannello'
 import { creatoDaField } from '@/fields/creatoDa'
-import type { Access, CollectionConfig } from 'payload'
+import type { Access, CollectionConfig, PayloadRequest } from 'payload'
 
-import { canAccessBackend, ePersonale } from '@/access/roles'
+import { canAccessBackend, ePersonale, hasRole } from '@/access/roles'
 import { controllaDimensione, LIMITE_MB } from '@/lib/limiti-upload'
 import { altDaNomeFile } from '@/utilities/testoAlternativo'
 
 /**
  * I file si aprono da chiunque con il loro indirizzo; l'elenco completo dalle API (che comprende
- * gli allegati delle bozze) solo dal personale, la Consulta vede i propri.
+ * gli allegati delle bozze) solo dal personale, la Consulta vede i propri. Il dottorando
+ * vede i propri e la foto del suo profilo, anche se l'ha caricata la vicedirezione.
  */
-const leggiFile: Access = ({ req, isReadingStaticFile }) => {
+const leggiFile: Access = async ({ req, isReadingStaticFile }) => {
   if (isReadingStaticFile === true || req.payloadAPI !== 'REST' || ePersonale(req.user)) return true
-  return canAccessBackend(req.user) && (filtroPannello(req.user, 'media') ?? true)
+  if (!canAccessBackend(req.user)) return false
+  const filtro = filtroPannello(req.user, 'media')
+  if (!filtro) return true
+  const foto = hasRole(req.user, 'dottorando') ? await fotoDelProfilo(req) : null
+  return foto ? { or: [filtro, { id: { equals: foto } }] } : filtro
+}
+
+async function fotoDelProfilo(req: PayloadRequest) {
+  const { docs } = await req.payload.find({
+    collection: 'dottorandi',
+    where: { account: { equals: req.user!.id } },
+    select: { foto: true },
+    depth: 0,
+    limit: 1,
+    overrideAccess: true,
+    req,
+  })
+  return docs[0]?.foto as number | null | undefined
 }
 
 const backendUser: Access = ({ req }) => canAccessBackend(req.user)

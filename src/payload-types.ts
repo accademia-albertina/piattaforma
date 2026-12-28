@@ -1390,7 +1390,7 @@ export interface Dottorando {
    */
   attivo?: boolean | null;
   /**
-   * L’utente con ruolo Dottorando che può modificare questo profilo.
+   * L’utente con ruolo Dottorando che può modificare questo profilo. Si collega da solo se l’email è la stessa.
    */
   account?: (number | null) | User;
   /**

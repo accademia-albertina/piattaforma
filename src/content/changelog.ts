@@ -27,6 +27,23 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.76.0',
+    data: '2026-12-28',
+    titolo: 'I dottorandi aggiornano il proprio profilo',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'I dottorandi entrano nel pannello e vedono solo il proprio profilo: cambiano foto, progetto di ricerca e biografia. Nome, ciclo, curriculum e supervisor restano alla vicedirezione.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'L’account con ruolo Dottorando si collega da solo al profilo con la stessa email.',
+      },
+    ],
+    pr: [164],
+  },
+  {
     versione: '0.75.1',
     data: '2026-12-28',
     titolo: 'Rifiniture su tutto il sito',
