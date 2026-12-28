@@ -7,7 +7,13 @@ import { LIVELLI, LIVELLO_LABELS, type Livello } from '@/access/corsi'
 import { datiStudente } from '@/access/iscrizioni'
 import { hasRole } from '@/access/roles'
 import { urlAccesso } from '@/auth/google'
-import { Breadcrumbs, IscrizioneCorso, SchedaAppello, TestataPagina } from '@/components'
+import {
+  Breadcrumbs,
+  FiltriSchede,
+  IscrizioneCorso,
+  SchedaAppello,
+  TestataPagina,
+} from '@/components'
 import { appelliConStato, giornoAppello } from '@/lib/appelli'
 import { docentiDi, etichettaLivelli } from '@/lib/corsi'
 import { payloadClient } from '@/lib/payload'
@@ -87,17 +93,14 @@ export default async function EsamiPage({ searchParams }: Props) {
       />
 
       <form className={styles.filtri} action={PERCORSI.esami} role="search">
-        <nav aria-label="Livello" className={styles.livelli}>
-          {[undefined, ...LIVELLI].map((l) => (
-            <Link
-              key={l ?? 'tutti'}
-              href={hrefLivello(l)}
-              aria-current={filtroLivello === l ? 'page' : undefined}
-            >
-              {l ? LIVELLO_LABELS[l] : 'Tutti'}
-            </Link>
-          ))}
-        </nav>
+        <FiltriSchede
+          label="Livello"
+          schede={[undefined, ...LIVELLI].map((l) => ({
+            label: l ? LIVELLO_LABELS[l] : 'Tutti',
+            href: hrefLivello(l),
+            attiva: filtroLivello === l,
+          }))}
+        />
         <input type="hidden" name="livello" value={filtroLivello ?? 'tutti'} />
         <label className={styles.cerca}>
           <span>Cerca corso, docente o aula</span>

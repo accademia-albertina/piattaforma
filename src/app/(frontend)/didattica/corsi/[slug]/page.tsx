@@ -10,7 +10,15 @@ import { annoAccademicoCorrente } from '@/access/corsi'
 import { datiStudente } from '@/access/iscrizioni'
 import { hasRole } from '@/access/roles'
 import { urlAccesso } from '@/auth/google'
-import { Alert, Breadcrumbs, IscrizioneCorso, PianiCorso, SchedaAppello, Tag } from '@/components'
+import {
+  Alert,
+  Breadcrumbs,
+  IscrizioneCorso,
+  PianiCorso,
+  SchedaAppello,
+  Tag,
+  TestataPagina,
+} from '@/components'
 import { appelliConStato, giornoAppello } from '@/lib/appelli'
 import { dataIscrizioni, iscrizioniDelCorso } from '@/lib/iscrizioni'
 import { payloadClient } from '@/lib/payload'
@@ -112,8 +120,7 @@ export default async function CorsoPage({ params }: Props) {
           { label: corso.titolo },
         ]}
       />
-      <header className={styles.header}>
-        <h1>{corso.titolo}</h1>
+      <TestataPagina occhiello="Corso" titolo={corso.titolo}>
         <ul className={styles.tags} aria-label="Livello e anno">
           {(corso.livelli ?? []).map((l) => (
             <li key={l}>
@@ -135,7 +142,7 @@ export default async function CorsoPage({ params }: Props) {
             ))}
           </p>
         ) : null}
-      </header>
+      </TestataPagina>
 
       {archivio ? (
         <div className={styles.avviso}>

@@ -6,8 +6,10 @@
 import type { Payload } from 'payload'
 
 import { maiuscoleLauree, maiuscoleLaureeLexical } from '@/lib/terminologia'
+import { staccaAnno } from '@/utilities/maiuscole'
 import type { Navigazione, Pagina } from '@/payload-types'
 
+import { attiSeed, dataStimata, datiAtto } from './albo-trasparenza-wp'
 import { aggiornaManifesto } from './manifesto'
 import { allineaOffertaFormativa } from './offerta-formativa'
 import { allineaProgrammiWp } from './programmi-wp'
@@ -511,6 +513,88 @@ async function assistenzaStatoSito(payload: Payload) {
   )
 }
 
+/**
+ * Erasmus: le pagine hanno lo stesso nome che hanno nel menu e nelle schede (2026-12-28).
+ * Solo se il titolo è ancora quello importato.
+ */
+const TITOLI_ERASMUS: Record<string, [string, string]> = {
+  'erasmus/mobilita-studenti': ['Outgoing', 'Mobilità studenti'],
+  'erasmus/incoming-students': ['Incoming', 'Incoming students'],
+  'erasmus/mobilita-docenti-staff': ['Docenti e Staff', 'Mobilità docenti e staff'],
+}
+
+async function titoliErasmus(payload: Payload) {
+  for (const [percorso, [vecchio, titolo]] of Object.entries(TITOLI_ERASMUS)) {
+    const p = await paginaDa(payload, percorso)
+    if (p?.titolo.trim() !== vecchio) continue
+    await salvaPagina(payload, p, { titolo }, `Erasmus, titolo “${titolo}”`)
+  }
+}
+
+/** Biblioteca: “Avvisi dalla Biblioteca” era un titolo senza niente sotto; ora porta agli avvisi. */
+async function avvisiBiblioteca(payload: Payload) {
+  const p = await paginaDa(payload, 'accademia/biblioteca')
+  const ultimo = p?.blocchi?.at(-1)
+  const r = ultimo && radice(ultimo)
+  const titolo = r?.children?.at(-1)
+  if (!p?.blocchi || !r?.children || titolo?.type !== 'heading') return
+  if (testoDi(titolo).trim() !== 'Avvisi dalla Biblioteca') return
+  r.children.pop()
+  const prima = r.children.length ? p.blocchi : p.blocchi.slice(0, -1)
+  const link = {
+    blockType: 'link' as const,
+    voci: [
+      {
+        etichetta: 'Avvisi dalla Biblioteca',
+        tipo: 'percorso' as const,
+        url: '/avvisi?categoria=biblioteca',
+      },
+    ],
+  }
+  await salvaPagina(
+    payload,
+    p,
+    { blocchi: [...prima, link] as Pagina['blocchi'] },
+    'Biblioteca, link ai suoi avvisi',
+  )
+}
+
+/**
+ * Albo: anno accademico attaccato al titolo (“2025/2026bando”) e due atti senza file che la prima
+ * sincronizzazione aveva datato al giorno in cui li ha letti (2026-12-28).
+ */
+async function attiAlbo(payload: Payload) {
+  const { docs } = await payload.find({
+    collection: 'albo',
+    where: { and: [{ wpId: { exists: true } }, { modificatoNelPannello: { not_equals: true } }] },
+    depth: 0,
+    pagination: false,
+    select: { titolo: true, pubblicatoIl: true, _status: true },
+    overrideAccess: true,
+  })
+  const senzaFile = new Map(
+    attiSeed()
+      .filter((a) => !a.pubblicatoIl)
+      .map((a) => [datiAtto(a).titolo, dataStimata(a)]),
+  )
+  let n = 0
+  for (const d of docs) {
+    const titolo = staccaAnno(d.titolo)
+    const pubblicatoIl = senzaFile.get(titolo) ?? d.pubblicatoIl.slice(0, 10)
+    if (titolo === d.titolo && pubblicatoIl === d.pubblicatoIl.slice(0, 10)) continue
+    await payload.update({
+      collection: 'albo',
+      id: d.id,
+      data: { titolo, pubblicatoIl: `${pubblicatoIl}T00:00:00.000Z`, _status: d._status },
+      depth: 0,
+      overrideAccess: true,
+      context: CONTESTO,
+    })
+    n++
+  }
+  if (n) payload.logger.info(`Revisione: ${n} atti dell’Albo corretti (titolo o data).`)
+}
+
 export async function correzioniRevisione(payload: Payload) {
   for (const passo of [
     menu,
@@ -525,6 +609,9 @@ export async function correzioniRevisione(payload: Payload) {
     terminologia,
     prenotazioneSegreteria,
     assistenzaStatoSito,
+    titoliErasmus,
+    avvisiBiblioteca,
+    attiAlbo,
     aggiornaManifesto,
     allineaOffertaFormativa,
     // Programmi completi dal WP (la prima importazione li aveva troncati, 2026-12-22)

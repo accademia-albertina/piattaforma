@@ -51,11 +51,6 @@
   align-items: center;
   gap: 0.25em;
   min-height: 2rem;
-  text-decoration: none;
-}
-
-.griglia :is(address, ul) a:hover {
-  text-decoration: underline;
 }
 
 .firma {

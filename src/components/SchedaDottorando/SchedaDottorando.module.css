@@ -64,16 +64,6 @@
   color: var(--color-heading);
 }
 
-@media (max-width: 40rem) {
-  .freccia {
-    display: none;
-  }
-
-  .scheda {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .scheda {
     transition: none;
