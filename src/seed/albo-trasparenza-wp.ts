@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import type { Payload } from 'payload'
 
 import { SEZIONI_TRASPARENZA, type SezioneAlbo, type SezioneTrasparenza } from '@/lib/albo'
-import { inFrase } from '@/utilities/maiuscole'
+import { inFrase, staccaAnno } from '@/utilities/maiuscole'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const leggi = <T>(nome: string): T => JSON.parse(readFileSync(path.join(dirname, nome), 'utf8'))
@@ -38,15 +38,34 @@ export type VoceWp = {
 const pulito = (s: string) => s.replace(/\r\n?/g, '\n').trim()
 
 const chiaveAtto = (a: { sezione: string; titolo: string; pubblicatoIl?: string | null }) =>
-  `${a.sezione}|${inFrase(a.titolo).slice(0, 300).trim().toLowerCase()}|${(a.pubblicatoIl ?? '').slice(0, 10)}`
+  `${a.sezione}|${inFrase(staccaAnno(a.titolo)).slice(0, 300).trim().toLowerCase()}|${(a.pubblicatoIl ?? '').slice(0, 10)}`
+
+/**
+ * Mese di un atto senza file datati (porta solo a pagine di altri siti): la data scritta nel
+ * documento, altrimenti l'inizio del suo anno accademico; mai dopo oggi. Un atto dell'anno in
+ * corso, o senza alcuna indicazione, prende il giorno in cui la sincronizzazione lo trova.
+ */
+export function dataStimata(a: AttoWp, oggi = new Date()): string {
+  const giorno = oggi.toISOString().slice(0, 10)
+  const scritta = /\b\d{1,2}[-/.](\d{1,2})[-/.](20\d{2})\b/.exec(
+    [a.titolo, ...a.documenti.map((d) => d.nome)].join(' '),
+  )
+  if (scritta) {
+    const mese = `${scritta[2]}-${scritta[1].padStart(2, '0')}-01`
+    return mese < giorno ? mese : giorno
+  }
+  const inizioAnno = a.anno ? `${a.anno.slice(0, 4)}-11-01` : null
+  const annoDopo = inizioAnno && `${Number(a.anno!.slice(0, 4)) + 1}-11-01`
+  return inizioAnno && annoDopo! <= giorno ? inizioAnno : giorno
+}
 
 /** Dati di un atto come li salva l'importazione (anche la sincronizzazione da WordPress). */
 export const datiAtto = (a: AttoWp) => ({
-  titolo: inFrase(a.titolo).slice(0, 300),
+  titolo: inFrase(staccaAnno(a.titolo)).slice(0, 300),
   sezione: a.sezione,
   categoria: a.categoria,
   annoAccademico: a.anno,
-  pubblicatoIl: a.pubblicatoIl ?? '2024-10-01',
+  pubblicatoIl: a.pubblicatoIl ?? dataStimata(a),
   scadenza: a.scadenza,
   documenti: a.documenti.map((d) => ({ nome: d.nome.slice(0, 300), url: d.url })),
 })
@@ -87,7 +106,7 @@ export async function importaAlboWp(payload: Payload) {
   if (esistenti.docs.length >= atti.length) return
   const presenti = new Set(esistenti.docs.map(chiaveAtto))
   const mancanti = atti.filter(
-    (a) => !presenti.has(chiaveAtto({ ...a, pubblicatoIl: a.pubblicatoIl ?? '2024-10-01' })),
+    (a) => !presenti.has(chiaveAtto({ ...a, pubblicatoIl: a.pubblicatoIl ?? dataStimata(a) })),
   )
   if (mancanti.length === 0) return
   payload.logger.info(`Importo ${mancanti.length} atti dell’Albo dal sito attuale…`)

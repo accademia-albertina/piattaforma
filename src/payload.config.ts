@@ -160,7 +160,15 @@ const config = buildConfig({
     // Correzioni alla traduzione italiana di Payload.
     translations: {
       it: {
-        general: { edit: 'Modifica' },
+        general: {
+          edit: 'Modifica',
+          // Negli elenchi: “–” al posto di “<No Ciclo>”, Sì/No al posto di Vero/Falso
+          noLabel: '–',
+          true: 'Sì',
+          false: 'No',
+          // “Creazione di un nuovo Pagina”: il nome della sezione può essere femminile
+          creatingNewLabel: 'Nuovo elemento: {{label}}',
+        },
         authentication: { login: 'Accedi' },
         version: { saveDraft: 'Salva bozza' },
       },

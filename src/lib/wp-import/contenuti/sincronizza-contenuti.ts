@@ -59,7 +59,7 @@ import { slugDocentiWp } from '@/seed/docenti-wp'
 import { blocchiPagineSeed } from '@/seed/pagine-wp'
 import { SOMMARI_PAGINE } from '@/seed/sommari-pagine'
 import { slugAvvisiSeed } from '@/seed/avvisi-wp'
-import { inFrase } from '@/utilities/maiuscole'
+import { inFrase, staccaAnno } from '@/utilities/maiuscole'
 import { slugify } from '@/utilities/slugify'
 
 export type Raccolta = 'albo' | 'trasparenza' | 'avvisi'
@@ -583,6 +583,10 @@ const chiaveAtto = (a: {
   titolo: string
 }) => `${a.sezione}|${a.categoria}|${a.anno ?? ''}|${normaTitolo(a.titolo)}`
 
+/** Chiave per ritrovare gli atti già salvati, che hanno l'anno accademico staccato dal titolo. */
+const chiaveSalvato = (a: Parameters<typeof chiaveAtto>[0]) =>
+  chiaveAtto({ ...a, titolo: staccaAnno(a.titolo) })
+
 /** ID stabile di un atto: le pagine dell'Albo non hanno un ID per atto. */
 export function idAtti(atti: AttoWp[]) {
   const visti = new Map<string, number>()
@@ -613,10 +617,11 @@ async function sincronizzaAlbo(payload: Payload, file: File, f: typeof fetch, li
   if (liberi.length) {
     const toccati = await toccatiNelPannello(payload, 'albo')
     const seed = new Map<string, AttoWp[]>()
-    for (const a of attiSeed()) seed.set(chiaveAtto(a), [...(seed.get(chiaveAtto(a)) ?? []), a])
+    for (const a of attiSeed())
+      seed.set(chiaveSalvato(a), [...(seed.get(chiaveSalvato(a)) ?? []), a])
     const perChiave = new Map<string, Doc[]>()
     for (const d of liberi.sort((x, y) => x.id - y.id)) {
-      const k = chiaveAtto({
+      const k = chiaveSalvato({
         sezione: String(d.sezione),
         categoria: String(d.categoria),
         anno: (d.annoAccademico as string) ?? null,
@@ -626,7 +631,7 @@ async function sincronizzaAlbo(payload: Payload, file: File, f: typeof fetch, li
     }
     for (let i = 0; i < atti.length; i++) {
       if (collegati.has(id[i])) continue
-      const k = chiaveAtto(atti[i])
+      const k = chiaveSalvato(atti[i])
       const doc = perChiave.get(k)?.shift()
       if (!doc) continue
       const originale = seed.get(k)?.shift()
@@ -651,11 +656,7 @@ async function sincronizzaAlbo(payload: Payload, file: File, f: typeof fetch, li
     etichetta: `${a.categoria} – ${inFrase(a.titolo).slice(0, 120)}`,
     dati: async () => {
       const d = datiAtto(a)
-      return file.riscrivi({
-        ...conFile(d),
-        // Atto nuovo senza file datati: oggi
-        pubblicatoIl: a.pubblicatoIl ?? new Date().toISOString().slice(0, 10),
-      })
+      return file.riscrivi(conFile(d))
     },
   }))
   await applica(payload, 'albo', elementi, collegati, stato.albo, limite)

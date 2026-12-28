@@ -2,15 +2,6 @@
   padding-block: var(--space-5) var(--section-pad);
 }
 
-.header {
-  max-width: var(--measure);
-  margin-bottom: var(--space-5);
-}
-
-.header h1 {
-  margin-bottom: var(--space-3);
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;

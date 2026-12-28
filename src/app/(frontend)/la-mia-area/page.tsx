@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 
 import { LIVELLO_LABELS, annoAccademicoCorrente } from '@/access/corsi'
 import { datiStudente } from '@/access/iscrizioni'
-import { hasRole } from '@/access/roles'
+import { canAccessBackend, hasRole } from '@/access/roles'
 import { urlAccesso } from '@/auth/google'
 import {
   Breadcrumbs,
@@ -119,9 +119,20 @@ export default async function LaMiaArea() {
         sommario={
           studente
             ? `${nome || user.email}, matricola ${studente.matricola}, ${LIVELLO_LABELS[studente.livello]}.`
-            : 'Questa pagina è per gli studenti: si accede con l’account 12345t@ o 12345b@.'
+            : canAccessBackend(user)
+              ? 'Questa pagina è per gli studenti: il tuo lavoro è nel pannello.'
+              : 'Questa pagina è per gli studenti: si accede con l’account 12345t@ o 12345b@.'
         }
       />
+
+      {studente ? null : (
+        <Link
+          href={canAccessBackend(user) ? '/admin' : '/accesso-in-attesa'}
+          className="btn btn-primario"
+        >
+          {canAccessBackend(user) ? 'Vai al pannello' : 'Vedi lo stato del tuo account'}
+        </Link>
+      )}
 
       {studente && piano ? (
         <section id="piano" aria-labelledby="piano-titolo" className={styles.sezione}>

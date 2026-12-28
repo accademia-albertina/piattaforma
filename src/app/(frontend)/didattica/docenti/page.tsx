@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { Breadcrumbs } from '@/components'
+import { Breadcrumbs, TestataPagina } from '@/components'
 import { trovaDocenti } from '@/lib/corsi'
 import type { Scuola } from '@/payload-types'
 
@@ -37,13 +37,11 @@ export default async function DocentiPage() {
           { label: 'Docenti' },
         ]}
       />
-      <header className={styles.header}>
-        <h1>Docenti</h1>
-        <p className={styles.intro}>
-          {docenti.length} docenti in servizio. Nella pagina di ognuno trovi corsi, ricevimento e
-          contatti.
-        </p>
-      </header>
+      <TestataPagina
+        occhiello="Didattica"
+        titolo="Docenti"
+        sommario={`${docenti.length} docenti in servizio. Nella pagina di ognuno trovi corsi, ricevimento e contatti.`}
+      />
 
       <div className={styles.legenda}>
         <p className={styles.legendaTitolo} id="legenda-scuole">

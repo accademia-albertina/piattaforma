@@ -47,7 +47,9 @@
   letter-spacing: var(--letter-spacing-tight);
   line-height: 1.05;
   overflow-wrap: break-word;
+  /* A capo con il trattino solo per le parole che altrimenti non ci starebbero */
   hyphens: auto;
+  hyphenate-limit-chars: 16 6 6;
 }
 
 /* Titoli lunghi come frasi (avvisi): a misura “display” occupavano mezzo schermo */

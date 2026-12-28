@@ -52,9 +52,11 @@ const giorno = (data: string, anno: boolean) =>
     timeZone: 'UTC',
   }).format(new Date(`${data}T00:00:00Z`))
 
-/** “29 ottobre – 8 dicembre 2026”, oppure “Fino al 13 dicembre 2026”. */
+/** “29 ottobre – 8 dicembre 2026”, “8 – 23 novembre 2026”, oppure “Fino al 13 dicembre 2026”. */
 export function periodoMostra({ inizio, fine }: Pick<Mostra, 'inizio' | 'fine'>) {
   if (inizio === fine) return giorno(fine, true)
+  if (inizio && inizio.slice(0, 7) === fine.slice(0, 7))
+    return `${Number(inizio.slice(8))} – ${giorno(fine, true)}`
   if (inizio)
     return `${giorno(inizio, inizio.slice(0, 4) !== fine.slice(0, 4))} – ${giorno(fine, true)}`
   return `Fino ${/-(?:08|11)$/.test(fine) ? 'all’' : 'al '}${giorno(fine, true)}`

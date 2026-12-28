@@ -193,8 +193,17 @@ body:has(.prima-del-login--solo-google) form.login__form {
 .sort-column__label .field-label,
 .upload__dropzoneContent__orText,
 .upload__dragAndDropText,
+.file-field__orText,
+.file-field__dragAndDropText,
+.upload-relationship-details__meta,
 .LexicalEditorTheme__placeholder {
   color: var(--theme-elevation-650);
+}
+
+// Schede dei moduli non attive (es. “Programma”, “Orari”): Payload le schiarisce anche con l'opacità
+.tabs-field__tab-button:not(.tabs-field__tab-button--active) {
+  color: var(--theme-elevation-650);
+  opacity: 1;
 }
 
 // Area di clic minima 24×24 px (WCAG 2.2, criterio 2.5.8): frecce d'ordinamento delle
@@ -1236,7 +1245,31 @@ body {
 @media print {
   html[data-theme='dark'] {
     color-scheme: light;
-    @each $n in (0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000) {
+    @each $n
+      in (
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      )
+    {
       --theme-elevation-#{$n}: var(--color-base-#{$n});
     }
     --theme-bg: var(--theme-elevation-0);

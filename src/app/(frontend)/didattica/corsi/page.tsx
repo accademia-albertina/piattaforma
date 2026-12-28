@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { LIVELLI, LIVELLO_LABELS, annoAccademicoCorrente } from '@/access/corsi'
-import { Breadcrumbs, ScuoleCorso } from '@/components'
+import { Breadcrumbs, ScuoleCorso, TestataPagina } from '@/components'
 import { trovaScuole } from '@/lib/avvisi'
 import {
   anniAccademici,
@@ -48,14 +48,13 @@ export default async function CorsiPage({ searchParams }: Props) {
           { label: 'Corsi' },
         ]}
       />
-      <header className={styles.header}>
-        <h1>Corsi</h1>
-        <p className={styles.intro}>
-          Programmi dei corsi di Laurea e Laurea Magistrale
-          {archivio ? ` dell’anno accademico ${filtri.anno} (archivio)` : ''}: docenti, crediti,
-          orari e bibliografia.
-        </p>
-      </header>
+      <TestataPagina
+        occhiello="Didattica"
+        titolo="Corsi"
+        sommario={`Programmi dei corsi di Laurea e Laurea Magistrale${
+          archivio ? ` dell’anno accademico ${filtri.anno} (archivio)` : ''
+        }: docenti, crediti, orari e bibliografia.`}
+      />
 
       <form method="get" action={PERCORSI.corsi} className={styles.filters} role="search">
         <div className={`${styles.field} ${styles.fieldWide}`}>
