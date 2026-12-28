@@ -27,6 +27,24 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.75.1',
+    data: '2026-12-28',
+    titolo: 'Menu da telefono più ordinato',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Da telefono il menu parte dalle sezioni; “In evidenza” sta sotto, più leggera e su due colonne.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Da telefono Amministrazione trasparente era raggiungibile solo dal footer: ora è sempre visibile in fondo al menu, insieme all’Albo online.',
+      },
+    ],
+    pr: [],
+  },
+  {
     versione: '0.75.0',
     data: '2026-12-27',
     titolo: 'La firma degli avvisi è automatica',

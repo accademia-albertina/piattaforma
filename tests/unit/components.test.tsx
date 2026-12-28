@@ -116,6 +116,29 @@ describe('componenti accessibili', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
   })
 
+  it('SiteHeader: da telefono prima le sezioni, in fondo le voci istituzionali', async () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }))
+    try {
+      const { container } = render(<SiteHeader currentHref="/" utente={null} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
+      const menu = screen.getByRole('navigation', { name: 'Principale' })
+      const titoli = [...menu.querySelectorAll('h2')].map((h) => h.textContent)
+      expect(titoli[0]).toBe('Accademia')
+      expect(titoli.at(-1)).toBe('In evidenza')
+      const link = [...menu.querySelectorAll('a')].map((a) => a.getAttribute('href'))
+      expect(link.slice(-2)).toEqual(['/amministrazione-trasparente', '/albo'])
+      // L’Albo non si ripete in “In evidenza”
+      expect(link.filter((h) => h === '/albo')).toHaveLength(1)
+      expect(await axeViolations(container)).toEqual([])
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('SiteHeader: una sola barra in alto, con o senza il passaggio alla Pinacoteca', async () => {
     const { container, rerender } = render(<SiteHeader currentHref="/" utente={null} />)
     expect(screen.queryByRole('link', { name: 'Pinacoteca' })).toBeNull()

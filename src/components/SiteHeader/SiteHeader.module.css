@@ -216,24 +216,13 @@
   color: var(--color-text);
 }
 
-/* Sfumatura in fondo: fa capire che il menu continua sotto. Copre solo il margine finale
-   del menu, quindi a fine scorrimento non nasconde nulla. */
-.panel::after {
-  content: '';
-  position: sticky;
-  bottom: 0;
-  display: block;
-  height: var(--space-7);
-  margin-top: calc(-1 * var(--space-7));
-  background: linear-gradient(to bottom, transparent, var(--color-bg) 85%);
-  pointer-events: none;
-}
-
 /* Su telefono e tablet il pannello aperto copre tutto lo schermo sotto la barra. Solo aperto:
    chiuso è hidden="until-found", che lascia il riquadro (bianco) in pagina con l'altezza data */
 @media (max-width: 63.99rem) {
   .panel:not([hidden]) {
     height: var(--altezza-pannello, calc(100dvh - 100%));
+    /* La riga istituzionale in fondo non deve coprire il link che riceve il focus */
+    scroll-padding-bottom: var(--space-7);
   }
 }
 
@@ -251,11 +240,16 @@
   }
 }
 
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
 .megaMenu {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: 0 var(--gap);
-  padding-block: var(--space-5) var(--space-7);
+  padding-block: var(--space-2) var(--space-4);
 }
 
 .column {
@@ -263,22 +257,21 @@
   flex-direction: column;
 }
 
-/* Su mobile “In evidenza” resta aperta sopra i gruppi a fisarmonica. */
-.column:first-child {
-  gap: var(--space-3);
-  margin-block-end: var(--space-4);
-}
-
 .group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+}
+
+/* Da telefono “In evidenza” è un gruppo di scorciatoie più leggero, sotto le sezioni */
+.highlight {
+  margin-block-start: var(--space-3);
 }
 
 .highlightTitle {
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
 }
 
 .groupTitle {
@@ -292,7 +285,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: var(--target-min);
+  min-height: 3rem;
   padding: 0;
   font: inherit;
   color: inherit;
@@ -322,29 +315,65 @@
 }
 
 .highlightList {
-  gap: var(--space-3);
-}
-
-.highlightList a {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  text-decoration-thickness: 2px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-3);
 }
 
 .groupList {
-  gap: var(--space-1);
+  padding-block: var(--space-2) var(--space-3);
 }
 
-.groupList a {
-  display: inline-flex;
+.highlightList a,
+.groupList a,
+.istituzionali a {
+  display: flex;
   align-items: center;
   gap: 0.25em;
-  min-height: 2.25rem;
-  padding-block: var(--space-1);
+  min-height: var(--target-min);
   line-height: var(--line-height-snug);
   text-decoration: none;
 }
 
+/* Amministrazione trasparente e Albo online: riga sempre visibile in fondo al menu */
+.istituzionali {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  margin: auto 0 0;
+  padding: var(--space-1) var(--container-pad);
+  list-style: none;
+  font-size: var(--font-size-xs);
+  background: var(--color-azzurro-50);
+  border-block-start: 1px solid var(--color-border);
+}
+
+/* Sfumatura sopra la riga: fa capire che il menu continua sotto. Copre solo il margine finale
+   del menu, quindi a fine scorrimento non nasconde nulla. */
+.istituzionali::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--space-4);
+  background: linear-gradient(to bottom, transparent, var(--color-bg));
+  pointer-events: none;
+}
+
+/* Telefono in orizzontale: lo spazio è poco, la riga scorre con il menu */
+@media (max-height: 28rem) {
+  .istituzionali {
+    position: relative;
+  }
+}
+
+.highlightList a:hover,
+.highlightList a[aria-current],
+.istituzionali a:hover,
+.istituzionali a[aria-current],
 .groupList a:hover,
 .groupList a[aria-current] {
   text-decoration: underline;
@@ -360,9 +389,6 @@
   .groupToggle svg {
     transition: none;
   }
-}
-
-@media (min-width: 48rem) {
 }
 
 @media (min-width: 64rem) {
@@ -393,14 +419,67 @@
     line-height: 1;
   }
 
+  /* Sfumatura in fondo: fa capire che il menu continua sotto. Copre solo il margine finale. */
+  .panel::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: var(--space-7);
+    margin-top: calc(-1 * var(--space-7));
+    background: linear-gradient(to bottom, transparent, var(--color-bg) 85%);
+    pointer-events: none;
+  }
+
+  .menu {
+    display: block;
+  }
+
   .megaMenu {
     grid-template-columns: 1.1fr repeat(5, 1fr);
     row-gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-7);
   }
 
-  .column,
-  .column:first-child {
+  .column {
     gap: var(--space-5);
-    margin-block-end: 0;
+  }
+
+  .group {
+    gap: var(--space-3);
+  }
+
+  .highlight {
+    margin-block-start: 0;
+  }
+
+  .highlightTitle {
+    font-size: var(--font-size-lg);
+    color: inherit;
+  }
+
+  .highlightList {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .highlightList a {
+    display: inline;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .groupList {
+    gap: var(--space-1);
+    padding-block: 0;
+  }
+
+  .groupList a {
+    display: inline-flex;
+    min-height: 2.25rem;
+    padding-block: var(--space-1);
   }
 }
