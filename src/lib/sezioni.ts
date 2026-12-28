@@ -20,6 +20,8 @@ const SOMMARI: Record<string, string> = {
   [PERCORSI.docenti]: 'Docenti dell’Accademia: corsi, ricevimento e contatti.',
   [PERCORSI.calendari]: 'Orario delle lezioni, calendari degli esami e delle sessioni di tesi.',
   [PERCORSI.virtualTour]: 'Aule, laboratori e spazi storici della sede a 360 gradi.',
+  'https://www.pinacotecalbertina.it':
+    'Il museo dell’Accademia: la collezione, le mostre, orari e biglietti.',
   '/dottorati/albertina/dottorandi': 'I dottorandi e i loro progetti di ricerca.',
 }
 

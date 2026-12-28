@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { CATEGORIA_LABELS, CATEGORIE_AVVISI } from '@/access/avvisi'
-import { AvvisoCard, Breadcrumbs, FiltriSchede, Pagination } from '@/components'
+import { AvvisoCard, Breadcrumbs, FiltriSchede, Pagination, TestataPagina } from '@/components'
 import {
   categorieAvviso,
   hrefAvvisi,
@@ -38,7 +38,10 @@ export default async function AvvisiPage({ searchParams }: Props) {
   return (
     <div className={`container ${styles.page}`}>
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Avvisi' }]} />
-      <h1>Avvisi</h1>
+      <TestataPagina
+        titolo="Avvisi"
+        sommario="Lezioni, esami, eventi, bandi e scadenze. Filtra per categoria o per scuola."
+      />
 
       <section aria-labelledby="filtri-titolo" className={styles.filters}>
         <h2 id="filtri-titolo" className="visually-hidden">

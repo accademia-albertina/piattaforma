@@ -30,10 +30,18 @@ async function lexical(html: string, payload: Payload) {
   return aggiornaTerminologiaLexical(await htmlInLexical(pulisciHtml(html), payload.config))
 }
 
+const ALT = `Manifesto degli Studi ${ANNO}`
+
+/**
+ * Il PDF già caricato si cerca anche per testo alternativo: se nella cartella dei file c'è già un
+ * file con lo stesso nome Payload ne aumenta il numero finale (…2026-2027 → …2026-2028) e per solo
+ * nome non si ritrova; a ogni avvio il PDF si ricaricava e la pagina tornava quella di partenza.
+ */
 async function filePdf(payload: Payload) {
   const { docs } = await payload.find({
     collection: 'media',
-    where: { filename: { like: FILE } },
+    where: { or: [{ filename: { like: FILE } }, { alt: { equals: ALT } }] },
+    sort: 'id',
     depth: 0,
     limit: 1,
     overrideAccess: true,
@@ -42,7 +50,7 @@ async function filePdf(payload: Payload) {
   return payload.create({
     collection: 'media',
     context: { importazione: true },
-    data: { alt: `Manifesto degli Studi ${ANNO}` },
+    data: { alt: ALT },
     filePath: path.join(dirname, `${FILE}.pdf`),
     overrideAccess: true,
   })
@@ -58,12 +66,10 @@ export async function aggiornaManifesto(payload: Payload) {
   })
   const pagina = docs[0]
   if (!pagina) return
-  const pdf = await filePdf(payload)
-  const giaFatto = (pagina.blocchi ?? []).some(
-    (b) =>
-      b.blockType === 'documento' && (typeof b.file === 'object' ? b.file?.id : b.file) === pdf.id,
-  )
+  // Per nome del documento, non per file: dal WP può arrivare una copia dello stesso PDF
+  const giaFatto = (pagina.blocchi ?? []).some((b) => b.blockType === 'documento' && b.nome === ALT)
   if (giaFatto) return
+  const pdf = await filePdf(payload)
 
   const voci = []
   for (const v of VOCI_MANIFESTO)
@@ -74,7 +80,7 @@ export async function aggiornaManifesto(payload: Payload) {
     { blockType: 'fisarmonica', voci },
     {
       blockType: 'documento',
-      nome: `Manifesto degli Studi ${ANNO}`,
+      nome: ALT,
       descrizione: 'Versione ufficiale, in PDF.',
       file: pdf.id,
       anteprima: false,

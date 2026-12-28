@@ -86,6 +86,13 @@ export function formatoDocumento(href: string): string | null {
     : null
 }
 
+/**
+ * Degli atti importati dal sito attuale si conosce solo il mese (quello di caricamento dei file):
+ * sono salvati al primo del mese, a mezzanotte UTC. Mostrare “1 dicembre” sarebbe una data inventata.
+ */
+export const soloMese = (a: { pubblicatoIl: string; wpId?: string | null }) =>
+  Boolean(a.wpId) && a.pubblicatoIl.slice(8).startsWith('01T00:00:00')
+
 /** Un atto è in scadenza se ha una data di scadenza non ancora passata (fino a fine giornata). */
 export function inCorso(scadenza: string | null | undefined, oggi = new Date()): boolean {
   if (!scadenza) return false

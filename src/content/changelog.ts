@@ -27,7 +27,7 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
-    versione: '0.75.1',
+    versione: '0.75.2',
     data: '2026-12-28',
     titolo: 'Menu da telefono più ordinato',
     voci: [
@@ -43,6 +43,54 @@ export const CHANGELOG: Versione[] = [
       },
     ],
     pr: [162],
+  },
+  {
+    versione: '0.75.1',
+    data: '2026-12-28',
+    titolo: 'Rifiniture su tutto il sito',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Albo online: degli atti importati si vede solo il mese, perché il giorno sul sito attuale non c’è. Due atti vecchi non risultano più pubblicati nel 2026, e in sette titoli l’anno accademico non è più attaccato al testo.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Il testo del Manifesto degli Studi non viene più riscritto a ogni riavvio del sito quando c’è una copia del PDF: le modifiche fatte dal pannello restano.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'I dottorandi non vengono più mandati al pannello, dove non possono entrare; chi lavora in Accademia da “La mia area” ci arriva con un pulsante.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Biblioteca: “Avvisi dalla Biblioteca” era un titolo senza niente sotto, ora apre i suoi avvisi. L’indice “In questa pagina” segna la voce giusta anche tornando in cima.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Corsi, Docenti, Avvisi e Cerca hanno la stessa testata delle altre pagine. Le pagine Erasmus si chiamano come nel menu.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Moduli e documenti nelle pagine hanno icona e formato, i collegamenti alle pagine una freccia. I titoli vanno a capo con il trattino solo quando serve.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Pinacoteca: gli approfondimenti accendono “Collezione” nel menu, i video sono numerati, le date nello stesso mese sono più brevi, i contatti in fondo sono sottolineati.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Pannello: schede e dettagli dei file più leggibili; negli elenchi “sì” e “no” al posto di “vero” e “falso”, e un trattino dove manca il dato.',
+      },
+    ],
+    pr: [163],
   },
   {
     versione: '0.75.0',

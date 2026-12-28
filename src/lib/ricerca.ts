@@ -2,7 +2,7 @@ import type { CollectionSlug, PayloadRequest, Where } from 'payload'
 
 import { RUOLO_DOCENTE_LABELS, annoAccademicoCorrente, type RuoloDocente } from '@/access/corsi'
 import { nomeDipartimento } from '@/collections/Scuole'
-import { SEZIONE_ALBO, type SezioneAlbo } from '@/lib/albo'
+import { SEZIONE_ALBO, soloMese, type SezioneAlbo } from '@/lib/albo'
 import { menuSito } from '@/lib/menu'
 import type { VoceMenu } from '@/lib/navigazione'
 import type { Domanda } from '@/payload-types'
@@ -218,7 +218,7 @@ export const TIPI: Record<TipoIndice, Etichette> & Record<TipoDatabase, Definizi
     where: like(['titolo']),
     bozze: true,
     sort: '-pubblicatoIl',
-    select: { titolo: true, sezione: true, pubblicatoIl: true },
+    select: { titolo: true, sezione: true, pubblicatoIl: true, wpId: true },
     // L'Albo non ha pagine di dettaglio: si apre la sezione già filtrata su quell'atto.
     risultato: (d) => {
       const sezione = s(d.sezione) as SezioneAlbo
@@ -227,7 +227,10 @@ export const TIPI: Record<TipoIndice, Etichette> & Record<TipoDatabase, Definizi
         titolo: s(d.titolo),
         href: `/albo/${sezione}?${new URLSearchParams({ q: s(d.titolo).slice(0, 80) })}`,
         dettaglio: SEZIONE_ALBO[sezione].titolo,
-        data: s(d.pubblicatoIl) || undefined,
+        // Degli atti importati si sa solo il mese: niente giorno inventato
+        data: soloMese({ pubblicatoIl: s(d.pubblicatoIl), wpId: s(d.wpId) })
+          ? undefined
+          : s(d.pubblicatoIl) || undefined,
       }
     },
   },

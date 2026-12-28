@@ -349,7 +349,7 @@ export interface User {
       )[]
     | null;
   /**
-   * Vede e cura l’archivio tesi. Per ora l’archivio è riservato ai supervisori (Fede, 2026-12-22).
+   * Vede e cura l’archivio tesi. Per ora l’archivio è riservato ai supervisori.
    */
   supervisoreTesi?: boolean | null;
   vedeArchivioTesi?: boolean | null;
