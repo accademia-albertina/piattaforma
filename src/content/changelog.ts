@@ -27,6 +27,19 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.77.1',
+    data: '2026-12-28',
+    titolo: 'Presentazione aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Crediti: la presentazione da sfogliare e il PDF raccontano la piattaforma di oggi, con la firma degli avvisi, la Consulta degli Studenti, la nuova apertura della home e le guide per ogni ruolo.',
+      },
+    ],
+    pr: [166],
+  },
+  {
     versione: '0.77.0',
     data: '2026-12-28',
     titolo: 'Guide complete per tutti i ruoli',
