@@ -8,6 +8,7 @@ import { Button, Disclosure, DisclosurePanel, Heading } from 'react-aria-compone
 
 import {
   MENU_IN_EVIDENZA,
+  MENU_ISTITUZIONALE,
   MENU_PRINCIPALE,
   MENU_SERVIZI,
   type GruppoMenu,
@@ -130,6 +131,24 @@ export function SiteHeader({
     </ul>
   )
 
+  // Da computer è la prima colonna; da telefono sta sotto le sezioni, senza ripetere le voci
+  // istituzionali che sono già in fondo al menu.
+  const vociEvidenza = desktop
+    ? inEvidenza
+    : inEvidenza.filter((v) => !MENU_ISTITUZIONALE.some((i) => i.href === v.href))
+  const evidenza = vociEvidenza.length > 0 && (
+    <div key="evidenza" className={`${styles.column} ${styles.highlight}`}>
+      <h2 className={styles.highlightTitle}>In evidenza</h2>
+      <ul className={styles.highlightList}>
+        {vociEvidenza.map((v) => (
+          <li key={v.href}>
+            <MenuLink voce={v} current={current(v.href)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+
   return (
     <>
       {/* La barra dei servizi scorre via con la pagina; resta fissa solo la barra rossa. */}
@@ -178,44 +197,47 @@ export function SiteHeader({
           </div>
 
           <DisclosurePanel className={styles.panel}>
-            <nav aria-label="Principale" className={`container ${styles.megaMenu}`}>
-              <div className={styles.column}>
-                <h2 className={styles.highlightTitle}>In evidenza</h2>
-                <ul className={styles.highlightList}>
-                  {inEvidenza.map((v) => (
+            <nav aria-label="Principale" className={styles.menu}>
+              <div className={`container ${styles.megaMenu}`}>
+                {desktop && evidenza}
+                {colonne.map((gruppi) => (
+                  <div key={gruppi[0].titolo} className={styles.column}>
+                    {gruppi.map((g) =>
+                      desktop ? (
+                        <div key={g.titolo} className={styles.group}>
+                          <h2 className={styles.groupTitle}>{g.titolo}</h2>
+                          {voci(g)}
+                        </div>
+                      ) : (
+                        // Su mobile i gruppi sono a fisarmonica: la lista intera sarebbe lunghissima.
+                        <Disclosure
+                          key={g.titolo}
+                          className={styles.group}
+                          defaultExpanded={g.voci.some((v) => v.href === path)}
+                        >
+                          <Heading level={2} className={styles.groupTitle}>
+                            <Button slot="trigger" className={styles.groupToggle}>
+                              {g.titolo}
+                              <ChevronDown size={20} strokeWidth={1.5} aria-hidden />
+                            </Button>
+                          </Heading>
+                          <DisclosurePanel>{voci(g)}</DisclosurePanel>
+                        </Disclosure>
+                      ),
+                    )}
+                  </div>
+                ))}
+                {!desktop && evidenza}
+              </div>
+              {!desktop && (
+                <ul className={styles.istituzionali}>
+                  {MENU_ISTITUZIONALE.map((v) => (
                     <li key={v.href}>
                       <MenuLink voce={v} current={current(v.href)} />
                     </li>
                   ))}
                 </ul>
-              </div>
-              {colonne.map((gruppi) => (
-                <div key={gruppi[0].titolo} className={styles.column}>
-                  {gruppi.map((g) =>
-                    desktop ? (
-                      <div key={g.titolo} className={styles.group}>
-                        <h2 className={styles.groupTitle}>{g.titolo}</h2>
-                        {voci(g)}
-                      </div>
-                    ) : (
-                      // Su mobile i gruppi sono a fisarmonica: la lista intera sarebbe lunghissima.
-                      <Disclosure
-                        key={g.titolo}
-                        className={styles.group}
-                        defaultExpanded={g.voci.some((v) => v.href === path)}
-                      >
-                        <Heading level={2} className={styles.groupTitle}>
-                          <Button slot="trigger" className={styles.groupToggle}>
-                            {g.titolo}
-                            <ChevronDown size={20} strokeWidth={1.5} aria-hidden />
-                          </Button>
-                        </Heading>
-                        <DisclosurePanel>{voci(g)}</DisclosurePanel>
-                      </Disclosure>
-                    ),
-                  )}
-                </div>
-              ))}
+              )}
             </nav>
           </DisclosurePanel>
         </Disclosure>

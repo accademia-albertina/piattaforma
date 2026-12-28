@@ -36,6 +36,15 @@ export const MENU_IN_EVIDENZA: VoceMenu[] = [
   { label: 'Contatti', href: '/contatti' },
 ]
 
+/**
+ * Pagine che una PA deve tenere a portata di mano: da telefono la barra in alto non ha posto per
+ * loro, quindi stanno in fondo al menu, sempre visibili.
+ */
+export const MENU_ISTITUZIONALE: VoceMenu[] = [
+  { label: 'Amministrazione trasparente', href: '/amministrazione-trasparente' },
+  { label: 'Albo online', href: '/albo' },
+]
+
 /** Colonne del mega menu. Un elemento con più gruppi va nella stessa colonna. */
 export const MENU_PRINCIPALE: GruppoMenu[][] = [
   [

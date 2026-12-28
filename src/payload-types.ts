@@ -3038,7 +3038,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Navigazione {
   id: number;
   /**
-   * Prima colonna del menu, in grande.
+   * Da computer è la prima colonna del menu, in grande; da telefono sta sotto le sezioni. Albo online e Amministrazione trasparente da telefono sono sempre in fondo al menu.
    */
   inEvidenza?:
     | {
