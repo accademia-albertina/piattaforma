@@ -50,7 +50,12 @@ export default async function PaginaApprofondimento(props: Props) {
         {a.video.length > 0 && (
           <div className={styles.video}>
             {a.video.map((id, i) => (
-              <VideoYoutube key={id} id={id} titolo={`${a.titolo}, video ${i + 1}`} />
+              <VideoYoutube
+                key={id}
+                id={id}
+                titolo={a.titolo}
+                numero={a.video.length > 1 ? `${i + 1} di ${a.video.length}` : undefined}
+              />
             ))}
           </div>
         )}

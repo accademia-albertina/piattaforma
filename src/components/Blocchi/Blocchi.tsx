@@ -1,8 +1,9 @@
 import { Testo } from '@/components/Testo/Testo'
 import { emailSpezzabile } from '@/utilities/email'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
 import Link from 'next/link'
 
+import { formatoDocumento } from '@/lib/albo'
 import { risolviLink } from '@/lib/link'
 import { slugScuolaDaLink } from '@/utilities/linkScuola'
 import { attributiFile } from '@/utilities/pdf'
@@ -188,33 +189,50 @@ function RenderBlocco({ b, i }: { b: Blocco; i: number }) {
               const l = risolviLink(v)
               if (!l) return null
               const scuola = l.esterno ? null : slugScuolaDaLink(l.href)
+              // Un file si riconosce dall'icona e dal formato; una pagina dalla freccia
+              const file = l.href.startsWith('/api/media/')
+              const formato = file ? formatoDocumento(l.href) : null
+              const Freccia = l.esterno ? ArrowUpRight : ArrowRight
               const contenuto = (
                 <>
-                  <span className={styles.linkNome}>
-                    {scuola ? (
-                      <IconaScuola scuola={scuola} size={32} className={styles.linkIcona} />
-                    ) : null}
-                    {l.label}
+                  {scuola ? (
+                    <IconaScuola scuola={scuola} size={32} className={styles.linkIcona} />
+                  ) : file ? (
+                    <FileText
+                      size={20}
+                      strokeWidth={1.5}
+                      aria-hidden
+                      className={styles.linkIcona}
+                    />
+                  ) : null}
+                  <span className={styles.linkTesto}>
+                    <span className={styles.linkNome}>{l.label}</span>
                     {l.esterno ? (
-                      <>
-                        {' '}
-                        <ArrowUpRight
-                          size={14}
-                          strokeWidth={1.75}
-                          aria-hidden
-                          className={styles.esterno}
-                        />
-                        <span className="visually-hidden"> (si apre in una nuova scheda)</span>
-                      </>
+                      <span className="visually-hidden"> (si apre in una nuova scheda)</span>
+                    ) : null}
+                    {v.descrizione ? (
+                      <span className={styles.linkDesc}>{v.descrizione}</span>
                     ) : null}
                   </span>
-                  {v.descrizione ? <span className={styles.linkDesc}>{v.descrizione}</span> : null}
+                  {formato ? <span className={styles.linkFormato}>{formato}</span> : null}
+                  {file ? null : (
+                    <Freccia
+                      size={18}
+                      strokeWidth={1.5}
+                      aria-hidden
+                      className={styles.linkFreccia}
+                    />
+                  )}
                 </>
               )
               return (
                 <li key={v.id ?? k}>
                   {l.esterno ? (
                     <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {contenuto}
+                    </a>
+                  ) : file ? (
+                    <a href={l.href} {...attributiFile(l.href, { titolo: l.label, info: formato })}>
                       {contenuto}
                     </a>
                   ) : (

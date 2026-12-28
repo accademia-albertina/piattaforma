@@ -57,6 +57,7 @@ export const GUIDE: Guida[] = [
       'erasmus',
       'biblioteca',
       'pinacoteca',
+      'consulta',
       'docente',
     ],
     intro: 'Avvisi, pagine, corsi, calendari e atti hanno una bozza e una versione pubblicata.',
@@ -88,7 +89,9 @@ export const GUIDE: Guida[] = [
     ],
     consigli: [
       'Il titolo va scritto normalmente, non tutto in maiuscolo.',
-      'I docenti vedono e modificano solo gli avvisi che hanno scritto loro.',
+      'Ognuno modifica solo i propri avvisi: il docente quelli che ha scritto, gli uffici quelli del proprio ufficio. Quelli degli altri li modifica solo un amministratore.',
+      'La firma sotto il titolo è automatica: per i docenti il loro nome, per tutti gli altri il nome dell’ufficio o della Consulta. Un amministratore può attribuire l’avviso a un’altra persona dal campo “Autore”: la firma la segue.',
+      'La Consulta degli Studenti vede e modifica solo i propri avvisi e la pagina “Consulta studentesca”.',
       'Coordinatori di scuola: con la categoria “Ammissioni” l’avviso compare nella pagina Ammissioni, sotto la vostra scuola (si imposta da sola), e in /avvisi, ma non in homepage. Con “Visibile fino al” sparisce dalla pagina Ammissioni dopo quel giorno.',
     ],
     schermate: [{ id: 'avvisi', didascalia: 'Il modulo di un nuovo avviso.' }],
@@ -174,6 +177,12 @@ export const GUIDE: Guida[] = [
     consigli: [
       'Data, aula e commissione degli appelli inseriti dalla segreteria li cambia la segreteria: scrivile se serve.',
     ],
+    schermate: [
+      {
+        id: 'esami-docente',
+        didascalia: 'Un appello aperto dal docente: iscritti, proroga e file Excel.',
+      },
+    ],
   },
   {
     id: 'corsi-docenti',
@@ -255,6 +264,9 @@ export const GUIDE: Guida[] = [
     ],
     consigli: [
       'L’admin decide in “Regole delle iscrizioni” se il piano dà solo un avviso o blocca le iscrizioni fuori piano.',
+    ],
+    schermate: [
+      { id: 'profili-studio', didascalia: 'Il profilo di studio di uno studente di prova.' },
     ],
   },
   {
@@ -342,6 +354,9 @@ export const GUIDE: Guida[] = [
       'Aggiorna il testo o i documenti.',
       'Premi “Pubblica modifiche”: la data di aggiornamento mostrata sul sito cambia da sola.',
     ],
+    schermate: [
+      { id: 'trasparenza', didascalia: 'Una sottosezione dell’Amministrazione trasparente.' },
+    ],
   },
   {
     id: 'domande',
@@ -359,6 +374,7 @@ export const GUIDE: Guida[] = [
       'All’inizio dell’anno accademico ricontrolla le risposte con date e importi.',
       'Se una domanda arriva spesso per email, aggiungila qui.',
     ],
+    schermate: [{ id: 'domande', didascalia: 'Una nuova domanda frequente.' }],
   },
   {
     id: 'press',
@@ -477,6 +493,7 @@ export const GUIDE: Guida[] = [
       'Per aprire l’archivio a tutti gli account l’amministratore cambia “Consultazione” in Didattica → Consultazione archivio tesi: la voce compare da sola nel menu del sito.',
       'Eliminando una tesi importata, il PDF resta comunque nella cartella Tesi su Drive.',
     ],
+    schermate: [{ id: 'tesi', didascalia: 'Il modulo di una nuova tesi.' }],
   },
   {
     id: 'scuole',
@@ -491,14 +508,38 @@ export const GUIDE: Guida[] = [
     schermate: [{ id: 'scuole', didascalia: 'Una scuola aperta, con le sue schede.' }],
   },
   {
+    id: 'profilo-dottorando',
+    titolo: 'Il tuo profilo da dottorando',
+    ruoli: ['dottorando'],
+    intro:
+      'Il profilo compare in /dottorati/albertina/dottorandi. È l’unica sezione che ti serve nel pannello.',
+    passi: [
+      'Dalla dashboard scegli “Il mio profilo”.',
+      'Aggiorna foto (quadrata o verticale), titolo e abstract del progetto di ricerca, biografia.',
+      'Premi “Salva”: la pagina sul sito si aggiorna subito.',
+    ],
+    consigli: [
+      'Nome, ciclo, curriculum e supervisor li aggiorna la vicedirezione: scrivile se c’è un errore.',
+    ],
+    schermate: [
+      {
+        id: 'profilo-dottorando',
+        didascalia: 'Il profilo di un dottorando: i campi grigi li gestisce la vicedirezione.',
+      },
+    ],
+  },
+  {
     id: 'dottorandi',
     titolo: 'Dottorandi',
-    sezione: 'dottorandi',
+    ruoli: ['admin', 'vicedirezione'],
     intro: 'I profili dei dottorandi, in /dottorati/albertina/dottorandi.',
     passi: [
       'Crea o aggiorna il profilo con ciclo, curriculum, supervisor e progetto di ricerca.',
-      'Togli “In corso” quando il dottorato è concluso.',
+      'Scrivi l’email @albertina.academy: quando l’amministratore assegna il ruolo Dottorando, l’account con la stessa email si collega da solo.',
+      'Togli “In corso” quando il dottorato è concluso: il profilo esce dall’elenco.',
     ],
+    consigli: ['Con l’account collegato ognuno aggiorna da solo foto, progetto e biografia.'],
+    schermate: [{ id: 'dottorandi', didascalia: 'Un profilo aperto dalla vicedirezione.' }],
   },
   {
     id: 'utenti',
@@ -531,6 +572,7 @@ export const GUIDE: Guida[] = [
     consigli: [
       'Lo slider mostra gli avvisi in evidenza: per metterne uno in cima apri l’avviso e aggiungi la categoria “In evidenza”.',
     ],
+    schermate: [{ id: 'home', didascalia: 'La home del sito, scheda “Accessi rapidi”.' }],
   },
   {
     id: 'menu',
@@ -544,6 +586,140 @@ export const GUIDE: Guida[] = [
       'Premi “Salva”: il sito si aggiorna subito.',
     ],
     schermate: [{ id: 'menu', didascalia: 'Il menu del sito, scheda “Mega menu”.' }],
+  },
+  {
+    id: 'regole-iscrizioni',
+    titolo: 'Regole delle iscrizioni',
+    sezione: 'regole-iscrizioni',
+    intro:
+      'Che cosa succede quando uno studente sceglie un corso o un esame fuori dal suo piano di studi.',
+    passi: [
+      'Apri “Regole delle iscrizioni” e scegli una delle tre voci.',
+      '“Avviso”: i corsi fuori piano sono segnalati, ma ci si può iscrivere. “Blocco”: solo i corsi del piano, un esame a scelta e quelli autorizzati. “Spento”: nessun controllo.',
+      'Premi “Salva”: vale subito per tutti.',
+    ],
+    consigli: [
+      'Prima di passare a “Blocco” controlla che ogni insegnamento abbia il suo docente: i corsi senza docente assegnato potrebbero restare fuori dal piano.',
+    ],
+    schermate: [{ id: 'regole-iscrizioni', didascalia: 'Le tre regole tra cui scegliere.' }],
+  },
+  {
+    id: 'account-studenti',
+    titolo: 'Account degli studenti',
+    sezione: 'account-studenti',
+    intro:
+      'Quanto durano gli account degli studenti e quali si possono cancellare dopo la tesi. I due interruttori partono spenti e agli studenti non arriva nessuna email.',
+    passi: [
+      '“Chiudi l’accesso alla scadenza”: lo studente non entra più dal 1° aprile dopo i suoi 4 anni accademici (triennio) o 3 (biennio). Non si cancella niente.',
+      '“Permetti di cancellare gli account dopo la tesi”: si può da 3 mesi dopo la consegna, se la tesi è verificata.',
+      'Premi “Salva”.',
+      'Negli elenchi sotto trovi gli account da cancellare e quelli scaduti. Per cancellare scegli gli account, premi “Cancella i selezionati” e conferma.',
+    ],
+    consigli: [
+      'La cancellazione non si annulla: spariscono anche il profilo di studio e le iscrizioni. La tesi resta nell’archivio.',
+      'Per dare più tempo a uno studente apri la sua scheda in “Utenti” e scrivi una data in “Accesso fino al”.',
+    ],
+    schermate: [
+      {
+        id: 'account-studenti',
+        didascalia: 'I due interruttori e, sotto, gli elenchi degli account.',
+      },
+    ],
+  },
+  {
+    id: 'segnalazioni',
+    titolo: 'Segnalazioni',
+    sezione: 'segnalazioni',
+    intro:
+      'I problemi che i visitatori scrivono da “Segnala un problema”. A ogni segnalazione arriva anche un’email.',
+    passi: [
+      'Apri “Segnalazioni”: le più recenti sono in cima, quelle nuove hanno lo stato “Da guardare”.',
+      'Apri la segnalazione e leggi che cosa non va, in quale pagina e, se c’è, lo screenshot. “Vedi sul sito” apre la pagina.',
+      'Cambia lo “Stato”: “In lavorazione” mentre te ne occupi, poi “Risolta” o “Non è un problema”.',
+      'In “Note interne” scrivi che cosa hai fatto e premi “Salva”.',
+    ],
+    consigli: [
+      'Chi segnala non riceve una risposta automatica: se ha lasciato l’email, nella colonna laterale, scrivigli tu.',
+      'Alle segnalazioni di accessibilità va data risposta entro 30 giorni.',
+      'Le segnalazioni chiuse si cancellano da sole dopo 12 mesi.',
+    ],
+    schermate: [
+      { id: 'segnalazioni', didascalia: 'L’elenco delle segnalazioni.' },
+      { id: 'segnalazioni-2', didascalia: 'Una segnalazione aperta.' },
+    ],
+  },
+  {
+    id: 'moduli-contatto',
+    titolo: 'Moduli di contatto',
+    sezione: 'moduli-contatto',
+    intro:
+      'A chi arrivano i messaggi della pagina Contatti e le segnalazioni dei problemi del sito.',
+    passi: [
+      'In “Uffici” aggiungi, togli o riordina gli uffici tra cui sceglie chi scrive: per ognuno servono nome ed email.',
+      'In “Chi riceve le segnalazioni” scrivi uno o più indirizzi, separati da virgola.',
+      'In “Chi riceve anche le segnalazioni di accessibilità” va il Responsabile per la Transizione Digitale.',
+      'Premi “Salva”: i moduli usano subito i nuovi indirizzi.',
+    ],
+    consigli: [
+      'I messaggi della pagina Contatti non si salvano nel pannello: arrivano per email all’ufficio, che risponde direttamente a chi ha scritto.',
+    ],
+    schermate: [
+      { id: 'moduli-contatto', didascalia: 'Gli uffici della pagina Contatti.' },
+      { id: 'moduli-contatto-2', didascalia: 'Chi riceve le segnalazioni.' },
+    ],
+  },
+  {
+    id: 'email-inviate',
+    titolo: 'Email inviate',
+    sezione: 'email-inviate',
+    intro:
+      'Le email spedite dal sito negli ultimi 30 giorni: serve quando qualcuno dice di non aver ricevuto una conferma.',
+    passi: [
+      'Cerca per oggetto, oppure usa i filtri per trovare un destinatario.',
+      'Guarda “Esito”: “Inviata”, “Errore” o “Non spedita (SMTP spento)”.',
+      'Apri l’email per leggere il testo e, se c’è stato un errore, il motivo.',
+    ],
+    consigli: [
+      'Se l’esito è “Inviata” ma la persona non la trova, falle controllare la posta indesiderata.',
+      'In anteprima tutte le email vanno a un solo indirizzo di prova: è quello scritto in “Consegnata a”.',
+    ],
+    schermate: [{ id: 'email-inviate', didascalia: 'L’elenco delle email spedite.' }],
+  },
+  {
+    id: 'registro-attivita',
+    titolo: 'Registro attività',
+    sezione: 'registro-attivita',
+    intro:
+      'Chi ha creato, modificato, pubblicato o eliminato che cosa nel pannello. Si legge soltanto: nessuno può cambiarlo.',
+    passi: [
+      'Cerca il titolo di un elemento oppure il nome o l’email di una persona.',
+      'Con i filtri restringi per azione, sezione o data.',
+      'Ogni riga dice quando, chi, che cosa ha fatto e quali campi ha cambiato: aprila per i dettagli e per andare all’elemento.',
+    ],
+    consigli: [
+      'Si vedono i nomi dei campi cambiati, non i testi: per ritrovare un testo di prima apri l’elemento e la scheda “Versioni”.',
+      'Le voci si cancellano da sole dopo un anno.',
+    ],
+    schermate: [{ id: 'registro-attivita', didascalia: 'Le ultime attività nel pannello.' }],
+  },
+  {
+    id: 'integrazioni',
+    titolo: 'Integrazioni: Google Drive e sito WordPress',
+    sezione: 'integrazioni',
+    intro:
+      'I servizi collegati al pannello: Google Drive, dove si salvano immagini e PDF, e il sito WordPress attuale, da cui arrivano file e contenuti.',
+    passi: [
+      '“Google Drive”: se “Collegamento” dice “Attivo” non serve fare nulla. Se dice “Da ricollegare” premi “Ricollega Google Drive” ed entra con l’account indicato nella pagina.',
+      '“File dal sito WordPress” importa i PDF e le immagini nuovi o modificati e aggiorna i link nei contenuti.',
+      '“Contenuti dal sito WordPress” allinea Albo, Amministrazione trasparente e avvisi. Non tocca ciò che è stato modificato nel pannello e non cancella nulla.',
+      'Durante un’importazione ricarica la pagina per seguirla; alla fine l’esito resta scritto sotto.',
+    ],
+    consigli: [
+      'Non premere “Scollega” su Google Drive: i nuovi file resterebbero sul server.',
+      'Le pagine cambiate su WordPress non si aggiornano da sole: l’esito le elenca, vanno riportate a mano.',
+      'Le due sezioni di WordPress servono solo fino al passaggio al nuovo sito.',
+    ],
+    schermate: [{ id: 'integrazioni', didascalia: 'File e contenuti dal sito WordPress.' }],
   },
 ]
 

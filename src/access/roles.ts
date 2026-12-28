@@ -12,6 +12,7 @@ export const ROLES = [
   'erasmus',
   'biblioteca',
   'pinacoteca',
+  'consulta',
   'docente',
   'dottorando',
   'studente',
@@ -28,6 +29,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   erasmus: 'Ufficio Erasmus',
   biblioteca: 'Biblioteca',
   pinacoteca: 'Pinacoteca',
+  consulta: 'Consulta degli Studenti',
   docente: 'Docente',
   dottorando: 'Dottorando',
   studente: 'Studente',
@@ -103,10 +105,20 @@ export const BACKEND_ROLES: Role[] = [
   'erasmus',
   'biblioteca',
   'pinacoteca',
+  'consulta',
   'docente',
+  'dottorando',
 ]
 
 export const canAccessBackend = (user: MaybeUser) => hasRole(user, ...BACKEND_ROLES)
+
+/**
+ * Chi lavora in Accademia: vede anche le bozze degli altri. La Consulta entra nel pannello ma è
+ * fatta di studenti: vede solo i contenuti pubblicati, i propri avvisi e le pagine affidate a lei (Fede, 27/12/2026).
+ * Il dottorando ci entra solo per il proprio profilo (Fede, 28/12/2026).
+ */
+export const ePersonale = (user: MaybeUser) =>
+  hasRole(user, ...BACKEND_ROLES.filter((r) => r !== 'consulta' && r !== 'dottorando'))
 
 /**
  * Con Google attivo, email e password valgono solo per gli admin (accesso di emergenza) e

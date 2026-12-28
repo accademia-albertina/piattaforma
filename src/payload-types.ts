@@ -240,7 +240,7 @@ export interface Pagina {
   /**
    * Oltre a redazione e vicedirezione. Es. la pagina Iscrizioni alla Segreteria didattica.
    */
-  ufficiEditori?: ('segreteria' | 'amministrativo' | 'erasmus' | 'biblioteca')[] | null;
+  ufficiEditori?: ('segreteria' | 'amministrativo' | 'erasmus' | 'biblioteca' | 'consulta')[] | null;
   wpId?: string | null;
   wpModificato?: string | null;
   wpImpronta?: string | null;
@@ -342,13 +342,14 @@ export interface User {
         | 'erasmus'
         | 'biblioteca'
         | 'pinacoteca'
+        | 'consulta'
         | 'docente'
         | 'dottorando'
         | 'studente'
       )[]
     | null;
   /**
-   * Vede e cura l’archivio tesi. Per ora l’archivio è riservato ai supervisori (Fede, 2026-12-22).
+   * Vede e cura l’archivio tesi. Per ora l’archivio è riservato ai supervisori.
    */
   supervisoreTesi?: boolean | null;
   vedeArchivioTesi?: boolean | null;
@@ -704,6 +705,20 @@ export interface Avviso {
    * Lascia vuoto se l’avviso riguarda tutta l’Accademia. Per Ammissioni è obbligatoria (per i coordinatori si imposta da sola).
    */
   scuole?: (number | Scuola)[] | null;
+  firma?:
+    | (
+        | 'docente'
+        | 'direzione'
+        | 'vicedirezione'
+        | 'segreteria'
+        | 'uffici'
+        | 'erasmus'
+        | 'biblioteca'
+        | 'redazione'
+        | 'consulta'
+      )
+    | null;
+  firmaDocente?: (number | null) | Docente;
   /**
    * Facoltativa. Dopo questo giorno l’avviso sparisce dalla pagina Ammissioni (resta in /avvisi).
    */
@@ -742,6 +757,9 @@ export interface Avviso {
    * Si genera dal titolo. Cambialo solo se serve un indirizzo diverso.
    */
   slug?: string | null;
+  /**
+   * Decide la firma sul sito: il docente con il suo nome, gli altri con il nome dell’ufficio. Puoi attribuire l’avviso a un’altra persona.
+   */
   autore?: (number | null) | User;
   wpId?: string | null;
   wpModificato?: string | null;
@@ -890,6 +908,10 @@ export interface Docente {
   cognome: string;
   nomeCompleto?: string | null;
   email?: string | null;
+  /**
+   * Davanti al nome nella firma degli avvisi. Vuoto: solo nome e cognome.
+   */
+  titolo?: ('prof' | 'profssa') | null;
   ruolo?: ('tempo-indeterminato' | 'tempo-determinato' | 'contratto') | null;
   /**
    * La prima è la scuola di afferenza principale, le altre sono pro-afferenze. Trascina per cambiare l’ordine.
@@ -1368,7 +1390,7 @@ export interface Dottorando {
    */
   attivo?: boolean | null;
   /**
-   * L’utente con ruolo Dottorando che può modificare questo profilo.
+   * L’utente con ruolo Dottorando che può modificare questo profilo. Si collega da solo se l’email è la stessa.
    */
   account?: (number | null) | User;
   /**
@@ -2327,6 +2349,8 @@ export interface AvvisiSelect<T extends boolean = true> {
   sommario?: T;
   categorie?: T;
   scuole?: T;
+  firma?: T;
+  firmaDocente?: T;
   visibileFinoAl?: T;
   pubblicatoIl?: T;
   immagine?: T;
@@ -2503,6 +2527,7 @@ export interface DocentiSelect<T extends boolean = true> {
   cognome?: T;
   nomeCompleto?: T;
   email?: T;
+  titolo?: T;
   ruolo?: T;
   scuole?: T;
   foto?: T;
@@ -3013,7 +3038,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Navigazione {
   id: number;
   /**
-   * Prima colonna del menu, in grande.
+   * Da computer è la prima colonna del menu, in grande; da telefono sta sotto le sezioni. Albo online e Amministrazione trasparente da telefono sono sempre in fondo al menu.
    */
   inEvidenza?:
     | {

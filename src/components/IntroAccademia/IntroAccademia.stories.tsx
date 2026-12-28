@@ -14,7 +14,7 @@ const meta = {
     foto: scalone,
     dettagli: [salaBlu, aulaPittura],
     testo:
-      'Dal 1678 Torino ha la sua scuola d’arte. Dieci scuole, dalla pittura al cinema, dalla scultura alle nuove tecnologie. Un palazzo nel centro della città, una pinacoteca, i laboratori. Qui si impara un mestiere antico e si cerca la propria stella.',
+      'Fondata nel 1678 nel cuore di Torino, l’Accademia Albertina è un’istituzione di rilievo internazionale nella formazione artistica, dalle arti visive alle nuove tecnologie. Un patrimonio di inestimabile valore e la collaborazione con importanti istituzioni culturali uniscono tradizione e innovazione, per coltivare il talento e l’espressione di ogni studente.',
     cifre: [
       { valore: 1678, etichetta: 'Anno di fondazione' },
       { valore: 10, etichetta: 'Scuole' },

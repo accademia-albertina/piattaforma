@@ -12,6 +12,8 @@ export type AvvisoCardProps = {
   data: string
   categorie: { label: string; href?: string; evidenza?: boolean }[]
   sommario?: string
+  /** Chi firma l'avviso: "Prof. Nome Cognome" o l'ufficio. */
+  firma?: string
   /** Livello del titolo, per rispettare la gerarchia della pagina che ospita la card. */
   headingLevel?: 2 | 3
 }
@@ -22,6 +24,7 @@ export function AvvisoCard({
   data,
   categorie,
   sommario,
+  firma,
   headingLevel = 2,
 }: AvvisoCardProps) {
   const Heading = `h${headingLevel}` as const
@@ -35,6 +38,7 @@ export function AvvisoCard({
           {titolo}
         </Link>
       </Heading>
+      {firma ? <p className={styles.firma}>{firma}</p> : null}
       {sommario ? <p className={styles.summary}>{sommario}</p> : null}
       <div className={styles.piede}>
         {categorie.length > 0 ? (

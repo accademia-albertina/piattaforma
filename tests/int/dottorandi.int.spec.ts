@@ -1,8 +1,11 @@
-import { getPayload, Payload } from 'payload'
+// @vitest-environment node
+import { createLocalReq, getPayload, Payload } from 'payload'
 import config from '@/payload.config'
 
+import sharp from 'sharp'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
+import { filtroPannello } from '@/access/pannello'
 import type { Dottorando, User } from '@/payload-types'
 import { importaDottorandiWp, PERCORSO_DOTTORANDI } from '@/seed/dottorandi-wp'
 import { importaPagineWp } from '@/seed/pagine-wp'
@@ -45,6 +48,7 @@ describe('Dottorandi', () => {
   })
 
   afterAll(async () => {
+    await payload.delete({ collection: 'media', where: { filename: { like: 'dottorandi-' } } })
     await payload.delete({ collection: 'dottorandi', where: {} })
     await payload.delete({ collection: 'users', where: { email: { contains: '.dott@' } } })
   })
@@ -79,6 +83,118 @@ describe('Dottorandi', () => {
         }),
       ),
     ).toBe(true)
+  })
+
+  it('il dottorando non cambia l’indirizzo della pagina e vede solo il proprio account', async () => {
+    const dopo = await payload.update({
+      collection: 'dottorandi',
+      id: profiloRiva.id,
+      data: { slug: 'altro-indirizzo' },
+      user: riva,
+      overrideAccess: false,
+    })
+    expect(dopo.slug).toBe('alessia-riva')
+    const { docs } = await payload.find({
+      collection: 'dottorandi',
+      depth: 0,
+      user: riva,
+      overrideAccess: false,
+    })
+    expect(docs.find((d) => d.id === profiloRiva.id)?.account).toBe(riva.id)
+    expect(docs.find((d) => d.id === profiloRavera.id)?.account).toBeUndefined()
+    // Il filtro dell'elenco del pannello
+    const suoi = await payload.find({
+      collection: 'dottorandi',
+      where: filtroPannello(riva, 'dottorandi')!,
+      user: riva,
+      overrideAccess: false,
+    })
+    expect(suoi.docs.map((d) => d.id)).toEqual([profiloRiva.id])
+  })
+
+  it('il dottorando carica la foto e dalle API vede solo i propri file e quella del profilo', async () => {
+    const data = await sharp({
+      create: { width: 40, height: 40, channels: 3, background: '#203038' },
+    })
+      .png()
+      .toBuffer()
+    const carica = (user: User, nome: string) =>
+      payload.create({
+        collection: 'media',
+        data: { alt: 'Prova' },
+        file: { data, name: nome, mimetype: 'image/png', size: data.length },
+        user,
+        overrideAccess: false,
+      })
+    const sua = await carica(riva, 'dottorandi-sua.png')
+    const vecchia = await carica(vicedirezione, 'dottorandi-vecchia.png')
+    const altrui = await carica(vicedirezione, 'dottorandi-altrui.png')
+    await payload.update({
+      collection: 'dottorandi',
+      id: profiloRiva.id,
+      data: { foto: vecchia.id },
+    })
+    const req = await createLocalReq({ user: { ...riva, collection: 'users' } }, payload)
+    req.payloadAPI = 'REST'
+    const { docs } = await payload.find({
+      collection: 'media',
+      pagination: false,
+      req,
+      overrideAccess: false,
+    })
+    expect(docs.map((d) => d.id).sort()).toEqual([sua.id, vecchia.id].sort())
+    // Può mettere la sua foto, ma non toccare i file degli altri
+    const dopo = await payload.update({
+      collection: 'dottorandi',
+      id: profiloRiva.id,
+      data: { foto: sua.id },
+      depth: 0,
+      user: riva,
+      overrideAccess: false,
+    })
+    expect(dopo.foto).toBe(sua.id)
+    expect(
+      await rifiutato(
+        payload.delete({
+          collection: 'media',
+          id: altrui.id,
+          user: riva,
+          overrideAccess: false,
+        }),
+      ),
+    ).toBe(true)
+  })
+
+  it('l’account si collega al profilo con la stessa email, in entrambi gli ordini', async () => {
+    const vice = { user: vicedirezione, overrideAccess: false } as const
+    const crea = (cognome: string, email: string) =>
+      payload.create({
+        collection: 'dottorandi',
+        data: { nome: 'Prova', cognome, email },
+        depth: 0,
+        ...vice,
+      })
+    // Prima il profilo, poi il ruolo assegnato da una persona
+    const primo = await crea('Primo', 'primo.dott@albertina.academy')
+    expect(primo.account ?? null).toBeNull()
+    const account = await payload.create({
+      collection: 'users',
+      data: { email: 'primo.dott@albertina.academy', password: PASSWORD, roles: ['dottorando'] },
+      user: vicedirezione,
+    })
+    const collegato = await payload.findByID({
+      collection: 'dottorandi',
+      id: primo.id,
+      depth: 0,
+    })
+    expect(collegato.account).toBe(account.id)
+    // Prima l'account, poi il profilo
+    const altro = await utente('secondo.dott@albertina.academy', ['dottorando'])
+    expect((await crea('Secondo', 'secondo.dott@albertina.academy')).account).toBe(altro.id)
+    // Senza il ruolo Dottorando non si collega nulla
+    await utente('terzo.dott@albertina.academy', ['docente'])
+    expect((await crea('Terzo', 'terzo.dott@albertina.academy')).account ?? null).toBeNull()
+    await payload.delete({ collection: 'dottorandi', where: { nome: { equals: 'Prova' } } })
   })
 
   it('segreteria e dottorandi non creano né cancellano profili', async () => {

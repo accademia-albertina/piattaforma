@@ -1,6 +1,6 @@
 import { headers } from 'next/headers'
 
-import { canAccessBackend } from '@/access/roles'
+import { ePersonale, hasRole } from '@/access/roles'
 import type { Pagina } from '@/payload-types'
 
 import { payloadClient } from './payload'
@@ -18,7 +18,7 @@ export async function trovaPagina(
   if (!PERCORSO_VALIDO.test(percorso)) return null
   const payload = await payloadClient()
   const { user } = await payload.auth({ headers: await headers() })
-  const bozza = canAccessBackend(user)
+  const bozza = ePersonale(user)
   const res = await payload.find({
     collection: 'pagine',
     where: { percorso: { equals: percorso } },
@@ -28,7 +28,19 @@ export async function trovaPagina(
     user,
     overrideAccess: false,
   })
-  const pagina = res.docs[0]
+  let pagina = res.docs[0]
+  // La Consulta vede l'anteprima delle sole pagine affidate a lei
+  if (!bozza && hasRole(user, 'consulta') && pagina?.ufficiEditori?.includes('consulta')) {
+    pagina = await payload.findByID({
+      collection: 'pagine',
+      id: pagina.id,
+      depth: 1,
+      draft: true,
+      user,
+      overrideAccess: false,
+    })
+    return { pagina, bozza: pagina._status !== 'published' }
+  }
   return pagina ? { pagina, bozza: bozza && pagina._status !== 'published' } : null
 }
 

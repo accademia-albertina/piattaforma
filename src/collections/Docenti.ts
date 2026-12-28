@@ -8,9 +8,10 @@ import {
   modificaDocente,
   soloDidattica,
 } from '@/access/corsi'
-import { canAccessBackend } from '@/access/roles'
+import { ePersonale, isAdmin } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { linkSulSito } from '@/fields/linkSulSito'
+import { TITOLI_DOCENTE } from '@/lib/firma-avviso'
 import { PERCORSI } from '@/lib/percorsi'
 
 /**
@@ -84,6 +85,16 @@ export const Docenti: CollectionConfig = {
         !value || /@albertina\.academy$/i.test(value) || 'Usa l’indirizzo @albertina.academy.',
     },
     {
+      name: 'titolo',
+      label: 'Titolo',
+      type: 'select',
+      options: Object.entries(TITOLI_DOCENTE).map(([value, label]) => ({ value, label })),
+      admin: {
+        position: 'sidebar',
+        description: 'Davanti al nome nella firma degli avvisi. Vuoto: solo nome e cognome.',
+      },
+    },
+    {
       name: 'ruolo',
       label: 'Ruolo',
       type: 'select',
@@ -151,13 +162,15 @@ export const Docenti: CollectionConfig = {
       unique: true,
       access: {
         // Visibile solo nel pannello (serve anche ai permessi del docente sui propri corsi).
-        read: ({ req }) => canAccessBackend(req.user),
+        read: ({ req }) => ePersonale(req.user),
         create: campoSoloDidattica,
         update: campoSoloDidattica,
       },
       admin: {
         position: 'sidebar',
         description: 'L’utente che può modificare questo profilo e il programma dei suoi corsi.',
+        // Gli account li legge solo l'admin: gli altri vedrebbero solo un numero
+        condition: (_, __, { user }) => isAdmin(user),
       },
     },
     slugField((d) => [d.nome, d.cognome].filter(Boolean).join(' ') || undefined),

@@ -21,19 +21,29 @@ export function IndicePagina({ titoli }: Props) {
     const elementi = titoli
       .map((t) => document.getElementById(t.id))
       .filter((e): e is HTMLElement => Boolean(e))
-    if (!elementi.length || typeof IntersectionObserver === 'undefined') return
+    if (!elementi.length) return
     // La sezione attiva è l'ultimo titolo passato sopra la metà alta dello schermo
-    const osserva = new IntersectionObserver(
-      () => {
-        const soglia = window.innerHeight * 0.35
-        let corrente: string | null = null
-        for (const e of elementi) if (e.getBoundingClientRect().top <= soglia) corrente = e.id
-        setAttivo(corrente ?? elementi[0].id)
-      },
-      { rootMargin: '0px 0px -60% 0px', threshold: [0, 1] },
-    )
-    elementi.forEach((e) => osserva.observe(e))
-    return () => osserva.disconnect()
+    // Si misura a ogni scorrimento (una volta per fotogramma): con un salto lungo, es. “Torna
+    // su”, un IntersectionObserver sui soli titoli non si accorge del cambio.
+    let fotogramma = 0
+    const aggiorna = () => {
+      fotogramma = 0
+      const soglia = window.innerHeight * 0.35
+      let corrente = elementi[0].id
+      for (const e of elementi) if (e.getBoundingClientRect().top <= soglia) corrente = e.id
+      setAttivo(corrente)
+    }
+    const richiedi = () => {
+      if (!fotogramma) fotogramma = requestAnimationFrame(aggiorna)
+    }
+    richiedi()
+    window.addEventListener('scroll', richiedi, { passive: true })
+    window.addEventListener('resize', richiedi)
+    return () => {
+      cancelAnimationFrame(fotogramma)
+      window.removeEventListener('scroll', richiedi)
+      window.removeEventListener('resize', richiedi)
+    }
   }, [titoli])
 
   const voci = (

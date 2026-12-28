@@ -55,18 +55,19 @@ const UFFICI: Role[] = ['segreteria', 'amministrativo', 'erasmus', 'biblioteca']
 
 /** Ruoli (oltre all'admin) che vedono ogni sezione. */
 export const VISIBILITA: Record<SezionePannello, Role[]> = {
-  pagine: ['vicedirezione', 'redazione', ...UFFICI],
-  avvisi: ['vicedirezione', 'redazione', ...UFFICI, 'docente'],
+  pagine: ['vicedirezione', 'redazione', ...UFFICI, 'consulta'],
+  avvisi: ['vicedirezione', 'redazione', ...UFFICI, 'consulta', 'docente'],
   domande: ['vicedirezione', 'redazione', 'segreteria'],
   pubblicazioni: ['redazione', 'biblioteca'],
   // Sito della Pinacoteca (2026-12-23): chi ha il ruolo Pinacoteca vede solo queste e i suoi file
   opere: ['redazione', 'pinacoteca'],
   mostre: ['redazione', 'pinacoteca'],
   'orari-pinacoteca': ['redazione', 'pinacoteca'],
-  media: ['vicedirezione', 'redazione', ...UFFICI, 'pinacoteca', 'docente'],
+  media: ['vicedirezione', 'redazione', ...UFFICI, 'pinacoteca', 'consulta', 'docente'],
   corsi: ['vicedirezione', 'docente'],
   docenti: ['vicedirezione', 'docente'],
-  dottorandi: ['vicedirezione'],
+  // Il dottorando vede solo il proprio profilo (Fede, 2026-12-28); la foto la carica da lì
+  dottorandi: ['vicedirezione', 'dottorando'],
   // Archivio tesi (2026-12-22): solo i supervisori, a prescindere dal ruolo (vedi vedeSezione)
   tesi: [],
   'archivio-tesi': [],
@@ -91,7 +92,7 @@ export const VISIBILITA: Record<SezionePannello, Role[]> = {
   'email-inviate': [],
   segnalazioni: [],
   'moduli-contatto': [],
-  changelog: ['vicedirezione', 'redazione', ...UFFICI, 'pinacoteca', 'docente'],
+  changelog: ['vicedirezione', 'redazione', ...UFFICI, 'pinacoteca', 'consulta', 'docente'],
 }
 
 export const vedeSezione = (user: MaybeUser, sezione: SezionePannello) =>
@@ -112,6 +113,7 @@ const VEDE_TUTTO: Partial<Record<SezionePannello, Role[]>> = {
   media: ['vicedirezione', 'redazione', ...UFFICI],
   corsi: ['vicedirezione'],
   docenti: ['vicedirezione'],
+  dottorandi: ['vicedirezione'],
   'iscrizioni-corsi': ['vicedirezione', 'segreteria'],
   appelli: ['vicedirezione', 'segreteria'],
   'iscrizioni-esami': ['vicedirezione', 'segreteria'],
@@ -131,7 +133,11 @@ export function filtroPannello(user: MaybeUser, sezione: SezionePannello): Where
       return { ufficiEditori: { in: uffici } }
     }
     case 'avvisi': {
-      const suoi: Where = { autore: { equals: user.id } }
+      const autore: Where = { autore: { equals: user.id } }
+      // La Consulta lavora insieme sui propri avvisi, mai su quelli degli uffici
+      const suoi: Where = hasRole(user, 'consulta')
+        ? { or: [autore, { firma: { equals: 'consulta' } }] }
+        : autore
       // Il coordinatore vede anche gli avvisi di ammissione della sua scuola scritti da altri
       // (es. dal coordinatore precedente o dalla vicedirezione)
       const scuole = (user as { scuoleCoordinate?: number[] | null }).scuoleCoordinate ?? []
@@ -148,14 +154,14 @@ export function filtroPannello(user: MaybeUser, sezione: SezionePannello): Where
     case 'media': {
       const suoi: Where = { creatoDa: { equals: user.id } }
       // Chi cura la Pinacoteca lavora sugli stessi file: quelli importati e quelli dei colleghi
-      if (!hasRole(user, 'pinacoteca')) return suoi
-      return {
-        or: [
-          suoi,
+      const altri: Where[] = []
+      if (hasRole(user, 'pinacoteca'))
+        altri.push(
           { filename: { like: 'pinacoteca-' } },
           { 'creatoDa.roles': { in: ['pinacoteca'] } },
-        ],
-      }
+        )
+      if (hasRole(user, 'consulta')) altri.push({ 'creatoDa.roles': { in: ['consulta'] } })
+      return altri.length ? { or: [suoi, ...altri] } : suoi
     }
     case 'corsi':
       return hasRole(user, 'docente') ? { 'docenti.account': { equals: user.id } } : null
@@ -165,6 +171,7 @@ export function filtroPannello(user: MaybeUser, sezione: SezionePannello): Where
     case 'iscrizioni-esami':
       return { 'appello.corso.docenti.account': { equals: user.id } }
     case 'docenti':
+    case 'dottorandi':
       return { account: { equals: user.id } }
     default:
       return null

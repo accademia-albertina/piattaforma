@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import Link from 'next/link'
 
-import { Breadcrumbs, FiltriSchede, Pagination } from '@/components'
+import { Breadcrumbs, FiltriSchede, Pagination, TestataPagina } from '@/components'
 import { RispostaPronta } from '@/components/RispostaPronta/RispostaPronta'
 import { ElencoRisultati } from '@/components/ElencoRisultati/ElencoRisultati'
 import { payloadClient } from '@/lib/payload'
@@ -74,7 +74,7 @@ export default async function CercaPage({ searchParams }: Props) {
   return (
     <div className={`container ${styles.page}`}>
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Cerca' }]} />
-      <h1>Cerca nel sito</h1>
+      <TestataPagina titolo="Cerca nel sito" />
 
       <form method="get" action="/cerca" role="search" className={styles.form}>
         <label htmlFor="cerca-q">Cosa cerchi?</label>

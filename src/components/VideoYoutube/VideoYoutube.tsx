@@ -12,10 +12,13 @@ import styles from './VideoYoutube.module.css'
 export function VideoYoutube({
   id,
   titolo,
+  numero,
   copertina,
 }: {
   id: string
   titolo: string
+  /** Quando ce n’è più di uno di fila: “1 di 2”. */
+  numero?: string
   copertina?: ReactNode
 }) {
   const [attivo, setAttivo] = useState(false)
@@ -40,7 +43,8 @@ export function VideoYoutube({
           <Play size={28} strokeWidth={1.5} fill="currentColor" />
         </span>
         <span className={styles.testo}>
-          Guarda il video <span className="visually-hidden">{titolo}</span>
+          Guarda il video{numero ? ` ${numero}` : ''}{' '}
+          <span className="visually-hidden">{titolo}</span>
         </span>
       </button>
       <p className={styles.nota}>Il video si apre da YouTube.</p>

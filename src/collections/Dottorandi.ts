@@ -1,9 +1,10 @@
-import { nascostaA } from '@/access/pannello'
+import { filtroElenco, nascostaA } from '@/access/pannello'
 import type { CollectionConfig } from 'payload'
 
 import { campoSoloDidattica, modificaDottorando, soloDidattica } from '@/access/corsi'
-import { canAccessBackend } from '@/access/roles'
+import { ePersonale, hasRole, isAdmin } from '@/access/roles'
 import { slugField } from '@/fields/slug'
+import { collegaAccountDottorando } from '@/lib/profilo-dottorando'
 import { linkSulSito } from '@/fields/linkSulSito'
 
 export const CURRICULA = ['new-media-art', 'processi-espositivi'] as const
@@ -12,6 +13,9 @@ export const CURRICULUM_LABELS: Record<(typeof CURRICULA)[number], string> = {
   'new-media-art': 'New Media Art',
   'processi-espositivi': 'Ricerca e critica dei processi espositivi contemporanei',
 }
+
+const idDi = (v: unknown) =>
+  v && typeof v === 'object' ? (v as { id?: unknown }).id : (v as unknown)
 
 /** Ciclo di dottorato in numeri romani (XL, XLI…). */
 const CICLO = /^[IVXLC]+$/
@@ -27,6 +31,7 @@ export const Dottorandi: CollectionConfig = {
   typescript: { interface: 'Dottorando' },
   admin: {
     hidden: nascostaA('dottorandi'),
+    baseFilter: filtroElenco('dottorandi'),
     useAsTitle: 'nomeCompleto',
     description: 'Profili dei dottorandi, in /dottorati/albertina/dottorandi.',
     defaultColumns: ['nomeCompleto', 'ciclo', 'curriculum', 'attivo'],
@@ -48,6 +53,7 @@ export const Dottorandi: CollectionConfig = {
         data.nomeCompleto = `${nome} ${cognome}`.trim()
         return data
       },
+      collegaAccountDottorando,
     ],
   },
   fields: [
@@ -163,15 +169,24 @@ export const Dottorandi: CollectionConfig = {
       relationTo: 'users',
       unique: true,
       access: {
-        read: ({ req }) => canAccessBackend(req.user),
+        // Il dottorando legge solo il proprio collegamento; senza documento è il filtro dell'elenco
+        read: ({ req, doc }) =>
+          ePersonale(req.user) ||
+          (hasRole(req.user, 'dottorando') && (!doc || idDi(doc.account) === req.user?.id)),
         create: campoSoloDidattica,
         update: campoSoloDidattica,
       },
       admin: {
         position: 'sidebar',
-        description: 'L’utente con ruolo Dottorando che può modificare questo profilo.',
+        description:
+          'L’utente con ruolo Dottorando che può modificare questo profilo. Si collega da solo se l’email è la stessa.',
+        // Gli account li legge solo l'admin: gli altri vedrebbero solo un numero
+        condition: (_, __, { user }) => isAdmin(user),
       },
     },
-    slugField((d) => [d.nome, d.cognome].filter(Boolean).join(' ') || undefined),
+    {
+      ...slugField((d) => [d.nome, d.cognome].filter(Boolean).join(' ') || undefined),
+      access: { update: campoSoloDidattica },
+    },
   ],
 }

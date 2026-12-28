@@ -90,8 +90,8 @@
 
 .link a {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  align-items: center;
+  gap: var(--space-3);
   min-height: var(--target-min);
   padding: var(--space-3) var(--space-2);
   text-decoration: none;
@@ -109,15 +109,33 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* Icona della scuola accanto al nome (link a /scuole/…) */
-.linkNome:has(.linkIcona) {
+.linkTesto {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
 }
 
-.linkIcona {
+/* Icona della scuola o del documento prima del nome, freccia o formato in fondo alla riga */
+.linkIcona,
+.linkFreccia,
+.linkFormato {
   flex: none;
+}
+
+svg.linkIcona,
+.linkFreccia,
+.linkFormato {
+  color: var(--color-text-muted);
+}
+
+.linkFormato {
+  font-size: var(--font-size-xs);
+}
+
+.link a:hover .linkFreccia {
+  color: var(--color-heading);
 }
 
 .linkDesc {
@@ -171,10 +189,6 @@
 
 .orari {
   white-space: pre-line;
-}
-
-.esterno {
-  vertical-align: -0.1em;
 }
 
 /* Titoli di sezione più presenti, con filetto sopra (come la Vetrina tesi) */

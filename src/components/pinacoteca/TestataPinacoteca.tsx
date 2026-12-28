@@ -12,12 +12,17 @@ import { useTestata } from '../SiteHeader/hooks'
 
 import styles from './TestataPinacoteca.module.css'
 
+export type VocePinacoteca = VoceMenu & {
+  /** Altri indirizzi della sezione, es. gli approfondimenti, che si raggiungono da Collezione. */
+  anche?: string[]
+}
+
 export type TestataPinacotecaProps = {
   /** Home della Pinacoteca: "/" sul suo dominio, "/pinacoteca" in anteprima. */
   home: string
   /** Indirizzo del sito dell’Accademia. */
   accademia: string
-  voci: VoceMenu[]
+  voci: VocePinacoteca[]
   /** Voci a destra nella barra in alto. */
   servizi: VoceMenu[]
 }
@@ -38,7 +43,13 @@ export function TestataPinacoteca({ home, accademia, voci, servizi }: TestataPin
           <MenuLink
             voce={v}
             // Anche nelle pagine sotto la sezione, es. la scheda di un’opera
-            current={percorso === v.href || percorso.startsWith(`${v.href}/`) ? 'page' : undefined}
+            current={
+              [v.href, ...(v.anche ?? [])].some(
+                (h) => percorso === h || percorso.startsWith(`${h}/`),
+              )
+                ? 'page'
+                : undefined
+            }
           />
         </li>
       ))}

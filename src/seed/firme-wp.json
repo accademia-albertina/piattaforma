@@ -1,0 +1,466 @@
+{
+  "utenti": {
+    "53": "alba.romanopace@albertina.academy",
+    "54": "alberto.ausoni@albertina.academy",
+    "55": "alberto.cottino@albertina.academy",
+    "130": "aldo.azzari@albertina.academy",
+    "56": "alessandro.botta@albertina.academy",
+    "616": "alessandro.defrancesco@albertina.academy",
+    "57": "andrea.balzola@albertina.academy",
+    "58": "andrea.giomi@albertina.academy",
+    "59": "antonio.musiari@albertina.academy",
+    "122": "arminda.falcione@albertina.academy",
+    "2725": "beatrice.giannoni@albertina.academy",
+    "2727": "benedetta.cestelliguidi@albertina.academy",
+    "2471": "biblioteca",
+    "1736": "biblioteca",
+    "50": "mauro.borella@albertina.academy",
+    "139": "uffici",
+    "60": "carlo.galfione@albertina.academy",
+    "1759": "carlomichele.schirinzi@albertina.academy",
+    "62": "chiara.daleo@albertina.academy",
+    "63": "claudia.esposito@albertina.academy",
+    "489": "claudio.centimeri@albertina.academy",
+    "2475": "consulta",
+    "242": "consulta",
+    "64": "cornelia.badelita@albertina.academy",
+    "65": "cristina.fumagalli@albertina.academy",
+    "66": "cristina.giudice@albertina.academy",
+    "2121": "dalila.rovazzani@albertina.academy",
+    "138": "uffici",
+    "67": "daniela.novello@albertina.academy",
+    "69": "daniele.gay@albertina.academy",
+    "2042": "davide.anni@albertina.academy",
+    "516": "direzione",
+    "134": "giulio.rossi@albertina.academy",
+    "70": "domenico.borrelli@albertina.academy",
+    "71": "elena.amadio@albertina.academy",
+    "2023": "elena.mutinelli@albertina.academy",
+    "2726": "elena.petricola@albertina.academy",
+    "72": "elena.ribero@albertina.academy",
+    "73": "elisabetta.ajani@albertina.academy",
+    "74": "errico.balzaretti@albertina.academy",
+    "75": "fabio.amerio@albertina.academy",
+    "587": "federico.rosa@albertina.academy",
+    "76": "francesca.comisso@albertina.academy",
+    "77": "francesca.torelli@albertina.academy",
+    "78": "francesco.bernardelli@albertina.academy",
+    "79": "francesco.gioia@albertina.academy",
+    "102": "francesco.ranierimartinotti@albertina.academy",
+    "103": "franco.bosisio@albertina.academy",
+    "105": "gabriele.garbolino@albertina.academy",
+    "106": "gabriele.romeo@albertina.academy",
+    "107": "gaetano.centrone@albertina.academy",
+    "108": "gerardo.depasquale@albertina.academy",
+    "109": "gianalberto.farinella@albertina.academy",
+    "2467": "uffici",
+    "121": "gigliola.vinci@albertina.academy",
+    "110": "giovanna.fiorentini@albertina.academy",
+    "634": "giovanniluca.dimatteo@albertina.academy",
+    "112": "giovanni.minelli@albertina.academy",
+    "113": "giovanni.ruggiero@albertina.academy",
+    "635": "gisella.chaudry@albertina.academy",
+    "115": "giulia.netti@albertina.academy",
+    "116": "giuseppe.leonardi@albertina.academy",
+    "120": "irene.biolchini@albertina.academy",
+    "32": "irene.podgornik@albertina.academy",
+    "33": "laura.valle@albertina.academy",
+    "35": "luca.beatrice@albertina.academy",
+    "36": "luca.porru@albertina.academy",
+    "37": "luigi.moio@albertina.academy",
+    "38": "luigi.stoisa@albertina.academy",
+    "131": "marco.rossi@albertina.academy",
+    "39": "marco.senaldi@albertina.academy",
+    "40": "maria.alessia.glielmi@albertina.academy",
+    "41": "mariaantonietta.tovini@albertina.academy",
+    "42": "mariaclaudia.farina@albertina.academy",
+    "43": "marialuisa.borra@albertina.academy",
+    "44": "marilena.destefano@albertina.academy",
+    "45": "mario.chiari@albertina.academy",
+    "624": "mario.mazzarotto@albertina.academy",
+    "628": "uffici",
+    "46": "massimo.barzagli@albertina.academy",
+    "47": "massimo.voghera@albertina.academy",
+    "48": "matteoaldo.origoni@albertina.academy",
+    "61": "carminemaurizio.muolo@albertina.academy",
+    "49": "maurizio.quarello@albertina.academy",
+    "51": "melanie.zefferino@albertina.academy",
+    "52": "monica.saccomandi@albertina.academy",
+    "81": "ornella.rovera@albertina.academy",
+    "2454": "uffici",
+    "2353": "paolo.calafiore@albertina.academy",
+    "83": "paolo.grassino@albertina.academy",
+    "84": "paolo.maccarrone@albertina.academy",
+    "85": "pierpaolo.rovero@albertina.academy",
+    "2363": "segreteria",
+    "87": "riccardo.gagliarducci@albertina.academy",
+    "88": "roberta.fanti@albertina.academy",
+    "89": "roberta.merlino@albertina.academy",
+    "119": "roberto.mastroianni@albertina.academy",
+    "90": "romeo.traversa@albertina.academy",
+    "91": "rossella.maspoli@albertina.academy",
+    "1670": "uffici",
+    "92": "salvatore.giamblanco@albertina.academy",
+    "93": "salvo.bitonti@albertina.academy",
+    "142": "uffici",
+    "137": "segreteria",
+    "94": "sara.liuzzi@albertina.academy",
+    "140": "uffici",
+    "136": "segreteria",
+    "28": "segreteria",
+    "124": "silvia.carbotti@albertina.academy",
+    "95": "simonetta.fadda@albertina.academy",
+    "2122": "sofia.conterno@albertina.academy",
+    "132": "sonia.gavazza@albertina.academy",
+    "133": "stefano.cravero@albertina.academy",
+    "96": "stefano.sasso@albertina.academy",
+    "97": "susanna.aldinio@albertina.academy",
+    "128": "tamarahuva.bendavid@albertina.academy",
+    "135": "segreteria",
+    "29": "uffici",
+    "1631": "uffici",
+    "141": "uffici",
+    "127": "valentina.rotundo@albertina.academy",
+    "123": "vanessa.vozzo@albertina.academy",
+    "556": "vicedirezione",
+    "2059": "vicedirezione",
+    "231": "victoria.pistoia@albertina.academy",
+    "99": "vincenzo.caruso@albertina.academy",
+    "100": "vinicio.bordin@albertina.academy",
+    "101": "viola.barovero@albertina.academy"
+  },
+  "avvisi": {
+    "alba.romanopace@albertina.academy": [26255, 26304, 26307, 32041, 32044, 32047, 32052, 44638],
+    "alberto.cottino@albertina.academy": [
+      6925, 7032, 7343, 7418, 7884, 31803, 31814, 31926, 32204, 39812, 39818, 42789, 42792, 42801,
+      43009, 43288, 44998, 45238, 45242, 45247
+    ],
+    "aldo.azzari@albertina.academy": [6560, 25471, 26804, 26814, 44792, 44796, 45022, 46100],
+    "alessandro.botta@albertina.academy": [6235, 26507, 26535, 26869, 44807],
+    "alessandro.defrancesco@albertina.academy": [
+      7520, 7732, 7761, 25515, 26360, 27707, 28588, 28997, 31861, 32048, 32625, 32700, 32867
+    ],
+    "andrea.giomi@albertina.academy": [5819, 6318, 26706, 26936, 44747],
+    "arminda.falcione@albertina.academy": [6844, 26388, 26460, 31850],
+    "biblioteca": [25712, 27035],
+    "carlo.galfione@albertina.academy": [12897, 26602, 26614, 26624],
+    "carlomichele.schirinzi@albertina.academy": [
+      25869, 25871, 28433, 32526, 32791, 32793, 39649, 45321, 45732, 45843
+    ],
+    "carminemaurizio.muolo@albertina.academy": [
+      6662, 15092, 24622, 25892, 26039, 26370, 26806, 27699, 28152, 32737, 39850, 44496, 44559,
+      45365, 45475, 45485, 45666, 45904
+    ],
+    "chiara.daleo@albertina.academy": [
+      6162, 6424, 6497, 24268, 26522, 31757, 31962, 39634, 40075, 42780, 45074
+    ],
+    "claudia.esposito@albertina.academy": [25908, 26890],
+    "consulta": [
+      43759, 44324, 44343, 44400, 44843, 45158, 45557, 45559, 45612, 45697, 45938, 45958, 46021,
+      46098, 46120
+    ],
+    "cornelia.badelita@albertina.academy": [26794, 44596, 45112],
+    "cristina.fumagalli@albertina.academy": [
+      6169, 6182, 6184, 7959, 7968, 7971, 26200, 36044, 36068, 44553, 44556, 44561, 44567
+    ],
+    "cristina.giudice@albertina.academy": [31741, 39638, 42777],
+    "dalila.rovazzani@albertina.academy": [
+      27497, 32087, 32523, 32589, 32635, 32889, 44912, 45399, 45520, 45524, 45569
+    ],
+    "daniela.novello@albertina.academy": [16204],
+    "davide.anni@albertina.academy": [26971, 31896, 40387, 44856, 44985, 45633, 46075],
+    "direzione": [
+      6146, 6462, 6786, 6921, 7261, 7882, 7910, 7939, 8228, 8235, 8257, 8261, 8266, 8408, 8779,
+      8997, 9109, 10806, 12103, 12106, 12705, 12786, 12824, 12928, 13052, 15129, 18195, 18778,
+      19056, 19105, 19508, 20940, 21999, 22064, 22277, 22360, 22484, 22512, 22516, 22968, 22984,
+      23011, 23042, 23055, 23114, 23153, 23185, 25530, 25593, 25661, 25664, 25705, 26343, 26599,
+      27088, 27115, 27292, 27301, 27324, 27750, 29378, 31090, 31942, 31951, 31979, 32020, 32088,
+      32220, 32445, 32638, 32659, 32755, 32918, 32966, 33014, 36947, 37529, 39725, 39821, 39830,
+      40214, 40223, 40346, 41255, 42072, 43334, 43510, 44361, 44539, 44770, 45003, 45256, 45308,
+      45547, 45574, 45658, 45835, 45853, 45900, 45943, 46063, 46066, 46087, 46148
+    ],
+    "elena.amadio@albertina.academy": [15114, 15121, 31874, 32181],
+    "elena.mutinelli@albertina.academy": [26683, 26962, 44805, 44812],
+    "elena.petricola@albertina.academy": [45781],
+    "elena.ribero@albertina.academy": [12604, 23170, 26045, 26864, 27147, 44229],
+    "elisabetta.ajani@albertina.academy": [6395, 7736, 44098, 44151],
+    "errico.balzaretti@albertina.academy": [6360, 15163, 31829, 31834, 43420],
+    "fabio.amerio@albertina.academy": [6572, 7197, 24480, 42764],
+    "federico.rosa@albertina.academy": [
+      6822, 7467, 22221, 25541, 26119, 26313, 27584, 31362, 39869, 42974
+    ],
+    "francesca.comisso@albertina.academy": [
+      6291, 25807, 26316, 26443, 26911, 26914, 27156, 27682, 31891, 31901, 32218, 32568, 42847,
+      42850, 43022, 45349, 45352, 45354
+    ],
+    "francesco.bernardelli@albertina.academy": [
+      6405, 7384, 7395, 14397, 20032, 22006, 26128, 26132, 26284, 26286, 32140, 32142, 32261, 32475,
+      32953, 32955, 32957, 32959, 41737, 41747, 41753, 44663, 44665, 44667, 44669
+    ],
+    "francesco.gioia@albertina.academy": [
+      6227, 6232, 26071, 26073, 26075, 31794, 42806, 44524, 44525, 44529
+    ],
+    "francesco.ranierimartinotti@albertina.academy": [
+      6089, 6710, 6712, 7925, 7928, 7931, 7934, 7938, 15052, 27064, 27069, 27075, 27082, 27092,
+      31838, 31843, 39790, 39802, 39807, 42822
+    ],
+    "franco.bosisio@albertina.academy": [12357, 25631, 25641, 44902],
+    "gabriele.romeo@albertina.academy": [
+      6056, 6353, 8350, 21987, 24186, 26398, 26401, 26403, 27265, 27405, 31273, 31789, 32242, 32246,
+      39742, 39748, 39750, 39752, 42854, 42856, 42859, 42865, 44196, 44867, 44874, 44876, 44878,
+      44880, 45627, 45629, 46022, 46024, 46069, 46071
+    ],
+    "gaetano.centrone@albertina.academy": [44977, 45063, 45081],
+    "gerardo.depasquale@albertina.academy": [
+      580, 2449, 3319, 3597, 5999, 6005, 6008, 6011, 6094, 6123, 6127, 6516, 6522, 6526, 12390,
+      12401, 22014, 22031, 22034, 22038, 25413, 25416, 25422, 25426, 26202, 26211, 26214, 26221,
+      28059, 28071, 28076, 28083, 31765, 31768, 31771, 31773, 32509, 32511, 32860, 32862, 32864,
+      32900, 32902, 32905, 32907, 39708, 39716, 39719, 39722, 42827, 42830, 42833, 42839, 44471,
+      44476, 44481, 44488, 45679, 46110, 46113
+    ],
+    "gianalberto.farinella@albertina.academy": [
+      26108, 26114, 31734, 31738, 31813, 31819, 39678, 39685, 42893, 42897, 44911, 44916
+    ],
+    "gigliola.vinci@albertina.academy": [8477, 26770],
+    "giovanna.fiorentini@albertina.academy": [26300, 26562, 26564, 44715],
+    "giovanni.minelli@albertina.academy": [26927, 26930, 26952, 44930],
+    "giovanni.ruggiero@albertina.academy": [6458, 26494, 26496, 26497, 26498],
+    "giovanniluca.dimatteo@albertina.academy": [9044, 12990, 23326, 25735, 26860, 27061],
+    "gisella.chaudry@albertina.academy": [
+      9071, 12509, 14978, 23000, 32429, 32550, 32724, 32822, 32979
+    ],
+    "giulia.netti@albertina.academy": [
+      6312, 6315, 6872, 7587, 7699, 12892, 12894, 12896, 12899, 12961, 23141, 23144, 23146, 25237,
+      25240, 25506, 26026, 26033, 26035, 26037, 26843, 26845, 26848, 26959, 26981, 27209, 27211,
+      27213, 27395, 27397, 27399, 27446, 27448, 27450, 27566, 27568, 27570, 27765, 27767, 27769,
+      30047, 30049, 30052, 30280, 30282, 30284, 30286, 32132, 32134, 32176, 32178, 32705, 37149,
+      37158, 37163, 37168, 41103, 44564, 44570, 44575, 44577, 44581
+    ],
+    "greta.plaitano@albertina.academy": [7436, 26765, 27125, 27128],
+    "irene.biolchini@albertina.academy": [5806, 6200, 6778, 7025, 12638, 14347, 26842],
+    "irene.podgornik@albertina.academy": [26271],
+    "laura.valle@albertina.academy": [
+      6202, 6205, 6845, 7999, 8162, 31753, 31997, 35212, 44785, 45597, 45740, 45784
+    ],
+    "luca.porru@albertina.academy": [7019, 26790],
+    "luigi.moio@albertina.academy": [
+      26468, 26472, 29334, 29346, 32117, 32128, 32669, 32671, 34355, 34368, 42987, 42989, 44725,
+      44731, 44732
+    ],
+    "luigi.stoisa@albertina.academy": [18315, 26966, 32947, 41145, 44768],
+    "marco.senaldi@albertina.academy": [45117],
+    "maria.alessia.glielmi@albertina.academy": [6465, 7061, 7702, 7894, 30779, 32095],
+    "mariaantonietta.tovini@albertina.academy": [26754, 26758, 26761, 26942, 45220, 45222, 45224],
+    "mariaclaudia.farina@albertina.academy": [31312, 32646, 32654, 44903, 45690, 45693],
+    "marialuisa.borra@albertina.academy": [6374, 6862, 6878, 26088],
+    "marilena.destefano@albertina.academy": [
+      7296, 7299, 24779, 25937, 29050, 31855, 32364, 36564, 40540, 44522, 45026, 45577
+    ],
+    "mario.chiari@albertina.academy": [
+      8951, 12542, 13094, 26989, 27375, 32741, 39863, 40269, 45303, 45767
+    ],
+    "mario.mazzarotto@albertina.academy": [
+      7851, 7858, 8236, 12692, 14495, 22073, 32076, 45060, 45086, 45535
+    ],
+    "massimo.barzagli@albertina.academy": [
+      25954, 25957, 25969, 26104, 39663, 39694, 44501, 44502, 45335, 45340
+    ],
+    "massimo.voghera@albertina.academy": [10801],
+    "matteoaldo.origoni@albertina.academy": [6502, 25922, 44604],
+    "maurizio.quarello@albertina.academy": [7258, 26718, 26729, 26733, 44766, 45432, 45470],
+    "monica.saccomandi@albertina.academy": [
+      6866, 22498, 22958, 26866, 27712, 31134, 32498, 40062, 41596
+    ],
+    "orietta.brombin@albertina.academy": [6751, 14493, 25929, 26986, 32019, 39629, 41092],
+    "paolo.grassino@albertina.academy": [22991, 22996, 22998, 26593],
+    "paolo.maccarrone@albertina.academy": [27005, 27008, 27039, 27041, 44607, 44610, 45181, 45184],
+    "riccardo.gagliarducci@albertina.academy": [
+      6198, 6601, 7331, 7420, 8484, 15081, 22112, 22299, 23112, 24981, 25443, 26800, 26979, 27189,
+      30337, 30341, 30343, 32306, 32483, 32728, 37259, 39668, 39882, 39914, 42755, 43463, 45357,
+      45359, 45479, 45592, 45639, 45695, 45987
+    ],
+    "roberta.fanti@albertina.academy": [
+      6719, 7053, 7288, 12752, 24546, 25837, 25844, 26064, 26066, 26318, 27057, 28372, 32796, 44371,
+      44378, 44384
+    ],
+    "roberta.merlino@albertina.academy": [
+      26515, 26693, 26696, 32150, 32152, 45202, 45205, 45207, 45254, 45492
+    ],
+    "roberto.mastroianni@albertina.academy": [
+      13120, 22264, 22481, 24998, 25302, 25551, 26181, 26816, 26827, 26831, 26977, 27021, 27044,
+      27145, 27159, 27231, 27269, 27413, 27457, 27464, 27467, 27575, 29644, 32010, 32066, 32071,
+      32105, 32329, 32439, 33986, 42412, 42752, 44605, 45942, 46107
+    ],
+    "romeo.traversa@albertina.academy": [
+      5852, 5873, 6139, 6567, 6854, 7278, 7598, 7982, 7997, 8454, 12123, 12125, 12127, 12439, 12915,
+      12983, 13065, 18025, 20696, 22209, 23137, 25406, 25958, 25964, 25967, 26059, 26701, 27252,
+      27362, 27401, 27433, 27489, 27492, 27524, 29559, 30002, 30196, 30672, 31799, 31801, 32279,
+      32297, 32507, 32559, 32856, 32869, 32894, 33022, 37459, 39756, 39758, 39760, 41457, 42818,
+      44694, 44696, 44699, 45523, 45599, 45601, 45703, 45742, 45794, 45807, 45880, 45894, 45983
+    ],
+    "rossella.maspoli@albertina.academy": [32183, 45653],
+    "salvo.bitonti@albertina.academy": [3601, 5641, 5732, 5868, 6041, 21303],
+    "sara.liuzzi@albertina.academy": [
+      6775, 26378, 26381, 26383, 26385, 32006, 32037, 32687, 36350, 44702, 44706, 44721, 44723
+    ],
+    "segreteria": [
+      3310, 5597, 5599, 5967, 6130, 6133, 6415, 6607, 7063, 7319, 7321, 7325, 7497, 7499, 7511,
+      7713, 7947, 8157, 8194, 8492, 9080, 12564, 12565, 13061, 14344, 19273, 22224, 22443, 23047,
+      23050, 23058, 24263, 25075, 25589, 25605, 25620, 27050, 27502, 27520, 29219, 31761, 31939,
+      31941, 32013, 32161, 32281, 32586, 32676, 32831, 32891, 32944, 34403, 34864, 39886, 39928,
+      40027, 40071, 40287, 42934, 43333, 43346, 44259, 44689, 45338, 45528, 45530, 45561, 45669,
+      46073, 46118, 46128
+    ],
+    "silvia.carbotti@albertina.academy": [6223, 6772, 26225, 31907, 45584],
+    "simone.racheli@albertina.academy": [29718, 32097],
+    "simonetta.fadda@albertina.academy": [
+      6226, 6239, 6241, 7405, 26187, 26189, 26191, 26194, 26196, 32482, 44349, 44516, 44518, 44520
+    ],
+    "sofia.conterno@albertina.academy": [31387, 32982, 41374, 44924, 45343, 45779],
+    "sonia.gavazza@albertina.academy": [12876, 19640, 23163, 26124, 27547, 31751, 42117],
+    "stefano.cravero@albertina.academy": [
+      9101, 12760, 12784, 13006, 24613, 26636, 27217, 31930, 32302, 32703, 32914, 44749, 45698,
+      45822
+    ],
+    "stefano.sasso@albertina.academy": [26925, 45155, 45253],
+    "tamarahuva.bendavid@albertina.academy": [
+      5702, 5709, 5711, 7394, 7483, 7686, 7951, 8622, 14472, 25945, 26571, 26585, 26589, 26594,
+      26877, 26944, 27522, 29636, 32026, 32270, 32721, 32929, 32993, 33000, 33005, 33024, 40774,
+      42863, 45119, 45125, 45127, 45129, 45735, 45738, 45840
+    ],
+    "uffici": [
+      579, 1432, 1437, 1581, 3318, 3513, 7716, 7853, 7973, 8459, 8465, 8468, 8635, 10835, 12677,
+      12734, 12831, 12858, 12860, 12918, 12992, 16736, 22318, 22474, 23037, 25512, 26051, 26445,
+      26557, 26884, 26906, 26947, 27130, 27153, 27246, 27248, 27254, 27319, 27365, 27409, 27429,
+      27495, 27511, 27577, 27587, 27728, 27820, 28604, 29063, 29313, 31859, 32083, 32159, 32326,
+      32562, 32565, 32578, 32620, 32629, 32683, 32710, 32733, 32745, 32817, 32949, 37901, 39834,
+      39888, 40010, 40082, 40234, 41508, 41512, 41548, 41930, 42908, 43330, 44199, 44393, 44536,
+      45065, 45543, 45831, 45833, 45974
+    ],
+    "valentina.rotundo@albertina.academy": [26766, 45059, 45404],
+    "vanessa.vozzo@albertina.academy": [
+      6186, 6191, 6539, 6703, 7333, 26165, 26265, 26268, 26270, 26275, 27142, 27424, 31300, 31306,
+      44458, 44463, 44465, 44467, 44469, 44942
+    ],
+    "vicedirezione": [
+      6350, 6680, 6682, 7049, 8556, 8596, 8853, 12965, 26777, 26853, 27100, 27198, 27234, 27392,
+      27591, 31033, 32062, 32503, 32517, 32614, 32622, 32643, 32686, 32693, 43232, 44212, 45037,
+      45327, 45454, 45458, 45504, 45801, 45814, 45888
+    ],
+    "victoria.pistoia@albertina.academy": [
+      26291, 26296, 27191, 27195, 31791, 35444, 39858, 41066, 42757, 42879, 45171, 45175, 45289,
+      45291, 45294
+    ],
+    "vincenzo.caruso@albertina.academy": [22128, 25473, 26322, 26436, 26441, 44925],
+    "vinicio.bordin@albertina.academy": [
+      8505, 18675, 25448, 26137, 26488, 26492, 26662, 26881, 28860, 32452, 32802, 32909, 42742,
+      42890, 44938, 44940, 45981, 46026
+    ],
+    "viola.barovero@albertina.academy": [
+      12078, 12924, 12978, 21298, 25982, 26174, 27755, 31078, 44589, 44594
+    ]
+  },
+  "titoli": {
+    "prof": [
+      "fabio.amerio@albertina.academy",
+      "davide.anni@albertina.academy",
+      "alberto.ausoni@albertina.academy",
+      "aldo.azzari@albertina.academy",
+      "errico.balzaretti@albertina.academy",
+      "andrea.balzola@albertina.academy",
+      "massimo.barzagli@albertina.academy",
+      "luca.beatrice@albertina.academy",
+      "francesco.bernardelli@albertina.academy",
+      "salvo.bitonti@albertina.academy",
+      "vinicio.bordin@albertina.academy",
+      "franco.bosisio@albertina.academy",
+      "alessandro.botta@albertina.academy",
+      "vincenzo.caruso@albertina.academy",
+      "gaetano.centrone@albertina.academy",
+      "mario.chiari@albertina.academy",
+      "alberto.cottino@albertina.academy",
+      "stefano.cravero@albertina.academy",
+      "alessandro.defrancesco@albertina.academy",
+      "gerardo.depasquale@albertina.academy",
+      "giovanniluca.dimatteo@albertina.academy",
+      "franco.fanelli@albertina.academy",
+      "gianalberto.farinella@albertina.academy",
+      "riccardo.gagliarducci@albertina.academy",
+      "carlo.galfione@albertina.academy",
+      "gabriele.garbolino@albertina.academy",
+      "salvatore.giamblanco@albertina.academy",
+      "francesco.gioia@albertina.academy",
+      "andrea.giomi@albertina.academy",
+      "giuseppe.leonardi@albertina.academy",
+      "paolo.maccarrone@albertina.academy",
+      "roberto.mastroianni@albertina.academy",
+      "mario.mazzarotto@albertina.academy",
+      "giovanni.minelli@albertina.academy",
+      "luigi.moio@albertina.academy",
+      "carminemaurizio.muolo@albertina.academy",
+      "antonio.musiari@albertina.academy",
+      "matteoaldo.origoni@albertina.academy",
+      "greta.plaitano@albertina.academy",
+      "luca.porru@albertina.academy",
+      "simone.racheli@albertina.academy",
+      "francesco.ranierimartinotti@albertina.academy",
+      "gabriele.romeo@albertina.academy",
+      "federico.rosa@albertina.academy",
+      "marco.rossi@albertina.academy",
+      "pierpaolo.rovero@albertina.academy",
+      "giovanni.ruggiero@albertina.academy",
+      "stefano.sasso@albertina.academy",
+      "carlomichele.schirinzi@albertina.academy",
+      "marco.senaldi@albertina.academy",
+      "luigi.stoisa@albertina.academy",
+      "romeo.traversa@albertina.academy",
+      "massimo.voghera@albertina.academy"
+    ],
+    "profssa": [
+      "elisabetta.ajani@albertina.academy",
+      "susanna.aldinio@albertina.academy",
+      "elena.amadio@albertina.academy",
+      "viola.barovero@albertina.academy",
+      "tamarahuva.bendavid@albertina.academy",
+      "irene.biolchini@albertina.academy",
+      "marialuisa.borra@albertina.academy",
+      "orietta.brombin@albertina.academy",
+      "silvia.carbotti@albertina.academy",
+      "benedetta.cestelliguidi@albertina.academy",
+      "gisella.chaudry@albertina.academy",
+      "francesca.comisso@albertina.academy",
+      "sofia.conterno@albertina.academy",
+      "marilena.destefano@albertina.academy",
+      "chiara.daleo@albertina.academy",
+      "claudia.esposito@albertina.academy",
+      "simonetta.fadda@albertina.academy",
+      "arminda.falcione@albertina.academy",
+      "roberta.fanti@albertina.academy",
+      "mariaclaudia.farina@albertina.academy",
+      "giovanna.fiorentini@albertina.academy",
+      "cristina.fumagalli@albertina.academy",
+      "sonia.gavazza@albertina.academy",
+      "cristina.giudice@albertina.academy",
+      "maria.alessia.glielmi@albertina.academy",
+      "sara.liuzzi@albertina.academy",
+      "rossella.maspoli@albertina.academy",
+      "roberta.merlino@albertina.academy",
+      "elena.mutinelli@albertina.academy",
+      "giulia.netti@albertina.academy",
+      "daniela.novello@albertina.academy",
+      "elena.petricola@albertina.academy",
+      "victoria.pistoia@albertina.academy",
+      "irene.podgornik@albertina.academy",
+      "elena.ribero@albertina.academy",
+      "alba.romanopace@albertina.academy",
+      "valentina.rotundo@albertina.academy",
+      "dalila.rovazzani@albertina.academy",
+      "ornella.rovera@albertina.academy",
+      "monica.saccomandi@albertina.academy",
+      "laura.valle@albertina.academy",
+      "gigliola.vinci@albertina.academy",
+      "vanessa.vozzo@albertina.academy",
+      "melanie.zefferino@albertina.academy"
+    ]
+  }
+}

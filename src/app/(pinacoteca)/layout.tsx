@@ -53,7 +53,11 @@ export default async function LayoutPinacoteca({ children }: { children: React.R
   const voci = [
     { label: 'Visita', href: `${radice}/visita` },
     { label: 'Mostre ed eventi', href: `${radice}/mostre` },
-    { label: 'Collezione', href: `${radice}/collezione` },
+    {
+      label: 'Collezione',
+      href: `${radice}/collezione`,
+      anche: [`${radice}/approfondimenti`],
+    },
     { label: 'Cartoni Gaudenziani', href: `${radice}/cartoni-gaudenziani` },
     { label: 'Scuole e famiglie', href: `${radice}/scuole-e-famiglie` },
     { label: 'La Pinacoteca', href: `${radice}/la-pinacoteca` },

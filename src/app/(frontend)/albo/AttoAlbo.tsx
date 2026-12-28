@@ -4,10 +4,11 @@ import {
   hrefDocumento,
   inCorso,
   SEZIONE_ALBO,
+  soloMese,
   type SezioneAlbo,
 } from '@/lib/albo'
 import type { AttoAlbo as Atto } from '@/payload-types'
-import { formatData } from '@/utilities/format'
+import { formatData, formatMese } from '@/utilities/format'
 import { attributiFile } from '@/utilities/pdf'
 
 import styles from './albo.module.css'
@@ -35,15 +36,22 @@ export function AttoAlbo({
   const formatoUnico = unico ? formatoDocumento(unico) : null
   const fileUnico =
     unico && documenti[0].file && typeof documenti[0].file === 'object' ? documenti[0].file : null
+  const mese = formatMese(atto.pubblicatoIl)
   const aperto = inCorso(atto.scadenza)
   const etichetta = conSezione ? SEZIONE_ALBO[atto.sezione as SezioneAlbo]?.titolo : atto.categoria
   return (
     <article className={styles.atto} aria-labelledby={`atto-${atto.id}`}>
       <p className={styles.meta}>
         <span className={styles.categoria}>{etichetta}</span>
-        <span>
-          Pubblicato il <time dateTime={atto.pubblicatoIl}>{formatData(atto.pubblicatoIl)}</time>
-        </span>
+        {soloMese(atto) ? (
+          <span>
+            Pubblicato: <time dateTime={atto.pubblicatoIl.slice(0, 7)}>{mese}</time>
+          </span>
+        ) : (
+          <span>
+            Pubblicato il <time dateTime={atto.pubblicatoIl}>{formatData(atto.pubblicatoIl)}</time>
+          </span>
+        )}
         {atto.annoAccademico ? <span>A.A. {atto.annoAccademico}</span> : null}
       </p>
       <Titolo id={`atto-${atto.id}`} className={styles.attoTitolo}>

@@ -160,7 +160,15 @@ const config = buildConfig({
     // Correzioni alla traduzione italiana di Payload.
     translations: {
       it: {
-        general: { edit: 'Modifica' },
+        general: {
+          edit: 'Modifica',
+          // Negli elenchi: “–” al posto di “<No Ciclo>”, Sì/No al posto di Vero/Falso
+          noLabel: '–',
+          true: 'Sì',
+          false: 'No',
+          // “Creazione di un nuovo Pagina”: il nome della sezione può essere femminile
+          creatingNewLabel: 'Nuovo elemento: {{label}}',
+        },
         authentication: { login: 'Accedi' },
         version: { saveDraft: 'Salva bozza' },
       },
@@ -300,11 +308,6 @@ const config = buildConfig({
     void importaPinacoteca(payload).catch((e) =>
       payload.logger.error(`Importazione Pinacoteca non riuscita: ${(e as Error).message}`),
     )
-    // Gli avvisi del sito attuale sono più di mille: si importano in background,
-    // senza ritardare l'avvio (l'hosting controlla /salute dopo pochi secondi).
-    void importaAvvisiWp(payload).catch((e) =>
-      payload.logger.error(`Importazione avvisi non riuscita: ${(e as Error).message}`),
-    )
     void importaTrasparenzaWp(payload)
       .then(() => importaAlboWp(payload))
       // Dopo l'Albo (che ne ha molti): riscrive i titoli maiuscoli già salvati
@@ -319,6 +322,12 @@ const config = buildConfig({
       .then(() => importaContenutiScuole(payload))
       .catch((e) =>
         payload.logger.error(`Importazione profili docenti non riuscita: ${(e as Error).message}`),
+      )
+      // Gli avvisi del sito attuale sono più di mille: si importano in background, senza ritardare
+      // l'avvio (l'hosting controlla /salute dopo pochi secondi). Dopo i docenti, che li firmano.
+      .then(() => importaAvvisiWp(payload))
+      .catch((e) =>
+        payload.logger.error(`Importazione avvisi non riuscita: ${(e as Error).message}`),
       )
   },
   plugins: [

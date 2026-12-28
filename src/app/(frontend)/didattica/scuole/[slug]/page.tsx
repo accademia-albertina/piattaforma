@@ -28,6 +28,7 @@ import type { Scuola } from '@/payload-types'
 
 import { immagineSocial, metadati } from '@/lib/seo'
 import { IMMAGINI_SCUOLE } from '@/lib/immagini-scuole'
+import { firmaAvviso } from '@/lib/firma-avviso'
 import styles from './scuola.module.css'
 import { PERCORSI, percorsoDocente, percorsoScuola } from '@/lib/percorsi'
 
@@ -257,6 +258,7 @@ export default async function ScuolaPage({ params }: Props) {
                   href={`/avvisi/${a.slug}`}
                   data={a.pubblicatoIl}
                   sommario={sommarioAvviso(a)}
+                  firma={firmaAvviso(a)?.nome}
                   categorie={categorieAvviso(a)}
                   headingLevel={3}
                 />

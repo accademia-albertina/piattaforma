@@ -27,6 +27,188 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.77.1',
+    data: '2026-12-28',
+    titolo: 'Presentazione aggiornata',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Crediti: la presentazione da sfogliare e il PDF raccontano la piattaforma di oggi, con la firma degli avvisi, la Consulta degli Studenti, la nuova apertura della home e le guide per ogni ruolo.',
+      },
+    ],
+    pr: [166],
+  },
+  {
+    versione: '0.77.0',
+    data: '2026-12-28',
+    titolo: 'Guide complete per tutti i ruoli',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Guida: sette voci nuove per gli amministratori. Regole delle iscrizioni, account degli studenti, segnalazioni, moduli di contatto, email inviate, registro attività e integrazioni.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Ogni guida ha almeno una schermata, e tutte sono state rifatte sul pannello di oggi: alcune erano di novembre.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Docenti e dottorandi: alla vicedirezione non compare più il campo “Account collegato”, dove si leggeva solo un numero.',
+      },
+    ],
+    pr: [165],
+  },
+  {
+    versione: '0.76.0',
+    data: '2026-12-28',
+    titolo: 'I dottorandi aggiornano il proprio profilo',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'I dottorandi entrano nel pannello e vedono solo il proprio profilo: cambiano foto, progetto di ricerca e biografia. Nome, ciclo, curriculum e supervisor restano alla vicedirezione.',
+      },
+      {
+        tipo: 'nuovo',
+        testo: 'L’account con ruolo Dottorando si collega da solo al profilo con la stessa email.',
+      },
+    ],
+    pr: [164],
+  },
+  {
+    versione: '0.75.2',
+    data: '2026-12-28',
+    titolo: 'Menu da telefono più ordinato',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'Da telefono il menu parte dalle sezioni; “In evidenza” sta sotto, più leggera e su due colonne.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Da telefono Amministrazione trasparente era raggiungibile solo dal footer: ora è sempre visibile in fondo al menu, insieme all’Albo online.',
+      },
+    ],
+    pr: [162],
+  },
+  {
+    versione: '0.75.1',
+    data: '2026-12-28',
+    titolo: 'Rifiniture su tutto il sito',
+    voci: [
+      {
+        tipo: 'corretto',
+        testo:
+          'Albo online: degli atti importati si vede solo il mese, perché il giorno sul sito attuale non c’è. Due atti vecchi non risultano più pubblicati nel 2026, e in sette titoli l’anno accademico non è più attaccato al testo.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Il testo del Manifesto degli Studi non viene più riscritto a ogni riavvio del sito quando c’è una copia del PDF: le modifiche fatte dal pannello restano.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'I dottorandi non vengono più mandati al pannello, dove non possono entrare; chi lavora in Accademia da “La mia area” ci arriva con un pulsante.',
+      },
+      {
+        tipo: 'corretto',
+        testo:
+          'Biblioteca: “Avvisi dalla Biblioteca” era un titolo senza niente sotto, ora apre i suoi avvisi. L’indice “In questa pagina” segna la voce giusta anche tornando in cima.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Corsi, Docenti, Avvisi e Cerca hanno la stessa testata delle altre pagine. Le pagine Erasmus si chiamano come nel menu.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Moduli e documenti nelle pagine hanno icona e formato, i collegamenti alle pagine una freccia. I titoli vanno a capo con il trattino solo quando serve.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Pinacoteca: gli approfondimenti accendono “Collezione” nel menu, i video sono numerati, le date nello stesso mese sono più brevi, i contatti in fondo sono sottolineati.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Pannello: schede e dettagli dei file più leggibili; negli elenchi “sì” e “no” al posto di “vero” e “falso”, e un trattino dove manca il dato.',
+      },
+    ],
+    pr: [163],
+  },
+  {
+    versione: '0.75.0',
+    data: '2026-12-27',
+    titolo: 'La firma degli avvisi è automatica',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Ruolo “Consulta degli Studenti”: scrive avvisi Generali, Eventi e Bandi e concorsi, firmati Consulta degli Studenti, e modifica la pagina “Consulta studentesca”. Degli altri contenuti vede solo quelli pubblicati.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Un amministratore può attribuire un avviso a un’altra persona dal campo “Autore”, e la firma la segue.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Ognuno modifica solo i propri avvisi, gli uffici quelli del proprio ufficio. Gli avvisi altrui li modifica solo un amministratore.',
+      },
+      {
+        tipo: 'migliorato',
+        testo:
+          'Il campo “Firma” non c’è più: firma il sistema, da chi crea l’avviso e dal suo ruolo. Il docente con Prof. o Prof.ssa e il nome, chi lavora in un ufficio solo con il nome dell’ufficio. La firma non cambia se poi un altro modifica l’avviso.',
+      },
+      {
+        tipo: 'corretto',
+        testo: 'Gli avvisi su Erasmus scritti dalla segreteria sono firmati Segreteria didattica.',
+      },
+    ],
+    pr: [161],
+  },
+  {
+    versione: '0.74.0',
+    data: '2026-12-27',
+    titolo: 'Chi firma gli avvisi',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Ogni avviso mostra chi l’ha scritto, negli elenchi e nella pagina: il docente con Prof. o Prof.ssa e il link al profilo, oppure l’ufficio (Segreteria didattica, Ufficio Erasmus, Direzione…). Gli avvisi già pubblicati prendono la firma dal sito WordPress.',
+      },
+      {
+        tipo: 'nuovo',
+        testo:
+          'Negli avvisi c’è il campo “Firma”: per i docenti si compila da solo, gli uffici partono dal proprio e possono cambiarlo. Nel profilo dei docenti c’è il campo “Titolo”.',
+      },
+    ],
+    pr: [160],
+  },
+  {
+    versione: '0.73.1',
+    data: '2026-12-27',
+    titolo: 'Nuovo testo di presentazione in home',
+    voci: [
+      {
+        tipo: 'migliorato',
+        testo:
+          'La frase grande della home presenta l’Accademia con storia, formazione, patrimonio e collaborazioni. Si modifica sempre da Impostazioni → Home → Presentazione.',
+      },
+    ],
+    pr: [159],
+  },
+  {
     versione: '0.73.0',
     data: '2026-12-23',
     titolo: 'La Pinacoteca nella presentazione',

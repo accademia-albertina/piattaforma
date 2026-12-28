@@ -130,6 +130,17 @@ export const validaMaiuscole = (value: string | null | undefined): true | string
   'Non scrivere il titolo (o parte del titolo) tutto in maiuscolo: usa la maiuscola solo all’inizio, per i nomi propri e le sigle.'
 
 /**
+ * Sul sito attuale l'anno accademico è spesso attaccato al titolo dell'atto:
+ * "A.A. 2025/2026bando" → "A.A. 2025/2026 – Bando". Separata da inFrase, da cui dipendono gli
+ * ID degli atti sincronizzati (idAtti): cambiare quella li duplicherebbe.
+ */
+export const staccaAnno = (titolo: string) =>
+  titolo.replace(
+    /^(A\.A\. \d{4}\/\d{4})(\p{L})/u,
+    (_, anno: string, lettera: string) => `${anno} – ${lettera.toUpperCase()}`,
+  )
+
+/**
  * Riscrive in minuscolo le parole maiuscole dei tratti gridati, con la maiuscola a inizio titolo,
  * dopo un trattino o i due punti e per i nomi propri. Sigle, codici e numeri romani restano.
  * I titoli senza tratti gridati restano uguali. Con `forza` si riscrive anche un titolo breve

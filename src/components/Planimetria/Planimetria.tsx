@@ -191,7 +191,14 @@ export function Planimetria({ titolo = 'Planimetria della sede' }: { titolo?: st
           label: breve(p.nome),
           contenuto: (
             <div className={styles.piano}>
-              <div className={styles.contenitore}>
+              {/* Da telefono la pianta scorre di lato: anche da tastiera */}
+              <div
+                className={styles.contenitore}
+                role="region"
+                aria-label={`Pianta, ${p.nome.toLowerCase()}`}
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- un’area che scorre dev’essere raggiungibile da tastiera
+                tabIndex={0}
+              >
                 <Pianta piano={p} />
               </div>
               <Elenco piano={p} />

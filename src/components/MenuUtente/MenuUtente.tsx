@@ -38,7 +38,9 @@ const PANNELLO = [
   'erasmus',
   'biblioteca',
   'pinacoteca',
+  'consulta',
   'docente',
+  'dottorando',
 ]
 
 export function iniziali(u: UtenteCollegato) {

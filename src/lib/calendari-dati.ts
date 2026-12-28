@@ -1,6 +1,6 @@
 import { headers } from 'next/headers'
 
-import { canAccessBackend } from '@/access/roles'
+import { ePersonale } from '@/access/roles'
 
 import { payloadClient } from './payload'
 
@@ -32,7 +32,7 @@ export async function trovaCalendario(slug: string) {
   if (!SLUG_VALIDO.test(slug)) return null
   const payload = await payloadClient()
   const { user } = await payload.auth({ headers: await headers() })
-  const bozza = canAccessBackend(user)
+  const bozza = ePersonale(user)
   const res = await payload.find({
     collection: 'calendari',
     where: { slug: { equals: slug } },

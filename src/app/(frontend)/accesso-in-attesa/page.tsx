@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import Link from 'next/link'
 
+import { canAccessBackend, hasRole } from '@/access/roles'
+import { TestataPagina } from '@/components'
 import { payloadClient } from '@/lib/payload'
 
 import styles from './attesa.module.css'
@@ -9,7 +11,7 @@ import styles from './attesa.module.css'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Account in attesa di abilitazione',
+  title: 'Stato dell’account',
   robots: { index: false },
 }
 
@@ -20,22 +22,34 @@ export const metadata: Metadata = {
 export default async function AccessoInAttesa() {
   const payload = await payloadClient()
   const { user } = await payload.auth({ headers: await headers() })
-  const abilitato = Boolean((user as { roles?: string[] } | null)?.roles?.length)
+  const abilitato = Boolean(user?.roles?.length)
+  const pannello = canAccessBackend(user)
+  const studente = hasRole(user, 'studente')
+  const dove = pannello
+    ? { label: 'Vai al pannello', href: '/admin' }
+    : studente
+      ? { label: 'Vai alla tua area', href: '/la-mia-area' }
+      : { label: 'Torna al sito', href: '/' }
 
   return (
     <div className={`container ${styles.pagina}`}>
-      <p className="eyebrow">Area riservata</p>
+      <TestataPagina
+        occhiello="Area riservata"
+        titolo={abilitato ? 'Il tuo account è abilitato' : 'Account in attesa di abilitazione'}
+        sommario={
+          !abilitato
+            ? null
+            : pannello
+              ? 'Puoi entrare nel pannello con il tuo ruolo.'
+              : 'Nella tua area trovi corsi, esami, appuntamenti e tesi.'
+        }
+      />
       {abilitato ? (
-        <>
-          <h1 className={styles.titolo}>Il tuo account è abilitato</h1>
-          <p className={styles.intro}>Puoi entrare nel pannello con il tuo ruolo.</p>
-          <Link href="/admin" className="btn btn-primario">
-            Vai al pannello
-          </Link>
-        </>
+        <Link href={dove.href} className="btn btn-primario">
+          {dove.label}
+        </Link>
       ) : (
         <>
-          <h1 className={styles.titolo}>Account in attesa di abilitazione</h1>
           <p className={styles.intro}>
             {user ? (
               <>
