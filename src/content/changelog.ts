@@ -40,6 +40,10 @@ export const CHANGELOG: Versione[] = [
         tipo: 'migliorato',
         testo: 'La pagina “Account in attesa di abilitazione” dice che l’avviso arriva per email.',
       },
+      {
+        tipo: 'corretto',
+        testo: 'Sicurezza: aggiornate due librerie con problemi segnalati (js-yaml e ws).',
+      },
     ],
     pr: [167],
   },
