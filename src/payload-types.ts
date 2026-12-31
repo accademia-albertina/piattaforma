@@ -330,7 +330,7 @@ export interface User {
   nome?: string | null;
   cognome?: string | null;
   /**
-   * Solo un amministratore può assegnare o togliere ruoli.
+   * Solo un amministratore può assegnare o togliere ruoli. Al primo ruolo la persona riceve un’email che la avvisa.
    */
   roles?:
     | (

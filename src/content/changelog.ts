@@ -27,6 +27,23 @@ export type Versione = {
 
 export const CHANGELOG: Versione[] = [
   {
+    versione: '0.78.0',
+    data: '2026-12-31',
+    titolo: 'Email a chi viene abilitato',
+    voci: [
+      {
+        tipo: 'nuovo',
+        testo:
+          'Utenti: quando assegni il primo ruolo a chi è in attesa, la persona riceve un’email con il ruolo e il link per entrare.',
+      },
+      {
+        tipo: 'migliorato',
+        testo: 'La pagina “Account in attesa di abilitazione” dice che l’avviso arriva per email.',
+      },
+    ],
+    pr: [167],
+  },
+  {
     versione: '0.77.1',
     data: '2026-12-28',
     titolo: 'Presentazione aggiornata',
