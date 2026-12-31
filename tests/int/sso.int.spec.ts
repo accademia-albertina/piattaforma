@@ -73,6 +73,59 @@ describe('Accesso con Google: account e ruoli', () => {
     expect(docs.map((d) => d.email)).toEqual(['segreteria.sso-prova@albertina.academy'])
   })
 
+  it('chi è in attesa riceve un’email al primo ruolo dato da un admin, e solo allora', async () => {
+    const spedite = vi.spyOn(payload, 'sendEmail').mockResolvedValue(undefined)
+    const cambia = (id: number, data: Partial<User>) =>
+      payload.update({ collection: 'users', id, data, user: admin, overrideAccess: false })
+    try {
+      const u = await trovaOCreaUtente(payload, {
+        email: 'mario.sso-prova@albertina.academy',
+        nome: 'Mario',
+        cognome: 'Rossi',
+      })
+      await cambia(u.id, { nome: 'Mario Maria' })
+      expect(spedite).not.toHaveBeenCalled()
+
+      await cambia(u.id, { roles: ['segreteria'] })
+      expect(spedite).toHaveBeenCalledTimes(1)
+      const m = spedite.mock.calls[0][0]
+      expect(m.to).toBe('mario.sso-prova@albertina.academy')
+      expect(m.subject).toBe('Il tuo account è abilitato')
+      expect(m.text).toContain('Gentile Mario Maria Rossi,')
+      expect(m.text).toContain('Ruolo: Segreteria didattica')
+      expect(m.text).toMatch(/Vai al pannello: \S+\/admin/)
+
+      // Cambi successivi, ruoli tolti e account di prova: nessuna email
+      await cambia(u.id, { roles: ['segreteria', 'biblioteca'] })
+      await cambia(u.id, { roles: [] })
+      await cambia(u.id, { accountDiProva: true })
+      await cambia(u.id, { roles: ['redazione'] })
+      expect(spedite).toHaveBeenCalledTimes(1)
+    } finally {
+      spedite.mockRestore()
+    }
+  })
+
+  it('il docente abilitato da solo al primo accesso non riceve l’email', async () => {
+    const spedite = vi.spyOn(payload, 'sendEmail').mockResolvedValue(undefined)
+    try {
+      await payload.create({
+        collection: 'docenti',
+        data: {
+          nome: 'Lia',
+          cognome: 'Prova',
+          email: 'lia.sso-prova@albertina.academy',
+          attivo: true,
+        },
+      })
+      const u = await trovaOCreaUtente(payload, { email: 'lia.sso-prova@albertina.academy' })
+      expect(u.roles).toEqual(['docente'])
+      expect(spedite).not.toHaveBeenCalled()
+    } finally {
+      spedite.mockRestore()
+    }
+  })
+
   it('non sovrascrive nome e ruoli già impostati nel pannello', async () => {
     const u = await payload.create({
       collection: 'users',

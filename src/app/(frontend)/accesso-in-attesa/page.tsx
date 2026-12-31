@@ -57,7 +57,8 @@ export default async function AccessoInAttesa() {
               </>
             ) : null}
             Il tuo account è stato creato. Un amministratore deve ora assegnarti il ruolo (per
-            esempio Segreteria o Biblioteca): quando l’avrà fatto, ti basterà accedere di nuovo.
+            esempio Segreteria o Biblioteca): quando l’avrà fatto riceverai un’email e potrai
+            entrare.
           </p>
           <div className={styles.azioni}>
             <Link href="/" className="btn btn-primario">

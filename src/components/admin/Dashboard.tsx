@@ -286,8 +286,8 @@ export default async function Dashboard({
             Da abilitare ({daAbilitare.totalDocs})
           </h2>
           <p className={styles.descrizione}>
-            Hanno fatto l’accesso con Google ma non hanno ancora un ruolo. Apri l’account e scegli
-            il ruolo.
+            Hanno fatto l’accesso con Google ma non hanno ancora un ruolo. Apri l’account, scegli il
+            ruolo e salva: la persona riceve un’email che la avvisa.
           </p>
           <ul className={styles.elencoAttesa}>
             {daAbilitare.docs.map((u) => (

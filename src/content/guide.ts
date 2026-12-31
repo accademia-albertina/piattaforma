@@ -549,7 +549,7 @@ export const GUIDE: Guida[] = [
       'Gli studenti (12345t@, 12345b@) ricevono il ruolo da soli; i docenti pure, se l’email coincide con un profilo. Il resto del personale attende che tu assegni un ruolo.',
     passi: [
       'In dashboard, il riquadro “Da abilitare” elenca chi è entrato con Google ma non ha un ruolo.',
-      'Apri l’account, scegli il ruolo (uno o più) e salva.',
+      'Apri l’account, scegli il ruolo (uno o più) e salva: la persona riceve un’email che le dice che è abilitata.',
       'Per togliere l’accesso al pannello basta togliere i ruoli.',
     ],
     consigli: ['Assegna il ruolo minimo che serve: ognuno vede solo le sezioni del suo ruolo.'],

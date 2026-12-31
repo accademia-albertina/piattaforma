@@ -15,6 +15,7 @@ import {
 } from '@/access/roles'
 import { archivioTesiAperto } from '@/access/tesi'
 import { accessoScaduto } from '@/lib/account-studenti-server'
+import { avvisaAbilitazione } from '@/lib/email-account'
 import { assicuraProfiloDocente } from '@/lib/profilo-docente'
 import { collegaProfiloDottorando } from '@/lib/profilo-dottorando'
 import type { User } from '@/payload-types'
@@ -137,8 +138,9 @@ export const Users: CollectionConfig = {
     ],
     // Ruolo Docente assegnato (o account creato già docente): profilo pubblico garantito.
     // Il dottorando viene collegato al suo profilo, se c'è: a crearlo è la vicedirezione.
+    // Chi era in attesa riceve un'email quando gli viene dato il primo ruolo.
     afterChange: [
-      async ({ doc, previousDoc, req }) => {
+      async ({ doc, previousDoc, operation, req }) => {
         const era = (previousDoc as User | undefined)?.roles?.includes('docente')
         // Solo quando il ruolo lo assegna una persona (pannello o API): import e script restano fuori
         if (req.user && doc.roles?.includes('docente') && !era) {
@@ -147,6 +149,7 @@ export const Users: CollectionConfig = {
         if (req.user && doc.roles?.includes('dottorando')) {
           await collegaProfiloDottorando(req.payload, doc as User, req)
         }
+        if (operation === 'update') avvisaAbilitazione(req, doc as User, previousDoc as User)
         return doc
       },
     ],
@@ -189,7 +192,8 @@ export const Users: CollectionConfig = {
         update: adminOnlyField,
       },
       admin: {
-        description: 'Solo un amministratore può assegnare o togliere ruoli.',
+        description:
+          'Solo un amministratore può assegnare o togliere ruoli. Al primo ruolo la persona riceve un’email che la avvisa.',
       },
     },
     {
