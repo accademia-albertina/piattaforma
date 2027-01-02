@@ -1,11 +1,19 @@
 name: CodeQL
 
-# Analisi pesante: una volta a settimana (e a mano quando serve), non a ogni PR,
-# per restare nei 2.000 minuti di Actions inclusi ogni mese.
+# Sulle PR, così un avviso si corregge prima del merge, e una volta a settimana su main per le
+# regole nuove di CodeQL. Il repository è pubblico: i minuti di Actions sono gratuiti.
 on:
+  pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
   workflow_dispatch:
   schedule:
     - cron: '30 4 * * 1'
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   actions: read
@@ -21,17 +29,22 @@ jobs:
         with:
           languages: javascript-typescript
           queries: security-extended
-      # Il repository è privato senza GitHub Advanced Security: niente upload a Code Scanning,
-      # i risultati restano come artifact e il job fallisce se CodeQL trova problemi.
+      # Niente upload a Code Scanning: i risultati restano come artifact e il job fallisce se CodeQL trova problemi.
       - uses: github/codeql-action/analyze@v4
         with:
           upload: never
           output: codeql-results
+      # Eccezione verificata a mano (regola + file): la rotta /anteprima-esterna legge per scelta
+      # indirizzi indicati dall'utente; le difese sono in src/lib/pdf-esterno.ts, con i test in
+      # tests/unit/pdf-esterno.test.ts. Aggiungerne altre solo dopo la stessa verifica.
       - name: Controlla i risultati
+        env:
+          ECCEZIONI: '["js/request-forgery src/lib/pdf-esterno.ts"]'
         run: |
-          count=$(jq '[.runs[].results[]] | length' codeql-results/*.sarif)
+          jq --argjson ecc "$ECCEZIONI" '[.runs[].results[] | select("\(.ruleId) \(.locations[0].physicalLocation.artifactLocation.uri)" as $r | $ecc | index($r) | not)]' codeql-results/*.sarif > da-correggere.json
+          count=$(jq 'length' da-correggere.json)
           if [ "$count" -gt 0 ]; then
-            jq -r '.runs[].results[] | "::error file=\(.locations[0].physicalLocation.artifactLocation.uri),line=\(.locations[0].physicalLocation.region.startLine)::\(.ruleId): \(.message.text)"' codeql-results/*.sarif
+            jq -r '.[] | "::error file=\(.locations[0].physicalLocation.artifactLocation.uri),line=\(.locations[0].physicalLocation.region.startLine)::\(.ruleId): \(.message.text)"' da-correggere.json
             echo "CodeQL ha trovato $count problemi"
             exit 1
           fi

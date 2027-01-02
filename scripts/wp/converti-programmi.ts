@@ -18,6 +18,7 @@ import { gzipSync } from 'node:zlib'
 
 import { funzioniEditor } from '@/fields/editor'
 import { siNo, wpautop } from '@/lib/programmi-wp'
+import { togliTag } from '@/lib/wp-import/html-testo'
 
 import { correggiLink, type Nodo, pulisci } from './html'
 
@@ -43,7 +44,7 @@ const editorConfig = await editorConfigFactory.fromFeatures({
 
 const lexical = (html: string) => {
   const pulito = pulisci(wpautop(html))
-  if (!pulito.replace(/<[^>]+>|&nbsp;|\s/g, '')) return null
+  if (!togliTag(pulito).replace(/&nbsp;|\s/g, '')) return null
   const contenuto = convertHTMLToLexical({ editorConfig, html: pulito, JSDOM })
   correggiLink(contenuto.root as unknown as Nodo)
   return contenuto

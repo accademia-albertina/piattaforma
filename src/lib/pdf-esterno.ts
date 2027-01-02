@@ -45,14 +45,9 @@ for (const [rete, bit] of [
 ] as const)
   vietati.addSubnet(rete, bit, 'ipv4')
 for (const [rete, bit] of [
-  ['::', 128],
-  ['::1', 128],
-  ['64:ff9b::', 96],
-  ['100::', 64],
+  ['2001::', 32], // Teredo: contiene un IPv4
   ['2001:db8::', 32],
-  ['fc00::', 7],
-  ['fe80::', 10],
-  ['ff00::', 8],
+  ['2002::', 16], // 6to4: contiene un IPv4
 ] as const)
   vietati.addSubnet(rete, bit, 'ipv6')
 
@@ -62,7 +57,9 @@ export function ipPubblico(ip: string): boolean {
   if (mappato) return ipPubblico(mappato[1])
   const tipo = isIP(ip)
   if (tipo === 4) return !vietati.check(ip, 'ipv4')
-  if (tipo === 6) return !vietati.check(ip, 'ipv6')
+  // IPv6: pubblici solo gli indirizzi 2000::/3. Restano fuori quelli locali e le forme che
+  // incapsulano un IPv4 (::127.0.0.1, ::ffff:0:…, 64:ff9b::…), che porterebbero alla rete interna.
+  if (tipo === 6) return /^[23][0-9a-f]{3}:/i.test(ip) && !vietati.check(ip, 'ipv6')
   return false
 }
 
@@ -88,7 +85,7 @@ export function indirizzoValido(valore: string | null): URL {
   if (url.username || url.password) throw new ErrorePdfEsterno('Indirizzo non valido', 400)
   if (url.port && url.port !== '80' && url.port !== '443')
     throw new ErrorePdfEsterno('Porta non ammessa', 400)
-  const host = url.hostname.replace(/^\[|\]$/g, '')
+  const host = url.hostname.replace(/^\[|\]$|\.$/g, '')
   if (isIP(host) && !ipPubblico(host)) throw new ErrorePdfEsterno('Indirizzo non ammesso', 400)
   if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.internal'))
     throw new ErrorePdfEsterno('Indirizzo non ammesso', 400)
