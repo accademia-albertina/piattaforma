@@ -19,6 +19,15 @@ describe('PDF di altri siti: difese della rotta /anteprima-esterna', () => {
       'fd00::1',
       'fe80::1',
       '::ffff:127.0.0.1',
+      '::ffff:7f00:1',
+      '::ffff:0:7f00:1',
+      '::7f00:1',
+      '64:ff9b::7f00:1',
+      '64:ff9b:1::7f00:1',
+      '2001::1',
+      '2002:7f00:1::',
+      'fec0::1',
+      'ff02::1',
     ]) {
       expect(ipPubblico(ip), ip).toBe(false)
     }
@@ -40,6 +49,10 @@ describe('PDF di altri siti: difese della rotta /anteprima-esterna', () => {
       'https://example.org:8080/a.pdf',
       'http://127.0.0.1/a.pdf',
       'http://[::1]/a.pdf',
+      'http://[::ffff:127.0.0.1]/a.pdf',
+      'http://[::127.0.0.1]/a.pdf',
+      'http://[2002:7f00:1::]/a.pdf',
+      'http://localhost./a.pdf',
       'http://169.254.169.254/latest/meta-data',
       'http://localhost/a.pdf',
       'http://metadata.google.internal/a.pdf',
