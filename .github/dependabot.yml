@@ -6,6 +6,16 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 10
+    ignore:
+      # Stesse versioni fissate da Payload: si aggiornano a mano insieme a lui. Con una versione
+      # diversa di react-datepicker o date-fns il calendario del pannello torna in inglese
+      # (src/components/admin/LinguaDate.tsx), e i test non se ne accorgono.
+      - dependency-name: react-datepicker
+      - dependency-name: date-fns
+      - dependency-name: jose
+      # I tipi seguono la versione di Node in uso (22)
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       payload:
         patterns: ['payload', '@payloadcms/*']
